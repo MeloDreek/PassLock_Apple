@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PassLock 3.0 · P 形钥匙 · 配色方案</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: #f5f7fb; color: #131d30;
+      font: 16px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1360px; margin: 0 auto }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 4.5%; height: 96px;
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -1.1px; font-weight: 740 }
+    h1 span { font-weight: 500; font-size: 18px; letter-spacing: 0; color: #657189 }
+    header p { font-size: 15px; letter-spacing: 1.75px; font-weight: 570; color: #4e5f79 }
+    .row { padding: 0 2.5%; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)) }
+    a {
+      color: inherit; text-decoration: none; display: flex; flex-direction: column;
+      align-items: center; padding: 6px 0 36px; font-size: 22px; font-weight: 620;
+    }
+    img { display: block; border-radius: 23%; aspect-ratio: 1 }
+    a img {
+      width: 80%; box-shadow: 0 2px 5px #12284a13, 0 15px 24px -12px #12284a38;
+      transition: transform .18s ease;
+    }
+    a:focus-visible { outline: 3px solid #2570e4; outline-offset: -4px }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      a:hover img { transform: translateY(-4px) }
+    }
+    a span { line-height: 32px; margin-top: 22px; text-align: center }
+    b { font-size: 17px; color: #667795; font-weight: 560; margin-right: 9px }
+    .sizes { background: #121b2a; height: 144px; color: #b3bfd3 }
+    .sizes > div { display: flex; align-items: center; justify-content: center; gap: 9% }
+    figure { display: grid; justify-items: center; gap: 11px; margin: 0 }
+    .sizes img { box-shadow: 0 0 0 1px #ffffff14 }
+    figcaption { font-size: 12px; font-weight: 480; font-variant-numeric: tabular-nums }
+    @media(max-width: 960px) {
+      figure:nth-child(2) { display: none }
+      header { height: 75px }
+      a { font-size: 17px; padding-bottom: 22px }
+      b { font-size: 14px; margin-right: 5px }
+      a span { margin-top: 13px }
+      .sizes { height: 116px }
+    }
+    @media(max-width: 640px) {
+      .sizes > div { flex-direction: column; gap: 15px }
+      figure:nth-child(2) { display: grid }
+      figure:first-child { display: none }
+      .sizes { height: 165px }
+      figure { gap: 6px }
+      a { font-size: clamp(12px,3.3vw,16px); padding-bottom: 16px }
+      a span { line-height: 1.5 }
+      b { display: block; font-size: 11px; margin-right: 0 }
+      header { height: 62px }
+      h1 { font-size: 20px; letter-spacing: -.6px }
+      h1 span { font-size: 13px }
+      header p { font-size: 12px; letter-spacing: .5px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>PassLock <span>3.0</span></h1><p>P 形钥匙 · 配色方案</p></header>
+    <section class="row choices" aria-label="点击查看完整原图"></section>
+    <section class="row sizes" aria-label="小尺寸模拟预览"></section>
+  </main>
+  <script>
+    const designs = [
+      ['1-Jade.png', '松石绿'],
+      ['2-Plum.png', '黑莓紫'],
+      ['3-Graphite.png', '钛黑金'],
+      ['4-Wine.png', '酒红'],
+      ['5-Amber.png', '琥珀橙']
+    ];
+    designs.forEach(([src, name], i) => {
+      const choice = document.createElement('a');
+      choice.href = src;
+      choice.title = '查看' + name + '原图';
+      choice.innerHTML = '<img alt="" src="' + src + '"><span><b>0' + (i+1) + '</b>' + name + '</span>';
+      document.querySelector('.choices').append(choice);
+      const group = document.createElement('div');
+      group.innerHTML = [60,40,24].map(size =>
+        '<figure><img alt="' + name + '" src="' + src + '" width="' + size +
+        '" height="' + size + '"><figcaption>' + size + ' pt</figcaption></figure>'
+      ).join('');
+      document.querySelector('.sizes').append(group);
+    });
+  </script>
+</body>
+</html>

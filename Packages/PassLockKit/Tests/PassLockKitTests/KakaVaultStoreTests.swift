@@ -1,0 +1,123 @@
+import Foundation
+import XCTest
+import PassLockKit
+
+final class KakaVaultStoreTests: XCTestCase {
+    private let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    private var directory: URL { root.appendingPathComponent("Vaults") }
+    private var store: KakaVaultStore { KakaVaultStore(directory: directory) }
+
+    override func setUpWithError() throws {
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+    }
+
+    override func tearDownWithError() throws {
+        try FileManager.default.removeItem(at: root)
+    }
+
+    private func expect(_ error: KakaVaultError, _ call: @autoclosure () throws -> String,
+                        file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertThrowsError(try call(), file: file, line: line) {
+            XCTAssertEqual($0 as? KakaVaultError, error, file: file, line: line)
+        }
+    }
+
+    func testCreateAndReopen() throws {
+        XCTAssertEqual(try store.list(), [])
+        XCTAssertEqual(try store.create("  旅行 📷 .PassLock \n"), "旅行 📷")
+        let bytes = try Data(contentsOf: directory.appendingPathComponent("旅行 📷.passlock"))
+        let text = try XCTUnwrap(String(data: bytes, encoding: .utf8))
+        let fields = text.components(separatedBy: "\n")
+        XCTAssertEqual(fields.count, 2)
+        XCTAssertEqual(fields.first, "PassLock.Empty/1")
+        XCTAssertNotNil(UUID(uuidString: try XCTUnwrap(fields.last)))
+        XCTAssertEqual(try store.list(), ["旅行 📷"])
+        try store.create("Work")
+        XCTAssertNotEqual(try Data(contentsOf: directory.appendingPathComponent("Work.passlock")), bytes)
+    }
+
+    func testRejectedNamesDoNotWriteFiles() throws {
+        for name in ["", "  \n\t", ".", "..", ".passlock", ".hidden", "\u{200B}", "/test", "a/b", "a\\b",
+                     "a:b", "a\0b", "a\tb", "a\nb", "a\u{202E}b", "bad.", "a.passlock.PASSLOCK",
+                     String(repeating: "中", count: 83)] {
+            expect(.invalidName, try store.create(name))
+        }
+        XCTAssertEqual(try store.list(), [])
+        let longest = String(repeating: "中", count: 82)
+        XCTAssertEqual(try store.create(longest), longest)
+    }
+
+    func testFoldedCollisionAndRenamePreserveFile() throws {
+        let original = "Cafe\u{0301}"
+        let name = try store.create(original)
+        XCTAssertEqual(Array(name.utf8), Array("Café".utf8))
+        let bytes = try Data(contentsOf: directory.appendingPathComponent(name + ".passlock"))
+        expect(.duplicate, try store.create("  CAFÉ.passlock "))
+        try store.create("Work")
+        expect(.duplicate, try store.rename(original, to: "work"))
+        expect(.invalidName, try store.rename(original, to: "../Work"))
+        expect(.invalidFile, try store.rename("Missing", to: "New"))
+        XCTAssertEqual(try store.rename(original, to: name), name)
+        XCTAssertEqual(try store.rename(name, to: "CAFÉ"), "CAFÉ")
+        XCTAssertEqual(try store.rename("CAFÉ", to: "Home.passlock"), "Home")
+        XCTAssertEqual(try store.list(), ["Home", "Work"])
+        XCTAssertEqual(try Data(contentsOf: directory.appendingPathComponent("Home.passlock")), bytes)
+    }
+
+    func testImportDoesNotMoveOrOverwrite() throws {
+        try KakaVaultStore(directory: root).create("Travel")
+        let source = root.appendingPathComponent("Travel.passlock")
+        let original = try Data(contentsOf: source)
+        XCTAssertEqual(try store.importVault(from: source), "Travel")
+        let target = directory.appendingPathComponent("Travel.passlock")
+        expect(.duplicate, try store.importVault(from: source))
+        XCTAssertEqual(try Data(contentsOf: source), original)
+        XCTAssertEqual(try Data(contentsOf: target), original)
+        XCTAssertEqual(try store.list(), ["Travel"])
+    }
+
+    func testRejectUnrelatedCorruptLargeAndLinkedFiles() throws {
+        try store.create("OK")
+        let source = directory.appendingPathComponent("OK.passlock")
+        let bytes = try Data(contentsOf: source)
+        let damaged = directory.appendingPathComponent("Bad.passlock")
+        for data in [Data(), Data(repeating: 1, count: bytes.count), bytes + Data([0]),
+                     Data(repeating: 0, count: 1_000_000)] {
+            try data.write(to: damaged)
+            expect(.invalidFile, try store.importVault(from: damaged))
+            expect(.invalidFile, try store.rename("Bad", to: "Other"))
+            expect(.duplicate, try store.create("bad"))
+            XCTAssertEqual(try Data(contentsOf: damaged), data)
+        }
+        let wrongType = directory.appendingPathComponent("File.txt")
+        try bytes.write(to: wrongType)
+        expect(.invalidFile, try store.importVault(from: wrongType))
+        let link = directory.appendingPathComponent("Linked.passlock")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: source)
+        expect(.invalidFile, try store.importVault(from: link))
+        expect(.invalidFile, try store.rename("Linked", to: "Other"))
+        expect(.duplicate, try store.create("Linked"))
+        XCTAssertEqual(try store.list(), ["OK"])
+        XCTAssertEqual(try Data(contentsOf: source), bytes)
+    }
+
+    func testLinkedDirectoryIsNotUsed() throws {
+        let other = root.appendingPathComponent("Unrelated")
+        try FileManager.default.createDirectory(at: other, withIntermediateDirectories: false)
+        try FileManager.default.createSymbolicLink(at: directory, withDestinationURL: other)
+        expect(.unavailable, try store.create("Blocked"))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: other.path), [])
+    }
+
+    func testTwoWindowsCannotCreateSameName() throws {
+        let folder = directory
+        DispatchQueue.concurrentPerform(iterations: 12) { index in
+            do {
+                try KakaVaultStore(directory: folder).create(index.isMultiple(of: 2) ? "One" : "one")
+            } catch {
+                XCTAssertEqual(error as? KakaVaultError, .duplicate)
+            }
+        }
+        XCTAssertEqual(try store.list().map { $0.lowercased() }, ["one"])
+    }
+}

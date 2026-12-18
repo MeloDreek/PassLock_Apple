@@ -1,0 +1,4 @@
+#include "Shared.xcconfig"
+PRODUCT_BASE_IDENTIFIER = com.SecretVault.www.development
+// Optional on a developer machine. No key material belongs in build settings.
+#include? "../LocalOnly/Legacy.xcconfig"

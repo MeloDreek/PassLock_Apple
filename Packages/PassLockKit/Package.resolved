@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "smartcodable",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/iAmMccc/SmartCodable.git",
+      "state" : {
+        "revision" : "bc1522f6b635128ea992331867fe65f231492dc0",
+        "version" : "7.0.1"
+      }
+    }
+  ],
+  "version" : 2
+}

@@ -1,0 +1,15 @@
+# Private legacy compatibility fixtures and decryption material. Never ship these.
+/LocalOnly/
+*.passlock
+*.p8
+*.p12
+*.pem
+*.key
+*.keychain-db
+
+# Xcode user state and build products
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+.DS_Store

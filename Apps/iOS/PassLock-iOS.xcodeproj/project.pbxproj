@@ -1,0 +1,754 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		028034E6D36EF1D26A21842F /* KakaVaultActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02163B8B43EC505B954EAF7 /* KakaVaultActions.swift */; };
+		040D53BDE86E8E8CC598DEDA /* KakaBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFEF38A423A1978DB7DE907A /* KakaBrand.swift */; };
+		06C2C0FF236E0B455297FD1B /* KakaTransferPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */; };
+		0D5BE1C6E6A676A36CAED265 /* KakaVaultPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */; };
+		17E2073112774AFFE7E7B3E7 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 014A8C39CA500859DD6871B9 /* Kingfisher */; };
+		1E274F68CFD9ADA885D63274 /* KakaArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */; };
+		28B6C4D80E9C5A91D6D14C62 /* KakaVaultNameForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395A139A8682BFD842E8655A /* KakaVaultNameForm.swift */; };
+		2D67FEDA6E8DEE5688D4AA3B /* KakaCredentialProviderViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F3C93A6086BEE02D835E85 /* KakaCredentialProviderViewController.swift */; };
+		2D8B641A10B4D236F6610133 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */; };
+		39302830DB6CAF6694BE86E3 /* KakaSecurityPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = D47B460A63CDE5850ECD07AF /* KakaSecurityPages.swift */; };
+		393E30FE65C6F2AF1D9D56FA /* KakaTerms.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5C1A0260FEEA854AA29A6A6 /* KakaTerms.swift */; };
+		431EE4AE0829D661A61E0291 /* KakaIntroductionPager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5489E16CC5E17305368FE5B /* KakaIntroductionPager.swift */; };
+		4C464EC06230771EA177E842 /* KakaLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2851A767B0B5AAE94ACF8D4 /* KakaLaunchView.swift */; };
+		5A338FAE767B10998D60CA12 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7880E24520FE43A028028CA1 /* Assets.xcassets */; };
+		5AD0846E482C92C03B42876D /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */; };
+		5C1FE43224FC7991EB19B94A /* KakaIntroduction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02C6F5E136C13870DD520833 /* KakaIntroduction.swift */; };
+		6A368BC8156F3A1177AF6469 /* Launch.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E8F9FDFC49FBEAB267771CE2 /* Launch.xcassets */; };
+		6AEE6E0E50A4BADCB3B20392 /* KakaDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA132106FC30F52A9C6E6AE1 /* KakaDesignSystem.swift */; };
+		6FF81E3FBAD84029C1139E19 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 510C94B0773B09AE1ED6C654 /* Foundation.framework */; };
+		7F350BB3B0741CE537F38B55 /* SwiftCSV in Frameworks */ = {isa = PBXBuildFile; productRef = 7D53EAD7DC506BB5E85331D9 /* SwiftCSV */; };
+		83CFCE0EA2E326990D91AA96 /* legacy-aes256.key in Resources */ = {isa = PBXBuildFile; fileRef = A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */; };
+		86897518ABEFF046995635D0 /* KakaMacWelcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49985C71307BB0A1ADCCEC /* KakaMacWelcome.swift */; };
+		8FE6A4AAA0F3B3D261877AF7 /* KakaPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7577E34879EB1188E15FEEB2 /* KakaPaywall.swift */; };
+		95A4F273F02A570F806A3D5A /* KakaDetailPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BC04A2D7D885EBDF311400 /* KakaDetailPages.swift */; };
+		95CACDF4F97CA3857B9DEFD8 /* KakaVaultLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B46C06C6EEF3486447F08F5 /* KakaVaultLibrary.swift */; };
+		98FB959FB795AF2045151ADC /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 6B0016F1F7545D63EE61F185 /* RevenueCat */; };
+		9ECE103EDBDF71ED84090D15 /* KakaWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77D2C197924DD252B574D0ED /* KakaWorkspace.swift */; };
+		A7BCC365E64BE00B49084568 /* PassLockKit in Frameworks */ = {isa = PBXBuildFile; productRef = 14E5D1AAA987474A66A30E1C /* PassLockKit */; };
+		ACE2E5ADA5B268D40C9EFD04 /* KakaPassLockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */; };
+		B2540697382D4C81F5AC6C3A /* KakaLegacyNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C401215AB1F8AF388CC7EA51 /* KakaLegacyNavigation.swift */; };
+		C589B381309CA8275FE9236F /* KakaLocalLegacyReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */; };
+		D233B8E4AC13F6516D3D2F20 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 510C94B0773B09AE1ED6C654 /* Foundation.framework */; };
+		D514CF41B3AA4FB6E2FCF9BA /* KakaNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E7F0AF55B0F6E3D0DC0BF /* KakaNavigator.swift */; };
+		D809ADB333332B12399330E0 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */; };
+		E828218B4A1654CB0DC551A8 /* PassLockAutoFill.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 8A87AA6E5D99D32F6C9C2248 /* PassLockAutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F00D5281CCBCF97D0478FFAD /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */; };
+		FB5E1E8F068CE3A6CC13C31B /* KakaTransparencyPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E9C9C8A2FD8562B196152A /* KakaTransparencyPages.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4D094A9E00A9C10AF59B5264 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 88E9F1D1445C98DDEFEDB86B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8C780EADCDCD659FC67D6E6;
+			remoteInfo = "AutoFill-iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D22A65427E50B6AA5012A7AE /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E828218B4A1654CB0DC551A8 /* PassLockAutoFill.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		02C6F5E136C13870DD520833 /* KakaIntroduction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaIntroduction.swift; sourceTree = "<group>"; };
+		0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaArtwork.swift; sourceTree = "<group>"; };
+		17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultPages.swift; sourceTree = "<group>"; };
+		21F3C93A6086BEE02D835E85 /* KakaCredentialProviderViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaCredentialProviderViewController.swift; sourceTree = "<group>"; };
+		22D1792A4DF9F3FA707179E2 /* Shared.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaPassLockApp.swift; sourceTree = "<group>"; };
+		395A139A8682BFD842E8655A /* KakaVaultNameForm.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultNameForm.swift; sourceTree = "<group>"; };
+		39BC59C56512C3732730B216 /* AutoFill.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = AutoFill.entitlements; sourceTree = "<group>"; };
+		475E7F0AF55B0F6E3D0DC0BF /* KakaNavigator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaNavigator.swift; sourceTree = "<group>"; };
+		510C94B0773B09AE1ED6C654 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaTransferPages.swift; sourceTree = "<group>"; };
+		58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLocalLegacyReader.swift; sourceTree = "<group>"; };
+		5E49985C71307BB0A1ADCCEC /* KakaMacWelcome.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaMacWelcome.swift; sourceTree = "<group>"; };
+		6B46C06C6EEF3486447F08F5 /* KakaVaultLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultLibrary.swift; sourceTree = "<group>"; };
+		7577E34879EB1188E15FEEB2 /* KakaPaywall.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaPaywall.swift; sourceTree = "<group>"; };
+		77D2C197924DD252B574D0ED /* KakaWorkspace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaWorkspace.swift; sourceTree = "<group>"; };
+		7880E24520FE43A028028CA1 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		8A87AA6E5D99D32F6C9C2248 /* PassLockAutoFill.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PassLockAutoFill.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		904A683E1146B7E901FDEC73 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A02163B8B43EC505B954EAF7 /* KakaVaultActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultActions.swift; sourceTree = "<group>"; };
+		A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = "legacy-aes256.key"; path = "../../LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key"; sourceTree = "<group>"; };
+		AFEF38A423A1978DB7DE907A /* KakaBrand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaBrand.swift; sourceTree = "<group>"; };
+		B10BFA716B984950132C9D57 /* PassLock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PassLock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B27A177BA5D9A916CE72C06B /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		B7E9C9C8A2FD8562B196152A /* KakaTransparencyPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaTransparencyPages.swift; sourceTree = "<group>"; };
+		C2851A767B0B5AAE94ACF8D4 /* KakaLaunchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLaunchView.swift; sourceTree = "<group>"; };
+		C401215AB1F8AF388CC7EA51 /* KakaLegacyNavigation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLegacyNavigation.swift; sourceTree = "<group>"; };
+		D47B460A63CDE5850ECD07AF /* KakaSecurityPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaSecurityPages.swift; sourceTree = "<group>"; };
+		E5489E16CC5E17305368FE5B /* KakaIntroductionPager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaIntroductionPager.swift; sourceTree = "<group>"; };
+		E5C1A0260FEEA854AA29A6A6 /* KakaTerms.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaTerms.swift; sourceTree = "<group>"; };
+		E8F9FDFC49FBEAB267771CE2 /* Launch.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Launch.xcassets; sourceTree = "<group>"; };
+		E9BC04A2D7D885EBDF311400 /* KakaDetailPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaDetailPages.swift; sourceTree = "<group>"; };
+		EA132106FC30F52A9C6E6AE1 /* KakaDesignSystem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaDesignSystem.swift; sourceTree = "<group>"; };
+		FF27E53028F7AE784F4C54A3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		673D6A1A99B80E01BE77BC3C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D233B8E4AC13F6516D3D2F20 /* Foundation.framework in Frameworks */,
+				A7BCC365E64BE00B49084568 /* PassLockKit in Frameworks */,
+				98FB959FB795AF2045151ADC /* RevenueCat in Frameworks */,
+				17E2073112774AFFE7E7B3E7 /* Kingfisher in Frameworks */,
+				7F350BB3B0741CE537F38B55 /* SwiftCSV in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7153BC8567863FDB3B31A95 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6FF81E3FBAD84029C1139E19 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1BF1532A8CC9B6D2DB86BDAF /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				510C94B0773B09AE1ED6C654 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		2B3024231C9BF4A0F9E45882 /* AutoFill */ = {
+			isa = PBXGroup;
+			children = (
+				21F3C93A6086BEE02D835E85 /* KakaCredentialProviderViewController.swift */,
+				FF27E53028F7AE784F4C54A3 /* Info.plist */,
+			);
+			name = AutoFill;
+			path = ../AutoFill;
+			sourceTree = "<group>";
+		};
+		78C4A7E7B4F0AE2FC158F987 = {
+			isa = PBXGroup;
+			children = (
+				C5E986A8F8CD3384B20EB109 /* Products */,
+				FA90D695A018DD6FADE5C72B /* Frameworks */,
+				AB2221D0C0B13D88596C52B4 /* Config */,
+				D3ED9CAC440142A970CD51B2 /* PassLock */,
+				904A683E1146B7E901FDEC73 /* Info.plist */,
+				A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */,
+				2B3024231C9BF4A0F9E45882 /* AutoFill */,
+				C2851A767B0B5AAE94ACF8D4 /* KakaLaunchView.swift */,
+				E8F9FDFC49FBEAB267771CE2 /* Launch.xcassets */,
+			);
+			sourceTree = "<group>";
+		};
+		AB2221D0C0B13D88596C52B4 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B27A177BA5D9A916CE72C06B /* Debug.xcconfig */,
+				22D1792A4DF9F3FA707179E2 /* Shared.xcconfig */,
+				39BC59C56512C3732730B216 /* AutoFill.entitlements */,
+			);
+			name = Config;
+			path = ../../Config;
+			sourceTree = "<group>";
+		};
+		C5E986A8F8CD3384B20EB109 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10BFA716B984950132C9D57 /* PassLock.app */,
+				8A87AA6E5D99D32F6C9C2248 /* PassLockAutoFill.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D3ED9CAC440142A970CD51B2 /* PassLock */ = {
+			isa = PBXGroup;
+			children = (
+				34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */,
+				58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */,
+				834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */,
+				91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */,
+				7880E24520FE43A028028CA1 /* Assets.xcassets */,
+				AFEF38A423A1978DB7DE907A /* KakaBrand.swift */,
+				0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */,
+				EA132106FC30F52A9C6E6AE1 /* KakaDesignSystem.swift */,
+				E9BC04A2D7D885EBDF311400 /* KakaDetailPages.swift */,
+				475E7F0AF55B0F6E3D0DC0BF /* KakaNavigator.swift */,
+				D47B460A63CDE5850ECD07AF /* KakaSecurityPages.swift */,
+				58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */,
+				17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */,
+				77D2C197924DD252B574D0ED /* KakaWorkspace.swift */,
+				C401215AB1F8AF388CC7EA51 /* KakaLegacyNavigation.swift */,
+				02C6F5E136C13870DD520833 /* KakaIntroduction.swift */,
+				7577E34879EB1188E15FEEB2 /* KakaPaywall.swift */,
+				E5C1A0260FEEA854AA29A6A6 /* KakaTerms.swift */,
+				B7E9C9C8A2FD8562B196152A /* KakaTransparencyPages.swift */,
+				5E49985C71307BB0A1ADCCEC /* KakaMacWelcome.swift */,
+				6B46C06C6EEF3486447F08F5 /* KakaVaultLibrary.swift */,
+				395A139A8682BFD842E8655A /* KakaVaultNameForm.swift */,
+				E5489E16CC5E17305368FE5B /* KakaIntroductionPager.swift */,
+				A02163B8B43EC505B954EAF7 /* KakaVaultActions.swift */,
+			);
+			name = PassLock;
+			path = ../Shared;
+			sourceTree = "<group>";
+		};
+		FA90D695A018DD6FADE5C72B /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1BF1532A8CC9B6D2DB86BDAF /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		920A77231D9C49EE6BC13BE6 /* PassLock-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1B0CA1410A4778C9B7D6E81 /* Build configuration list for PBXNativeTarget "PassLock-iOS" */;
+			buildPhases = (
+				ACFC77594BB16F77AC353678 /* Sources */,
+				673D6A1A99B80E01BE77BC3C /* Frameworks */,
+				1565F73CF9CDD6D092DC7361 /* Resources */,
+				D22A65427E50B6AA5012A7AE /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5F5610BA20BEB1E75686F23A /* PBXTargetDependency */,
+			);
+			name = "PassLock-iOS";
+			packageProductDependencies = (
+				14E5D1AAA987474A66A30E1C /* PassLockKit */,
+				6B0016F1F7545D63EE61F185 /* RevenueCat */,
+				014A8C39CA500859DD6871B9 /* Kingfisher */,
+				7D53EAD7DC506BB5E85331D9 /* SwiftCSV */,
+			);
+			productName = PassLock;
+			productReference = B10BFA716B984950132C9D57 /* PassLock.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B8C780EADCDCD659FC67D6E6 /* AutoFill-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12BD26F40E0900B904416354 /* Build configuration list for PBXNativeTarget "AutoFill-iOS" */;
+			buildPhases = (
+				2875DD3515ED17CF89D27B08 /* Sources */,
+				B7153BC8567863FDB3B31A95 /* Frameworks */,
+				58089D0EA62EF393D14B924D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "AutoFill-iOS";
+			productName = PassLockAutoFill;
+			productReference = 8A87AA6E5D99D32F6C9C2248 /* PassLockAutoFill.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		88E9F1D1445C98DDEFEDB86B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = 2E514E7B36F6970645C44D4F /* Build configuration list for PBXProject "PassLock-iOS" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ar,
+				bn,
+				ca,
+				cs,
+				da,
+				de,
+				el,
+				"en-AU",
+				"en-CA",
+				"en-GB",
+				"en-IN",
+				"en-US",
+				es,
+				"es-419",
+				"es-ES",
+				"es-MX",
+				fi,
+				fr,
+				"fr-CA",
+				gu,
+				he,
+				hi,
+				hr,
+				hu,
+				id,
+				it,
+				ja,
+				kn,
+				ko,
+				ml,
+				mr,
+				ms,
+				nb,
+				nl,
+				or,
+				pa,
+				pl,
+				"pt-BR",
+				"pt-PT",
+				ro,
+				ru,
+				sk,
+				sl,
+				sv,
+				ta,
+				te,
+				th,
+				tr,
+				uk,
+				ur,
+				vi,
+				"zh-HK",
+				"zh-Hans",
+				"zh-Hant",
+			);
+			mainGroup = 78C4A7E7B4F0AE2FC158F987;
+			packageReferences = (
+				D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */,
+				C04502EDF91D0A2CC5132BA2 /* XCRemoteSwiftPackageReference "purchases-ios" */,
+				667638AC152D8F2048FAF1A5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */,
+			);
+			productRefGroup = C5E986A8F8CD3384B20EB109 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				920A77231D9C49EE6BC13BE6 /* PassLock-iOS */,
+				B8C780EADCDCD659FC67D6E6 /* AutoFill-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1565F73CF9CDD6D092DC7361 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AD0846E482C92C03B42876D /* InfoPlist.xcstrings in Resources */,
+				2D8B641A10B4D236F6610133 /* Localizable.xcstrings in Resources */,
+				5A338FAE767B10998D60CA12 /* Assets.xcassets in Resources */,
+				83CFCE0EA2E326990D91AA96 /* legacy-aes256.key in Resources */,
+				6A368BC8156F3A1177AF6469 /* Launch.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58089D0EA62EF393D14B924D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D809ADB333332B12399330E0 /* InfoPlist.xcstrings in Resources */,
+				F00D5281CCBCF97D0478FFAD /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2875DD3515ED17CF89D27B08 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2D67FEDA6E8DEE5688D4AA3B /* KakaCredentialProviderViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ACFC77594BB16F77AC353678 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACE2E5ADA5B268D40C9EFD04 /* KakaPassLockApp.swift in Sources */,
+				C589B381309CA8275FE9236F /* KakaLocalLegacyReader.swift in Sources */,
+				040D53BDE86E8E8CC598DEDA /* KakaBrand.swift in Sources */,
+				4C464EC06230771EA177E842 /* KakaLaunchView.swift in Sources */,
+				1E274F68CFD9ADA885D63274 /* KakaArtwork.swift in Sources */,
+				6AEE6E0E50A4BADCB3B20392 /* KakaDesignSystem.swift in Sources */,
+				95A4F273F02A570F806A3D5A /* KakaDetailPages.swift in Sources */,
+				D514CF41B3AA4FB6E2FCF9BA /* KakaNavigator.swift in Sources */,
+				39302830DB6CAF6694BE86E3 /* KakaSecurityPages.swift in Sources */,
+				06C2C0FF236E0B455297FD1B /* KakaTransferPages.swift in Sources */,
+				0D5BE1C6E6A676A36CAED265 /* KakaVaultPages.swift in Sources */,
+				9ECE103EDBDF71ED84090D15 /* KakaWorkspace.swift in Sources */,
+				B2540697382D4C81F5AC6C3A /* KakaLegacyNavigation.swift in Sources */,
+				5C1FE43224FC7991EB19B94A /* KakaIntroduction.swift in Sources */,
+				8FE6A4AAA0F3B3D261877AF7 /* KakaPaywall.swift in Sources */,
+				393E30FE65C6F2AF1D9D56FA /* KakaTerms.swift in Sources */,
+				FB5E1E8F068CE3A6CC13C31B /* KakaTransparencyPages.swift in Sources */,
+				86897518ABEFF046995635D0 /* KakaMacWelcome.swift in Sources */,
+				95CACDF4F97CA3857B9DEFD8 /* KakaVaultLibrary.swift in Sources */,
+				28B6C4D80E9C5A91D6D14C62 /* KakaVaultNameForm.swift in Sources */,
+				431EE4AE0829D661A61E0291 /* KakaIntroductionPager.swift in Sources */,
+				028034E6D36EF1D26A21842F /* KakaVaultActions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5F5610BA20BEB1E75686F23A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "AutoFill-iOS";
+			target = B8C780EADCDCD659FC67D6E6 /* AutoFill-iOS */;
+			targetProxy = 4D094A9E00A9C10AF59B5264 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		139DEA37B96066AEE084D8BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 22D1792A4DF9F3FA707179E2 /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		50571CFFF2B5CC14148EA9D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../Config/AutoFill.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PassLock;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BASE_IDENTIFIER)";
+				PRODUCT_NAME = PassLock;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		75BBF011313EA9C5A872072F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../Config/AutoFill.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../AutoFill/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PassLock;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BASE_IDENTIFIER).PasswordAutoFillExtension";
+				PRODUCT_NAME = PassLockAutoFill;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		952153F57F8AA7A3D1B62CC6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B27A177BA5D9A916CE72C06B /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A6170DEFBDFB2D596A1F6CD8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ../../Config/AutoFill.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ../AutoFill/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PassLock;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BASE_IDENTIFIER).PasswordAutoFillExtension";
+				PRODUCT_NAME = PassLockAutoFill;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B0A4252A09D5204F7E34B1BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ../../Config/AutoFill.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PassLock;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BASE_IDENTIFIER)";
+				PRODUCT_NAME = PassLock;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12BD26F40E0900B904416354 /* Build configuration list for PBXNativeTarget "AutoFill-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6170DEFBDFB2D596A1F6CD8 /* Release */,
+				75BBF011313EA9C5A872072F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2E514E7B36F6970645C44D4F /* Build configuration list for PBXProject "PassLock-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				952153F57F8AA7A3D1B62CC6 /* Debug */,
+				139DEA37B96066AEE084D8BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1B0CA1410A4778C9B7D6E81 /* Build configuration list for PBXNativeTarget "PassLock-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50571CFFF2B5CC14148EA9D7 /* Release */,
+				B0A4252A09D5204F7E34B1BD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../Packages/PassLockKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		667638AC152D8F2048FAF1A5 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = exactVersion;
+				version = 8.17.1;
+			};
+		};
+		C04502EDF91D0A2CC5132BA2 /* XCRemoteSwiftPackageReference "purchases-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RevenueCat/purchases-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 5.91.0;
+			};
+		};
+		E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swiftcsv/SwiftCSV";
+			requirement = {
+				kind = exactVersion;
+				version = 0.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		014A8C39CA500859DD6871B9 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 667638AC152D8F2048FAF1A5 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		14E5D1AAA987474A66A30E1C /* PassLockKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */;
+			productName = PassLockKit;
+		};
+		6B0016F1F7545D63EE61F185 /* RevenueCat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C04502EDF91D0A2CC5132BA2 /* XCRemoteSwiftPackageReference "purchases-ios" */;
+			productName = RevenueCat;
+		};
+		7D53EAD7DC506BB5E85331D9 /* SwiftCSV */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */;
+			productName = SwiftCSV;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 88E9F1D1445C98DDEFEDB86B /* Project object */;
+}
