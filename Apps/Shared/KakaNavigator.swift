@@ -28,6 +28,7 @@ enum KakaPage: String, CaseIterable, Identifiable {
     case delete
     case websites
     case usernames
+    case authenticator
     case generator
     case generatorHistory
     case health
@@ -93,6 +94,7 @@ enum KakaPage: String, CaseIterable, Identifiable {
         case .delete: return KakaL("删除项目", "Delete Item")
         case .websites: return KakaL("收藏的网站", "Saved Websites")
         case .usernames: return KakaL("常用用户名", "Saved Usernames")
+        case .authenticator: return KakaL("身份验证器", "Authenticator")
         case .generator: return KakaL("密码生成器", "Password Generator")
         case .generatorHistory: return KakaL("生成记录", "Generated Passwords")
         case .health: return KakaL("安全检查", "Security Check")
@@ -133,13 +135,13 @@ enum KakaPage: String, CaseIterable, Identifiable {
         }
     }
 
-    static let tabs: [Self] = [.vault, .generator, .transparency, .settings]
+    static let tabs: [Self] = [.vault, .authenticator, .transparency, .settings]
     static let introduction: [Self] = [.welcome, .introFill, .introBackup, .introOffer]
     var isIntroduction: Bool { Self.introduction.contains(self) }
     var tabIcon: String {
         switch self {
         case .vault: return "lock.shield.fill"
-        case .generator: return "dice.fill"
+        case .authenticator: return "checkmark.shield.fill"
         case .transparency: return "eye.fill"
         default: return "gearshape.fill"
         }
@@ -149,7 +151,7 @@ enum KakaPage: String, CaseIterable, Identifiable {
     static let sections: [(String, [KakaPage])] = [
         (KakaL("保险库", "Vault"), [.vault, .search, .empty, .vaults, .createVault, .manageVaults, .renameVault]),
         (KakaL("登录与附件", "Logins & Attachments"), [.add, .passwordImport, .login, .history, .editLogin, .newLogin, .websites, .usernames, .note, .editNote, .newNote, .photos, .editPhotos, .newPhotos, .photoSource, .photoPreview, .delete]),
-        (KakaL("安全工具", "Security Tools"), [.generator, .generatorHistory, .health, .weak, .reused, .reminders, .privacy, .lock, .pin]),
+        (KakaL("安全工具", "Security Tools"), [.authenticator, .generator, .generatorHistory, .health, .weak, .reused, .reminders, .privacy, .lock, .pin]),
         (KakaL("新手引导与专业版", "Onboarding & Pro"), [.welcome, .introFill, .introBackup, .introOffer, .premium, .terms]),
         (KakaL("透明度", "Transparency"), [.transparency, .sourceCode, .encryption, .dataPrivacy, .thirdParty]),
         (KakaL("旧版迁移", "Legacy Migration"), [.migration, .cloud, .migrationReview, .migrationResult]),
@@ -221,6 +223,8 @@ final class KakaNavigator: ObservableObject {
     // Onboarding pages share one root. Help and legal details push above it.
     @Published var introductionPage: KakaPage = .welcome
     @Published var presentedFlow: KakaPage?
+    // The store is not connected yet. A preview can simulate an existing purchase.
+    @Published private(set) var hasProAccess = false
     var inFlow: Bool { section == .welcome || section == .premium || section == .createVault }
     @Published var previewRoute: KakaPage?
     @Published var pickingVault = false
@@ -388,6 +392,7 @@ final class KakaNavigator: ObservableObject {
         if preview == nil, let i = args.firstIndex(of: "--page"), i+1 < args.count {
             preview = KakaPage(rawValue: args[i+1])
         }
+        hasProAccess = preview != nil && args.contains("--preview-pro")
         #endif
         library = preview == nil ? KakaVaultLibrary.shared : KakaVaultLibrary(preview: true)
         libraryChange = library.changes.sink { [weak self] change in
@@ -518,6 +523,16 @@ final class KakaNavigator: ObservableObject {
         showingWelcome = false
         preparePreview(next)
         savedPaths.removeAll()
+        #if os(macOS)
+        // Gallery deep links should select the same sidebar section as normal navigation.
+        switch next {
+        case .generator: path = [next]; return
+        case .generatorHistory: path = [.generator, next]; return
+        case .weak, .reused: path = [.vault, .health, next]; return
+        case .manageVaults: path = [.settings, next]; return
+        default: break
+        }
+        #endif
         if next.isIntroduction {
             introductionPage = next
             path = [.welcome]
@@ -525,7 +540,7 @@ final class KakaNavigator: ObservableObject {
         else if next == .createVault || next == .premium || KakaPage.tabs.contains(next) { path = [next] }
         else if next == .terms { path = [.premium, next] }
         else if [.sourceCode, .thirdParty, .dataPrivacy, .encryption].contains(next) { path = [.transparency, next] }
-        else if next == .generatorHistory { path = [.generator, next] }
+        else if next == .generatorHistory { path = [.vault, .generator, next] }
         else if [.privacy, .pin, .appearance, .help, .about, .review, .lock,
                  .migration, .cloud, .migrationReview, .migrationResult,
                  .backup, .export, .importFile, .conflict, .backupReminder,

@@ -72,7 +72,8 @@ struct KakaMacWelcome: View {
                 .lineLimit(1).minimumScaleFactor(0.78)
                 .foregroundColor(KakaTheme.primary)
                 .accessibilityAddTraits(.isHeader)
-            Text(KakaL("在这台 Mac 上管理密码和图片。", "Manage your passwords and photos on this Mac."))
+            Text(KakaL("管理您的密码和图片附件，使用 AES-256 加密，离线存储。",
+                       "Manage your passwords and image attachments offline with AES-256 encryption."))
                 .font(.system(size: compact ? 14 : 16))
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundColor(KakaTheme.secondary)
@@ -101,6 +102,7 @@ struct KakaMacWelcome: View {
                 Image(systemName: symbol).font(.system(size: 18, weight: .medium))
                     .frame(width: 22).foregroundColor(theme.accent)
                 Text(title).font(.system(size: 14, weight: .medium))
+                    .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                     .foregroundColor(KakaTheme.primary)
                 Spacer(minLength: 0)
                 if let shortcut = shortcut {

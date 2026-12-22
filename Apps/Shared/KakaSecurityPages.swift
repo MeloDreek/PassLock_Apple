@@ -15,8 +15,8 @@ struct KakaSecurityPages: View {
             case .reminders: KakaReviewReminder()
             case .settings: settings
             case .privacy: KakaPrivacyOptions()
-            case .lock: lock
-            case .pin: KakaPinPreview()
+            case .lock: KakaLockPreview(setup: false)
+            case .pin: KakaLockPreview(setup: true)
             case .appearance: appearance
             case .help: help
             case .about: about
@@ -82,12 +82,14 @@ struct KakaSecurityPages: View {
 
     private var settings: some View {
         VStack(spacing: 16) {
-            KakaPanel {
-                KakaIntro(icon: "crown.fill", color: nav.theme.accent, title: KakaBrand.name + " Pro",
-                          detail: KakaL("按月、按年或一次买断，解锁更多登录项与多图附件。",
-                                        "Monthly, yearly or lifetime access to unlimited logins and multiple attachments."))
-                KakaAction(KakaL("查看专业版", "Explore Pro"), icon: "sparkles") { nav.go(.premium) }
-                    .padding([.horizontal, .bottom], 16)
+            if !nav.hasProAccess {
+                KakaPanel {
+                    KakaIntro(icon: "crown.fill", color: nav.theme.accent, title: KakaBrand.name + " Pro",
+                              detail: KakaPaywall.summary)
+                    KakaAction(KakaL("查看专业版", "Explore Pro"), icon: "sparkles") { nav.go(.premium) }
+                        .accessibilityIdentifier("settings.pro")
+                        .padding([.horizontal, .bottom], 16)
+                }
             }
             KakaPanel {
                 KakaRow(KakaPage.privacy.title, icon: "lock.shield.fill",
@@ -125,19 +127,6 @@ struct KakaSecurityPages: View {
             KakaAction(KakaL("立即锁定", "Lock now"), icon: "lock.fill", primary: false) { nav.go(.lock) }
                 .accessibilityIdentifier("lock.now")
         }
-    }
-
-    private var lock: some View {
-        VStack(spacing: 20) {
-            KakaMark(size: 92).shadow(color: nav.theme.glow.opacity(0.4), radius: 35).padding(.top, 40)
-            Text(KakaBrand.name).font(.largeTitle.bold())
-            Label(KakaL("保险库已锁定", "Vault locked"), systemImage: "lock.fill")
-                .foregroundColor(KakaTheme.secondary)
-            KakaAction(KakaL("解锁保险库", "Unlock vault"), icon: KakaPrivacyOptions.biometricIcon) { nav.home() }
-                .padding(.top, 28)
-            KakaAction(KakaL("使用密码", "Use passcode"), icon: "number", primary: false) { nav.go(.pin) }
-            KakaHint(KakaL("解锁演示，不会调用系统认证。", "Unlock preview only. System authentication is inactive."))
-        }.frame(maxWidth: 380)
     }
 
     private var appearance: some View {
@@ -358,7 +347,9 @@ private struct KakaPrivacyOptions: View {
     @EnvironmentObject private var nav: KakaNavigator
     @ObservedObject private var session = KakaLockSession.shared
     @State private var biometrics = true
+    #if os(iOS)
     @AppStorage("PassLock.v3.privacyCover") private var cover = true
+    #endif
     @State private var timeout = 1
     @State private var clear = 0
 
@@ -387,10 +378,12 @@ private struct KakaPrivacyOptions: View {
                 }
             }
             KakaSection(KakaL("隐私保护", "Privacy")) {
+                #if os(iOS)
                 KakaToggle(KakaL("在后台隐藏内容", "Hide content in background"), icon: "eye.slash.fill",
                            color: KakaTheme.blue, isOn: nav.isPreview || session.enabled ? .constant(true) : $cover)
                     .disabled(!nav.isPreview && session.enabled)
                 KakaDivider()
+                #endif
                 selection(KakaL("清理剪贴板", "Clear clipboard"), "doc.on.clipboard", $clear,
                           [KakaL("30 秒", "30 seconds"), minute, five, KakaL("永不", "Never")])
             }
@@ -414,43 +407,6 @@ private struct KakaPrivacyOptions: View {
                 ForEach(values.indices, id: \.self) { i in Text(values[i]).tag(i) }
             }.labelsHidden().pickerStyle(.menu).fixedSize()
         }.padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 56)
-    }
-}
-
-private struct KakaPinPreview: View {
-    @EnvironmentObject private var nav: KakaNavigator
-    // Count taps only. A prototype must never receive or keep a real passcode.
-    @State private var count = 0
-
-    var body: some View {
-        VStack(spacing: 22) {
-            Image(systemName: "lock.fill").font(.largeTitle).foregroundColor(nav.theme.accent)
-            Text(KakaL("演示用键盘，请随意点按六次", "Demo keypad. Tap any six digits."))
-                .font(.headline).multilineTextAlignment(.center)
-            HStack(spacing: 16) {
-                ForEach(0..<6, id: \.self) { i in
-                    Circle().fill(i < count ? nav.theme.accent : KakaTheme.line).frame(width: 15, height: 15)
-                }
-            }.accessibilityElement(children: .ignore).accessibilityLabel("\(count) / 6")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 14) {
-                ForEach(1...9, id: \.self) { key($0) }
-                Button(KakaL("取消", "Cancel")) { nav.back() }.frame(minHeight: 44)
-                key(0)
-                Button { count = max(0, count - 1) } label: {
-                    Image(systemName: "delete.left").font(.title2).frame(width: 52, height: 52)
-                }.accessibilityLabel(KakaL("删除一位", "Delete digit"))
-            }
-        }.frame(maxWidth: 295).padding(.top, 20)
-    }
-
-    private func key(_ digit: Int) -> some View {
-        Button {
-            count += 1
-            if count >= 6 { nav.home() }
-        } label: {
-            Text(String(digit)).font(.system(size: 29, weight: .medium, design: .rounded))
-                .frame(width: 66, height: 66).kakaGlass(33)
-        }
     }
 }
 

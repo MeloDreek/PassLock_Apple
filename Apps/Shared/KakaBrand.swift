@@ -5,6 +5,7 @@ enum KakaBrand {
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PassLock"
     static let supportEmail = "support@kakainc.com"
     static let supportURL = URL(string: "mailto:\(supportEmail)")
+    static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id1669178334")!
 
     /// Keep the original policy and service terms from PassLock 2 until the 3.0 documents are published.
     static let legalLinks: (privacy: URL?, terms: URL?) = {

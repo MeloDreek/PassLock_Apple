@@ -180,6 +180,11 @@ struct KakaDetailPages: View {
             KakaRow(KakaL("私密图片", "Private photos"), icon: "photo.on.rectangle", color: KakaTheme.blue,
                     detail: KakaL("将多张图片存为一组", "Group related photos")) { nav.go(.newPhotos) }
         }
+        #if os(iOS)
+        KakaPanel {
+            KakaRow(KakaPage.generator.title, icon: "dice.fill", color: accent) { nav.go(.generator) }
+        }
+        #endif
         KakaSection(KakaPage.passwordImport.title) {
             ForEach(KakaImportSource.allCases) { source in
                 if source != KakaImportSource.allCases.first { KakaDivider() }

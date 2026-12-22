@@ -12,13 +12,11 @@ struct KakaTerms: View {
                                       "This preview uses sample data and doesn’t save real passwords or process purchases. Don’t enter real credentials."))
             }
             KakaSection(KakaL("专业版方案", "Pro plans")) {
-                KakaRow(KakaL("月度与年度订阅", "Monthly and annual subscriptions"), icon: "calendar", color: nav.theme.accent,
-                        detail: KakaL("订阅按月或按年自动续费。符合条件的用户可免费试用年度会员 3 天，试用结束后按年收费。若不想续费，请在试用或订阅期结束前通过 App Store 取消。",
-                                      "Subscriptions renew monthly or annually. Eligible users can try the annual plan free for 3 days before yearly billing begins. To avoid renewal, cancel in the App Store before the trial or current term ends."))
+                KakaRow(KakaProPlan.annual.title, icon: "calendar", color: nav.theme.accent,
+                        detail: KakaProPlan.annual.details)
                 KakaDivider()
-                KakaRow(KakaL("终身会员", "Lifetime access"), icon: "bag.fill", color: KakaTheme.mint,
-                        detail: KakaL("优惠版仅限个人使用，家人共享版可与家人共享专业版权益。两种方案均一次买断，不自动续费。家人之间不会共享密码或保险库。",
-                                      "The discounted offer is for one person. The Family Sharing plan shares Pro access with family members. Both are one-time purchases. Passwords and vaults remain private."))
+                KakaRow(KakaProPlan.lifetime.title, icon: "bag.fill", color: KakaTheme.mint,
+                        detail: KakaProPlan.lifetime.details)
                 KakaDivider()
                 KakaRow(KakaL("价格与试用资格", "Prices and trial eligibility"), icon: "tag.fill", color: KakaTheme.amber,
                         detail: KakaL("当前价格和权益仅供预览。实际价格、试用资格及付款时间以 App Store 确认页为准。",

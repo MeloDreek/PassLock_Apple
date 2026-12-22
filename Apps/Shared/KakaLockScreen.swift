@@ -9,7 +9,6 @@ struct KakaLockScreen: View {
     @State private var first = ""
     @State private var digits = ""
     @State private var mismatch = false
-    @FocusState private var focused: Bool
 
     private var entering: Bool {
         switch session.screen {
@@ -48,120 +47,98 @@ struct KakaLockScreen: View {
         return ""
     }
 
+    private var biometricKey: KakaBiometricKey? {
+        guard session.screen == .verify(.unlock), session.biometrics else { return nil }
+        return KakaBiometricKey(symbol: session.symbol, method: session.method) {
+            session.useBiometrics(reset: false)
+        }
+    }
+
     var body: some View {
-        GeometryReader { size in
-            let compact = size.size.height < 560
+        GeometryReader { viewport in
+            let compact = viewport.size.height < 620
+            let landscape = viewport.size.height < 420 && viewport.size.width > 530
             ScrollView {
-                VStack(spacing: compact ? 14 : 22) {
-                    if session.screen == .checking {
-                        ProgressView()
-                    } else {
-                        emblem.frame(height: compact ? 72 : 125)
-                        Text(title)
-                            .font(.system(.title, design: .rounded).bold())
-                            .accessibilityAddTraits(.isHeader)
-                        if !prompt.isEmpty {
-                            Text(prompt)
-                                .font(.body)
-                                .foregroundColor(mismatch || session.error != nil ? KakaTheme.red : KakaTheme.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .accessibilityIdentifier("appLock.message")
-                        }
-                        if entering { input }
-                        if session.busy { ProgressView() }
-                        controls.disabled(session.busy)
+                VStack(spacing: compact ? 8 : 18) {
+                    if entering {
+                        KakaPINPanel(title: title, message: prompt, problem: mismatch || session.error != nil,
+                                     count: digits.count, length: verifying ? session.length : 6,
+                                     compact: compact, landscape: landscape, busy: session.busy,
+                                     biometry: biometricKey, append: append, delete: delete)
+                    } else if session.screen != .checking {
+                        emblem.frame(height: compact ? 72 : 112)
+                        Text(title).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                        Text(prompt)
+                            .foregroundColor(session.error == nil ? KakaTheme.secondary : KakaTheme.red)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("appLock.message")
                     }
+                    if !entering && (session.busy || session.screen == .checking) { ProgressView() }
+                    controls
                 }
-                .multilineTextAlignment(.center).frame(maxWidth: 385)
-                .padding(.horizontal, 24).padding(.vertical, 20)
-                .frame(maxWidth: .infinity, minHeight: size.size.height)
+                .disabled(session.busy || session.hidden)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: landscape ? 700 : 385)
+                .padding(.horizontal, 20).padding(.vertical, compact ? 10 : 20)
+                .frame(maxWidth: .infinity, minHeight: viewport.size.height)
             }
         }
         .foregroundColor(KakaTheme.primary)
         .buttonStyle(.plain)
         .background(KakaBackdrop(theme: nav.theme))
-        .onAppear { focused = entering }
-        .onChange(of: session.busy) { busy in if !busy { focused = entering } }
-        .onChange(of: session.hidden) { hidden in
-            digits = ""
-            first = ""
-            mismatch = false
-            focused = !hidden && entering
-        }
+        .onChange(of: session.hidden) { _ in clearInput() }
+        .onChange(of: session.busy) { busy in if busy { clearInput() } }
+        .onDisappear { clearInput() }
     }
 
     private var emblem: some View {
-        let bio = session.screen == .offerBiometrics
-        return ZStack {
+        ZStack {
             Circle().fill(nav.theme.glow.opacity(0.25)).blur(radius: 24)
             Circle().fill(nav.theme.accent.opacity(0.09))
             Circle().strokeBorder(nav.theme.accent.opacity(0.32), lineWidth: 1)
-            Image(systemName: bio ? session.symbol : "lock.shield.fill")
+            Image(systemName: session.screen == .offerBiometrics ? session.symbol : "lock.shield.fill")
                 .resizable().scaledToFit().padding(16)
                 .foregroundStyle(nav.theme.action)
         }.aspectRatio(1, contentMode: .fit).accessibilityHidden(true)
     }
 
-    private var input: some View {
-        let length = verifying ? session.length : 6
-        return SecureField(KakaL("屏幕密码", "Passcode"), text: $digits)
-            .focused($focused)
-            .textFieldStyle(.plain)
-            .font(.title)
-            .frame(maxWidth: 310, minHeight: 62)
-            #if os(iOS)
-            .keyboardType(.numberPad)
-            #endif
-            .foregroundColor(.clear).tint(.clear)
-            .overlay {
-                HStack(spacing: 12) {
-                    ForEach(0..<length, id: \.self) { index in
-                        Circle().fill(index < digits.count ? nav.theme.accent : Color.clear)
-                            .overlay(Circle().strokeBorder(index < digits.count ? nav.theme.accent : KakaTheme.muted, lineWidth: 1.5))
-                            .frame(width: 16, height: 16)
-                    }
-                }
-                .padding(.horizontal, 12)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(KakaTheme.base, in: RoundedRectangle(cornerRadius: 20))
-                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(nav.theme.accent.opacity(focused ? 0.65 : 0.2)))
-                .allowsHitTesting(false).accessibilityHidden(true)
-            }
-            .accessibilityIdentifier("appLock.pin")
-            .disabled(session.busy)
-            .onChange(of: digits) { value in
-                guard !session.busy else { return }
-                let pin = String(value.compactMap { digit -> Character? in
-                    guard digit.unicodeScalars.count == 1, digit.unicodeScalars.first?.properties.numericType == .decimal,
-                          let number = digit.wholeNumberValue else { return nil }
-                    return Character(String(number))
-                })
-                if value != pin || pin.count > length {
-                    digits = String(pin.prefix(length))
-                    return
-                }
-                guard pin.count == length else { return }
-                digits = ""
-                mismatch = false
-                if verifying { session.verify(pin) }
-                else if first.isEmpty { first = pin }
-                else {
-                    if first == pin { session.savePIN(pin) }
-                    else { mismatch = true }
-                    first = ""
-                }
-            }
+    private func clearInput() {
+        digits = ""
+        first = ""
+        mismatch = false
+    }
+
+    private func delete() {
+        guard !session.busy, !session.hidden, !digits.isEmpty else { return }
+        digits.removeLast()
+    }
+
+    private func append(_ digit: Int) {
+        guard entering, !session.busy, !session.hidden else { return }
+        mismatch = false
+        digits.append(String(digit))
+        // Existing four-digit PINs are still valid for verification.
+        guard digits.count == (verifying ? session.length : 6) else { return }
+        let pin = digits
+        digits = ""
+        if verifying {
+            session.verify(pin)
+        } else if first.isEmpty {
+            first = pin
+        } else {
+            mismatch = first != pin
+            first = ""
+            if !mismatch { session.savePIN(pin) }
+        }
     }
 
     @ViewBuilder private var controls: some View {
         switch session.screen {
         case .verify(.unlock):
             if session.biometrics {
-                KakaAction(String(format: KakaL("使用 %@ 解锁", "Unlock with %@"), session.method),
-                           icon: session.symbol) { session.useBiometrics(reset: false) }
-                    .accessibilityIdentifier("appLock.biometry")
                 Button(KakaL("忘记密码？", "Forgot your passcode?")) { session.useBiometrics(reset: true) }
-                    .frame(minHeight: 44).accessibilityIdentifier("appLock.recover")
+                    .foregroundColor(nav.theme.accent).frame(minHeight: 44)
+                    .accessibilityIdentifier("appLock.recover")
             }
         case .unavailable:
             KakaAction(KakaL("重试", "Try again"), icon: "arrow.clockwise") { session.start() }
@@ -242,5 +219,205 @@ struct KakaLockOptions: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Shared passcode pad
+
+/// The page gallery counts taps only. It never collects a PIN or contacts the lock service.
+struct KakaLockPreview: View {
+    let setup: Bool
+    @EnvironmentObject private var nav: KakaNavigator
+    @State private var count = 0
+    @State private var confirming = false
+
+    private var title: String {
+        if confirming { return KakaL("再次输入密码", "Confirm your passcode") }
+        return setup ? KakaL("设置六位数字密码", "Set a 6-digit passcode") : KakaL("输入应用密码", "Enter your passcode")
+    }
+
+    private var biometry: KakaBiometricKey {
+        #if os(macOS)
+        return KakaBiometricKey(symbol: "touchid", method: "Touch ID", action: nav.home)
+        #else
+        return KakaBiometricKey(symbol: "faceid", method: "Face ID", action: nav.home)
+        #endif
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            KakaPINPanel(title: title, message: KakaL("演示用键盘，请随意点按六次", "Demo keypad. Tap any six digits."),
+                         problem: false, count: count, length: 6, compact: false, landscape: false, busy: false,
+                         biometry: setup ? nil : biometry, append: { _ in
+                count += 1
+                if count == 6 {
+                    count = 0
+                    if setup && !confirming { confirming = true } else { nav.home() }
+                }
+            }, delete: { count = max(0, count - 1) })
+            Button(KakaL("取消", "Cancel")) { nav.back() }.frame(minHeight: 44)
+        }
+        .multilineTextAlignment(.center)
+        .foregroundColor(KakaTheme.primary)
+        .buttonStyle(.plain)
+        .frame(maxWidth: 385).frame(maxWidth: .infinity).padding(.top, 18)
+    }
+}
+
+private struct KakaBiometricKey {
+    let symbol: String
+    let method: String
+    let action: () -> Void
+}
+
+private struct KakaPINPanel: View {
+    let title: String
+    let message: String
+    let problem: Bool
+    let count: Int
+    let length: Int
+    let compact: Bool
+    let landscape: Bool
+    let busy: Bool
+    let biometry: KakaBiometricKey?
+    let append: (Int) -> Void
+    let delete: () -> Void
+    @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AccessibilityFocusState private var focus: KakaAnnouncement?
+    private enum KakaAnnouncement { case title, error }
+
+    private var diameter: CGFloat { compact ? 50 : 72 }
+    private var spacing: CGFloat { compact ? 24 : 29 }
+
+    var body: some View {
+        if landscape {
+            HStack(spacing: 24) {
+                heading.frame(maxWidth: .infinity)
+                keypad
+            }
+        } else {
+            VStack(spacing: compact ? 10 : 18) {
+                heading
+                keypad
+            }
+        }
+    }
+
+    private var heading: some View {
+        VStack(spacing: compact ? 9 : 15) {
+            KakaMark(size: compact ? 48 : 76)
+                .shadow(color: nav.theme.glow.opacity(0.5), radius: 30, y: 4)
+                .overlay(alignment: .bottomTrailing) {
+                    let side: CGFloat = compact ? 21 : 30
+                    Image(systemName: "lock.fill")
+                        .font(.system(size: side * 0.47, weight: .semibold))
+                        .foregroundColor(nav.theme.onAccent)
+                        .frame(width: side, height: side)
+                        .background(nav.theme.action, in: Circle())
+                        .overlay(Circle().strokeBorder(KakaTheme.base, lineWidth: 2))
+                        .offset(x: side * 0.22, y: side * 0.16)
+                }
+                .padding(.bottom, compact ? 3 : 7).accessibilityHidden(true)
+
+            Text(title)
+                .font(.system(compact ? .title3 : .title, design: .rounded).bold())
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($focus, equals: .title)
+
+            indicator
+            Text(message).font(.subheadline)
+                .foregroundColor(problem ? KakaTheme.red : KakaTheme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: compact ? 32 : 40, alignment: .top)
+                .accessibilityIdentifier("appLock.message")
+                .accessibilityHidden(message.isEmpty)
+                .accessibilityFocused($focus, equals: .error)
+        }
+        .onChange(of: title) { _ in if !problem { focus = .title } }
+        .onChange(of: message) { _ in if problem { focus = .error } }
+    }
+
+    private var indicator: some View {
+        ZStack {
+            HStack(spacing: compact ? 14 : 18) {
+                ForEach(0..<length, id: \.self) { index in
+                    let filled = index < count
+                    Capsule()
+                        .fill(filled ? nav.theme.accent : (problem ? KakaTheme.red : KakaTheme.muted.opacity(0.75)))
+                        .frame(width: filled ? 13 : 20, height: filled ? 13 : 3)
+                        .shadow(color: filled ? nav.theme.glow.opacity(0.8) : .clear, radius: 6)
+                        .frame(width: 20, height: 16)
+                }
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .animation(reduceMotion ? nil : .spring(response: 0.22, dampingFraction: 0.75), value: count)
+            .opacity(busy ? 0 : 1)
+            if busy { ProgressView().controlSize(.small) }
+        }
+        .frame(height: 20)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(KakaL("屏幕密码", "Passcode")))
+        .accessibilityValue(Text(verbatim: "\(count) / \(length)"))
+        .accessibilityIdentifier("appLock.pin")
+    }
+
+    private var keypad: some View {
+        VStack(spacing: compact ? 8 : 14) {
+            ForEach(0..<3, id: \.self) { row in
+                HStack(spacing: spacing) {
+                    ForEach(1...3, id: \.self) { column in
+                        digit(row * 3 + column)
+                    }
+                }
+            }
+            HStack(spacing: spacing) {
+                if let key = biometry {
+                    Button(action: key.action) {
+                        Image(systemName: key.symbol).font(.system(size: diameter * 0.48))
+                            .foregroundColor(nav.theme.accent)
+                            .frame(width: diameter, height: diameter).contentShape(Circle())
+                    }
+                    .buttonStyle(KakaPressStyle(pressedScale: 0.9))
+                    .accessibilityLabel(Text(String(format: KakaL("使用 %@ 解锁", "Unlock with %@"), key.method)))
+                    .accessibilityIdentifier("appLock.biometry")
+                } else {
+                    Color.clear.frame(width: diameter, height: diameter).accessibilityHidden(true)
+                }
+                digit(0)
+                Button(action: delete) {
+                    Image(systemName: "delete.left").font(.system(size: diameter * 0.35, weight: .medium))
+                        .frame(width: diameter, height: diameter).contentShape(Circle())
+                }
+                .buttonStyle(KakaPressStyle(pressedScale: 0.9))
+                #if os(macOS)
+                // The Mac backspace key emits DEL (127), not KeyEquivalent.delete (8).
+                .keyboardShortcut("\u{7F}", modifiers: [])
+                #else
+                .keyboardShortcut(.delete, modifiers: [])
+                #endif
+                .disabled(count == 0)
+                .accessibilityLabel(Text(KakaL("删除一位", "Delete digit")))
+                .accessibilityIdentifier("appLock.delete")
+            }
+        }
+        // Number-pad positions are fixed even in a right-to-left interface.
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private func digit(_ value: Int) -> some View {
+        Button { append(value) } label: {
+            Text(verbatim: String(value))
+                .font(.system(size: diameter * 0.42, weight: .medium, design: .rounded))
+                .frame(width: diameter, height: diameter)
+                .background(LinearGradient(colors: [.white.opacity(0.11), .white.opacity(0.045)],
+                                           startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+                .overlay(Circle().strokeBorder(KakaTheme.line))
+                .contentShape(Circle())
+        }
+        .buttonStyle(KakaPressStyle(pressedScale: 0.9))
+        .keyboardShortcut(KeyEquivalent(Character(String(value))), modifiers: [])
+        .accessibilityIdentifier("appLock.digit.\(value)")
     }
 }

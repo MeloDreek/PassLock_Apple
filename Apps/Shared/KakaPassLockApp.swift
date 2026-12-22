@@ -139,8 +139,10 @@ private struct KakaWindow: View {
 struct KakaProtectedWorkspace: View {
     @EnvironmentObject private var nav: KakaNavigator
     @EnvironmentObject private var session: KakaLockSession
+    #if os(iOS)
     @Environment(\.scenePhase) private var phase
     @AppStorage("PassLock.v3.privacyCover") private var privacyCover = true
+    #endif
 
     var body: some View {
         ZStack {
@@ -149,10 +151,14 @@ struct KakaProtectedWorkspace: View {
             } else {
                 KakaLockScreen(session: session).id(session.screen)
             }
+            #if os(iOS)
+            // Conceal the app-switcher snapshot. On Mac the user can keep
+            // the window visible beside other apps until App Lock expires.
             if !nav.isPreview && (phase != .active || session.hidden) && (privacyCover || session.enabled) {
                 KakaTheme.base.ignoresSafeArea()
                 KakaMark(size: 76)
             }
+            #endif
         }
     }
 }

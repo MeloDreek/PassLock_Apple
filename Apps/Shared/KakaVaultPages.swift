@@ -258,7 +258,11 @@ struct KakaVaultPages: View {
             if page == .vaults {
                 KakaAction(KakaPage.manageVaults.title, icon: "slider.horizontal.3", primary: false) { nav.go(.manageVaults) }
                 KakaAction(KakaL("打开已有保险库", "Open existing vault"), icon: "folder", primary: false) { nav.chooseVaultFile() }
-                #if os(iOS)
+                #if os(macOS)
+                KakaAction(KakaL("欢迎窗口", "Welcome Window"), icon: "macwindow", primary: false) {
+                    nav.returnToWelcome()
+                }
+                #else
                 if !nav.isPreview && names.contains(nav.vaultName) {
                     KakaExportVaultButton()
                 }

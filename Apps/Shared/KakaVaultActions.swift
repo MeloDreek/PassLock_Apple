@@ -61,6 +61,14 @@ struct KakaVaultActions: View {
                 Button { nav.go(.newNote) } label: { Label(KakaPage.newNote.title, systemImage: "note.text") }
                 Button { nav.go(.newPhotos) } label: { Label(KakaPage.newPhotos.title, systemImage: "photo.on.rectangle") }
             }
+            #if os(iOS)
+            Section {
+                Button { nav.go(.generator) } label: {
+                    Label(KakaPage.generator.title, systemImage: "dice.fill")
+                }
+                .accessibilityIdentifier("vault.generator")
+            }
+            #endif
             Section(header: Text(KakaPage.passwordImport.title)) {
                 ForEach(KakaImportSource.allCases) { source in
                     Button { source.open(in: nav) } label: { Label(source.title, systemImage: source.symbol) }
