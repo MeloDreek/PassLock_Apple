@@ -6,7 +6,7 @@ struct KakaRootView: View {
 
     var body: some View {
         ZStack {
-            KakaWorkspace()
+            KakaProtectedWorkspace()
                 .allowsHitTesting(!launching).accessibilityHidden(launching)
             if launching {
                 KakaLaunchView()

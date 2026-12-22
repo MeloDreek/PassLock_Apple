@@ -7,14 +7,6 @@ struct KakaIntroductionPager: View {
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private var previousPlacement: ToolbarItemPlacement {
-        #if os(iOS)
-        return .cancellationAction
-        #else
-        return .navigation
-        #endif
-    }
-
     var body: some View {
         pager
             .background(KakaBackdrop(theme: nav.theme))
@@ -29,27 +21,11 @@ struct KakaIntroductionPager: View {
             }
             #endif
             .toolbar {
-                ToolbarItem(placement: previousPlacement) {
-                    if nav.introductionPage != .welcome {
-                        Button { move(-1) } label: {
-                            Image(systemName: "chevron.backward").frame(minWidth: 28, minHeight: 30)
-                        }.accessibilityLabel(Text(KakaL("上一步", "Previous step")))
-                    }
-                }
-                ToolbarItem(placement: .principal) {
-                    KakaIntroductionProgress(page: nav.introductionPage)
-                        .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: nav.introductionPage)
-                        .accessibilityAdjustableAction { direction in
-                            move(direction == .increment ? 1 : -1)
-                        }
-                }
                 ToolbarItem(placement: .primaryAction) {
                     if nav.introductionPage == .introOffer {
                         Button(action: nav.home) {
                             Image(systemName: "xmark").frame(minWidth: 28, minHeight: 30)
                         }.accessibilityLabel(Text(KakaL("关闭", "Close")))
-                    } else {
-                        Button(KakaL("跳过", "Skip"), action: nav.home)
                     }
                 }
             }

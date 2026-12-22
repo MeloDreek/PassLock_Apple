@@ -8,9 +8,9 @@ public enum KakaVaultError: Error, Equatable {
 /// Empty vaults only. The name lives in the filename. The versioned marker and
 /// UUID are deliberately distinct from legacy backups and future encrypted data.
 public final class KakaVaultStore {
-    private static let suffix = ".passlock"
-    private static let marker = Data("PassLock.Empty/1\n".utf8)
-    private static let lock = NSLock()
+    public static let suffix = ".passlock"
+    static let marker = Data("PassLock.Empty/1\n".utf8)
+    static let lock = NSLock()
     private let directory: URL
     private let files = FileManager.default
 
@@ -47,11 +47,26 @@ public final class KakaVaultStore {
         try install(Self.marker + Data(UUID().uuidString.utf8), as: Self.displayName(raw))
     }
 
-    @discardableResult public func importVault(from url: URL) throws -> String {
+    /// Snapshot the validated regular file, not a path that could be replaced while
+    /// a system save panel is on screen.
+    public func exportData(for raw: String) throws -> Data {
+        let file = try Self.displayName(raw) + Self.suffix
+        return try withDirectory { entries in
+            guard entries.contains(file) else { throw KakaVaultError.invalidFile }
+            return try Self.read(directory.appendingPathComponent(file))
+        }
+    }
+
+    @discardableResult public func importVault(from url: URL, reusingIdenticalCopy: Bool = false) throws -> String {
         guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
             throw KakaVaultError.invalidFile
         }
-        return try install(Self.read(url), as: Self.displayName(url.lastPathComponent))
+        let data = try Self.read(url)
+        let name = try Self.displayName(url.lastPathComponent)
+        // Opening a saved copy should return to the identical local vault. An
+        // unrelated vault with the same name must never replace the original.
+        if reusingIdenticalCopy, (try? exportData(for: name)) == data { return name }
+        return try install(data, as: name)
     }
 
     @discardableResult public func rename(_ old: String, to raw: String) throws -> String {
@@ -83,11 +98,25 @@ public final class KakaVaultStore {
         catch { throw KakaVaultError.unavailable }
     }
 
+    #if os(iOS)
+    /// Apply the policy to vaults the app owns, never to the whole shared Documents folder.
+    static func protectLocalFile(_ file: URL) throws {
+        var url = file
+        try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try url.setResourceValues(values)
+    }
+    #endif
+
     private func install(_ data: Data, as name: String) throws -> String {
         try withDirectory { entries in
             let temporary = directory.appendingPathComponent("." + UUID().uuidString + ".tmp")
             try data.write(to: temporary, options: .withoutOverwriting)
             do {
+                #if os(iOS)
+                try Self.protectLocalFile(temporary)
+                #endif
                 try move(temporary, to: name, occupied: entries)
             } catch {
                 try? files.removeItem(at: temporary)
@@ -109,7 +138,7 @@ public final class KakaVaultStore {
         }
     }
 
-    private static func read(_ url: URL) throws -> Data {
+    static func read(_ url: URL) throws -> Data {
         // Open once without following links, and cap reads even if the file grows.
         let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
         guard descriptor >= 0 else { throw KakaVaultError.invalidFile }

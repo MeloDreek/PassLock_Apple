@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(iOS)
+import UniformTypeIdentifiers
+#endif
 
 struct KakaVaultPages: View {
     @EnvironmentObject private var nav: KakaNavigator
@@ -242,7 +245,7 @@ struct KakaVaultPages: View {
                     KakaRow(name, icon: name == nav.library.pinned ? "pin.fill" : "lock.shield.fill",
                             color: active ? accent : KakaTheme.secondary,
                             value: active ? KakaL("当前使用","Current") : "",
-                            detail: name + ".passlock", chevron: page == .manageVaults) {
+                            detail: nav.library.location(name), chevron: page == .manageVaults) {
                         if page == .vaults { nav.openVault(name) }
                         else {
                             nav.editingVault = name
@@ -255,6 +258,11 @@ struct KakaVaultPages: View {
             if page == .vaults {
                 KakaAction(KakaPage.manageVaults.title, icon: "slider.horizontal.3", primary: false) { nav.go(.manageVaults) }
                 KakaAction(KakaL("打开已有保险库", "Open existing vault"), icon: "folder", primary: false) { nav.chooseVaultFile() }
+                #if os(iOS)
+                if !nav.isPreview && names.contains(nav.vaultName) {
+                    KakaExportVaultButton()
+                }
+                #endif
             } else { KakaHint(KakaL("选择一个保险库以更改名称或置顶。","Select a vault to rename or pin it.")) }
         }
     }
@@ -274,3 +282,51 @@ struct KakaVaultPages: View {
         }
     }
 }
+
+#if os(iOS)
+/// A one-time snapshot. The picker owns the destination and the original stays in Documents.
+private struct KakaVaultCopy: FileDocument {
+    static let type = UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data)
+    static var readableContentTypes: [UTType] { [type] }
+    let data: Data
+
+    init(data: Data) { self.data = data }
+    init(configuration: ReadConfiguration) throws {
+        guard let bytes = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
+        data = bytes
+    }
+
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+        FileWrapper(regularFileWithContents: data)
+    }
+}
+
+private struct KakaExportVaultButton: View {
+    @EnvironmentObject private var nav: KakaNavigator
+    @State private var copy: KakaVaultCopy?
+    @State private var filename = ""
+    @State private var presenting = false
+
+    var body: some View {
+        KakaAction(KakaL("将副本存储到“文件”…", "Save a Copy to Files…"), icon: "square.and.arrow.up", primary: false) {
+            do {
+                filename = nav.vaultName
+                copy = KakaVaultCopy(data: try nav.library.exportData(for: filename))
+                presenting = true
+            } catch {
+                nav.fileError = KakaVaultLibrary.explanation(error)
+            }
+        }
+        .accessibilityIdentifier("vault.saveCopy")
+        .fileExporter(isPresented: $presenting, document: copy, contentType: KakaVaultCopy.type,
+                      defaultFilename: filename) { result in
+            if case .failure(let error) = result, (error as NSError).code != NSUserCancelledError {
+                nav.toast(error.localizedDescription)
+            }
+        }
+        .onChange(of: presenting) { visible in
+            if !visible { copy = nil }
+        }
+    }
+}
+#endif

@@ -76,6 +76,34 @@ final class KakaVaultStoreTests: XCTestCase {
         XCTAssertEqual(try store.list(), ["Travel"])
     }
 
+    func testOpenExportedCopyReusesOnlyIdenticalOriginal() throws {
+        let name = try store.create("Home")
+        let original = directory.appendingPathComponent("Home.passlock")
+        let snapshot = try store.exportData(for: name)
+        XCTAssertEqual(snapshot, try Data(contentsOf: original))
+        let copy = root.appendingPathComponent("Home.passlock")
+        try snapshot.write(to: copy)
+        XCTAssertEqual(try store.importVault(from: copy, reusingIdenticalCopy: true), name)
+        XCTAssertEqual(try store.list(), [name])
+        try KakaVaultStore(directory: root).create("Another")
+        try Data(contentsOf: root.appendingPathComponent("Another.passlock")).write(to: copy)
+        expect(.duplicate, try store.importVault(from: copy, reusingIdenticalCopy: true))
+        XCTAssertEqual(try Data(contentsOf: original), snapshot)
+    }
+
+    func testExportRejectsDirectoriesLinksAndInvalidFiles() throws {
+        try store.create("One")
+        let url = directory.appendingPathComponent("One.passlock")
+        let link = directory.appendingPathComponent("Link.passlock")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: url)
+        try FileManager.default.createDirectory(at: directory.appendingPathComponent("Folder.passlock"),
+                                                withIntermediateDirectories: false)
+        try Data("not a vault".utf8).write(to: url)
+        for name in ["One", "Link", "Folder", "Missing", "../One"] {
+            XCTAssertThrowsError(try store.exportData(for: name))
+        }
+    }
+
     func testRejectUnrelatedCorruptLargeAndLinkedFiles() throws {
         try store.create("OK")
         let source = directory.appendingPathComponent("OK.passlock")

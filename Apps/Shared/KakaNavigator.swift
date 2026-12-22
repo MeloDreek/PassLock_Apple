@@ -1,5 +1,6 @@
 import SwiftUI
 import Combine
+import PassLockKit
 
 enum KakaPage: String, CaseIterable, Identifiable {
     case vault
@@ -291,6 +292,25 @@ final class KakaNavigator: ObservableObject {
         else { go(.createVault) }
     }
 
+    func refreshVaults() {
+        guard !isPreview else { return }
+        library.refresh()
+        guard library.loadError == nil else {
+            fileError = KakaVaultLibrary.explanation(KakaVaultError.unavailable)
+            return
+        }
+        if !vaultNames.contains(vaultName) {
+            vaultName = recentVaults.first ?? ""
+            guard !inFlow && !showingWelcome else { return }
+            savedPaths.removeAll()
+            #if os(macOS)
+            returnToWelcome()
+            #else
+            switchTab(vaultName.isEmpty ? .createVault : .vault)
+            #endif
+        }
+    }
+
     func chooseVaultFile() {
         if isPreview { go(.importFile) }
         else { pickingVault = true }
@@ -299,8 +319,12 @@ final class KakaNavigator: ObservableObject {
     func handleFile(_ result: Result<URL, Error>) {
         do {
             let url = try result.get()
+            let knownVaults = vaultNames
             let name = try library.openFile(url)
             try activateVault(name)
+            if !isPreview && !knownVaults.contains(name) {
+                Task { @MainActor in KakaLockSession.shared.beginSetup() }
+            }
         } catch where (error as NSError).code == NSUserCancelledError {
             return
         } catch { fileError = KakaVaultLibrary.explanation(error) }
@@ -320,16 +344,21 @@ final class KakaNavigator: ObservableObject {
         filter = 0
         draft = KakaDetailDraft()
         generated = ""
-        home()
+        if !isPreview && firstRun {
+            firstRun = false
+            UserDefaults.standard.set(true, forKey: Self.introPreference)
+        }
+        switchTab(.vault)
     }
 
-    func saveVault(_ raw: String, editing: Bool, pinned: Bool) throws {
+    @MainActor func saveVault(_ raw: String, editing: Bool, pinned: Bool) throws {
         if editing {
             try library.rename(editingVault, to: raw, pin: pinned)
             back()
         } else {
             let name = try library.create(raw)
             try activateVault(name)
+            if !isPreview { KakaLockSession.shared.beginSetup() }
         }
     }
 
@@ -361,11 +390,26 @@ final class KakaNavigator: ObservableObject {
         }
         #endif
         library = preview == nil ? KakaVaultLibrary.shared : KakaVaultLibrary(preview: true)
-        libraryChange = library.changes.sink { [weak self] rename in
+        libraryChange = library.changes.sink { [weak self] change in
             guard let self = self else { return }
-            if let rename = rename {
-                if self.vaultName == rename.old { self.vaultName = rename.new }
-                if self.editingVault == rename.old { self.editingVault = rename.new }
+            switch change {
+            case .rename(let old, let new):
+                if self.vaultName == old { self.vaultName = new }
+                if self.editingVault == old { self.editingVault = new }
+            case .trashed(let name):
+                if self.editingVault == name {
+                    self.editingVault = ""
+                    if self.page == .renameVault { self.back() }
+                }
+                if self.vaultName == name {
+                    self.vaultName = ""
+                    self.draft = KakaDetailDraft()
+                    self.generated = ""
+                    self.presentedFlow = nil
+                    self.previewRoute = nil
+                    self.returnToWelcome()
+                }
+            case .update: break
             }
             self.objectWillChange.send()
         }
@@ -402,7 +446,13 @@ final class KakaNavigator: ObservableObject {
             draft = KakaDetailDraft()
             generated = ""
         }
-        if next == .lock { query = "" }
+        if next == .lock {
+            query = ""
+            if !isPreview {
+                Task { @MainActor in KakaLockSession.shared.request(.unlock) }
+                return
+            }
+        }
         if next == .search { query = "" }
         if next == .note && selected.kind != .note { selected = items[8] }
         if next == .photos && selected.kind != .photos { selected = items[10] }

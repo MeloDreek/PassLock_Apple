@@ -2,19 +2,42 @@ import SwiftUI
 
 struct KakaIntroductionProgress: View {
     @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let page: KakaPage
 
     var body: some View {
         let steps = KakaPage.introduction
         let index = steps.firstIndex(of: page) ?? 0
-        HStack(spacing: 6) {
+        HStack(spacing: 0) {
             ForEach(steps.indices, id: \.self) { i in
-                Capsule().fill(i <= index ? nav.theme.accent : Color.secondary.opacity(0.4))
+                let dot = Capsule().fill(i <= index ? nav.theme.accent : Color.secondary.opacity(0.4))
                     .frame(width: index == i ? 24 : 7, height: 7)
+                #if os(macOS)
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
+                        nav.introductionPage = steps[i]
+                    }
+                } label: {
+                    dot.padding(.horizontal, 8).frame(height: 28).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                #else
+                dot.padding(.horizontal, 4)
+                #endif
             }
-        }.accessibilityElement(children: .ignore)
-            .accessibilityLabel(KakaL("新手引导", "Onboarding"))
-            .accessibilityValue("\(index + 1) / \(steps.count)")
+        }
+        #if os(iOS)
+        .padding(.bottom, 18)
+        #endif
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(KakaL("新手引导", "Onboarding"))
+        .accessibilityValue("\(index + 1) / \(steps.count)")
+        .accessibilityIdentifier("intro.progress")
+        .accessibilityAdjustableAction { direction in
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
+                nav.moveIntroduction(by: direction == .increment ? 1 : -1)
+            }
+        }
     }
 }
 
@@ -27,27 +50,35 @@ struct KakaIntroduction: View {
     @State private var revealed = false
     private var theme: KakaTheme { nav.theme }
     private var expanded: Bool { reduceMotion || revealed }
+    #if os(macOS)
+    private let compact = true
+    #else
+    private let compact = false
+    #endif
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer(minLength: 15)
+            Spacer(minLength: compact ? 8 : 15)
             illustration
                 .frame(height: 270)
+                .scaleEffect(compact ? 0.72 : 1)
+                .frame(height: compact ? 185 : 270)
                 .frame(maxWidth: .infinity)
                 .onAppear { revealed = true }
                 .onDisappear { revealed = false }
-            Spacer(minLength: 26)
-            VStack(spacing: 15) {
+            Spacer(minLength: compact ? 12 : 26)
+            VStack(spacing: compact ? 9 : 15) {
                 Text(title)
-                    .font(.system(.largeTitle, design: .rounded).bold())
+                    .font(.system(compact ? .title : .largeTitle, design: .rounded).bold())
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(detail).foregroundColor(KakaTheme.secondary).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 370)
             }.multilineTextAlignment(.center).padding(.horizontal, 6)
-            Spacer(minLength: 30)
-            VStack(spacing: 7) {
+            Spacer(minLength: compact ? 6 : 22)
+            KakaIntroductionProgress(page: page)
+            VStack(spacing: compact ? 2 : 7) {
                 KakaAction(KakaL("继续", "Continue"), icon: "", action: advance)
                     .shadow(color: theme.glow.opacity(0.33), radius: 17, y: 6)
                 secondary

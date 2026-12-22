@@ -26,6 +26,14 @@ struct KakaVaultNameForm: View {
          (KakaL("财务", "Finance"), "creditcard.fill")]
     }
 
+    private var saveLabel: String {
+        if editing { return KakaL("保存", "Save") }
+        #if os(macOS)
+        if !nav.isPreview { return KakaL("选择保存位置…", "Choose Save Location…") }
+        #endif
+        return KakaL("创建保险库", "Create vault")
+    }
+
     private var clean: String { raw.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var validation: String? {
         guard !clean.isEmpty else { return nil }
@@ -41,7 +49,7 @@ struct KakaVaultNameForm: View {
         VStack(spacing: 0) {
             Spacer(minLength: 10).frame(maxHeight: 80)
             KakaSafeIllustration(theme: nav.theme, ready: valid)
-                .frame(height: compact ? (editing ? 94 : 118) : (editing ? 144 : 184))
+                .frame(height: compact ? (editing ? 108 : 138) : (editing ? 158 : 208))
             Text(editing ? KakaL("修改保险库名称", "Rename your vault") :
                     KakaL("给保险库取个名字", "Name your vault"))
                 .font(.system(.title, design: .rounded).bold())
@@ -59,7 +67,7 @@ struct KakaVaultNameForm: View {
                            isOn: $pinned).kakaGlass(16).padding(.top, compact ? 13 : 22)
             }
             Spacer(minLength: compact ? 18 : 34).frame(maxHeight: 82)
-            KakaAction(editing ? KakaL("保存", "Save") : KakaL("创建保险库", "Create vault"),
+            KakaAction(saveLabel,
                        icon: "") { save() }
                 .disabled(!valid).accessibilityIdentifier("vault.save")
                 .shadow(color: nav.theme.glow.opacity(valid ? 0.33 : 0), radius: 16, y: 6)
@@ -82,29 +90,46 @@ struct KakaVaultNameForm: View {
                 pinned = nav.library.pinned == nav.editingVault
             }
         }
-        .onChange(of: raw) { _ in saveError = nil }
+        .onChange(of: raw) { value in
+            saveError = nil
+            // Keep the field editable while accepting a complete, pasted filename.
+            let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.lowercased().hasSuffix(KakaVaultStore.suffix),
+               let base = try? KakaVaultStore.displayName(trimmed) {
+                raw = base
+            }
+        }
     }
 
     private var nameField: some View {
         let hasError = validation != nil || saveError != nil
         let outline = RoundedRectangle(cornerRadius: 20, style: .continuous)
-        return TextField(KakaL("保险库名称", "Vault name"), text: $raw)
-            .focused($typing).textFieldStyle(.plain).disableAutocorrection(true)
-            .onSubmit(save).accessibilityIdentifier("vault.name")
-            #if os(iOS)
-            .submitLabel(.done).textInputAutocapitalization(.never)
-            #endif
-            .font(.system(.title3, design: .rounded).weight(.semibold))
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 15).padding(.vertical, 12)
-            .frame(minHeight: compact ? 48 : 62)
-            .background(outline.fill(.black.opacity(0.22)))
-            .overlay(outline.strokeBorder(hasError ? KakaTheme.red : accent.opacity(typing ? 1 : 0.43),
-                                          lineWidth: typing ? 1.7 : 1)
-                .animation(feedback, value: hasError)
-                .animation(feedback, value: typing)
-                .allowsHitTesting(false))
-            .contentShape(outline).onTapGesture { typing = true }
+        return HStack(spacing: 10) {
+            TextField(KakaL("保险库名称", "Vault name"), text: $raw)
+                .focused($typing).textFieldStyle(.plain).disableAutocorrection(true)
+                .onSubmit(save).accessibilityIdentifier("vault.name")
+                #if os(iOS)
+                .submitLabel(.done).textInputAutocapitalization(.never)
+                #endif
+                .font(.system(.title3, design: .rounded).weight(.semibold))
+                .frame(maxWidth: .infinity)
+            Text(verbatim: KakaVaultStore.suffix)
+                .font(.system(.body, design: .rounded).weight(.medium))
+                .foregroundColor(KakaTheme.secondary)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .fixedSize()
+                .accessibilityIdentifier("vault.suffix")
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .padding(.horizontal, 15).padding(.vertical, 12)
+        .frame(minHeight: compact ? 48 : 62)
+        .background(outline.fill(.black.opacity(0.22)))
+        .overlay(outline.strokeBorder(hasError ? KakaTheme.red : accent.opacity(typing ? 1 : 0.43),
+                                      lineWidth: typing ? 1.7 : 1)
+            .animation(feedback, value: hasError)
+            .animation(feedback, value: typing)
+            .allowsHitTesting(false))
+        .contentShape(outline).onTapGesture { typing = true }
     }
 
     private var feedbackLine: some View {
@@ -113,11 +138,6 @@ struct KakaVaultNameForm: View {
             if let issue = issue {
                 Label(issue, systemImage: "exclamationmark.circle.fill")
                     .foregroundColor(KakaTheme.red).fixedSize(horizontal: false, vertical: true)
-            } else if let name = try? KakaVaultStore.displayName(raw) {
-                Label {
-                    Text(verbatim: name + ".passlock").lineLimit(1).truncationMode(.middle)
-                } icon: { Image(systemName: "doc") }
-                .foregroundColor(KakaTheme.secondary)
             } else {
                 Text(KakaL("推荐名称", "Suggested names")).foregroundColor(KakaTheme.secondary)
             }
@@ -151,14 +171,14 @@ struct KakaVaultNameForm: View {
         .accessibilityIdentifier("vault.suggestion.\(index)")
     }
 
-    private func save() {
+    @MainActor private func save() {
         guard valid else { return }
         do { try nav.saveVault(raw, editing: editing, pinned: pinned) }
+        catch CocoaError.userCancelled { return }
         catch { saveError = KakaVaultLibrary.explanation(error) }
     }
 }
 
-/// The combination dial responds to a valid name. No password or document is read here.
 private struct KakaSafeIllustration: View {
     let theme: KakaTheme
     let ready: Bool
@@ -166,74 +186,14 @@ private struct KakaSafeIllustration: View {
     @State private var appeared = false
 
     var body: some View {
-        GeometryReader { proxy in
-            let scale = min(proxy.size.width / 270, proxy.size.height / 184)
-            ZStack {
-                Circle().fill(theme.glow.opacity(0.38)).frame(width: 180, height: 180).blur(radius: 38)
-                ForEach([208, 248], id: \.self) { width in
-                    Circle().stroke(theme.accent.opacity(0.12), lineWidth: 0.8)
-                        .frame(width: CGFloat(width), height: CGFloat(width))
-                }
-                cabinet
-                    .rotation3DEffect(.degrees(-14), axis: (x: 0, y: 1, z: 0), perspective: 0.46)
-                    .rotationEffect(.degrees(-5))
-                    .shadow(color: .black.opacity(0.34), radius: 14, y: 13)
-                Image(systemName: "sparkles").font(.system(size: 26)).offset(x: 101, y: -66)
-                Image(systemName: "sparkle").font(.system(size: 15)).offset(x: -111, y: 38)
-            }
-            .foregroundColor(theme.accent)
-            .frame(width: 270, height: 184)
-            .scaleEffect(scale)
-            .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+        Image("SteelVault")
+            .resizable().interpolation(.high).scaledToFit()
+            .shadow(color: .black.opacity(0.52), radius: 12, y: 10)
+            .background(Circle().fill(theme.glow.opacity(ready ? 0.48 : 0.22)).blur(radius: 32))
+            .scaleEffect(appeared || reduceMotion ? 1 : 0.9)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: appeared)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: ready)
             .onAppear { appeared = true }
-        }
-        .accessibilityHidden(true).allowsHitTesting(false)
-    }
-
-    private var cabinet: some View {
-        let outline = RoundedRectangle(cornerRadius: 32, style: .continuous)
-        let door = RoundedRectangle(cornerRadius: 23, style: .continuous)
-        let rim = LinearGradient(colors: [.white, theme.accent, theme.glow, theme.accent],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing)
-        return ZStack {
-            outline.fill(theme.glow).brightness(-0.16).offset(x: 7, y: 5)
-            outline.fill(rim).overlay(outline.strokeBorder(.white.opacity(0.55), lineWidth: 1))
-            door.fill(KakaTheme.base).padding(10)
-            door.fill(LinearGradient(colors: [theme.glow.opacity(0.6), theme.accent.opacity(0.09)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-                .overlay(door.strokeBorder(theme.accent.opacity(0.45), lineWidth: 1)).padding(14)
-            ForEach([-29, 29], id: \.self) { y in
-                RoundedRectangle(cornerRadius: 5).fill(rim).frame(width: 14, height: 31)
-                    .shadow(color: .black.opacity(0.25), radius: 2, y: 3).offset(x: -70, y: CGFloat(y))
-            }
-            dial
-        }.frame(width: 166, height: 150)
-    }
-
-    private var dial: some View {
-        ZStack {
-            Circle().fill(KakaTheme.base).shadow(color: .black.opacity(0.5), radius: 6, y: 4)
-            Circle().strokeBorder(theme.accent.opacity(0.6), lineWidth: 1)
-            ForEach(0..<36, id: \.self) { step in
-                let major = step.isMultiple(of: 3)
-                Capsule().fill(major ? .white : theme.accent.opacity(0.5))
-                    .frame(width: major ? 2.1 : 1.2, height: major ? 7 : 3)
-                    .offset(y: major ? -39 : -41)
-                    .rotationEffect(.degrees(Double(step) * 10))
-            }
-            Circle().fill(AngularGradient(colors: [.white, theme.glow, theme.accent, .white, theme.glow, .white],
-                                           center: .center)).padding(14)
-            Circle().fill(theme.onAccent).padding(18)
-            ForEach(0..<3, id: \.self) { spoke in
-                Capsule().fill(theme.action).frame(width: 11, height: 26)
-                    .offset(y: -13).rotationEffect(.degrees(Double(spoke) * 120))
-            }
-            Circle().fill(theme.accent).frame(width: 18, height: 18)
-                .overlay(Circle().fill(.white.opacity(0.8)).padding(4))
-        }
-        .frame(width: 94, height: 94)
-        .rotationEffect(.degrees(reduceMotion ? 0 : (appeared ? (ready ? 118 : 22) : -68)))
-        .animation(reduceMotion ? nil : .spring(response: 0.58, dampingFraction: 0.78), value: appeared)
-        .animation(reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.77), value: ready)
+            .accessibilityHidden(true)
     }
 }

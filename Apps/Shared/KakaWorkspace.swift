@@ -276,7 +276,7 @@ private struct KakaSidebar: View {
                 }.buttonStyle(.plain)
                 #endif
                 Button { nav.go(.lock) } label: {
-                    Label(KakaL("立即锁定", "Lock Now"), systemImage: "lock.fill")
+                    Label(KakaL("立即锁定", "Lock now"), systemImage: "lock.fill")
                         .frame(maxWidth: .infinity, minHeight: 42).contentShape(Rectangle())
                 }.buttonStyle(.plain).foregroundColor(nav.theme.accent).padding(.bottom, 9)
             }
@@ -361,7 +361,11 @@ struct KakaScreen: View {
             .frame(maxWidth: column ? 480 : (route.isIntroduction || route == .premium ? 490 : 610), alignment: .leading)
             .padding(.horizontal, column ? 14 : 18)
             .padding(.top, column ? 5 : 13)
+            #if os(macOS)
+            .padding(.bottom, slideOnly ? 8 : 28)
+            #else
             .padding(.bottom, 28)
+            #endif
             .frame(maxWidth: .infinity)
             .foregroundColor(KakaTheme.primary)
             .buttonStyle(.plain)

@@ -1,4 +1,5 @@
 import SwiftUI
+import PassLockKit
 
 struct KakaSecurityPages: View {
     let page: KakaPage
@@ -122,6 +123,7 @@ struct KakaSecurityPages: View {
                         color: nav.theme.accent) { nav.go(.review) }
             }
             KakaAction(KakaL("立即锁定", "Lock now"), icon: "lock.fill", primary: false) { nav.go(.lock) }
+                .accessibilityIdentifier("lock.now")
         }
     }
 
@@ -354,8 +356,9 @@ private struct KakaReviewReminder: View {
 
 private struct KakaPrivacyOptions: View {
     @EnvironmentObject private var nav: KakaNavigator
+    @ObservedObject private var session = KakaLockSession.shared
     @State private var biometrics = true
-    @State private var cover = true
+    @AppStorage("PassLock.v3.privacyCover") private var cover = true
     @State private var timeout = 1
     @State private var clear = 0
 
@@ -369,22 +372,27 @@ private struct KakaPrivacyOptions: View {
         let minute = KakaL("1 分钟", "1 minute")
         let five = KakaL("5 分钟", "5 minutes")
         VStack(spacing: 16) {
-            KakaSection(KakaL("解锁", "Unlock")) {
-                KakaToggle(KakaL("生物识别", "Biometrics"), icon: Self.biometricIcon,
-                           color: KakaTheme.mint, isOn: $biometrics)
-                KakaDivider()
-                selection(KakaL("自动锁定", "Auto-lock"), "lock.fill", $timeout,
-                          [KakaL("立即", "Immediately"), minute, five, KakaL("15 分钟", "15 minutes")])
-                KakaDivider()
-                KakaRow(KakaL("锁定预览", "Preview lock screen"), icon: "lock.rectangle.fill",
-                        color: KakaTheme.blue) { nav.go(.lock) }
+            if !nav.isPreview {
+                KakaLockOptions()
+            } else {
+                KakaSection(KakaL("解锁", "Unlock")) {
+                    KakaToggle(KakaL("生物识别", "Biometrics"), icon: Self.biometricIcon,
+                               color: KakaTheme.mint, isOn: $biometrics)
+                    KakaDivider()
+                    selection(KakaL("自动锁定", "Auto-lock"), "lock.fill", $timeout,
+                              KakaLockDelay.fiveMinutes.options.map(\.title))
+                    KakaDivider()
+                    KakaRow(KakaL("锁定预览", "Preview lock screen"), icon: "lock.rectangle.fill",
+                            color: KakaTheme.blue) { nav.go(.lock) }
+                }
             }
             KakaSection(KakaL("隐私保护", "Privacy")) {
                 KakaToggle(KakaL("在后台隐藏内容", "Hide content in background"), icon: "eye.slash.fill",
-                           color: KakaTheme.blue, isOn: $cover)
+                           color: KakaTheme.blue, isOn: nav.isPreview || session.enabled ? .constant(true) : $cover)
+                    .disabled(!nav.isPreview && session.enabled)
                 KakaDivider()
                 selection(KakaL("清理剪贴板", "Clear clipboard"), "doc.on.clipboard", $clear,
-                          [KakaL("30 秒", "30 seconds"), minute, five, KakaL("从不", "Never")])
+                          [KakaL("30 秒", "30 seconds"), minute, five, KakaL("永不", "Never")])
             }
             KakaPanel {
                 KakaRow(KakaPage.health.title, icon: "checkmark.shield.fill",

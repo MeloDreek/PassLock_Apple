@@ -132,7 +132,8 @@ private struct KakaIntroOffer: View {
             .font(.footnote).foregroundColor(KakaTheme.secondary)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, compact ? 9 : 14)
-            Spacer(minLength: compact ? 14 : 22).frame(maxHeight: 65)
+            Spacer(minLength: compact ? 4 : 16).frame(maxHeight: 45)
+            KakaIntroductionProgress(page: .introOffer)
             KakaAction(plan.action, icon: "") { showingPreview = true }
                 .shadow(color: theme.glow.opacity(0.32), radius: 15, y: 6)
                 .accessibilityIdentifier("offer.purchase")

@@ -164,6 +164,7 @@ body.compare { background: radial-gradient(ellipse at 50% -35%, #28303c, transpa
         <a href="?intro">新手引导</a>
         <a href="?changes">新建与导入</a>
         <a href="?offers">会员与建库</a>
+        <a href="?lock">应用锁</a>
         <a href="?trust">透明度</a>
         <a class="compareLink" href="?themes">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="#66e5df66"/><circle cx="8" cy="15" r="6" fill="#ceb1ff66"/><circle cx="16" cy="15" r="6" fill="#f3cb8066"/></svg>
@@ -532,15 +533,21 @@ const compare = query.has('themes');
 const intro = query.has('intro');
 const trust = query.has('trust');
 const offers = query.has('offers');
+const lock = query.has('lock');
 const changes = query.has('changes');
-const board = changes || offers || compare || intro || trust || query.has('overview');
+const board = lock || changes || offers || compare || intro || trust || query.has('overview');
 const themes = [
   { id: 'aurora', title: '冰川青', hex: '#66E5DF' },
   { id: 'iris', title: '黑莓紫', hex: '#CEB1FF' },
   { id: 'rose', title: '酒红', hex: '#FFA9B5' },
   { id: 'gold', title: '钛黑金', hex: '#F3CB80' }
 ];
-const highlights = changes ? [
+const highlights = lock ? [
+  { id: 'createVault', title: '新建保险库' },
+  { id: 'appLockSetup', title: '设置应用密码' },
+  { id: 'appLockUnlock', title: '解锁应用' },
+  { id: 'appLockDelay', title: '自动锁定' }
+] : changes ? [
   { id: 'welcome', title: '滑动引导' },
   { id: 'introFill', title: '自动填充密码' },
   { id: 'vault', title: '保险库' },
@@ -549,7 +556,7 @@ const highlights = changes ? [
   { id: 'introOffer', title: '年度订阅' },
   { id: 'introOfferLifetime', title: '一次买断' },
   { id: 'createVault', title: '新建保险库' },
-  { id: 'vaultSuggestion', title: '文件名预览' }
+  { id: 'vaultSuggestion', title: '名称与扩展名' }
 ] : intro ? [
   { id: 'welcome', title: '欢迎使用' },
   { id: 'introFill', title: '体验自动填充' },
@@ -604,7 +611,7 @@ function card(page, platform, index) {
 function makeBoard() {
   document.body.classList.add('overview');
   document.body.classList.toggle('compare', compare);
-  const subtitle = changes ? '引导与保险库' : offers ? '会员与建库' : compare ? '付费墙主题对比' : intro ? '首次使用' : trust ? '透明度与开源' : '四屏总览';
+  const subtitle = lock ? '应用锁' : changes ? '引导与保险库' : offers ? '会员与建库' : compare ? '付费墙主题对比' : intro ? '首次使用' : trust ? '透明度与开源' : '四屏总览';
   document.title = '密码卫士 3.0 · ' + subtitle;
   const main = document.createElement('main');
   main.id = 'overview';

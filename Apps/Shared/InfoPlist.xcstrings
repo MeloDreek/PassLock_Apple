@@ -673,6 +673,342 @@
         }
       }
     },
+    "NSFaceIDUsageDescription" : {
+      "extractionState" : "manual",
+      "comment" : "System Face ID consent prompt for unlocking the app or resetting the local PIN.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدم Face ID لفتح قفل التطبيق أو إعادة تعيين رمز الدخول إذا نسيته."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপ আনলক করতে বা পাসকোড ভুলে গেলে তা রিসেট করতে Face ID ব্যবহার করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilitza el Face ID per desbloquejar l’app o restablir el codi si l’oblides."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomocí Face ID můžete aplikaci odemknout nebo obnovit zapomenutý kód."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brug Face ID til at låse appen op eller nulstille din kode, hvis du glemmer den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Face ID kannst du die App entsperren oder einen vergessenen Code zurücksetzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Χρησιμοποιήστε το Face ID για να ξεκλειδώσετε την εφαρμογή ή να επαναφέρετε τον κωδικό σας αν τον ξεχάσετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Face ID to unlock the app or reset a forgotten passcode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Face ID para desbloquear la app o restablecer tu código si lo olvidas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Face ID para desbloquear la app o restablecer tu código si lo olvidas."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Face ID para desbloquear la app o restablecer tu código si lo olvidas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Face ID para desbloquear la app o restablecer tu código si lo olvidas."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID:llä voit avata apin lukituksen tai nollata unohtuneen pääsykoodin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez Face ID pour déverrouiller l’app ou réinitialiser votre code en cas d’oubli."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisez Face ID pour déverrouiller l’app ou réinitialiser votre code en cas d’oubli."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઍપ અનલૉક કરવા અથવા ભૂલી ગયેલો પાસકોડ રીસેટ કરવા માટે Face ID વાપરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר להשתמש ב־Face ID כדי לפתוח את היישום או לאפס את קוד הגישה אם שכחת אותו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप अनलॉक करने या भूला हुआ पासकोड रीसेट करने के लिए Face ID का इस्तेमाल करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koristite Face ID za otključavanje aplikacije ili ponovno postavljanje zaboravljene šifre."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Face ID segítségével feloldhatja az alkalmazást, vagy új jelkódot állíthat be, ha elfelejtette a régit."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan Face ID untuk membuka kunci app atau mengatur ulang kode sandi jika Anda lupa."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa Face ID per sbloccare l’app o reimpostare il codice se lo dimentichi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face IDでアプリのロックを解除したり、忘れたパスコードをリセットしたりできます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆ್ಯಪ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಅಥವಾ ಮರೆತ ಪಾಸ್‌ಕೋಡ್ ಮರುಹೊಂದಿಸಲು Face ID ಬಳಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID로 앱 잠금을 해제하거나 잊어버린 암호를 재설정할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ആപ്പ് അൺലോക്ക് ചെയ്യാനോ മറന്നുപോയ പാസ്‌കോഡ് പുനഃസജ്ജമാക്കാനോ Face ID ഉപയോഗിക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ॲप अनलॉक करण्यासाठी किंवा विसरलेला पासकोड रीसेट करण्यासाठी Face ID वापरा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gunakan Face ID untuk membuka kunci app atau menetapkan semula kod laluan jika anda terlupa."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruk Face ID til å låse opp appen eller nullstille koden hvis du glemmer den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Met Face ID kun je de app ontgrendelen of je toegangscode opnieuw instellen als je die vergeet."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପ୍ ଅନଲକ୍ କରିବାକୁ କିମ୍ବା ଭୁଲିଯାଇଥିବା ପାସକୋଡ୍ ରିସେଟ୍ କରିବାକୁ Face ID ବ୍ୟବହାର କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਅਨਲੌਕ ਕਰਨ ਜਾਂ ਭੁੱਲਿਆ ਪਾਸਕੋਡ ਰੀਸੈੱਟ ਕਰਨ ਲਈ Face ID ਵਰਤੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID pozwala odblokować aplikację lub wyzerować zapomniany kod."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o Face ID para desbloquear o app ou redefinir o código se você o esquecer."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use o Face ID para desbloquear a aplicação ou repor o código caso se esqueça dele."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folosește Face ID pentru a debloca aplicația sau a reseta codul dacă îl uiți."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте Face ID, чтобы разблокировать приложение или сбросить забытый код."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomocou Face ID môžete odomknúť apku alebo nastaviť nový kód, ak pôvodný zabudnete."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S funkcijo Face ID lahko odkleneš aplikacijo ali ponastaviš pozabljeno kodo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Använd Face ID för att låsa upp appen eller nollställa koden om du glömmer den."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செயலியைத் திறக்க அல்லது மறந்த கடவுக்குறியீட்டை மீட்டமைக்க Face ID பயன்படுத்தவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యాప్‌ను అన్‌లాక్ చేయడానికి లేదా మర్చిపోయిన పాస్‌కోడ్‌ను రీసెట్ చేయడానికి Face ID ఉపయోగించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้ Face ID เพื่อปลดล็อกแอปหรือตั้งรหัสใหม่ในกรณีที่ลืมรหัส"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face ID ile uygulamanın kilidini açabilir veya unuttuğun parolayı sıfırlayabilirsin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використовуйте Face ID, щоб розблокувати програму або скинути забутий код."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایپ ان لاک کرنے یا بھولا ہوا پاس کوڈ ری سیٹ کرنے کے لیے Face ID استعمال کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sử dụng Face ID để mở khóa ứng dụng hoặc đặt lại mật mã nếu bạn quên."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Face ID 解鎖 App，或在忘記密碼時重設密碼。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用面容 ID 解锁应用，或在忘记应用密码时重设密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 Face ID 解鎖 App，或在忘記密碼時重設密碼。"
+          }
+        }
+      }
+    },
     "PassLock Vault" : {
 
     }

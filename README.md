@@ -7,20 +7,27 @@
 | PassLock-iOS | iOS / iPadOS 15 起 | SwiftUI、系统启动背景和凭据扩展 |
 | PassLock-macOS | 原生 macOS 12 起 | SwiftUI 分栏工作区和凭据扩展 |
 
-两个应用共用[入口](Apps/Shared/KakaPassLockApp.swift)。iPhone 和 iPad 显示[启动页](Apps/iOS/KakaLaunchView.swift)，Debug 参数 `--preview-launch` 可停在启动页。Mac 直接打开主窗口。完成或跳过新手引导后，首次进入工作区必须先命名创建保险库，或打开已有文件。以后 iOS 打开最近使用的库，Mac 展示[欢迎窗口](Design/PassLock-3/Pages/Mac/macWelcome.jpg)。
+两个应用共用[入口](Apps/Shared/KakaPassLockApp.swift)。iPhone 和 iPad 显示[启动页](Apps/iOS/KakaLaunchView.swift)，Debug 参数 `--preview-launch` 可停在启动页。Mac 直接打开主窗口。完成新手引导后，首次进入工作区必须先命名创建保险库，或打开已有文件。以后 iOS 打开最近使用的库，Mac 展示[欢迎窗口](Design/PassLock-3/Pages/Mac/macWelcome.jpg)。
 
 ## 预览界面
 
 - **离线看图**　打开[页面图册](Design/PassLock-3/Pages/index.html)或[四屏总览](Design/PassLock-3/Pages/Overview.png)。[iPhone](Design/PassLock-3/Pages/iPhone/vault.jpg)、[iPad](Design/PassLock-3/Pages/iPad/vault.jpg)、[Mac](Design/PassLock-3/Pages/Mac/vault.jpg) 各有 62 个共享页面、家庭版切换状态和 27 张长图，iPhone 另有菜单展开状态，Mac 另有欢迎窗口。
-- **首次使用**　[引导与保险库](Design/PassLock-3/Pages/Navigation.png)支持从首屏直接左右翻页，首屏「继续」下方保留旧版隐私政策与服务条款链接。「设置 → 重看新手引导」可重看[四步引导](Design/PassLock-3/Pages/Onboarding.png)。末页默认选中[年度订阅](Design/PassLock-3/Pages/iPhone/introOffer.jpg)，提供 3 天免费试用，也可切换为[一次买断](Design/PassLock-3/Pages/iPhone/introOfferLifetime.jpg)或继续免费使用。「设置 → 查看专业版」可打开[独立付费墙](Design/PassLock-3/Pages/iPhone/premium.jpg)。[会员与建库对照](Design/PassLock-3/Pages/Membership.png)展示两种引导方案和建库时的名称预览。设置中另保留月度订阅及家人共享选项。价格与权益仅作排版示例，购买和恢复都只显示提示。
+- **首次使用**　[引导与保险库](Design/PassLock-3/Pages/Navigation.png)从首屏即可左右翻页。四步引导的进度指示器均在主按钮上方，顶部不设返回和跳过按钮。首屏「继续」下方保留旧版隐私政策与服务条款链接。「设置 → 重看新手引导」可重看[四步引导](Design/PassLock-3/Pages/Onboarding.png)。末页默认选中[年度订阅](Design/PassLock-3/Pages/iPhone/introOffer.jpg)，提供 3 天免费试用，也可切换为[一次买断](Design/PassLock-3/Pages/iPhone/introOfferLifetime.jpg)或继续免费使用。「设置 → 查看专业版」可打开[独立付费墙](Design/PassLock-3/Pages/iPhone/premium.jpg)。[会员与建库对照](Design/PassLock-3/Pages/Membership.png)展示两种引导方案和建库输入框。新建或改名只需填写名称，右侧固定显示 `.passlock`。设置中另保留月度订阅及家人共享选项。价格与权益仅作排版示例，购买和恢复都只显示提示。
 - **新建与导入**　点顶部库名切换保险库。右上角[加号](Design/PassLock-3/Pages/iPhone/addMenu.png)可以新建登录项、笔记或图片组，也可进入[导入演示](Design/PassLock-3/Pages/iPhone/passwordImport.jpg)。导入演示覆盖 Google、Microsoft Edge、Apple 密码、1Password 和通用 CSV，使用虚构样例，不读取真实文件。
 - **透明度**　从第三个标签或侧栏打开[透明度](Design/PassLock-3/Pages/Transparency.png)，查看开源计划、隐私说明、加密与密钥、依赖许可。加密演示使用一次性样例，可改动一个字节观察校验结果。
 - **运行原型**　进入「设置 → 浏览全部页面」。Debug 下可用 `--page health` 直接打开安全检查，其他页面标识见 [KakaNavigator.swift](Apps/Shared/KakaNavigator.swift)。[工作区](Apps/Shared/KakaWorkspace.swift)采用系统导航，紧凑布局使用标签栏，宽屏 iPad 和 Mac 优先分栏。
 - **试配色**　「设置 → 外观」提供九种颜色，选择保存在本机。[默认主题](Apps/Shared/KakaDesignSystem.swift)为冰川青。可先看[四种主题对照](Design/PassLock-3/Pages/Themes.png)。图标固定为 [03 钛黑金](Design/PassLock-3/PKey/3-Graphite.png)。
 
-从库名菜单切换、新建或打开保险库。「设置 → 管理保险库」可以新建、改名或置顶。用户自定义的 `名称.passlock` 存在应用沙盒 `Library/Application Support/Vaults/` 中。库名也是可见的文件名。当前[文件层](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift)只写入空库标记和唯一编号，可打开本版创建的空库。未接入真实密码、图片、迁移、认证或购买，请勿输入真实凭据。
+### 本地保险库与应用锁
 
-调试参数 `--page` 和「浏览全部页面」使用独立的虚构库。可用 `--page createVault` 查看命名表单、`--page premium --family-offer` 查看家庭方案、`--page vault --preview-vault-welcome` 查看 Mac 最近列表。自动填充流程仅在主应用预览，系统扩展暂时结束请求。四步引导及保险库命名流程已覆盖工程内 55 种语言和地区版本。其他界面仍以简体中文与英语为主。
+- **iPhone 和 iPad**　新建的 `名称.passlock` 保存在应用的 `Documents` 根目录。可从「文件 → 浏览 → 我的 iPhone 或我的 iPad → 密码卫士」查找。非简体中文系统使用 PassLock。此前 3.0 原型的有效空库会从 `Library/Application Support/Vaults` 迁入，遇到重名时保留两个不同的库。卸载前请将备份另存到应用目录之外。
+- **iOS 手动副本**　[点顶部库名 → 将副本存储到“文件”…](Design/PassLock-3/Pages/iPhone/vaultCopy.jpg)，选择应用文件夹外的位置。若保存面板当前显示「密码卫士」，先点左上角返回「我的 iPhone」。副本只包含导出时的数据。iOS 27.3 模拟器中若点进应用文件夹后又回到上一级，可直接搜索库名，或点开另存的副本。
+- **Mac**　新建时输入名称，再选取保存位置。可在 Finder 双击打开或从欢迎窗口打开最近使用的原件。应用在沙盒内保存文件的安全作用域书签。断开的外置磁盘需先接回，授权失效时请手动重新打开。旧原型沙盒里的库仍可访问。对[最近使用](Design/PassLock-3/Pages/Mac/macWelcome.jpg)中的库按住 Control 点按或右键点按，即可在访达中显示、从列表移除或确认后移到废纸篓。从列表移除会保留原件，再次打开时恢复记录。
+- **设备保护**　建库后可设置[应用锁](Design/PassLock-3/Pages/AppLock.png)或稍后前往[设置 → 安全与隐私](Design/PassLock-3/Pages/iPhone/appLockSettings.jpg)。六位数字密码在同一设备的各窗口和保险库间通用。默认离开应用 5 分钟后锁定，另可选立即、10 分钟、30 分钟、1 小时或永不。选择「永不」后，冷启动与手动锁定仍需验证。已启用 Face ID 或 Touch ID 后，可在忘记密码时验证并重设。未启用或原生物识别登记已失效时不能用此方式恢复。
+- **原型边界**　[文件层](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift)目前仅存空库标记和 UUID。应用锁限制本机界面访问，无法保护复制出的文件。未接入真实登录项、图片、UIKit 用户迁移或购买。测试只使用虚构数据。
+- **升级注意**　iOS 文件共享会公开整个 Documents。旧版在 App Group 不可用时可能写入过此处。发行前须按[迁移文档](Docs/PassLock-3.0.0-数据迁移.md)验证历史目录，未经授权不移动旧资料。
+
+调试参数 `--page` 和「浏览全部页面」使用独立的虚构库。可用 `--page createVault` 查看命名表单、`--page premium --family-offer` 查看家庭方案、`--page vault --preview-vault-welcome` 查看 Mac 最近列表。自动填充流程仅在主应用预览，系统扩展暂时结束请求。四步引导、保险库命名和应用锁新增文案已覆盖工程内 55 种语言和地区版本。其他界面仍以简体中文与英语为主。
 
 ## 工程配置
 
@@ -28,7 +35,7 @@
 
 自有 Swift 类型与源文件统一使用 `Kaka` 前缀，保留 SwiftPM 要求的 `Package.swift` 文件名。两端主应用链接 RevenueCat 5.91.0、Kingfisher 8.17.1 和 SwiftCSV 0.10.0。共享包使用 SmartCodable 7.0.1。扩展不链接这些库。启动时不初始化购买服务、不下载图片、不导入 CSV。
 
-启动时只读取新版保险库目录与本机偏好，不探测旧库、钥匙串或 iCloud。Debug 和 Release 共用 `com.SecretVault.www`，自动填充扩展追加 `.PasswordAutoFillExtension`。向已有旧版的设备安装调试包可能替换原应用。隔离界面测试可在构建时临时覆盖 `PRODUCT_BASE_IDENTIFIER`。此前 `.development` 的测试数据仍在原沙盒中。正式签名、容器访问和真实账号升级测试仍待完成。
+启动检查新版应用锁的设备钥匙串记录，并恢复本机空库目录和最近使用记录。未读取 UIKit 的锁、凭据或 iCloud。Debug 和 Release 共用 `com.SecretVault.www`，自动填充扩展追加 `.PasswordAutoFillExtension`。向已有旧版的设备安装调试包可能替换原应用。隔离界面测试可在构建时临时覆盖 `PRODUCT_BASE_IDENTIFIER`。此前 `.development` 的测试数据仍在原沙盒中。正式签名、容器访问和真实账号升级测试仍待完成。
 
 ## 本机旧数据兼容
 

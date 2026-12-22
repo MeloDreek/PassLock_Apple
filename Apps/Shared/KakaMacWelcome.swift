@@ -1,12 +1,19 @@
 #if os(macOS)
+import AppKit
+import PassLockKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Shown before choosing a document. Opening one hands the window to the split workspace.
 struct KakaMacWelcome: View {
     @EnvironmentObject private var nav: KakaNavigator
     @State private var selection: String?
     @FocusState private var listFocused: Bool
+    @State private var trashTarget: KakaMacVaultFiles.TrashTarget?
+    @State private var actionError: String?
 
+    private static let documentIcon = NSWorkspace.shared.icon(for: UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data))
+    private var trashLabel: String { KakaL("移到废纸篓", "Move to Trash") }
     private var theme: KakaTheme { nav.theme }
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
@@ -38,6 +45,20 @@ struct KakaMacWelcome: View {
         }
         .onChange(of: nav.recentVaults) { names in
             if !names.contains(where: { $0 == selection }) { selection = names.first }
+        }
+        .alert(String(format: KakaL("要将“%@”移到废纸篓吗？", "Move “%@” to the Trash?"),
+                      trashTarget?.url.lastPathComponent ?? ""),
+               isPresented: Binding(get: { trashTarget != nil }, set: { if !$0 { trashTarget = nil } }),
+               presenting: trashTarget) { target in
+            Button(KakaL("取消", "Cancel"), role: .cancel) {}
+            Button(trashLabel, role: .destructive) {
+                perform { try nav.library.moveToTrash(target) }
+            }
+        } message: { target in
+            Text(verbatim: KakaL("保险库文件将被移到废纸篓。", "The vault file will be moved to the Trash.") + "\n" + target.url.path)
+        }
+        .alert(actionError ?? "", isPresented: Binding(get: { actionError != nil }, set: { if !$0 { actionError = nil } })) {
+            Button(KakaL("知道了", "OK"), role: .cancel) {}
         }
     }
 
@@ -132,17 +153,12 @@ struct KakaMacWelcome: View {
     @ViewBuilder private var recentList: some View {
         let list = List(nav.recentVaults, id: \.self, selection: $selection) { name in
             HStack(spacing: 10) {
-                Image(systemName: "doc.fill")
-                    .font(.system(size: 32))
-                    .foregroundColor(theme.accent.opacity(0.9))
-                    .overlay {
-                        Image(systemName: "lock.fill").font(.system(size: 11))
-                            .foregroundColor(theme.onAccent).offset(y: 3)
-                    }
+                Image(nsImage: Self.documentIcon)
+                    .resizable().scaledToFit().frame(width: 38, height: 38)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: name).font(.system(size: 14, weight: .semibold))
-                    Text(verbatim: KakaL("在我的 Mac 上", "On My Mac") + " / " + name + ".passlock")
+                    Text(verbatim: nav.isPreview ? KakaL("在我的 Mac 上", "On My Mac") + " / " + name + ".passlock" : nav.library.location(name))
                         .font(.callout).foregroundColor(.secondary)
                 }
                 .lineLimit(1).truncationMode(.middle)
@@ -156,8 +172,9 @@ struct KakaMacWelcome: View {
             }
             .padding(.vertical, 9)
             .contentShape(Rectangle())
-            .help(name + ".passlock")
+            .help(nav.library.location(name))
             .simultaneousGesture(TapGesture(count: 2).onEnded { nav.openVault(name) })
+            .contextMenu { recentActions(for: name) }
             .tag(name)
         }
         .listStyle(.sidebar)
@@ -165,6 +182,36 @@ struct KakaMacWelcome: View {
             list.scrollContentBackground(.hidden)
         } else {
             list
+        }
+    }
+
+    /// A Control-click can target a different row from the keyboard selection.
+    @ViewBuilder private func recentActions(for name: String) -> some View {
+        Button {
+            perform { try nav.library.showInFinder(name) }
+        } label: {
+            Label(KakaL("在访达中显示", "Show in Finder"), systemImage: "folder")
+        }
+        .disabled(nav.isPreview)
+        Button {
+            nav.library.removeFromRecents(name)
+        } label: {
+            Label(KakaL("从最近使用中移除", "Remove from Recents"), systemImage: "minus.circle")
+        }
+        Divider()
+        Button(role: .destructive) {
+            perform { trashTarget = try nav.library.trashTarget(for: name) }
+        } label: {
+            Label(trashLabel, systemImage: "trash")
+        }
+        .disabled(nav.isPreview)
+    }
+
+    private func perform(_ action: () throws -> Void) {
+        do { try action() }
+        catch {
+            nav.refreshVaults()
+            actionError = KakaVaultLibrary.explanation(error)
         }
     }
 
