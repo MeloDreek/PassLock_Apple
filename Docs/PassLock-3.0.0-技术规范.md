@@ -17,11 +17,11 @@
 - **Mac 侧栏。** 沿用 SpeedRace 的原生分栏，顶部品牌区使用安全区插入，系统 `List(selection:)` 和 `Section` 管理「我的资料」「工具」「其他」的标题、分组和选中态。欢迎窗口与立即锁定保留在底部。进入子页继续使用详情列的系统导航栈。
 - **动效。** [新手引导分页](../Apps/Shared/KakaIntroductionPager.swift)使用 iOS 横向分页 TabView 和 macOS NSPageController，进度、继续、上一步和手势共享状态。开启说明和条款在当前页上方推入，返回时保留原页。切换引导、建库和主页时用短距离位移与淡入淡出。按钮按压、推荐名称、插图、自动填充示例、套餐选择和提示有短反馈。尊重「减弱动态效果」，避免为整个导航栈添加隐式动画。
 - **Apple 规范。** 遵循 [HIG 标签栏](https://developer.apple.com/design/human-interface-guidelines/tab-bars)与[侧栏](https://developer.apple.com/design/human-interface-guidelines/sidebars)的平台习惯。使用系统字体与 SF Symbols，留出安全区和滚动余量。参照[辅助功能](https://developer.apple.com/design/human-interface-guidelines/accessibility)和[排版](https://developer.apple.com/design/human-interface-guidelines/typography)，触控目标优先达到 44 × 44 pt，适配动态字体、VoiceOver、减少动态效果和降低透明度。敏感值默认遮挡。
-- **本轮范围。** [离线图册](../Design/PassLock-3/Pages/index.html)展示 iPhone、iPad 和 Mac 的原生页面。已接入空库文件、引导完成标记、偏好和最近使用列表。登录项与附件、第三方密码导入、迁移、认证、自动填充和交易仍是演示。调试预览和页面图册使用独立样例。界面先覆盖简体中文与英语，其他语言和地区待译。
+- **本轮范围。** [离线图册](../Design/PassLock-3/Pages/index.html)展示 iPhone、iPad 和 Mac 的原生页面。已接入空库文件、引导完成标记、偏好和最近使用列表。登录项与附件、第三方密码导入、迁移、认证、自动填充和交易仍是演示。调试预览和页面图册使用独立样例。四步引导及保险库命名流程已覆盖工程内 55 种语言和地区版本。其他界面仍以简体中文与英语为主。
 
 ### 新手引导、专业版与透明度
 
-- [新手引导](../Apps/Shared/KakaIntroduction.swift)依次展示本地保存与图片、试填示例登录项、手动备份与换机、仅年度会员的 3 天免费试用。首屏直接左右分页，移除品牌行和旧资料导入入口。「继续」下方的隐私政策、服务条款暂时沿用 UIKit 版简中、繁中及其他语言对应的[原地址](../Apps/Shared/KakaBrand.swift)。点链接后才由系统打开网页。第二页突出 App 与网站的密码自动填充，保留试填和开启指引。前三步可跳过，末页可继续免费使用。跳过、关闭或完成引导均不绕过建库。已有库的用户从设置重看引导，退出时回到原页面。后续旧版识别优先于新用户引导。参考 [Apple 新手引导指南](https://developer.apple.com/design/human-interface-guidelines/onboarding)。
+- [新手引导](../Apps/Shared/KakaIntroduction.swift)依次展示本地保存与图片、试填示例登录项、手动备份与换机、专业版方案。末页只保留一句权益说明、年度订阅与个人终身买断两个选项。默认推荐年度订阅，主按钮提示免费试用 3 天，下方说明试用后的年费与自动续订规则。选择买断时同步替换按钮及说明，隐藏试用文案。首屏直接左右分页，移除品牌行和旧资料导入入口。「继续」下方的隐私政策、服务条款暂时沿用 UIKit 版简中、繁中及其他语言对应的[原地址](../Apps/Shared/KakaBrand.swift)。点链接后才由系统打开网页。第二页突出 App 与网站的密码自动填充，保留试填和开启指引。前三步可跳过，末页可继续免费使用。跳过、关闭或完成引导均不绕过建库。已有库的用户从设置重看引导，退出时回到原页面。后续旧版识别优先于新用户引导。参考 [Apple 新手引导指南](https://developer.apple.com/design/human-interface-guidelines/onboarding)。
 - [独立付费墙](../Apps/Shared/KakaPaywall.swift)从「设置 → 查看专业版」进入。固定展示月度、年度和终身三行，默认选中年度。第三行的「家人共享」开关切换优惠终身与家庭终身，选中对应商品并同步更新说明、价格和购买按钮。共享范围仅限会员权益，资料各自独立。两处付费墙均提供恢复购买、关闭、条款及隐私说明。参考 [Apple 应用内购买指南](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)。
 - [透明度](../Apps/Shared/KakaTransparencyPages.swift)使用原生 SwiftUI 展示开源进度、本地存储和备份边界、加密与密钥、第三方组件及帮助。无博客、远程文章和网页依赖。公开代码与许可证就绪后再添加对应仓库地址。依赖升级时同步核对版本、用途、版权和许可原文。
 - **加密演示。** 在内存中用临时密钥和固定样例演示 [CryptoKit AES.GCM](https://developer.apple.com/documentation/cryptokit/aes/gcm) 的认证加密，篡改一个密文字节后校验失败。演示不读取旧密钥和真实资料。按 [NIST SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/final) 区分保密性、完整性和密钥管理，明确说明持有文件及有效密钥的人可以解密。演示结果不代表正式文件保护已完成。
@@ -32,7 +32,7 @@
 - 参考 ScreenshotStudio 的文档工作方式，以自定义 **.passlock** 文件作为可移植的持久化单元。一份密码对象可以包含多张图片。支持 iPhone、iPad 和 Mac 之间手动导入、导出、打开和分享加密文件，离线可完整使用。导出目的地由用户选择。用户将文件放入云盘属于明确的文件操作。
 - 本机 Screenshot Studio 1.38.0 的 `Info.plist` 将其文档声明为 `public.data` 和 `com.apple.package`，支持原地编辑。PassLock 沿用系统文件交互习惯。考虑到部分网盘会把文档包拆为目录，优先验证可作为单一字节流传递的容器，验收时要确认离开 Finder 后图片仍随主记录完整传输。
 - **一库一文件。** 每个保险库对应应用沙盒 `Library/Application Support/Vaults/<名称>.passlock`。文件名在系统中可见，避免在库名里填写密码或账号。正式库需容纳条目、图片、备注、收藏与历史，库身份与可修改的名称分离。单项分享和多库归档另行定义。iOS 和 Mac 共用文件类型 `com.kakainc.passlock.vault`，由系统文件选择器读取用户指定的文件。
-- **命名。** 新装不预建四个库。没有现成文件时，必须先输入名称并创建首库，或打开已有库。新建、追加和改名共用[命名表单](../Apps/Shared/KakaVaultNameForm.swift)，推荐个人、家庭、工作、旅行、学习和财务，一键填入后仍可修改。对名称做 NFC 规范化，去除首尾空白和一个可选扩展名。拒绝空名、隐藏名、路径字符、控制字符和超长文件名。同名比较忽略大小写。文件层再次检查并拒绝覆盖。重名保留输入和原件。
+- **命名。** 新装不预建四个库。没有现成文件时，必须先输入名称并创建首库，或打开已有库。新建、追加和改名共用[命名表单](../Apps/Shared/KakaVaultNameForm.swift)，推荐个人、家庭、工作、旅行、学习和财务，点击建议可填入名称，仍可自由编辑。输入时预览实际的 `.passlock` 文件名。无效或重名时原位提示，停用提交按钮。保险箱转盘随有效输入响应，尊重系统的减弱动态效果设置。对名称做 NFC 规范化，去除首尾空白和一个可选扩展名。拒绝空名、隐藏名、路径字符、控制字符和超长文件名。同名比较忽略大小写。文件层再次检查并拒绝覆盖。重名保留输入和原件。
 - **平台入口。** iPhone 和 iPad 再次启动打开最近的有效库。在库名菜单中切换、管理、新建或打开文件。Mac 首次引导结束后显示[欢迎窗口](../Apps/Shared/KakaMacWelcome.swift)，无库时弹出命名表单。以后启动先显示新建、打开与最近使用。选中后进入系统分栏，可从侧栏返回欢迎窗口。最近使用按打开顺序排列，改名同步更新置顶、当前选择和其他窗口。
 - **空库阶段。** [KakaVaultStore](../Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift) 仅识别 `PassLock.Empty/1` 及 UUID。外部文件由系统授权后验证并复制到本机，同名不覆盖。空库不写入凭据、图片、密钥或示例内容。正式加密格式需另设版本与兼容读写，保留已有库标识。
 - **密钥方向待定。** 沿用 AES-256-GCM，每次加密使用新的 nonce，正文与图片都加密。无需跨设备同步密钥，不依赖原机钥匙串，不要求另存随机恢复码。用户倾向复用旧固定密钥。该方案下取得文件和通用密钥即可绕过应用锁读取任何用户的备份，与公开构建保密要求存在冲突。备选方案为用用户设置的一条主密码和文件内随机盐派生密钥，本机可用系统认证快速解锁，换机仅需文件和主密码。忘记主密码且无可解锁设备时无法恢复。实现前确定取舍，先做干净设备恢复验证。
@@ -48,7 +48,7 @@
 
 ## 3. 收费方向、旧权益与开源
 
-产品组合为月度订阅、年度订阅、优惠终身买断、支持家人共享的终身买断。中文界面示例价依次为 ¥8、¥48、¥88、¥128，英文示例为 US$1.49、US$6.99、US$12.99、US$17.99。价格、额度和商品标识均待定。当前按钮仅弹出预览提示，无真实交易。
+引导页提供年度订阅和一次买断。独立付费墙暂保留月度订阅、年度订阅、优惠终身买断、支持家人共享的终身买断四款演示商品。简体中文界面示例价依次为 ¥8、¥48、¥88、¥128，其他地区按当地数字格式显示美元示例价，依次为 US$1.49、US$6.99、US$12.99、US$17.99。价格、额度和商品标识均待定。当前按钮仅弹出预览提示，无真实交易。
 
 正式接入时从商店加载本地化价格。年度首期优惠为 3 天免费试用，展示续订价格、周期和取消方式。按[Apple 首期优惠说明](https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions/)核实订阅组资格，资格不足或未知时不承诺试用。仅家庭终身商品计划启用[家人共享](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/turn-on-family-sharing-for-in-app-purchases/)，开关仅切换所选商品，不改变系统家庭设置。
 

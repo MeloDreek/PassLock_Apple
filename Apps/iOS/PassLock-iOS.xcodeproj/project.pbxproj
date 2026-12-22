@@ -345,7 +345,7 @@
 			);
 			mainGroup = 78C4A7E7B4F0AE2FC158F987;
 			packageReferences = (
-				D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */,
+				D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */,
 				C04502EDF91D0A2CC5132BA2 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 				667638AC152D8F2048FAF1A5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */,
@@ -694,7 +694,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */ = {
+		D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/PassLockKit;
 		};
@@ -735,7 +735,7 @@
 		};
 		14E5D1AAA987474A66A30E1C /* PassLockKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "PassLockKit" */;
+			package = D84B81E35DE3A39E69E7206F /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */;
 			productName = PassLockKit;
 		};
 		6B0016F1F7545D63EE61F185 /* RevenueCat */ = {

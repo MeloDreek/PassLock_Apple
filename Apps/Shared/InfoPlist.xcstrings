@@ -1,678 +1,681 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "CFBundleDisplayName": {
-      "comment": "Use 密码卫士 for Simplified Chinese and PassLock for all other localizations.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Use 密码卫士 for Simplified Chinese and PassLock for all other localizations.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-AU": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-IN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "密码卫士"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码卫士"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         }
       }
     },
-    "CFBundleName": {
-      "comment": "Use 密码卫士 for Simplified Chinese and PassLock for all other localizations.",
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+    "CFBundleName" : {
+      "comment" : "Use 密码卫士 for Simplified Chinese and PassLock for all other localizations.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-AU": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-GB": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-IN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en-US": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-419": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-ES": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "fr-CA": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "zh-HK": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "密码卫士"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码卫士"
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PassLock"
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock"
           }
         }
       }
+    },
+    "PassLock Vault" : {
+
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

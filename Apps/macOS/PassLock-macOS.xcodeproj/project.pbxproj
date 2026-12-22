@@ -78,7 +78,7 @@
 		39DA484C51BC0B1544B8FEFB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		43725D06E32EBE8EDB126165 /* KakaNavigator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaNavigator.swift; sourceTree = "<group>"; };
 		444C1AB43DE00F13740DEA66 /* KakaLocalLegacyReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLocalLegacyReader.swift; sourceTree = "<group>"; };
-		4BC52D5F5C8D53BA34704DDF /* legacy-aes256.key */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "legacy-aes256.key"; path = "../../LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key"; sourceTree = "<group>"; };
+		4BC52D5F5C8D53BA34704DDF /* legacy-aes256.key */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = "legacy-aes256.key"; path = "../../LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key"; sourceTree = "<group>"; };
 		505B523C5390EA9C39BA5249 /* KakaPaywall.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaPaywall.swift; sourceTree = "<group>"; };
 		5467B73FF163B843F325FB72 /* KakaCredentialProviderViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaCredentialProviderViewController.swift; sourceTree = "<group>"; };
 		575C0F280F655EF74AC97205 /* KakaDesignSystem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaDesignSystem.swift; sourceTree = "<group>"; };
@@ -336,14 +336,12 @@
 				"zh-Hant",
 			);
 			mainGroup = D54E6694CCC61C803021A507;
-			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "PassLockKit" */,
+				E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */,
 				894E9080BFC889DC07807B37 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 				590EEA5F9C23C4014A7A2864 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				6C62603CF1B2B89121740C81 /* XCRemoteSwiftPackageReference "SwiftCSV" */,
 			);
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 9CACF465A79B7423128C2E39 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -602,6 +600,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -627,6 +626,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = MC2Y285X8X;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -678,7 +678,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "PassLockKit" */ = {
+		E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../Packages/PassLockKit;
 		};
@@ -719,7 +719,7 @@
 		};
 		8C4160202ED3D27051907D91 /* PassLockKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "PassLockKit" */;
+			package = E77FB6EC311B76BA522B707E /* XCLocalSwiftPackageReference "../../Packages/PassLockKit" */;
 			productName = PassLockKit;
 		};
 		C2181C599A34F33AAC9C0D53 /* Kingfisher */ = {

@@ -7,7 +7,7 @@ private enum KakaProPlan {
     var title: String {
         switch self {
         case .monthly: return KakaL("月度会员", "Monthly")
-        case .annual: return KakaL("年度会员", "Annual")
+        case .annual: return KakaL("年度订阅", "Annual")
         case .lifetimeOffer: return KakaL("终身会员 · 优惠", "Lifetime offer")
         case .lifetimeFamily: return KakaL("终身会员 · 家庭", "Lifetime family")
         }
@@ -15,11 +15,19 @@ private enum KakaProPlan {
 
     var price: String {
         switch self {
-        case .monthly: return KakaL("¥8", "US$1.49")
-        case .annual: return KakaL("¥48", "US$6.99")
-        case .lifetimeOffer: return KakaL("¥88", "US$12.99")
-        case .lifetimeFamily: return KakaL("¥128", "US$17.99")
+        case .monthly: return Self.samplePrice(1.49, yuan: 8)
+        case .annual: return Self.samplePrice(6.99, yuan: 48)
+        case .lifetimeOffer: return Self.samplePrice(12.99, yuan: 88)
+        case .lifetimeFamily: return Self.samplePrice(17.99, yuan: 128)
         }
+    }
+
+    // Preserve the two sample currencies, formatting the USD price in the
+    // interface language. StoreKit displayPrice will replace these samples.
+    private static func samplePrice(_ dollars: Decimal, yuan: Int) -> String {
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        if language == "zh-Hans" { return "¥" + String(yuan) }
+        return dollars.formatted(.currency(code: "USD").locale(Locale(identifier: language)))
     }
 
     var period: String {
@@ -34,7 +42,7 @@ private enum KakaProPlan {
         switch self {
         case .monthly: return KakaL("订阅月度会员", "Subscribe monthly")
         case .annual: return KakaL("免费试用 3 天", "Try free for 3 days")
-        case .lifetimeOffer: return KakaL("优惠买断终身会员", "Get lifetime access")
+        case .lifetimeOffer: return KakaL("一次买断", "Get lifetime access")
         case .lifetimeFamily: return KakaL("买断家庭共享版", "Get lifetime family access")
         }
     }
@@ -60,6 +68,165 @@ private enum KakaProPlan {
 struct KakaPaywall: View {
     let onboarding: Bool
     let dismiss: () -> Void
+
+    var body: some View {
+        if onboarding {
+            KakaIntroOffer(dismiss: dismiss)
+        } else {
+            KakaPlanPicker(dismiss: dismiss)
+        }
+    }
+}
+
+/// The last onboarding slide offers the two personal plans. The full plan
+/// picker (including monthly and Family Sharing) stays in Settings.
+private struct KakaIntroOffer: View {
+    let dismiss: () -> Void
+    @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var annual = true
+    @State private var showingPreview = false
+    @State private var restoring = false
+    @State private var appeared = false
+    private var theme: KakaTheme { nav.theme }
+    private var plan: KakaProPlan { annual ? .annual : .lifetimeOffer }
+    private func label(forYearly yearly: Bool) -> String {
+        yearly ? KakaL("年度订阅", "Annual") : KakaL("终身会员", "Lifetime access")
+    }
+
+    #if os(macOS)
+    private let compact = true
+    #else
+    private let compact = false
+    #endif
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 6).frame(maxHeight: 72)
+            KakaProEmblem(theme: theme)
+                .frame(height: compact ? 84 : 145)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.83)
+                .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.72), value: appeared)
+                .onAppear { appeared = true }
+                .onDisappear { appeared = false }
+            Text(KakaPage.premium.title)
+                .font(.system(compact ? .title : .largeTitle, design: .rounded).bold())
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, compact ? 9 : 14)
+            Text(KakaL("不限登录项，每条记录可附多张图片。", "Unlimited logins and more photos per item."))
+                .font(.body).foregroundColor(KakaTheme.secondary)
+                .fixedSize(horizontal: false, vertical: true).padding(.top, 9)
+            Spacer(minLength: compact ? 16 : 26).frame(maxHeight: 68)
+            VStack(spacing: 12) {
+                choice(yearly: true)
+                choice(yearly: false)
+            }
+            ZStack {
+                let renewal = String(format: KakaL("3 天后按 %@/年自动续费，可随时取消。",
+                                                     "After 3 days, renews at %@ per year. Cancel anytime."), KakaProPlan.annual.price)
+                Text(renewal).hidden().accessibilityHidden(true)
+                Text(annual ? renewal : KakaL("一次买断，无需续费。", "One-time purchase"))
+                    .id(annual).transition(.opacity)
+            }
+            .font(.footnote).foregroundColor(KakaTheme.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, compact ? 9 : 14)
+            Spacer(minLength: compact ? 14 : 22).frame(maxHeight: 65)
+            KakaAction(plan.action, icon: "") { showingPreview = true }
+                .shadow(color: theme.glow.opacity(0.32), radius: 15, y: 6)
+                .accessibilityIdentifier("offer.purchase")
+                .alert(KakaL("购买预览", "Purchase preview"), isPresented: $showingPreview) {
+                    Button(KakaL("知道了", "OK")) {}
+                } message: {
+                    Text(label(forYearly: annual) + " · " + plan.price + "\n" + KakaL("预览不会开始试用或扣费。", "This preview won’t start a trial or charge you."))
+                }
+            Button(KakaL("继续免费使用", "Continue for free"), action: dismiss)
+                .font(.body.weight(.medium)).frame(minHeight: compact ? 34 : 48).padding(.top, 4)
+                .accessibilityIdentifier("offer.free")
+            footer
+                .font(.footnote).foregroundColor(KakaTheme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 410).frame(maxWidth: .infinity)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.19), value: annual)
+    }
+
+    private func choice(yearly: Bool) -> some View {
+        let selected = annual == yearly
+        let shape = RoundedRectangle(cornerRadius: 21, style: .continuous)
+        let name = label(forYearly: yearly)
+        let cost = yearly ? KakaProPlan.annual.price : KakaProPlan.lifetimeOffer.price
+        let label = Text(name).font(.headline).fixedSize(horizontal: false, vertical: true)
+        let price = Text(verbatim: cost).font(.system(.title3, design: .rounded).bold())
+            .foregroundColor(selected ? theme.accent : KakaTheme.primary)
+        return Button {
+            annual = yearly
+        } label: {
+            HStack(spacing: 13) {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2).foregroundColor(selected ? theme.accent : KakaTheme.muted)
+                    .accessibilityHidden(true)
+                if typeSize >= .xxLarge {
+                    VStack(alignment: .leading, spacing: 4) { label; price }
+                    Spacer(minLength: 0)
+                } else {
+                    label
+                    Spacer(minLength: 0)
+                    price.fixedSize()
+                }
+            }
+            .multilineTextAlignment(.leading).padding(.horizontal, 18).padding(.vertical, 12)
+            .frame(minHeight: compact ? 50 : 66).background(shape.fill(selected ? theme.accent.opacity(0.11) : .white.opacity(0.045)))
+            .overlay(shape.strokeBorder(selected ? theme.accent : KakaTheme.line, lineWidth: selected ? 1.6 : 1))
+            .contentShape(shape)
+        }
+        .buttonStyle(KakaPressStyle(pressedScale: 0.984))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier(yearly ? "offer.annual" : "offer.lifetime")
+    }
+
+    @ViewBuilder private var footer: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(spacing: 0) { restore; legal }
+        } else if #available(iOS 16.0, macOS 13.0, *) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) { restore; legal }.fixedSize()
+                VStack(spacing: 0) {
+                    restore
+                    HStack(spacing: 16) { legal }
+                }
+            }
+        } else {
+            VStack(spacing: 0) { restore; HStack(spacing: 16) { legal } }
+        }
+    }
+
+    private var restore: some View {
+        Button(KakaL("恢复购买", "Restore purchases")) { restoring = true }
+            .frame(minHeight: compact ? 32 : 44)
+            .alert(KakaL("恢复购买预览", "Restore purchases preview"), isPresented: $restoring) {
+                Button(KakaL("知道了", "OK")) {}
+            } message: {
+                Text(KakaL("预览版暂时无法恢复购买。", "This preview can’t restore purchases."))
+            }
+    }
+
+    @ViewBuilder private var legal: some View {
+        if let privacy = KakaBrand.legalLinks.privacy {
+            Link(KakaL("隐私政策", "Privacy Policy"), destination: privacy)
+                .frame(minHeight: compact ? 32 : 44)
+        }
+        if let terms = KakaBrand.legalLinks.terms {
+            Link(KakaL("服务条款", "Terms of Service"), destination: terms)
+                .frame(minHeight: compact ? 32 : 44)
+        }
+    }
+}
+
+private struct KakaPlanPicker: View {
+    let dismiss: () -> Void
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -67,11 +234,10 @@ struct KakaPaywall: View {
     @State private var selection: KakaProPlan
     @State private var family: Bool
 
-    init(onboarding: Bool, dismiss: @escaping () -> Void) {
-        self.onboarding = onboarding
+    init(dismiss: @escaping () -> Void) {
         self.dismiss = dismiss
         #if DEBUG
-        let previewFamily = !onboarding && CommandLine.arguments.contains("--family-offer")
+        let previewFamily = CommandLine.arguments.contains("--family-offer")
         _selection = State(initialValue: previewFamily ? .lifetimeFamily : .annual)
         _family = State(initialValue: previewFamily)
         #else
@@ -81,23 +247,19 @@ struct KakaPaywall: View {
     }
 
     var body: some View {
-        VStack(spacing: onboarding ? 18 : 14) {
+        VStack(spacing: 14) {
             header
             benefits
-            if onboarding {
-                trial
-            } else {
-                VStack(spacing: 9) {
-                    option(.monthly)
-                    option(.annual)
-                    option(family ? .lifetimeFamily : .lifetimeOffer)
-                }
-                Text(selection.details)
-                    .font(.footnote).foregroundColor(KakaTheme.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .id(selection).transition(.opacity)
+            VStack(spacing: 9) {
+                option(.monthly)
+                option(.annual)
+                option(family ? .lifetimeFamily : .lifetimeOffer)
             }
+            Text(selection.details)
+                .font(.footnote).foregroundColor(KakaTheme.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .id(selection).transition(.opacity)
             checkout
         }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: selection)
@@ -109,12 +271,12 @@ struct KakaPaywall: View {
 
     private var header: some View {
         VStack(spacing: 4) {
-            KakaProEmblem(theme: nav.theme).frame(height: onboarding ? 114 : 76)
+            KakaProEmblem(theme: nav.theme).frame(height: 76)
             HStack(spacing: 8) {
                 Text(verbatim: KakaBrand.name)
                 Text(verbatim: "Pro").foregroundStyle(nav.theme.action)
             }
-            .font(.system(onboarding ? .largeTitle : .title, design: .rounded).bold())
+            .font(.system(.title, design: .rounded).bold())
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
         }
@@ -142,21 +304,6 @@ struct KakaPaywall: View {
                 KakaGlyph(symbol, color: color, size: 34)
                 Text(title).font(.footnote.weight(.medium)).multilineTextAlignment(.center)
             }
-        }
-    }
-
-    private var trial: some View {
-        KakaPanel {
-            KakaRow(KakaL("今天 · 免费试用年度会员", "Today · Try the annual plan"),
-                    icon: "gift.fill", color: nav.theme.accent,
-                    detail: KakaL("符合条件的用户可免费体验全部专业版功能 3 天。",
-                                  "Eligible users get all Pro features free for 3 days."))
-            KakaDivider()
-            KakaRow(KakaL("3 天后 · 试用结束", "In 3 days · Trial ends"),
-                    icon: "calendar", color: KakaTheme.blue,
-                    detail: String(format: KakaL("之后每年 %@ 自动续费。可在 App Store 的订阅中取消。",
-                                                  "Renews automatically at %@ per year. Cancel in App Store subscriptions."),
-                                   KakaProPlan.annual.price))
         }
     }
 
@@ -269,7 +416,7 @@ struct KakaPaywall: View {
             Rectangle().fill(KakaTheme.line).frame(width: 1, height: 16)
         }
         Button(action: dismiss) {
-            Text(onboarding ? KakaL("继续免费使用", "Continue for free") : KakaL("以后再说", "Maybe later"))
+            Text(KakaL("以后再说", "Maybe later"))
                 .frame(maxWidth: .infinity, minHeight: 44).contentShape(Rectangle())
         }.font(.subheadline.weight(.medium))
     }

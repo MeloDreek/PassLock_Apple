@@ -386,7 +386,7 @@ const groups = [
       ],
       [
         "introOffer",
-        "年度会员"
+        "订阅与买断"
       ],
       [
         "premium",
@@ -520,7 +520,7 @@ const groups = [
     ]
   ]
 ];
-const extended = {"iPhone": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "introOffer", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "Mac": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "introOffer", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "iPad": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "introOffer", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"]};
+const extended = {"iPhone": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "Mac": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "iPad": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"]};
 const pages = groups.flatMap(([category, records]) =>
   records.map(([id, title]) => ({id, title, category})));
 const $ = selector => document.querySelector(selector);
@@ -546,15 +546,15 @@ const highlights = changes ? [
   { id: 'vault', title: '保险库' },
   { id: 'addMenu', title: '新建与导入' }
 ] : offers ? [
-  { id: 'introOffer', title: '引导 · 年度试用' },
-  { id: 'premium', title: '独立付费墙' },
-  { id: 'premiumFamily', title: '切换家人共享' },
-  { id: 'createVault', title: '命名保险库' }
+  { id: 'introOffer', title: '年度订阅' },
+  { id: 'introOfferLifetime', title: '一次买断' },
+  { id: 'createVault', title: '新建保险库' },
+  { id: 'vaultSuggestion', title: '文件名预览' }
 ] : intro ? [
   { id: 'welcome', title: '欢迎使用' },
   { id: 'introFill', title: '体验自动填充' },
   { id: 'introBackup', title: '备份与换机' },
-  { id: 'introOffer', title: '年度会员试用' }
+  { id: 'introOffer', title: '订阅与买断' }
 ] : trust ? [
   { id: 'transparency', title: '透明度' },
   { id: 'sourceCode', title: '开源计划' },

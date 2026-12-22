@@ -109,7 +109,7 @@ enum KakaPage: String, CaseIterable, Identifiable {
         case .welcome: return KakaL("欢迎使用", "Welcome")
         case .introFill: return KakaL("体验自动填充", "Try AutoFill")
         case .introBackup: return KakaL("备份与换机", "Backups & New Devices")
-        case .introOffer: return KakaL("年度会员", "Annual Membership")
+        case .introOffer: return KakaPage.premium.title
         case .transparency: return KakaL("透明度", "Transparency")
         case .sourceCode: return KakaL("开源代码", "Source Code")
         case .thirdParty: return KakaL("第三方组件", "Third-Party Components")

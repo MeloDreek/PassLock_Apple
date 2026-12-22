@@ -33,7 +33,8 @@
 
 ## 第 0 步 · 保住老用户的升级路径
 
-- [ ] 以商店记录编号 `1669178334` 核实 iOS 和 Mac 商店记录、Team、Bundle ID、构建号和已签名产品权限。核实旧 App Group、Keychain、CloudKit、KVS 和扩展身份，字段见迁移文档第 2 节。只读取配置，不改线上状态。
+- [x] 核对 iOS 公开记录 `1669178334`、旧版扩展标识和双端工程的 Team。两个平台 Debug 和 Release 构建产物中的主应用及扩展标识均已核对。
+- [ ] 核实 Mac Catalyst 到原生 Mac 的升级身份、历史签名、构建号和已签名产品权限。核实旧 App Group、Keychain、CloudKit、KVS 和扩展身份，字段见迁移文档第 2 节。只读取配置，不改线上状态。
 - [ ] 对照下方权益表，记录有效订阅、历史商品和已向用户承诺的服务。两端主应用已链接 RevenueCat，初始化和商品映射待确认。
 - [ ] 在隔离测试环境留存可重复安装的 2.7.0，建立仅本机、仅旧云、两边冲突三组虚构数据。包含家庭库、一条两代密码的账号、两张图片、一条笔记、独立图片组和旧屏幕锁。保留测试原件，禁止先卸载。
 - [x] 从项目根目录运行下列本机检查。仅本机持有旧兼容材料，公开测试另建独立密钥与合成数据。
@@ -106,7 +107,7 @@ swift KakaVerify.swift
 
 ## 第 7 步 · 购买、离线权益与老用户过渡
 
-- [x] 引导末页只展示年度会员 3 天免费试用。独立付费墙展示三行，通过家人共享开关切换两款终身商品。试用、购买和恢复购买只展示提示。
+- [x] 引导末页默认年度订阅免费试用 3 天，另可选终身买断。独立付费墙展示三行，通过家人共享开关切换两款终身商品。试用、购买和恢复购买只展示提示。
 - [ ] 配置月度、年度、优惠终身和家庭终身四个商品，核对旧商品映射、订阅组试用资格、家人共享及失去共享后的处理。正式价格、额度和免费范围待定。超额不限制历史内容的访问、改密和完整备份。
 
 | 用户状态 | 预期行为和测试 |
@@ -125,6 +126,7 @@ swift KakaVerify.swift
 
 ## 第 8 步 · 本地化、真机与开源检查
 
+- [x] 四步引导、建库与改名流程完成 55 个语言和地区版本，双端编译资源与文案占位符已核对。
 - [ ] 每步同步交付翻译，到此集中校对 50 个语言及地区版本、旧变体、商店文案和内购说明。重点检查长文本、从右到左排版、动态字体、VoiceOver、权限和错误。密码原文、空格和 Unicode 不随语言改变。
 - [ ] 分别记录最低与当前系统的 iPhone、iPad、Mac 测试。覆盖全新安装、直接升级、跳版、失败重试、卸载重装、双端填充、购买恢复。模拟器、真机、测试云、生产环境的证据分开保存。无真实数据的专用账号先行。
 - [ ] 确认开源许可证、第三方素材与商标范围。用全新检出验证公开版可构建，列明商店版和公开版在签名、旧版迁移与购买上的区别。检查历史提交、资源、日志和归档，不含旧固定密钥、私有样本、签名及真实用户数据。
@@ -146,6 +148,6 @@ swift KakaVerify.swift
 
 [新手引导](../Design/PassLock-3/Pages/Onboarding.png) · [独立付费墙](../Design/PassLock-3/Pages/iPhone/premium.jpg) · [透明度](../Design/PassLock-3/Pages/Transparency.png) · [主题对比](../Design/PassLock-3/Pages/Themes.png)
 
-每个平台有 62 个共享页面、额外的家庭终身商品状态和 28 张长图。iPhone 另有[新建与导入菜单](../Design/PassLock-3/Pages/iPhone/addMenu.png)，Mac 另有[欢迎窗口](../Design/PassLock-3/Pages/Mac/macWelcome.jpg)。[会员与建库对照](../Design/PassLock-3/Pages/Membership.png)展示年度试用和独立付费墙两种终身商品，以及建库入口。使用「设置 → 浏览全部页面」打开示例，或在 Debug 下用 `--page introOffer`、`--page premium --family-offer`、`--page createVault` 直达。默认冰川青，「设置 → 外观」可切换九种主题并保存到本机。
+每个平台有 62 个共享页面、额外的家庭终身商品状态和 27 张长图。iPhone 另有[新建与导入菜单](../Design/PassLock-3/Pages/iPhone/addMenu.png)，Mac 另有[欢迎窗口](../Design/PassLock-3/Pages/Mac/macWelcome.jpg)。[会员与建库对照](../Design/PassLock-3/Pages/Membership.png)展示年度试用、一次买断、首库命名与文件名预览。使用「设置 → 浏览全部页面」打开示例，或在 Debug 下用 `--page introOffer`、`--page premium --family-offer`、`--page createVault` 直达。默认冰川青，「设置 → 外观」可切换九种主题并保存到本机。
 
 品牌名称取自 InfoPlist 本地化。简体中文「密码卫士」，其他语言「PassLock」。客服邮箱为 support@kakainc.com。已核对两端主应用及扩展 Debug 与无签名 Release 各 55 组名称资源。商店后台元数据尚未修改。

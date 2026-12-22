@@ -49,7 +49,9 @@
 
 ## 2. 保持升级身份
 
-| 标识 | 当前工程值或行为 | 预检要求 |
+已用 [Apple 公开记录](https://itunes.apple.com/lookup?id=1669178334&country=us)核对 iOS 主应用，用 UIKit 工程和旧扩展构建产物核对扩展。两端的 Debug、Release 均从 `Config/Shared.xcconfig` 继承同一个基础标识。构建核对涵盖 iOS 模拟器和原生 macOS，未验证旧版 Mac Catalyst 的签名升级路径。下列共享容器和访问组来自旧版，仍需在新版配置和签名验证。仅凭 Bundle ID 一致无法确认[钥匙串访问组](https://developer.apple.com/documentation/security/sharing-access-to-keychain-items-among-a-collection-of-apps)权限。
+
+| 标识 | 旧版标识或行为 | 预检要求 |
 |---|---|---|
 | 主应用 | `com.SecretVault.www`，旧版支持 iPhone、iPad、Mac Catalyst | 对照商店记录和历史签名包的实际 application identifier，特别核对旧 Mac 是否使用派生 ID |
 | 扩展 | `com.SecretVault.www.PasswordAutoFillExtension` | 分平台核实扩展标识、嵌入方式、AutoFill 权限及系统启用状态 |
