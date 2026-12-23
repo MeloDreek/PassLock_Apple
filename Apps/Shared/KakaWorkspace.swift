@@ -1,5 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#endif
 
 struct KakaWorkspace: View {
     @EnvironmentObject private var nav: KakaNavigator
@@ -36,7 +39,7 @@ struct KakaWorkspace: View {
                     .sheet(isPresented: $nav.creatingFromWelcome) {
                         KakaStack(root: .createVault, path: .constant([]))
                             .frame(minWidth: 478, idealWidth: 510, minHeight: 540, idealHeight: 635)
-                            .preferredColorScheme(.dark)
+                            .kakaAppearance()
                     }
                 #endif
             } else if nav.inFlow {
@@ -47,6 +50,8 @@ struct KakaWorkspace: View {
                 mainWorkspace.transition(stageTransition)
             }
         }
+        .disabled(nav.saving)
+        .overlay { if nav.saving { ProgressView().padding(18).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)) } }
         .background(KakaTheme.base.ignoresSafeArea())
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.32), value: stage)
         #if os(iOS)
@@ -59,13 +64,10 @@ struct KakaWorkspace: View {
                 .frame(minWidth: 480, idealWidth: 520, minHeight: 530, idealHeight: 735)
         }
         #endif
-        .sheet(item: $nav.previewRoute) { route in
-            KakaSampleScreen(start: route).preferredColorScheme(.dark)
-        }
         .fileImporter(isPresented: $nav.pickingVault,
                       allowedContentTypes: [UTType(filenameExtension: "passlock") ?? .data],
                       onCompletion: nav.handleFile)
-        .alert(KakaL("无法打开保险库", "Cannot open vault"),
+        .alert(KakaL("保险库操作失败", "Vault operation failed"),
                isPresented: Binding(get: { nav.fileError != nil }, set: { if !$0 { nav.fileError = nil } })) {
             Button(KakaL("知道了", "OK")) { nav.fileError = nil }
         } message: { Text(nav.fileError ?? "") }
@@ -125,28 +127,6 @@ struct KakaWorkspace: View {
     }
 }
 
-/// Browsing mock screens must never create or rename files in a real vault.
-private struct KakaSampleScreen: View {
-    @Environment(\.dismiss) private var dismiss
-    @StateObject private var session: KakaNavigator
-    init(start: KakaPage) {
-        _session = StateObject(wrappedValue: KakaNavigator(start: start))
-    }
-    var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Text(KakaL("页面预览", "Page Gallery")).font(.headline)
-                Spacer()
-                Button(KakaL("完成", "Done")) { dismiss() }.frame(minHeight: 44)
-            }.padding(.horizontal, 18)
-            KakaWorkspace().environmentObject(session)
-        }
-        #if os(macOS)
-        .frame(minWidth: 720, idealWidth: 970, minHeight: 560, idealHeight: 740)
-        #endif
-    }
-}
-
 /// A separate stack preserves the caller's list position and tab history.
 private struct KakaPresentedFlow: View {
     @StateObject private var session: KakaNavigator
@@ -156,7 +136,8 @@ private struct KakaPresentedFlow: View {
         })
     }
     var body: some View {
-        KakaWorkspace().environmentObject(session).preferredColorScheme(.dark)
+        KakaWorkspace().environmentObject(session)
+            .kakaAppearance(session.windowAppearance)
     }
 }
 
@@ -166,6 +147,19 @@ private struct KakaStack: View {
     var embedded = false
 
     var body: some View {
+        #if os(macOS)
+        if embedded {
+            // Keep the native split view fixed. Only its detail stack should slide.
+            KakaMacDetailStack(root: root, path: $path)
+        } else {
+            standalone
+        }
+        #else
+        standalone
+        #endif
+    }
+
+    @ViewBuilder private var standalone: some View {
         if #available(iOS 16, macOS 13, *) {
             NavigationStack(path: $path) {
                 KakaScreen(route: root, root: true)
@@ -174,14 +168,21 @@ private struct KakaStack: View {
                     }
             }
         } else {
+            #if os(iOS)
             KakaLegacyNavigation(root: root, path: $path, embedded: embedded)
+            #else
+            KakaMacDetailStack(root: root, path: $path)
+            #endif
         }
     }
 }
 
 private struct KakaSplitWorkspace: View {
+    #if os(macOS)
+    @Environment(\.kakaWindowScheme) private var windowScheme
+    #endif
     @EnvironmentObject private var nav: KakaNavigator
-    private var showsItems: Bool { nav.section == .vault && nav.showsSamples }
+    private var showsItems: Bool { nav.section == .vault && !nav.items.isEmpty }
     private var selectedInList: Bool { nav.path.dropFirst().first?.isRecord == true }
 
     var body: some View {
@@ -221,40 +222,100 @@ private struct KakaSplitWorkspace: View {
         KakaScreen(route: .vault, root: true, column: true)
             #if os(macOS)
             .frame(minWidth: 290, idealWidth: 350)
+            .environment(\.colorScheme, windowScheme)
             #endif
     }
     private var record: some View {
-        KakaStack(root: nav.selectedRecord, path: nav.stack(for: .vault, skipping: selectedInList ? 2 : 1),
+        KakaStack(root: .record, path: nav.stack(for: .vault, skipping: selectedInList ? 2 : 1),
                   embedded: true)
+            #if os(macOS)
+            .environment(\.colorScheme, windowScheme)
+            #endif
     }
     private var section: some View {
         KakaStack(root: nav.section, path: nav.stack(for: nav.section), embedded: true)
             .id(nav.section)
+            #if os(macOS)
+            .environment(\.colorScheme, windowScheme)
+            #endif
     }
 }
 
 private struct KakaSidebar: View {
     @EnvironmentObject private var nav: KakaNavigator
+    #if os(macOS)
+    @Environment(\.kakaWindowScheme) private var windowScheme
+    #endif
+
     var body: some View {
+        #if os(macOS)
+        sidebarList
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HStack(spacing: 10) {
+                    KakaMark(size: 30)
+                    Text(verbatim: KakaBrand.name)
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16).padding(.vertical, 10)
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if !nav.hasProAccess { upgrade }
+            }
+            .frame(minWidth: 170, idealWidth: 210, maxWidth: 280)
+            .background {
+                LinearGradient(colors: [Color(red: 0.105, green: 0.16, blue: 0.18),
+                                        Color(red: 0.072, green: 0.084, blue: 0.11)],
+                               startPoint: .top, endPoint: .bottom)
+                    .overlay {
+                        // The system sidebar toggle gets its ink from the window.
+                        if windowScheme == .light {
+                            LinearGradient(colors: [Color(red: 0.38, green: 0.49, blue: 0.52), .clear],
+                                           startPoint: .topTrailing, endPoint: UnitPoint(x: 0.54, y: 0.20))
+                        }
+                    }
+                    .ignoresSafeArea()
+            }
+            // A local scheme keeps the detail and its toolbar on the user's appearance.
+            .environment(\.colorScheme, .dark)
+        #else
+        items
+            .tint(nav.theme.accent)
+            .navigationTitle(KakaBrand.name)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                Button { nav.go(.lock) } label: {
+                    Label(KakaL("立即锁定", "Lock now"), systemImage: "lock.fill")
+                        .frame(maxWidth: .infinity, minHeight: 42).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundColor(nav.theme.accent).padding(.bottom, 9)
+            }
+        #endif
+    }
+
+    private var items: some View {
         List(selection: Binding<KakaPage?>(get: { nav.section }, set: { route in
             if let route = route, route != nav.section { nav.switchTab(route) }
         })) {
             #if os(macOS)
-            Section(header: Text(KakaL("工具", "Tools"))) {
+            Section(header: Text(KakaL("工具", "Tools")).foregroundStyle(.white.opacity(0.68))) {
                 row(.vault, "lock.shield.fill")
                 row(.authenticator, "checkmark.shield.fill")
                 row(.generator, "dice.fill")
                 row(.transparency, "eye.fill")
             }
-            Section(header: Text(KakaL("其他", "Other"))) {
+            Section(header: Text(KakaL("其他", "Other")).foregroundStyle(.white.opacity(0.68))) {
                 Link(destination: KakaBrand.iOSStoreURL) {
                     Label {
                         Text(KakaL("下载 iOS", "Download for iOS"))
+                            .foregroundStyle(.white)
                             .lineLimit(2).minimumScaleFactor(0.8)
                     } icon: {
-                        Image(systemName: "iphone").foregroundColor(nav.theme.accent)
+                        Image(systemName: "iphone").foregroundColor(.blue)
                     }
                     .padding(.vertical, 5)
+                    .padding(.horizontal, 10)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                 }
@@ -277,53 +338,45 @@ private struct KakaSidebar: View {
             Section(header: Text(KakaL("其他", "Other"))) {
                 row(.transparency, "eye.fill")
                 row(.settings, "gearshape.fill")
-                row(.review, "rectangle.stack")
             }
             #endif
         }
         .listStyle(.sidebar)
-        .tint(nav.theme.accent)
-        #if os(macOS)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            HStack(spacing: 10) {
-                KakaMark(size: 30)
-                Text(verbatim: KakaBrand.name)
-                    .font(.system(size: 18, weight: .bold))
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                    .accessibilityAddTraits(.isHeader)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16).padding(.vertical, 10)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !nav.hasProAccess { upgrade }
-        }
-        .frame(minWidth: 170, idealWidth: 210, maxWidth: 280)
-        #else
-        .navigationTitle(KakaBrand.name)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button { nav.go(.lock) } label: {
-                Label(KakaL("立即锁定", "Lock now"), systemImage: "lock.fill")
-                    .frame(maxWidth: .infinity, minHeight: 42).contentShape(Rectangle())
-            }.buttonStyle(.plain).foregroundColor(nav.theme.accent).padding(.bottom, 9)
-        }
-        #endif
     }
 
     #if os(macOS)
+    @ViewBuilder private var sidebarList: some View {
+        let list = items.tint(KakaTheme.glacier)
+        if #available(macOS 13, *) {
+            list.scrollContentBackground(.hidden)
+        } else {
+            list
+        }
+    }
+
+    private func sidebarIcon(_ item: KakaPage) -> Color {
+        switch item {
+        case .vault: return .teal
+        case .authenticator: return .green
+        case .generator: return .blue
+        case .transparency: return .indigo
+        default: return .white.opacity(0.8)
+        }
+    }
+
     private var upgrade: some View {
         Button { nav.go(.premium) } label: {
             HStack(spacing: 9) {
-                Image(systemName: "crown.fill").font(.title3).accessibilityHidden(true)
+                Image(systemName: "crown.fill").font(.title3).foregroundColor(.orange).accessibilityHidden(true)
                 Text(KakaL("升级到高级版", "Upgrade to PassLock Pro"))
                     .font(.headline).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.forward").font(.caption.bold()).accessibilityHidden(true)
             }
-            .foregroundColor(nav.theme.accent)
+            .foregroundColor(.white)
             .padding(.horizontal, 12).padding(.vertical, 14)
-            .background(nav.theme.accent.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(nav.theme.accent.opacity(0.25)))
+            .background(Color.orange.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.orange.opacity(0.26)))
             .contentShape(Rectangle())
         }
         .buttonStyle(KakaPressStyle(pressedScale: 0.98))
@@ -337,15 +390,33 @@ private struct KakaSidebar: View {
             Text(item.title)
                 #if os(macOS)
                 .lineLimit(2)
+                .foregroundStyle(.white)
                 #else
                 .lineLimit(1)
+                .foregroundStyle(sidebarInk(for: item))
                 #endif
                 .minimumScaleFactor(0.8)
         } icon: {
             Image(systemName: icon).symbolRenderingMode(.monochrome)
-                .foregroundColor(nav.section == item ? .white : nav.theme.accent)
+                #if os(iOS)
+                .foregroundStyle(sidebarInk(for: item))
+                #else
+                .foregroundStyle(nav.section == item ? KakaTheme.glacier : sidebarIcon(item))
+                #endif
         }
         .padding(.vertical, 5)
+        #if os(macOS)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 10)
+        .background {
+            if nav.section == item {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color(red: 0.12, green: 0.32, blue: 0.34))
+            }
+        }
+        .background(KakaSidebarSelectionStyle().allowsHitTesting(false).accessibilityHidden(true))
+        .contentShape(Rectangle())
+        #endif
         .tag(item)
         .accessibilityIdentifier("sidebar." + item.rawValue)
         #if os(iOS)
@@ -353,7 +424,32 @@ private struct KakaSidebar: View {
         .onTapGesture { nav.switchTab(item) }
         #endif
     }
+
+    #if os(iOS)
+    private func sidebarInk(for item: KakaPage) -> Color {
+        // iOS 15 doesn't draw List selection outside edit mode.
+        if #available(iOS 16, *), nav.section == item { return nav.theme.onAccent }
+        return nav.theme.accent
+    }
+    #endif
 }
+
+#if os(macOS)
+/// Keep List’s selection, keyboard handling and VoiceOver. Only replace the
+/// default white highlight on this sidebar's own table.
+private struct KakaSidebarSelectionStyle: NSViewRepresentable {
+    final class KakaMarker: NSView {
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            guard window != nil, let table = enclosingScrollView?.documentView as? NSTableView else { return }
+            table.selectionHighlightStyle = .none
+        }
+    }
+
+    func makeNSView(context: Context) -> KakaMarker { KakaMarker() }
+    func updateNSView(_ view: KakaMarker, context: Context) {}
+}
+#endif
 
 struct KakaScreen: View {
     @EnvironmentObject private var nav: KakaNavigator
@@ -362,10 +458,14 @@ struct KakaScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var slideOnly = false
     var column = false
+    var hostedDetail = false
 
     var body: some View {
         if slideOnly {
             scrollBody
+        } else if hostedDetail {
+            // The split view owns this toolbar, including while a parent is cached.
+            pageBody
         } else if route == .createVault && nav.creatingFromWelcome {
             page.toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -375,37 +475,9 @@ struct KakaScreen: View {
         } else if route.isIntroduction {
             KakaIntroductionPager()
         } else if route == .premium {
-            page.toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: nav.home) {
-                        Image(systemName: "xmark").frame(minWidth: 28, minHeight: 30)
-                    }.accessibilityLabel(Text(KakaL("关闭", "Close")))
-                }
-            }
+            page.modifier(KakaOfferToolbar())
         } else if route == .vault {
-            page.toolbar {
-                #if os(iOS)
-                ToolbarItem(placement: .navigationBarLeading) {
-                    KakaMark(size: 30)
-                }
-                #endif
-                ToolbarItem(placement: .principal) {
-                    Button { nav.go(.vaults) } label: {
-                        HStack(spacing: 6) {
-                            Text(verbatim: nav.vaultName)
-                                .font(.headline).lineLimit(1).truncationMode(.middle)
-                            Image(systemName: "chevron.down").font(.caption2.bold())
-                        }.frame(maxWidth: 205, minHeight: 36).contentShape(Rectangle())
-                    }
-                    .accessibilityHint(Text(KakaPage.vaults.title))
-                    .accessibilityIdentifier("vault.switch")
-                }
-                #if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) { KakaVaultActions() }
-                #else
-                ToolbarItem(placement: .primaryAction) { KakaVaultActions() }
-                #endif
-            }
+            page.modifier(KakaVaultToolbar())
         } else {
             page
         }
@@ -413,7 +485,7 @@ struct KakaScreen: View {
 
     private var scrollBody: some View {
         content(route, column: column)
-            .frame(maxWidth: column ? 480 : (route.isIntroduction || route == .premium ? 490 : 610), alignment: .leading)
+            .frame(maxWidth: column ? 480 : (route.isIntroduction ? 490 : 610), alignment: .leading)
             .padding(.horizontal, column ? 14 : 18)
             .padding(.top, column ? 5 : 13)
             #if os(macOS)
@@ -426,9 +498,15 @@ struct KakaScreen: View {
             .buttonStyle(.plain)
     }
 
-    private var page: some View {
+    private var emptyVault: Bool {
+        route == .vault && nav.items.isEmpty
+    }
+
+    private var pageBody: some View {
         Group {
-            if route.isIntroduction || route == .premium || route == .createVault {
+            if route == .premium {
+                KakaPaywall(onboarding: false, dismiss: nav.home)
+            } else if route.isIntroduction || route == .createVault || emptyVault {
                 GeometryReader { viewport in
                     ScrollView {
                         scrollBody.frame(minHeight: max(0, viewport.size.height - 4))
@@ -438,8 +516,19 @@ struct KakaScreen: View {
                 ScrollView { scrollBody }
             }
         }
-        .background(KakaBackdrop(theme: nav.theme))
-        .navigationTitle(route == .vault ? "" : route.title)
+        .background {
+            if route == .lock {
+                KakaLockBackdrop()
+            } else if emptyVault || [.vaults, .manageVaults, .createVault, .renameVault].contains(route) {
+                KakaVaultBackdrop()
+            } else {
+                KakaBackdrop(theme: nav.theme)
+            }
+        }
+    }
+
+    private var page: some View {
+        pageBody.navigationTitle(route == .vault ? "" : route.title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(root && route != .vault && !route.isRecord && !nav.inFlow ? .large : .inline)
         #endif
@@ -447,19 +536,20 @@ struct KakaScreen: View {
 
     @ViewBuilder private func content(_ route: KakaPage, column: Bool) -> some View {
         switch route {
-        case .vault,.search,.vaults,.manageVaults,.createVault,.renameVault,.empty,.review:
+        case .vault,.search,.vaults,.manageVaults,.createVault,.renameVault:
             KakaVaultPages(page: route, column: column)
-        case .login,.history,.add,.editLogin,.newLogin,.note,.editNote,.newNote,.photos,.editPhotos,
-             .newPhotos,.photoPreview,.photoSource,.delete,.websites,.usernames:
-            KakaDetailPages(page: route).id(nav.selected.id)
+        case .record,.history,.add,.newItem,.editItem:
+            KakaDetailPages(page: route).id(route == .newItem || route == .editItem ? nav.draft.id : nav.selected?.id)
         case .authenticator: KakaAuthenticator()
-        case .generator,.generatorHistory,.health,.weak,.reused,.settings,.privacy,.lock,.pin,
-             .appearance,.help,.about,.reminders:
+        case .generator,.health,.weak,.reused,.settings,.privacy,.appearance,.help,.about:
             KakaSecurityPages(page: route)
+        case .lock:
+            EmptyView()
         case .passwordImport:
             KakaPasswordImport()
         case .premium,.introOffer:
-            KakaPaywall(onboarding: route == .introOffer, dismiss: nav.home)
+            // The paywall has its own List and never enters the shared ScrollView.
+            EmptyView()
         case .welcome,.introFill,.introBackup:
             KakaIntroduction(page: route) {
                 guard route == nav.introductionPage else { return }
@@ -471,8 +561,7 @@ struct KakaScreen: View {
             KakaTerms()
         case .transparency,.thirdParty,.sourceCode,.encryption,.dataPrivacy:
             KakaTransparencyPages(page: route)
-        case .migration,.cloud,.migrationReview,.migrationResult,.backup,.export,.importFile,.conflict,
-             .backupReminder,.autofill,.provider,.providerLocked,.providerEmpty:
+        case .migration,.backup,.autofill:
             KakaTransferPages(page: route)
         }
     }

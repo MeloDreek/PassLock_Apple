@@ -1,4 +1,4 @@
-# Private legacy compatibility fixtures and decryption material. Never ship these.
+# Private build inputs, key material and compatibility fixtures. Never commit these.
 /LocalOnly/
 *.passlock
 *.p8

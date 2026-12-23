@@ -35,6 +35,10 @@ struct KakaLockScreen: View {
     private var prompt: String {
         if mismatch { return KakaL("两次输入的密码不一致，请重试。", "Passcodes don’t match. Try again.") }
         if let error = session.error { return error }
+        if session.screen == .migrate {
+            return KakaL("继续后，应用锁将从钥匙串迁移到本机设置。系统可能会要求你授权一次。",
+                         "Continue to move App Lock from the keychain to this device’s settings. You may be asked for permission once.")
+        }
         if session.screen == .offerBiometrics {
             return String(format: KakaL("用 %@ 快速解锁，忘记密码时也能验证身份并重设密码。", "Use %@ to unlock the app and reset a forgotten passcode."), session.method)
         }
@@ -56,7 +60,7 @@ struct KakaLockScreen: View {
 
     var body: some View {
         GeometryReader { viewport in
-            let compact = viewport.size.height < 620
+            let compact = viewport.size.height < 675
             let landscape = viewport.size.height < 420 && viewport.size.width > 530
             ScrollView {
                 VStack(spacing: compact ? 8 : 18) {
@@ -79,13 +83,14 @@ struct KakaLockScreen: View {
                 .disabled(session.busy || session.hidden)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: landscape ? 700 : 385)
-                .padding(.horizontal, 20).padding(.vertical, compact ? 10 : 20)
+                .padding(.horizontal, 20).padding(.vertical, viewport.size.height < 710 ? 10 : 20)
                 .frame(maxWidth: .infinity, minHeight: viewport.size.height)
             }
         }
         .foregroundColor(KakaTheme.primary)
         .buttonStyle(.plain)
-        .background(KakaBackdrop(theme: nav.theme))
+        .background(KakaLockBackdrop())
+        .environment(\.colorScheme, .dark)
         .onChange(of: session.hidden) { _ in clearInput() }
         .onChange(of: session.busy) { busy in if busy { clearInput() } }
         .onDisappear { clearInput() }
@@ -93,7 +98,6 @@ struct KakaLockScreen: View {
 
     private var emblem: some View {
         ZStack {
-            Circle().fill(nav.theme.glow.opacity(0.25)).blur(radius: 24)
             Circle().fill(nav.theme.accent.opacity(0.09))
             Circle().strokeBorder(nav.theme.accent.opacity(0.32), lineWidth: 1)
             Image(systemName: session.screen == .offerBiometrics ? session.symbol : "lock.shield.fill")
@@ -137,11 +141,14 @@ struct KakaLockScreen: View {
         case .verify(.unlock):
             if session.biometrics {
                 Button(KakaL("忘记密码？", "Forgot your passcode?")) { session.useBiometrics(reset: true) }
-                    .foregroundColor(nav.theme.accent).frame(minHeight: 44)
+                    .foregroundColor(KakaTheme.glacier).frame(minHeight: 44)
                     .accessibilityIdentifier("appLock.recover")
             }
         case .unavailable:
             KakaAction(KakaL("重试", "Try again"), icon: "arrow.clockwise") { session.start() }
+        case .migrate:
+            KakaAction(KakaL("继续", "Continue"), icon: "") { session.migrate() }
+                .accessibilityIdentifier("appLock.migrate")
         case .offerBiometrics:
             KakaAction(String(format: KakaL("启用 %@", "Use %@"), session.method), icon: session.symbol) {
                 session.acceptBiometrics()
@@ -189,7 +196,7 @@ struct KakaLockOptions: View {
                 if session.biometrics || session.biometricType != .none {
                     KakaDivider()
                     let action = session.biometrics ? KakaL("停用 %@", "Turn off %@") : KakaL("启用 %@", "Use %@")
-                    KakaRow(String(format: action, session.method), icon: session.symbol, color: KakaTheme.mint) {
+                    KakaRow(String(format: action, session.method), icon: session.symbol, color: KakaTheme.primary) {
                         session.request(.biometrics(!session.biometrics))
                     }
                 }
@@ -224,43 +231,50 @@ struct KakaLockOptions: View {
 
 // MARK: - Shared passcode pad
 
-/// The page gallery counts taps only. It never collects a PIN or contacts the lock service.
-struct KakaLockPreview: View {
-    let setup: Bool
-    @EnvironmentObject private var nav: KakaNavigator
-    @State private var count = 0
-    @State private var confirming = false
-
-    private var title: String {
-        if confirming { return KakaL("再次输入密码", "Confirm your passcode") }
-        return setup ? KakaL("设置六位数字密码", "Set a 6-digit passcode") : KakaL("输入应用密码", "Enter your passcode")
-    }
-
-    private var biometry: KakaBiometricKey {
-        #if os(macOS)
-        return KakaBiometricKey(symbol: "touchid", method: "Touch ID", action: nav.home)
-        #else
-        return KakaBiometricKey(symbol: "faceid", method: "Face ID", action: nav.home)
-        #endif
-    }
-
+/// Kept independent of the workspace so light mode never exposes a white lock surface.
+struct KakaLockBackdrop: View {
     var body: some View {
-        VStack(spacing: 16) {
-            KakaPINPanel(title: title, message: KakaL("演示用键盘，请随意点按六次", "Demo keypad. Tap any six digits."),
-                         problem: false, count: count, length: 6, compact: false, landscape: false, busy: false,
-                         biometry: setup ? nil : biometry, append: { _ in
-                count += 1
-                if count == 6 {
-                    count = 0
-                    if setup && !confirming { confirming = true } else { nav.home() }
-                }
-            }, delete: { count = max(0, count - 1) })
-            Button(KakaL("取消", "Cancel")) { nav.back() }.frame(minHeight: 44)
+        GeometryReader { viewport in
+            let radius = max(340, min(720, viewport.size.width * 0.76))
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.065, green: 0.135, blue: 0.16),
+                                        Color(red: 0.045, green: 0.079, blue: 0.104),
+                                        Color(red: 0.032, green: 0.043, blue: 0.067)],
+                               startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [Color(red: 0.03, green: 0.49, blue: 0.46).opacity(0.41), .clear],
+                               center: UnitPoint(x: 0.5, y: 0.1), startRadius: 0, endRadius: radius)
+                RadialGradient(colors: [Color(red: 0.08, green: 0.26, blue: 0.37).opacity(0.24), .clear],
+                               center: .bottomTrailing, startRadius: 0, endRadius: radius)
+            }
         }
-        .multilineTextAlignment(.center)
-        .foregroundColor(KakaTheme.primary)
-        .buttonStyle(.plain)
-        .frame(maxWidth: 385).frame(maxWidth: .infinity).padding(.top, 18)
+        .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
+/// Engraved dial centred on the mark, even when the keypad moves beside it.
+private struct KakaLockDial: View {
+    var body: some View {
+        Canvas { context, size in
+            context.translateBy(x: size.width / 2, y: size.height / 2)
+            let radius = size.width / 16
+            let ink = KakaTheme.glacier
+            for ring in [1.0, 1.24, 1.69, 2.37, 3.25, 4.33, 5.61, 7.09] {
+                let r = radius * CGFloat(ring)
+                let circle = Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
+                context.stroke(circle, with: .color(ink.opacity(ring == 1 ? 0.33 : 0.12)), lineWidth: 0.7)
+            }
+            for index in 0..<120 {
+                let major = index.isMultiple(of: 5)
+                var tick = Path()
+                tick.move(to: CGPoint(x: 0, y: -radius * 1.06))
+                tick.addLine(to: CGPoint(x: 0, y: -radius * (major ? 1.18 : 1.11)))
+                context.stroke(tick, with: .color(ink.opacity(major ? 0.52 : 0.26)), lineWidth: major ? 1.2 : 0.7)
+                context.rotate(by: .degrees(3))
+            }
+        }
+        .mask(LinearGradient(colors: [.white, .white, .clear],
+                             startPoint: UnitPoint(x: 0.5, y: 0.41), endPoint: UnitPoint(x: 0.5, y: 0.585)))
+        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
@@ -282,7 +296,7 @@ private struct KakaPINPanel: View {
     let biometry: KakaBiometricKey?
     let append: (Int) -> Void
     let delete: () -> Void
-    @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.accessibilityReduceTransparency) private var opaque
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AccessibilityFocusState private var focus: KakaAnnouncement?
     private enum KakaAnnouncement { case title, error }
@@ -306,19 +320,24 @@ private struct KakaPINPanel: View {
 
     private var heading: some View {
         VStack(spacing: compact ? 9 : 15) {
-            KakaMark(size: compact ? 48 : 76)
-                .shadow(color: nav.theme.glow.opacity(0.5), radius: 30, y: 4)
+            KakaMark(size: compact ? 46 : 68)
+                .shadow(color: .black.opacity(0.32), radius: 9, y: 5)
                 .overlay(alignment: .bottomTrailing) {
-                    let side: CGFloat = compact ? 21 : 30
+                    let side: CGFloat = compact ? 19 : 26
                     Image(systemName: "lock.fill")
                         .font(.system(size: side * 0.47, weight: .semibold))
-                        .foregroundColor(nav.theme.onAccent)
+                        .foregroundColor(Color(red: 0.02, green: 0.13, blue: 0.14))
                         .frame(width: side, height: side)
-                        .background(nav.theme.action, in: Circle())
+                        .background(KakaTheme.glacier, in: Circle())
                         .overlay(Circle().strokeBorder(KakaTheme.base, lineWidth: 2))
                         .offset(x: side * 0.22, y: side * 0.16)
                 }
-                .padding(.bottom, compact ? 3 : 7).accessibilityHidden(true)
+                .frame(width: compact ? 72 : 110, height: compact ? 72 : 110)
+                .background {
+                    KakaLockDial()
+                        .frame(width: compact ? 560 : 880, height: compact ? 560 : 880)
+                }
+                .accessibilityHidden(true)
 
             Text(title)
                 .font(.system(compact ? .title3 : .title, design: .rounded).bold())
@@ -330,7 +349,7 @@ private struct KakaPINPanel: View {
             Text(message).font(.subheadline)
                 .foregroundColor(problem ? KakaTheme.red : KakaTheme.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(minHeight: compact ? 32 : 40, alignment: .top)
+                .frame(minHeight: compact ? 18 : 24, alignment: .top)
                 .accessibilityIdentifier("appLock.message")
                 .accessibilityHidden(message.isEmpty)
                 .accessibilityFocused($focus, equals: .error)
@@ -341,14 +360,15 @@ private struct KakaPINPanel: View {
 
     private var indicator: some View {
         ZStack {
-            HStack(spacing: compact ? 14 : 18) {
+            HStack(spacing: compact ? 13 : 17) {
                 ForEach(0..<length, id: \.self) { index in
                     let filled = index < count
-                    Capsule()
-                        .fill(filled ? nav.theme.accent : (problem ? KakaTheme.red : KakaTheme.muted.opacity(0.75)))
-                        .frame(width: filled ? 13 : 20, height: filled ? 13 : 3)
-                        .shadow(color: filled ? nav.theme.glow.opacity(0.8) : .clear, radius: 6)
-                        .frame(width: 20, height: 16)
+                    let ink = problem ? KakaTheme.red : KakaTheme.glacier
+                    Circle()
+                        .fill(filled ? ink : Color.clear)
+                        .overlay(Circle().strokeBorder(problem || filled ? ink : .white.opacity(0.64), lineWidth: 1.5))
+                        .frame(width: 12, height: 12)
+                        .scaleEffect(filled ? 1.09 : 1)
                 }
             }
             .environment(\.layoutDirection, .leftToRight)
@@ -376,7 +396,7 @@ private struct KakaPINPanel: View {
                 if let key = biometry {
                     Button(action: key.action) {
                         Image(systemName: key.symbol).font(.system(size: diameter * 0.48))
-                            .foregroundColor(nav.theme.accent)
+                            .foregroundColor(KakaTheme.glacier)
                             .frame(width: diameter, height: diameter).contentShape(Circle())
                     }
                     .buttonStyle(KakaPressStyle(pressedScale: 0.9))
@@ -411,9 +431,15 @@ private struct KakaPINPanel: View {
             Text(verbatim: String(value))
                 .font(.system(size: diameter * 0.42, weight: .medium, design: .rounded))
                 .frame(width: diameter, height: diameter)
-                .background(LinearGradient(colors: [.white.opacity(0.11), .white.opacity(0.045)],
-                                           startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
-                .overlay(Circle().strokeBorder(KakaTheme.line))
+                .foregroundColor(.white)
+                .background {
+                    Circle().fill(LinearGradient(
+                        colors: opaque ? [Color(white: 0.21), Color(white: 0.16)] :
+                            [.white.opacity(0.15), .white.opacity(0.065)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing))
+                    Circle().strokeBorder(LinearGradient(colors: [.white.opacity(0.34), .white.opacity(0.08)],
+                                                          startPoint: .top, endPoint: .bottom), lineWidth: 0.9)
+                }
                 .contentShape(Circle())
         }
         .buttonStyle(KakaPressStyle(pressedScale: 0.9))

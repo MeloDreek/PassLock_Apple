@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PassLock 3.0 · 图标与配色</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7fa;color:#132039;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}button:focus-visible{outline:3px solid #2065dc;outline-offset:4px}main{max-width:1080px;margin:0 auto}
+header,.summary{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:30px 52px 12px}h1,h2,h3,p{margin:0}h1{font-size:24px;font-weight:720;letter-spacing:-.9px}header em{font-size:15px;letter-spacing:.1px;font-weight:500;color:#687388;font-style:normal}header span{font-size:14px;font-weight:500;color:#606d82;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 30px}.pick{padding:30px 0 34px;text-align:center;display:flex;flex-flow:column;align-items:center}.icon{display:block;border-radius:23%;box-shadow:0 3px 6px #06152b0c,0 12px 20px -9px #0d193a24}.big{width:min(70%,224px);aspect-ratio:1;transition:transform .2s}.pick:hover .big{transform:translateY(-4px)}.pick strong{font-size:21px;font-weight:630;margin-top:24px;letter-spacing:-.3px}.pick b{font-size:16px;color:#778197;font-weight:600;margin-right:10px}.pick small{font-size:14px;color:#596780;margin-top:7px}
+.strip{background:#151c2a;color:white}.strip>div{display:flex;align-items:center;justify-content:center;gap:24px;padding:23px 0}.strip img{box-shadow:none}.strip small{display:block;text-align:center;font-size:11px;color:#abb5ca;margin-top:8px;font-weight:500;font-variant-numeric:tabular-nums}
+.bottom{padding:40px 54px 56px}.bottom h2{font-size:22px;letter-spacing:-.4px}.sub{margin:8px 0 18px;color:#5b667b;font-size:14px}.tray{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e5e9f1;font-size:14px}.tray button{border-radius:10px;padding:7px 15px}.tray button[aria-pressed=true]{color:#142037;background:#fff;box-shadow:0 1px 4px #14203717;font-weight:600}
+.theme{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px}.theme article{min-width:0}.phone{padding:20px 15px 14px;border-radius:30px;box-shadow:inset 0 0 0 1px #64748e22,0 6px 20px #1b3a5307;background:var(--surface);color:var(--ink)}.phone img{width:34px;margin-right:9px}.phone strong{display:flex;align-items:center;font-size:19px}.phone small{margin-left:auto;font-size:22px;color:var(--link,var(--tint))}.phone .search{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;border-radius:11px;padding:9px 12px;background:var(--field);margin:17px 0}.search svg{width:15px}ul{padding:0 0 10px;margin:0}li{display:flex;align-items:center;gap:10px;padding:12px 0;list-style:none;font-weight:560;font-size:15px;border-bottom:1px solid var(--field)}li:last-child{border:0}li i{width:36px;height:36px;border-radius:11px;background:var(--field);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:630}li span{font-weight:400;font-size:12px;color:var(--muted);display:block;margin-top:3px}li svg{color:var(--link,var(--tint));width:19px;margin-left:auto}.cta{display:block;text-align:center;padding:12px 0;background:var(--tint);color:var(--on);border-radius:14px;font-weight:600;font-size:15px}footer{margin-top:18px;display:flex;justify-content:center;gap:8px;align-items:center;color:#46536b;font:13px ui-monospace,monospace}footer i{background:var(--tint);width:15px;height:15px;border-radius:5px;box-shadow:inset 0 0 0 1px #64748e22}footer b{margin-right:5px;color:#172542}
+.theme article:first-child{--on:#111C34;--link:#165BCF}.theme.dark article:first-child{--on:#0B1424;--link:#92BBFF}.theme{--surface:#fff;--ink:#121D32;--muted:#5D6A80;--field:#F0F3F8;--on:#fff}.theme.dark{--surface:#192332;--ink:#F6F8FD;--muted:#B1BED1;--field:#273345;--on:#0B1424}body.share{background:#f6f7fa}.share .bottom{display:none}.share header span{font-size:0}.share header span:after{content:"图标方案   /   3 款";white-space:pre;font-size:12px;font-weight:600;letter-spacing:1.5px}
+@media(max-width:780px){.theme{grid-template-columns:1fr;max-width:400px;margin:20px auto}.grid{padding:0 10px}.pick small{display:none}.pick b{margin-right:4px;font-size:12px}.pick strong{font-size:15px;margin-top:12px}header{padding:18px 20px 0}.pick{padding:25px 0}.strip>div{gap:10px}.strip div div:nth-child(3){display:none}.bottom{padding:24px 18px 40px}.bottom h2{font-size:18px}.tray button{padding:7px 10px}.sub{font-size:13px}header span{font-size:12px}}
+@media(max-width:480px){.strip div div:nth-child(2){display:none}.strip>div{padding:12px 0}.pick strong{font-size:13px}.big{width:79%}h1{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.big{transition:none}}
+</style>
+<main>
+<header><h1>PassLock <em>3.0</em></h1><span>图标与配色</span></header>
+<section class="grid" id="choices" aria-label="打开图标原图"></section>
+<section class="grid strip" id="sizes" aria-label="小尺寸预览"></section>
+<section class="bottom">
+<div class="summary"><h2>保险库界面配色</h2><div class="tray"><button aria-pressed="true">浅色</button><button aria-pressed="false">深色</button></div></div>
+<p class="sub">点上方图标查看原图。下方展示同一界面的三组配色，所有账号均为示例。</p>
+<div class="theme" id="themes"></div>
+</section>
+</main>
+<script>
+const designs=[
+['A','A-Scout','守护犬','沿用橙色与蓝项圈','#FF801E','#FFA55A'],
+['B','B-PKey','字母钥匙','字母 P 与钥匙齿','#2454E6','#86ACFF'],
+['C','C-Mint','密码锁','密码输入框与锁身','#007462','#49EDBE']];
+const choices=document.getElementById('choices'),sizes=document.getElementById('sizes'),themes=document.getElementById('themes');
+if(location.search==='?share') document.body.classList.add('share');
+for(const [letter,file,name,cap] of designs){
+ const pick=document.createElement('button');pick.className='pick';
+ pick.innerHTML='<img class="icon big" alt="" src="'+file+'.png"><strong><b>'+letter+'</b>'+name+'</strong><small>'+cap+'</small>';
+ pick.onclick=()=>window.open(file+'.png','_blank','noopener');
+ choices.append(pick);
+ sizes.innerHTML+='<div>'+[60,40,24].map(x=>'<div><img class="icon" alt="'+name+'" width="'+x+'" height="'+x+'" src="'+file+'.png"><small>'+x+' pt</small></div>').join('')+'</div>';
+}
+const copy='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="14" rx="3"/><path d="M5 16a3 3 0 0 1-2-3V5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3"/></svg>';
+function paint(dark){
+ themes.classList.toggle('dark',dark);
+ themes.innerHTML=designs.map(([letter,file,name,,light,night])=>{
+ const tint=dark?night:light;
+ const items=[['M','个人邮箱','mia@example.com'],['W','家庭 Wi-Fi','Home  ·  2 张图片'],['S','工作室','studio.example']].map(([icon,title,detail])=>'<li><i>'+icon+'</i><div>'+title+'<span>'+detail+'</span></div>'+copy+'</li>').join('');
+ return '<article style="--tint:'+tint+'"><div class="phone"><strong><img class="icon" alt="" src="'+file+'.png">个人保险库<small>＋</small></strong><div class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>搜索账号或网址</div><ul>'+items+'</ul><div class="cta">添加密码</div></div><footer><b>'+letter+' · '+name+'</b><i></i>'+tint+'</footer></article>'
+ }).join('');
+ document.querySelectorAll('.tray button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(Boolean(i)===dark));b.onclick=()=>paint(Boolean(i))});
+}
+paint(location.hash==='#dark')
+</script>
+</html>

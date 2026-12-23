@@ -9,7 +9,13 @@ struct KakaIntroductionPager: View {
 
     var body: some View {
         pager
-            .background(KakaBackdrop(theme: nav.theme))
+            .background {
+                if nav.introductionPage == .introOffer {
+                    KakaPaywall.background.ignoresSafeArea()
+                } else {
+                    KakaBackdrop(theme: nav.theme)
+                }
+            }
             #if os(iOS)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
@@ -20,15 +26,7 @@ struct KakaIntroductionPager: View {
                 if direction == .right { move(1) }
             }
             #endif
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    if nav.introductionPage == .introOffer {
-                        Button(action: nav.home) {
-                            Image(systemName: "xmark").frame(minWidth: 28, minHeight: 30)
-                        }.accessibilityLabel(Text(KakaL("关闭", "Close")))
-                    }
-                }
-            }
+            .modifier(KakaOfferToolbar())
     }
 
     private var pager: some View {
@@ -62,12 +60,18 @@ extension KakaNavigator {
 /// Each slide scrolls vertically on small displays. Horizontal paging is owned
 /// by the platform's page container, including at the first and last page.
 private struct KakaIntroductionSlide: View {
+    @EnvironmentObject private var nav: KakaNavigator
     let page: KakaPage
+
     var body: some View {
-        GeometryReader { geometry in
-            ScrollView {
-                KakaScreen(route: page, root: true, slideOnly: true)
-                    .frame(minHeight: max(0, geometry.size.height - 4))
+        if page == .introOffer {
+            KakaPaywall(onboarding: true, dismiss: nav.home)
+        } else {
+            GeometryReader { geometry in
+                ScrollView {
+                    KakaScreen(route: page, root: true, slideOnly: true)
+                        .frame(minHeight: max(0, geometry.size.height - 4))
+                }
             }
         }
     }
@@ -114,7 +118,7 @@ private struct KakaMacIntroductionPager: NSViewControllerRepresentable {
         func pageController(_ pageController: NSPageController, viewControllerForIdentifier identifier: NSPageController.ObjectIdentifier) -> NSViewController {
             let page = KakaPage(rawValue: identifier) ?? .welcome
             let root = KakaIntroductionSlide(page: page)
-                .environmentObject(nav).environment(\.colorScheme, .dark).tint(nav.theme.accent)
+                .environmentObject(nav).tint(nav.theme.accent)
             let host = NSHostingController(rootView: root)
             host.view.frame = pageController.view.bounds
             host.view.autoresizingMask = [.width, .height]

@@ -8,80 +8,25 @@ protocol KakaAppLockStorage {
     func remove() throws
 }
 
-struct KakaAppLockKeychain: KakaAppLockStorage {
-    private var query: [String: Any] {
+/// Read-only compatibility with the previous v3 builds. The user initiates
+/// migration explicitly. Never query another keychain on failure.
+enum KakaLegacyLockKeychain {
+    static func read() throws -> Data {
         let service = (Bundle.main.bundleIdentifier ?? "PassLock") + ".screen-lock.v3"
-        var attributes: [String: Any] = [
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: "device"
+            kSecAttrAccount as String: "device",
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
         ]
         #if os(macOS) && !DEBUG
-        attributes[kSecUseDataProtectionKeychain as String] = true
+        query[kSecUseDataProtectionKeychain as String] = true
         #endif
-        return attributes
-    }
-
-    // The local marker lets us distinguish a missing keychain entry from a
-    // first launch. Like the ThisDeviceOnly item, it must stay out of backups.
-    private func marker() throws -> URL {
-        guard let root = try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                                      appropriateFor: nil, create: true)
-        else { throw KakaAppLockError.unavailable }
-        return root.appendingPathComponent("PassLock.AppLock.Enabled")
-    }
-
-    func read() throws -> Data? {
-        var request = query
-        request[kSecReturnData as String] = true
-        request[kSecMatchLimit as String] = kSecMatchLimitOne
         var result: CFTypeRef?
-        let code = SecItemCopyMatching(request as CFDictionary, &result)
-        if code == errSecItemNotFound {
-            let url = try marker()
-            do { _ = try FileManager.default.attributesOfItem(atPath: url.path) }
-            catch CocoaError.fileReadNoSuchFile { return nil }
-            catch { throw KakaAppLockError.unavailable }
-            throw KakaAppLockError.unavailable
-        }
-        guard code == errSecSuccess, let data = result as? Data else { throw KakaAppLockError.unavailable }
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data else { throw KakaAppLockError.unavailable }
         return data
-    }
-
-    func write(_ data: Data, creating: Bool) throws {
-        if creating {
-            var item = query
-            item[kSecValueData as String] = data
-            // Ad hoc macOS Debug builds only have the local login keychain.
-            // Never retry a failed production request in another keychain.
-            #if !os(macOS) || !DEBUG
-            item[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
-            #endif
-            guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw KakaAppLockError.unavailable }
-            do {
-                var url = try marker()
-                try Data().write(to: url, options: .atomic)
-                var values = URLResourceValues()
-                values.isExcludedFromBackup = true
-                try url.setResourceValues(values)
-            } catch {
-                try? remove()
-                throw KakaAppLockError.unavailable
-            }
-        } else {
-            let updated = [kSecValueData as String: data]
-            guard SecItemUpdate(query as CFDictionary, updated as CFDictionary) == errSecSuccess else {
-                throw KakaAppLockError.unavailable
-            }
-        }
-    }
-
-    func remove() throws {
-        let url = try marker()
-        do { try FileManager.default.removeItem(at: url) }
-        catch CocoaError.fileNoSuchFile { /* No marker to remove. */ }
-        catch { throw KakaAppLockError.unavailable }
-        guard SecItemDelete(query as CFDictionary) == errSecSuccess else { throw KakaAppLockError.unavailable }
     }
 }
 

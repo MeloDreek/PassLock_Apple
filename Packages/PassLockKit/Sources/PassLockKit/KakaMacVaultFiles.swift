@@ -1,6 +1,7 @@
 #if os(macOS)
 import AppKit
 import Darwin
+import CryptoKit
 import Foundation
 import UniformTypeIdentifiers
 
@@ -34,7 +35,7 @@ public final class KakaMacVaultFiles {
             self.bookmark = bookmark
             device = info.st_dev
             inode = info.st_ino
-            vaultID = try KakaVaultStore.read(url).suffix(36)
+            vaultID = Data(SHA256.hash(data: try KakaVaultStore.read(url)))
         }
     }
 
@@ -63,12 +64,27 @@ public final class KakaMacVaultFiles {
             do {
                 try withBookmark(file) { url in
                     let name = try self.name(for: url, excluding: names)
-                    _ = try KakaVaultStore.read(url)
+                    _ = try KakaVaultStore.read(url, headerOnly: true)
                     entries[name] = Entry(url: url, bookmark: file)
                 }
             } catch { continue }
         }
         return entries.keys.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+
+    public func data(for name: String) throws -> Data {
+        try withDocument(name, legacyDirectory: nil) { url, _ in try KakaVaultStore.read(url) }
+    }
+
+    public func save(_ archive: KakaVaultArchive, for name: String, replacing expected: Data) throws {
+        KakaVaultStore.lock.lock()
+        defer { KakaVaultStore.lock.unlock() }
+        try withDocument(name, legacyDirectory: nil) { url, bookmark in
+            try KakaVaultStore.replace(url, with: archive, expected: expected)
+            // Renew the grant after atomic replacement changes the inode.
+            // A stale bookmark can be renewed next time. The file is committed.
+            if let bookmark = bookmark { try? saveBookmark(url, at: bookmark) }
+        }
     }
 
     public func verify(_ name: String) throws {
@@ -139,10 +155,11 @@ public final class KakaMacVaultFiles {
     }
 
     /// Open the original Finder document in place, including files from .fileImporter.
-    public func open(_ url: URL, excluding names: [String]) throws -> String {
+    public func open(_ url: URL, excluding names: [String],
+                     validate: (Data) throws -> Void = { _ in }) throws -> String {
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        _ = try KakaVaultStore.read(url)
+        try validate(KakaVaultStore.read(url))
         if let existing = entries.first(where: { $0.value.url.standardizedFileURL == url.standardizedFileURL }) {
             try saveBookmark(url, at: existing.value.bookmark)
             return existing.key
@@ -154,10 +171,10 @@ public final class KakaMacVaultFiles {
         return name
     }
 
-    @MainActor public func create(_ name: String, excluding names: [String]) throws -> String {
+    @MainActor public func create(_ name: String, excluding names: [String], archive: KakaVaultArchive) throws -> String {
         let url = try chooseLocation(for: name, near: nil)
         defer { url.stopAccessingSecurityScopedResource() }
-        return try create(at: url, excluding: names)
+        return try create(at: url, excluding: names, archive: archive)
     }
 
     @MainActor public func rename(_ old: String, to name: String, excluding names: [String]) throws -> String {
@@ -179,9 +196,9 @@ public final class KakaMacVaultFiles {
         return url
     }
 
-    func create(at url: URL, excluding names: [String]) throws -> String {
+    func create(at url: URL, excluding names: [String], archive: KakaVaultArchive) throws -> String {
         let name = try self.name(for: url, excluding: names)
-        let data = KakaVaultStore.marker + Data(UUID().uuidString.utf8)
+        let data = archive.bytes
         let bookmark = try newBookmark()
         try install(data, at: url) {
             try saveBookmark(url, at: bookmark)

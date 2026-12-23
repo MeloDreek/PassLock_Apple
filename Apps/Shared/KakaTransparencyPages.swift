@@ -1,5 +1,4 @@
 import SwiftUI
-import CryptoKit
 
 struct KakaTransparencyPages: View {
     let page: KakaPage
@@ -34,14 +33,14 @@ struct KakaTransparencyPages: View {
             KakaRow(KakaPage.sourceCode.title, icon: "chevron.left.forwardslash.chevron.right", color: accent,
                     value: KakaL("计划开源", "Planned")) { nav.go(.sourceCode) }
             KakaDivider()
-            KakaRow(KakaPage.dataPrivacy.title, icon: "hand.raised.fill", color: KakaTheme.blue,
+            KakaRow(KakaPage.dataPrivacy.title, icon: "hand.raised.fill", color: KakaTheme.primary,
                     value: KakaL("本地存储", "On device")) { nav.go(.dataPrivacy) }
             KakaDivider()
-            KakaRow(KakaPage.encryption.title, icon: "lock.shield.fill", color: KakaTheme.mint,
+            KakaRow(KakaPage.encryption.title, icon: "lock.shield.fill", color: KakaTheme.primary,
                     value: "AES-256-GCM") { nav.go(.encryption) }
         }
         KakaPanel {
-            KakaRow(KakaPage.thirdParty.title, icon: "shippingbox.fill", color: KakaTheme.amber,
+            KakaRow(KakaPage.thirdParty.title, icon: "shippingbox.fill", color: KakaTheme.primary,
                     value: KakaL("4 个开源库", "4 libraries")) { nav.go(.thirdParty) }
             KakaDivider()
             KakaRow(KakaPage.help.title, icon: "questionmark.circle.fill", color: accent) { nav.go(.help) }
@@ -54,10 +53,10 @@ struct KakaTransparencyPages: View {
                     detail: KakaL("计划在 GitHub 开源。仓库和许可证确认后，会在这里公布。", "We plan to publish the source on GitHub. The repository and license will appear here when available."))
         }
         KakaSection(KakaL("开放源码后可以查什么？", "What will you be able to check?")) {
-            KakaRow(KakaL("本地文件", "Local files"), icon: "doc.fill", color: KakaTheme.blue,
+            KakaRow(KakaL("本地文件", "Local files"), icon: "doc.fill", color: KakaTheme.primary,
                     detail: KakaL("查看登录项、笔记和图片怎样写入 .passlock 文件。", "Follow how logins, notes and photos are written to .passlock files."))
             KakaDivider()
-            KakaRow(KakaL("加密与校验", "Encryption and verification"), icon: "lock.shield.fill", color: KakaTheme.mint,
+            KakaRow(KakaL("加密与校验", "Encryption and verification"), icon: "lock.shield.fill", color: KakaTheme.primary,
                     detail: KakaL("核对加密流程，以及文件损坏时的处理方式。", "Inspect how encryption works and how the app handles damaged files."))
             KakaDivider()
             KakaRow(KakaL("网络请求", "Network requests"), icon: "network", color: accent,
@@ -74,14 +73,14 @@ struct KakaTransparencyPages: View {
             KakaRow(KakaL("保存在本机", "Stored locally"), icon: "internaldrive.fill", color: accent,
                     detail: KakaL("3.0 将密码、笔记和图片保存在本机。新内容不会自动同步到 iCloud。", "Version 3.0 keeps passwords, notes and photos on this device. New items don’t automatically sync to iCloud."))
             KakaDivider()
-            KakaRow(KakaL("手动备份", "Manual backups"), icon: "square.and.arrow.up", color: KakaTheme.blue,
+            KakaRow(KakaL("手动备份", "Manual backups"), icon: "square.and.arrow.up", color: KakaTheme.primary,
                     detail: KakaL("你可以导出 .passlock 备份。选用云盘时，文件会交给你选择的服务商。", "You can export a .passlock backup. If you choose cloud storage, the file goes to that provider."))
         }
         KakaSection(KakaL("什么时候会联网？", "When is the network used?")) {
-            KakaRow(KakaL("导入旧版资料", "Importing legacy data"), icon: "icloud.and.arrow.down.fill", color: KakaTheme.blue,
+            KakaRow(KakaL("导入旧版资料", "Importing legacy data"), icon: "icloud.and.arrow.down.fill", color: KakaTheme.primary,
                     detail: KakaL("经你确认才读取旧版 iCloud 资料，不修改原件。", "Reading legacy iCloud data requires your confirmation. The originals stay intact."))
             KakaDivider()
-            KakaRow(KakaL("购买与恢复", "Purchases and restores"), icon: "bag.fill", color: KakaTheme.amber,
+            KakaRow(KakaL("购买与恢复", "Purchases and restores"), icon: "bag.fill", color: KakaTheme.primary,
                     detail: KakaL("核对购买权益需要联网，无需提交保险库里的账号、密码或图片。", "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."))
         }
         KakaHint(KakaL("卸载可能清除本机资料。请提前导出备份，确认能恢复后再卸载。删除应用不会清除已导出的副本。", "Uninstalling may remove local data. Export a backup and verify that it works first. Copies you’ve exported will remain."))
@@ -95,13 +94,12 @@ struct KakaTransparencyPages: View {
             KakaRow("AES-256-GCM", icon: "lock.shield.fill", color: accent,
                     detail: KakaL("AES 使用 256 位密钥加密内容。打开时，GCM 会校验密文，帮助发现损坏或篡改。", "AES encrypts data with a 256-bit key. When you open it, GCM checks the ciphertext for damage or tampering."))
         }
-        KakaIntegrityDemo()
         KakaSection(KakaL("保护范围", "What this protects")) {
-            KakaRow(KakaL("记录与图片", "Records and photos"), icon: "photo.on.rectangle", color: KakaTheme.blue,
-                    detail: KakaL("旧版加密记录和图片已支持本机解密校验。3.0 计划为 .passlock 文件沿用该算法。", "The app can decrypt and verify encrypted legacy records and photos locally. Version 3.0 plans to use the same algorithm for .passlock files."))
+            KakaRow(KakaL("记录与图片", "Records and photos"), icon: "photo.on.rectangle", color: KakaTheme.primary,
+                    detail: KakaL("项目、备注、历史密码和图片一起加密，文件名在系统中可见。", "Items, notes, password history and photos are encrypted together. The filename remains visible."))
             KakaDivider()
-            KakaRow(KakaL("密钥与设备", "Keys and devices"), icon: "key.fill", color: KakaTheme.amber,
-                    detail: KakaL("同时拿到文件和密钥的人可以解密内容。应用锁保护打开应用的过程，请另外妥善保管导出的文件。", "Someone with both the file and its key can decrypt the contents. App lock controls access to the app. Keep exported files safe separately."))
+            KakaRow(KakaL("密钥与设备", "Keys and devices"), icon: "key.fill", color: KakaTheme.primary,
+                    detail: KakaL("应用内置通用密钥。拿到文件的人可以用另一台设备上的本应用打开它。屏幕密码只保护本机界面，请妥善保管文件和备份。", "The app includes a shared key. Anyone with your file can open it in the app on another device. App Lock protects only this device. Keep files and backups private."))
         }
     }
 
@@ -112,15 +110,15 @@ struct KakaTransparencyPages: View {
                        purpose: KakaL("在本机解析旧版记录。", "Parses legacy records locally."),
                        copyright: "Copyright (c) 2023 iAmMccc.")
             KakaDivider()
-            KakaNotice(name: "RevenueCat", version: "5.91.0", icon: "bag.fill", color: KakaTheme.amber,
+            KakaNotice(name: "RevenueCat", version: "5.91.0", icon: "bag.fill", color: KakaTheme.primary,
                        purpose: KakaL("用于购买和恢复权益，预览版未连接购买服务。", "For purchases and restores. The preview doesn’t connect to the purchase service."),
                        copyright: "Copyright (c) 2024 RevenueCat, Inc.")
             KakaDivider()
-            KakaNotice(name: "Kingfisher", version: "8.17.1", icon: "photo.fill", color: KakaTheme.blue,
+            KakaNotice(name: "Kingfisher", version: "8.17.1", icon: "photo.fill", color: KakaTheme.primary,
                        purpose: KakaL("用于加载图片，预览版不下载远程图片。", "For image loading. The preview doesn’t download remote images."),
                        copyright: "Copyright (c) 2019 Wei Wang")
             KakaDivider()
-            KakaNotice(name: "SwiftCSV", version: "0.10.0", icon: "tablecells", color: KakaTheme.mint,
+            KakaNotice(name: "SwiftCSV", version: "0.10.0", icon: "tablecells", color: KakaTheme.primary,
                        purpose: KakaL("用于本机解析 CSV，预览版未开放导入。", "For local CSV parsing. Import is unavailable in the preview."),
                        copyright: "Copyright (c) 2014 Naoto Kaneko.\nCopyright (c) 2019 SwiftCSV Contributors.")
         }
@@ -132,88 +130,13 @@ private struct KakaTrustMark: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(theme.glow.opacity(0.35)).frame(width: 112, height: 112).blur(radius: 23)
-            ForEach(0..<3, id: \.self) { depth in
-                Ellipse()
-                    .stroke(theme.accent.opacity(0.38 - Double(depth) * 0.09),
-                            style: StrokeStyle(lineWidth: 1, dash: depth == 2 ? [2, 5] : []))
-                    .frame(width: 157 + CGFloat(depth) * 49, height: 44 + CGFloat(depth) * 17)
-                    .offset(y: 33)
+            ForEach([108, 132], id: \.self) { size in
+                Circle().stroke(KakaTheme.line, style: StrokeStyle(lineWidth: 1, dash: size == 132 ? [2, 5] : []))
+                    .frame(width: CGFloat(size), height: CGFloat(size))
             }
-            Image(systemName: "shield.fill").font(.system(size: 103))
-                .foregroundStyle(theme.action).shadow(color: theme.glow.opacity(0.6), radius: 12, y: 9)
-            Image(systemName: "shield.fill").font(.system(size: 91))
-                .foregroundStyle(LinearGradient(colors: [theme.glow, KakaTheme.base],
-                                                startPoint: .topLeading, endPoint: .bottomTrailing))
-            Image(systemName: "checkmark").font(.system(size: 36, weight: .bold))
-                .foregroundStyle(theme.action).offset(y: -2)
-            ForEach([-1, 1], id: \.self) { sign in
-                Circle().fill(theme.accent).frame(width: 6, height: 6)
-                    .shadow(color: theme.accent, radius: 5)
-                    .offset(x: CGFloat(sign) * 89, y: 33 + CGFloat(sign) * 15)
-            }
+            Image(systemName: "checkmark.shield.fill")
+                .font(.system(size: 64, weight: .regular)).foregroundColor(theme.accent)
         }.frame(height: 150).accessibilityHidden(true)
-    }
-}
-
-/// A tiny synthetic example. The temporary key and encrypted bytes never touch the vault or disk.
-private struct KakaIntegrityDemo: View {
-    @State private var modified = false
-
-    private struct KakaSample {
-        let bytes: Data
-        let verified: Bool
-    }
-
-    private static let samples: [Bool: KakaSample] = {
-        let key = SymmetricKey(size: .bits256)
-        let original = Data("PassLock".utf8)
-        do {
-            let box = try AES.GCM.seal(original, using: key)
-            guard try AES.GCM.open(box, using: key) == original else { return [:] }
-            var changed = box.ciphertext
-            changed[changed.startIndex] ^= 1
-            let edited = try AES.GCM.SealedBox(nonce: box.nonce, ciphertext: changed, tag: box.tag)
-            do {
-                _ = try AES.GCM.open(edited, using: key)
-                return [:]
-            } catch CryptoKitError.authenticationFailure {
-                return [false: KakaSample(bytes: box.ciphertext, verified: true),
-                        true: KakaSample(bytes: changed, verified: false)]
-            }
-        } catch { return [:] }
-    }()
-
-    var body: some View {
-        KakaSection(KakaL("试试改动密文", "Try changing the ciphertext")) {
-            VStack(spacing: 16) {
-                Picker(KakaL("示例密文", "Sample ciphertext"), selection: $modified) {
-                    Text(KakaL("原始密文", "Original")).tag(false)
-                    Text(KakaL("改动 1 字节", "Change 1 byte")).tag(true)
-                }.labelsHidden().pickerStyle(.segmented)
-                if let sample = Self.samples[modified] {
-                    HStack(spacing: 5) {
-                        ForEach(Array(sample.bytes.enumerated()), id: \.offset) { offset, byte in
-                            let changed = modified && offset == 0
-                            Text(verbatim: String(format: "%02X", byte))
-                                .font(.system(.subheadline, design: .monospaced).weight(.semibold))
-                                .foregroundColor(changed ? KakaTheme.red : KakaTheme.primary)
-                                .lineLimit(1).minimumScaleFactor(0.55)
-                                .frame(maxWidth: .infinity, minHeight: 35)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(
-                                    changed ? KakaTheme.red.opacity(0.18) : KakaTheme.line))
-                        }
-                    }.environment(\.layoutDirection, .leftToRight).accessibilityHidden(true)
-                    Label(sample.verified ? KakaL("验证通过，可以解密", "Verified and decrypted") :
-                            KakaL("验证失败，已拒绝解密", "Verification failed. Decryption blocked."),
-                          systemImage: sample.verified ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .font(.headline).foregroundColor(sample.verified ? KakaTheme.mint : KakaTheme.red)
-                } else {
-                    Text(KakaL("演示暂不可用", "Demo unavailable"))
-                }
-                KakaHint(KakaL("本机用 Apple CryptoKit 验证示例数据，不会读取你的保险库。", "This demo uses Apple CryptoKit on sample data. It never reads your vault."))
-            }.padding(16)
-        }
     }
 }
 

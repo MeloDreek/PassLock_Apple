@@ -1,5 +1,6 @@
 import SwiftUI
 
+#if os(iOS)
 /// Older systems keep the same path as NavigationStack. The root is never in the binding.
 struct KakaLegacyNavigation: View {
     let root: KakaPage
@@ -7,43 +8,19 @@ struct KakaLegacyNavigation: View {
     let embedded: Bool
 
     var body: some View {
-        #if os(iOS)
         if embedded {
             firstScreen
         } else {
             NavigationView { firstScreen }
                 .navigationViewStyle(.stack)
         }
-        #elseif os(macOS)
-        // Monterey has no stack-style NavigationView. Keep the split view's
-        // sidebar fixed while AppKit transitions only its detail controller.
-        KakaLegacyDetail(routes: [root] + path)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .navigationTitle((path.last ?? root).title)
-            .toolbar {
-                ToolbarItem(placement: .navigation) {
-                    if !path.isEmpty {
-                        Button {
-                            if !path.isEmpty { path.removeLast() }
-                        } label: {
-                            Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
-                        }
-                        .keyboardShortcut("[", modifiers: .command)
-                        .help(KakaL("返回", "Back"))
-                    }
-                }
-            }
-        #endif
     }
 
-    #if os(iOS)
     private var firstScreen: some View {
         KakaLegacyLevel(route: root, prefix: [], path: $path).id(root)
     }
-    #endif
 }
 
-#if os(iOS)
 private struct KakaLegacyLevel: View {
     let route: KakaPage
     let prefix: [KakaPage]
@@ -79,18 +56,53 @@ private struct KakaLegacyLevel: View {
 #elseif os(macOS)
 import AppKit
 
-private struct KakaLegacyDetail: NSViewControllerRepresentable {
+/// NSViewController supplies the same directional transitions on Monterey
+/// and newer macOS versions, without animating the split view or its sidebar.
+struct KakaMacDetailStack: View {
+    let root: KakaPage
+    @Binding var path: [KakaPage]
+
+    var body: some View {
+        let current = path.last ?? root
+        KakaMacDetail(routes: [root] + path)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .navigationTitle(current == .vault ? "" : current.title)
+            .modifier(KakaVaultToolbar(visible: current == .vault))
+            .toolbar {
+                ToolbarItem(placement: .navigation) {
+                    if !path.isEmpty {
+                        Button {
+                            if !path.isEmpty { path.removeLast() }
+                        } label: {
+                            Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
+                        }
+                        .keyboardShortcut("[", modifiers: .command)
+                        .accessibilityIdentifier("navigation.back")
+                        .help(KakaL("返回", "Back"))
+                    }
+                }
+            }
+    }
+}
+
+private struct KakaMacDetail: NSViewControllerRepresentable {
     @EnvironmentObject private var nav: KakaNavigator
     let routes: [KakaPage]
 
-    func makeNSViewController(context: Context) -> KakaLegacyController {
-        KakaLegacyController()
+    func makeNSViewController(context: Context) -> KakaMacDetailController {
+        KakaMacDetailController()
     }
 
-    func updateNSViewController(_ controller: KakaLegacyController, context: Context) {
+    func updateNSViewController(_ controller: KakaMacDetailController, context: Context) {
         guard let page = routes.last else { return }
-        let content = KakaScreen(route: page, root: routes.count == 1)
+        let scheme = context.environment.kakaWindowScheme
+        let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
+        if controller.view.appearance != appearance { controller.view.appearance = appearance }
+        let content = KakaScreen(route: page, root: routes.count == 1,
+                                 hostedDetail: !nav.inFlow && !nav.creatingFromWelcome)
+            .disabled(nav.saving)
             .environmentObject(nav)
+            .environment(\.colorScheme, scheme)
             .foregroundColor(KakaTheme.primary)
             .tint(nav.theme.accent)
             .buttonStyle(.plain)
@@ -98,7 +110,7 @@ private struct KakaLegacyDetail: NSViewControllerRepresentable {
     }
 }
 
-private final class KakaLegacyController: NSViewController {
+private final class KakaMacDetailController: NSViewController {
     private var current: [KakaPage] = []
     private var screens: [[KakaPage]: NSHostingController<AnyView>] = [:]
     private var transitioning = false

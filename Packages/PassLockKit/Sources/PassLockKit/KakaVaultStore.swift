@@ -2,11 +2,11 @@ import Darwin
 import Foundation
 
 public enum KakaVaultError: Error, Equatable {
-    case invalidName, duplicate, invalidFile, unavailable
+    case invalidName, duplicate, invalidFile, unavailable, conflict, authentication, tooLarge, invalidItem
 }
 
-/// Empty vaults only. The name lives in the filename. The versioned marker and
-/// UUID are deliberately distinct from legacy backups and future encrypted data.
+/// A vault's name is its filename. This layer handles encrypted bytes only,
+/// plus the previous prototype's strictly validated, empty UUID markers.
 public final class KakaVaultStore {
     public static let suffix = ".passlock"
     static let marker = Data("PassLock.Empty/1\n".utf8)
@@ -37,14 +37,47 @@ public final class KakaVaultStore {
         try withDirectory { entries in
             entries.compactMap { entry -> String? in
                 guard let name = try? Self.displayName(entry), entry == name + Self.suffix,
-                      (try? Self.read(directory.appendingPathComponent(entry))) != nil else { return nil }
+                      (try? Self.read(directory.appendingPathComponent(entry), headerOnly: true)) != nil else { return nil }
                 return name
             }.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
         }
     }
 
-    @discardableResult public func create(_ raw: String) throws -> String {
-        try install(Self.marker + Data(UUID().uuidString.utf8), as: Self.displayName(raw))
+    @discardableResult public func create(_ raw: String, archive: KakaVaultArchive) throws -> String {
+        try install(archive.bytes, as: Self.displayName(raw))
+    }
+
+    public func save(_ archive: KakaVaultArchive, for raw: String, replacing expected: Data) throws {
+        let file = try Self.displayName(raw) + Self.suffix
+        try withDirectory { entries in
+            guard entries.contains(file) else { throw KakaVaultError.unavailable }
+            try Self.replace(directory.appendingPathComponent(file), with: archive, expected: expected)
+        }
+    }
+
+    /// Reject a stale window or an external replacement instead of silently
+    /// overwriting another version. A failed write never truncates the old file.
+    static func replace(_ url: URL, with archive: KakaVaultArchive, expected: Data) throws {
+        var coordinationError: NSError?
+        var result: Result<Void, Error>?
+        NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: &coordinationError) { target in
+            result = Result {
+                guard archive.matchesIdentity(of: expected), try read(target) == expected else { throw KakaVaultError.conflict }
+                #if os(iOS)
+                // Set protection and backup attributes before committing the rename.
+                let temp = target.deletingLastPathComponent().appendingPathComponent("." + UUID().uuidString + ".tmp")
+                try archive.bytes.write(to: temp, options: [.withoutOverwriting, .completeFileProtection])
+                defer { try? FileManager.default.removeItem(at: temp) }
+                try protectLocalFile(temp)
+                guard Darwin.rename(temp.path, target.path) == 0 else { throw KakaVaultError.unavailable }
+                #else
+                try archive.bytes.write(to: target, options: .atomic)
+                #endif
+            }
+        }
+        if let error = coordinationError { throw error }
+        guard let result = result else { throw KakaVaultError.unavailable }
+        try result.get()
     }
 
     /// Snapshot the validated regular file, not a path that could be replaced while
@@ -57,11 +90,13 @@ public final class KakaVaultStore {
         }
     }
 
-    @discardableResult public func importVault(from url: URL, reusingIdenticalCopy: Bool = false) throws -> String {
+    @discardableResult public func importVault(from url: URL, reusingIdenticalCopy: Bool = false,
+                                               validate: (Data) throws -> Void = { _ in }) throws -> String {
         guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
             throw KakaVaultError.invalidFile
         }
         let data = try Self.read(url)
+        try validate(data)
         let name = try Self.displayName(url.lastPathComponent)
         // Opening a saved copy should return to the identical local vault. An
         // unrelated vault with the same name must never replace the original.
@@ -138,18 +173,26 @@ public final class KakaVaultStore {
         }
     }
 
-    static func read(_ url: URL) throws -> Data {
+    static func read(_ url: URL, headerOnly: Bool = false) throws -> Data {
         // Open once without following links, and cap reads even if the file grows.
         let descriptor = open(url.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
         guard descriptor >= 0 else { throw KakaVaultError.invalidFile }
         let file = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
         defer { try? file.close() }
         var status = stat()
-        let size = marker.count + 36
-        guard fstat(descriptor, &status) == 0, status.st_mode & S_IFMT == S_IFREG, status.st_size == size,
-              let data = try? file.read(upToCount: size + 1), data.count == size, data.starts(with: marker),
-              let id = String(data: data.dropFirst(marker.count), encoding: .utf8),
-              UUID(uuidString: id)?.uuidString == id else { throw KakaVaultError.invalidFile }
+        guard fstat(descriptor, &status) == 0, status.st_mode & S_IFMT == S_IFREG,
+              status.st_size > 0, status.st_size <= KakaVaultArchive.maxBytes else {
+            throw KakaVaultError.invalidFile
+        }
+        let size = Int(status.st_size)
+        let markerSize = marker.count + 36
+        let partial = headerOnly && size != markerSize
+        let limit = partial ? KakaVaultArchive.headerSize : size + 1
+        guard let data = try? file.read(upToCount: limit),
+              data.count == (partial ? limit : size) else { throw KakaVaultError.invalidFile }
+        if KakaVaultArchive.emptyID(in: data) == nil {
+            try KakaVaultArchive.validateHeader(data, size: size)
+        }
         return data
     }
 }

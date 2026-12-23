@@ -69,7 +69,7 @@ struct KakaIntroduction: View {
             Spacer(minLength: compact ? 12 : 26)
             VStack(spacing: compact ? 9 : 15) {
                 Text(title)
-                    .font(.system(compact ? .title : .largeTitle, design: .rounded).bold())
+                    .font((compact ? Font.title : .largeTitle).bold())
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(detail).foregroundColor(KakaTheme.secondary).lineSpacing(4)
@@ -80,7 +80,6 @@ struct KakaIntroduction: View {
             KakaIntroductionProgress(page: page)
             VStack(spacing: compact ? 2 : 7) {
                 KakaAction(KakaL("继续", "Continue"), icon: "", action: advance)
-                    .shadow(color: theme.glow.opacity(0.33), radius: 17, y: 6)
                 secondary
             }.frame(maxWidth: 410)
         }
@@ -144,57 +143,61 @@ struct KakaIntroduction: View {
             default: backup
             }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(KakaIntroOrbit(theme: theme))
-            .animation(reduceMotion ? nil : .spring(response: 0.54, dampingFraction: 0.83), value: expanded)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: expanded)
     }
 
+    /// The visible parts of the three cards identify an image, a note and a login.
     private var bundle: some View {
         ZStack {
-            KakaArtwork(index: 1)
-                .frame(width: 184, height: 124).clipShape(RoundedRectangle(cornerRadius: 17, style: .continuous))
-                .padding(5).background(Color.white.opacity(0.9), in: RoundedRectangle(cornerRadius: 21))
-                .rotationEffect(.degrees(expanded ? -14 : -2))
-                .offset(x: expanded ? -30 : -10, y: expanded ? -41 : -15)
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 12) {
-                    KakaMark(size: 47)
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(KakaPage.vault.title).font(.headline)
-                        Text(verbatim: "mia@example.com").font(.footnote).foregroundColor(KakaTheme.secondary)
-                    }
+            attachment("photo", width: 184)
+                .offset(y: expanded ? -70 : -34)
+            attachment("note.text", width: 208)
+                .offset(y: expanded ? -28 : -8)
+            VStack(alignment: .leading, spacing: 22) {
+                HStack(spacing: 9) {
+                    Image(systemName: "key.fill").font(.title2)
+                    Text(KakaL("登录项", "Login")).font(.subheadline.weight(.semibold))
+                        .lineLimit(1).minimumScaleFactor(0.8)
                 }
                 HStack(spacing: 5) {
-                    ForEach(0..<10, id: \.self) { _ in
-                        Circle().fill(theme.accent).frame(width: 6, height: 6)
-                    }
+                    ForEach(0..<10, id: \.self) { _ in Circle().frame(width: 5, height: 5) }
                     Spacer()
-                    Image(systemName: "key.fill").foregroundColor(theme.accent)
+                    Image(systemName: "lock.fill").font(.title3)
                 }
-            }.padding(19).frame(width: 228)
-                .background(KakaIntroSurface(theme: theme))
-                .rotationEffect(.degrees(expanded ? 7 : 0))
-                .offset(x: expanded ? 19 : 8, y: expanded ? 32 : 15)
-            Image(systemName: "lock.fill").font(.title2)
-                .foregroundColor(theme.onAccent).frame(width: 52, height: 52)
-                .background(Circle().fill(theme.action))
-                .overlay(Circle().strokeBorder(.white.opacity(0.5), lineWidth: 1.2))
-                .shadow(color: theme.glow.opacity(0.55), radius: 14)
-                .scaleEffect(expanded ? 1 : 0.7)
-                .offset(x: 94, y: -37)
-        }.accessibilityHidden(true)
+            }
+            .foregroundColor(theme.onAccent)
+            .padding(20).frame(width: 232)
+            .background(theme.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .offset(y: expanded ? 55 : 20)
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func attachment(_ icon: String, width: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).font(.headline).frame(width: 22)
+                Capsule().fill(KakaTheme.muted.opacity(0.5)).frame(width: 65, height: 5)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16).frame(height: 42)
+            Spacer(minLength: 0)
+        }
+        .frame(width: width, height: 84)
+        .background(KakaIntroSurface())
     }
 
     private var sample: some View {
         VStack(spacing: 14) {
             HStack(spacing: 6) {
                 Image(systemName: "lock.fill").font(.caption)
-                Text(verbatim: "example.com").font(.subheadline.weight(.medium))
+                Text(KakaL("自动填充密码", "AutoFill your passwords")).font(.subheadline.weight(.medium))
             }.foregroundColor(KakaTheme.secondary)
             VStack(spacing: 0) {
-                sampleRow("person", KakaL("用户名", "Username"), "mia@example.com")
+                sampleRow("person", KakaL("用户名", "Username"), "••••••@••••••")
                 KakaDivider()
                 sampleRow("key", KakaL("密码", "Password"), "••••••••••••")
-            }.background(Color.black.opacity(0.2), in: RoundedRectangle(cornerRadius: 15))
+            }.background(KakaTheme.subtle, in: RoundedRectangle(cornerRadius: 10))
             Button {
                 withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.23)) { filled.toggle() }
             } label: {
@@ -203,12 +206,12 @@ struct KakaIntroduction: View {
                         .id(filled)
                         .transition(reduceMotion ? .identity : .scale.combined(with: .opacity))
                     Text(filled ? KakaL("已填入 · 重试", "Filled · Try again") : KakaL("填入示例账号", "Fill sample login"))
-                }.font(.subheadline.weight(.semibold)).foregroundColor(theme.accent)
+                }.font(.subheadline.weight(.semibold)).foregroundColor(theme.onAccent)
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(theme.accent.opacity(0.12), in: Capsule())
+                    .background(theme.accent, in: RoundedRectangle(cornerRadius: 10))
             }
         }.padding(17).frame(maxWidth: 296)
-            .background(KakaIntroSurface(theme: theme))
+            .background(KakaIntroSurface())
             .scaleEffect(expanded ? 1 : 0.95)
     }
 
@@ -226,57 +229,36 @@ struct KakaIntroduction: View {
     }
 
     private var backup: some View {
-        ZStack {
-            HStack(spacing: 0) {
-                Image(systemName: "iphone").font(.system(size: 80, weight: .thin))
-                Spacer()
-                Image(systemName: "laptopcomputer").font(.system(size: 66, weight: .light))
-            }.frame(maxWidth: 312).foregroundColor(theme.accent.opacity(0.72)).offset(y: 35)
+        VStack(spacing: 20) {
             VStack(spacing: 13) {
-                Image(systemName: "lock.shield.fill").font(.system(size: 54)).foregroundStyle(theme.action)
-                Text(verbatim: ".passlock").font(.system(.headline, design: .monospaced))
-            }.frame(width: 135, height: 160)
-                .background(KakaIntroSurface(theme: theme))
-                .rotationEffect(.degrees(expanded ? -7 : 0)).offset(y: expanded ? -21 : 0)
-            Image(systemName: "arrow.left.arrow.right").font(.title3.bold())
-                .frame(width: 56, height: 56).foregroundColor(theme.onAccent)
-                .background(Circle().fill(theme.action)).overlay(Circle().strokeBorder(.white.opacity(0.6)))
-                .scaleEffect(expanded ? 1 : 0.72)
-                .offset(x: 51, y: 49)
-        }.accessibilityHidden(true)
+                Image(systemName: "doc.fill").font(.system(size: 67, weight: .regular))
+                    .overlay(Image(systemName: "lock.fill").font(.title3)
+                        .foregroundColor(theme.onAccent).offset(y: 8))
+                Text(verbatim: ".passlock").font(.system(.subheadline, design: .monospaced).weight(.medium))
+            }
+            .offset(y: expanded ? 0 : 12)
+            HStack(spacing: 15) {
+                Image(systemName: "iphone").font(.system(size: 60, weight: .light))
+                    .frame(width: 70)
+                Image(systemName: "arrow.left.arrow.right")
+                    .font(.system(size: 29, weight: .regular))
+                    .foregroundColor(KakaTheme.secondary)
+                Image(systemName: "laptopcomputer").font(.system(size: 48, weight: .light))
+                    .frame(width: 70)
+            }
+            .padding(.top, 12)
+            .overlay(Rectangle().fill(KakaTheme.line).frame(height: 1), alignment: .top)
+        }
+        .foregroundColor(theme.accent)
+        .accessibilityHidden(true)
     }
 }
 
 private struct KakaIntroSurface: View {
-    let theme: KakaTheme
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 25, style: .continuous)
-        shape.fill(KakaTheme.base)
-            .overlay(shape.fill(LinearGradient(colors: [theme.glow.opacity(0.44), Color.white.opacity(0.08)],
-                                              startPoint: .topLeading, endPoint: .bottomTrailing)))
-            .overlay(shape.strokeBorder(LinearGradient(colors: [theme.accent.opacity(0.75), Color.white.opacity(0.14)],
-                                                       startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
-            .shadow(color: .black.opacity(0.3), radius: 20, y: 12)
-    }
-}
-
-private struct KakaIntroOrbit: View {
-    let theme: KakaTheme
-    var body: some View {
-        ZStack {
-            RadialGradient(colors: [theme.glow.opacity(0.55), .clear], center: .center,
-                           startRadius: 16, endRadius: 180)
-            ForEach(0..<3, id: \.self) { index in
-                Circle().stroke(theme.accent.opacity(0.18 - Double(index) * 0.04), lineWidth: 0.8)
-                    .frame(width: 208 + 52 * CGFloat(index), height: 208 + 52 * CGFloat(index))
-            }
-            ForEach(0..<6, id: \.self) { index in
-                let angle = Double(index) * .pi / 3 + 0.19
-                Image(systemName: index % 3 == 0 ? "sparkle" : "circle.fill")
-                    .font(.system(size: index % 3 == 0 ? 16 : 5)).foregroundColor(theme.accent)
-                    .shadow(color: theme.accent.opacity(0.6), radius: 5)
-                    .offset(x: cos(angle) * 150, y: sin(angle) * 120)
-            }
-        }.accessibilityHidden(true)
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        shape.fill(KakaTheme.surface)
+            .overlay(shape.strokeBorder(KakaTheme.line, lineWidth: 1))
+            .shadow(color: .black.opacity(0.08), radius: 8, y: 5)
     }
 }

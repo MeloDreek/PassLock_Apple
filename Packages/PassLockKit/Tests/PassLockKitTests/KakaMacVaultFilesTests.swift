@@ -1,5 +1,6 @@
 #if os(macOS)
 import Foundation
+import CryptoKit
 import XCTest
 @testable import PassLockKit
 
@@ -128,6 +129,13 @@ final class KakaMacVaultFilesTests: XCTestCase {
         let updated = try catalog.trashTarget(for: "Local", legacyDirectory: temporary)
         try catalog.moveToTrash(updated) { try FileManager.default.moveItem(at: $0, to: temporary.appendingPathComponent("Moved")) }
         XCTAssertEqual(try store.list(), [])
+    }
+}
+
+private extension KakaMacVaultFiles {
+    func create(at url: URL, excluding names: [String]) throws -> String {
+        let secret = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
+        return try create(at: url, excluding: names, archive: KakaVaultArchive.create(keyData: secret))
     }
 }
 #endif

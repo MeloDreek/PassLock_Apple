@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C222DCF7399C4821A47BB8CE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 30FEB0267CA740B19AD7F006 /* PrivacyInfo.xcprivacy */; };
 		028034E6D36EF1D26A21842F /* KakaVaultActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02163B8B43EC505B954EAF7 /* KakaVaultActions.swift */; };
 		040D53BDE86E8E8CC598DEDA /* KakaBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFEF38A423A1978DB7DE907A /* KakaBrand.swift */; };
 		06C2C0FF236E0B455297FD1B /* KakaTransferPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */; };
 		0D5BE1C6E6A676A36CAED265 /* KakaVaultPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */; };
+		8309AD0B164D406CBA5BF3A8 /* KakaItemPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05CDCFE47FC44912A3EC3CC8 /* KakaItemPresentation.swift */; };
 		17E2073112774AFFE7E7B3E7 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 014A8C39CA500859DD6871B9 /* Kingfisher */; };
 		1E274F68CFD9ADA885D63274 /* KakaArtwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */; };
 		28B6C4D80E9C5A91D6D14C62 /* KakaVaultNameForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395A139A8682BFD842E8655A /* KakaVaultNameForm.swift */; };
@@ -40,7 +42,7 @@
 		A7BCC365E64BE00B49084568 /* PassLockKit in Frameworks */ = {isa = PBXBuildFile; productRef = 14E5D1AAA987474A66A30E1C /* PassLockKit */; };
 		ACE2E5ADA5B268D40C9EFD04 /* KakaPassLockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */; };
 		B2540697382D4C81F5AC6C3A /* KakaLegacyNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C401215AB1F8AF388CC7EA51 /* KakaLegacyNavigation.swift */; };
-		C589B381309CA8275FE9236F /* KakaLocalLegacyReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */; };
+		C589B381309CA8275FE9236F /* KakaVaultKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FB5881B54F2B991EA7CC2B /* KakaVaultKey.swift */; };
 		D233B8E4AC13F6516D3D2F20 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 510C94B0773B09AE1ED6C654 /* Foundation.framework */; };
 		D514CF41B3AA4FB6E2FCF9BA /* KakaNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E7F0AF55B0F6E3D0DC0BF /* KakaNavigator.swift */; };
 		D809ADB333332B12399330E0 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */; };
@@ -74,9 +76,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		30FEB0267CA740B19AD7F006 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		02C6F5E136C13870DD520833 /* KakaIntroduction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaIntroduction.swift; sourceTree = "<group>"; };
 		0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaArtwork.swift; sourceTree = "<group>"; };
 		17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultPages.swift; sourceTree = "<group>"; };
+		05CDCFE47FC44912A3EC3CC8 /* KakaItemPresentation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaItemPresentation.swift; sourceTree = "<group>"; };
 		21F3C93A6086BEE02D835E85 /* KakaCredentialProviderViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaCredentialProviderViewController.swift; sourceTree = "<group>"; };
 		22D1792A4DF9F3FA707179E2 /* Shared.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaPassLockApp.swift; sourceTree = "<group>"; };
@@ -85,7 +89,7 @@
 		475E7F0AF55B0F6E3D0DC0BF /* KakaNavigator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaNavigator.swift; sourceTree = "<group>"; };
 		510C94B0773B09AE1ED6C654 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaTransferPages.swift; sourceTree = "<group>"; };
-		58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLocalLegacyReader.swift; sourceTree = "<group>"; };
+		58FB5881B54F2B991EA7CC2B /* KakaVaultKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultKey.swift; sourceTree = "<group>"; };
 		5E49985C71307BB0A1ADCCEC /* KakaMacWelcome.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaMacWelcome.swift; sourceTree = "<group>"; };
 		6B46C06C6EEF3486447F08F5 /* KakaVaultLibrary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultLibrary.swift; sourceTree = "<group>"; };
 		5702A7AD68FB45188A8880B6 /* KakaLockSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaLockSession.swift; sourceTree = "<group>"; };
@@ -98,7 +102,7 @@
 		904A683E1146B7E901FDEC73 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		A02163B8B43EC505B954EAF7 /* KakaVaultActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultActions.swift; sourceTree = "<group>"; };
-		A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = "legacy-aes256.key"; path = "../../LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key"; sourceTree = "<group>"; };
+		A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; name = "legacy-aes256.key"; path = "../../LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key"; sourceTree = "<group>"; };
 		AFEF38A423A1978DB7DE907A /* KakaBrand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaBrand.swift; sourceTree = "<group>"; };
 		B10BFA716B984950132C9D57 /* PassLock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PassLock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B27A177BA5D9A916CE72C06B /* Debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
@@ -196,9 +200,10 @@
 			isa = PBXGroup;
 			children = (
 				34B787660A87FCCC97F61B86 /* KakaPassLockApp.swift */,
-				58FB5881B54F2B991EA7CC2B /* KakaLocalLegacyReader.swift */,
+				58FB5881B54F2B991EA7CC2B /* KakaVaultKey.swift */,
 				834F031D8FD6DEE1C830C53D /* InfoPlist.xcstrings */,
 				91C8F3AB9BDFE589EB75883B /* Localizable.xcstrings */,
+				30FEB0267CA740B19AD7F006 /* PrivacyInfo.xcprivacy */,
 				7880E24520FE43A028028CA1 /* Assets.xcassets */,
 				AFEF38A423A1978DB7DE907A /* KakaBrand.swift */,
 				0D841C40E8B1F68933981ED9 /* KakaArtwork.swift */,
@@ -209,6 +214,7 @@
 				D47B460A63CDE5850ECD07AF /* KakaSecurityPages.swift */,
 				58DD7CFBD6DC1E4C3D83A31C /* KakaTransferPages.swift */,
 				17AA3BC8C679F306E2C76894 /* KakaVaultPages.swift */,
+				05CDCFE47FC44912A3EC3CC8 /* KakaItemPresentation.swift */,
 				77D2C197924DD252B574D0ED /* KakaWorkspace.swift */,
 				C401215AB1F8AF388CC7EA51 /* KakaLegacyNavigation.swift */,
 				02C6F5E136C13870DD520833 /* KakaIntroduction.swift */,
@@ -377,6 +383,7 @@
 				5AD0846E482C92C03B42876D /* InfoPlist.xcstrings in Resources */,
 				2D8B641A10B4D236F6610133 /* Localizable.xcstrings in Resources */,
 				5A338FAE767B10998D60CA12 /* Assets.xcassets in Resources */,
+				C222DCF7399C4821A47BB8CE /* PrivacyInfo.xcprivacy in Resources */,
 				83CFCE0EA2E326990D91AA96 /* legacy-aes256.key in Resources */,
 				6A368BC8156F3A1177AF6469 /* Launch.xcassets in Resources */,
 			);
@@ -407,7 +414,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				ACE2E5ADA5B268D40C9EFD04 /* KakaPassLockApp.swift in Sources */,
-				C589B381309CA8275FE9236F /* KakaLocalLegacyReader.swift in Sources */,
+				C589B381309CA8275FE9236F /* KakaVaultKey.swift in Sources */,
 				040D53BDE86E8E8CC598DEDA /* KakaBrand.swift in Sources */,
 				4C464EC06230771EA177E842 /* KakaLaunchView.swift in Sources */,
 				1E274F68CFD9ADA885D63274 /* KakaArtwork.swift in Sources */,
@@ -418,6 +425,7 @@
 				39302830DB6CAF6694BE86E3 /* KakaSecurityPages.swift in Sources */,
 				06C2C0FF236E0B455297FD1B /* KakaTransferPages.swift in Sources */,
 				0D5BE1C6E6A676A36CAED265 /* KakaVaultPages.swift in Sources */,
+				8309AD0B164D406CBA5BF3A8 /* KakaItemPresentation.swift in Sources */,
 				9ECE103EDBDF71ED84090D15 /* KakaWorkspace.swift in Sources */,
 				B2540697382D4C81F5AC6C3A /* KakaLegacyNavigation.swift in Sources */,
 				5C1FE43224FC7991EB19B94A /* KakaIntroduction.swift in Sources */,

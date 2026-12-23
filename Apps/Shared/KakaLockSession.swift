@@ -2,7 +2,7 @@ import SwiftUI
 import PassLockKit
 
 /// The protection boundary is the application. All windows share one session.
-/// The only state persisted outside Keychain is the user's background delay.
+/// Storage is device-local. Only the authorized session lives in memory.
 @MainActor
 final class KakaLockSession: ObservableObject {
     static let shared = KakaLockSession()
@@ -10,6 +10,7 @@ final class KakaLockSession: ObservableObject {
     enum Operation: Hashable { case unlock, change, disable, biometrics(Bool), delay(KakaLockDelay) }
     enum Screen: Hashable {
         case checking, unavailable, open, setup, verify(Operation), reset, offerBiometrics
+        case migrate
     }
 
     @Published private(set) var screen: Screen = .checking
@@ -50,6 +51,14 @@ final class KakaLockSession: ObservableObject {
         }
     }
 
+    func migrate() {
+        guard screen == .migrate else { return }
+        perform {
+            self.update(try await self.service.migrateLegacyLock())
+            self.show(.verify(.unlock))
+        }
+    }
+
     func beginSetup() {
         guard !enabled, screen == .open else { return }
         show(.setup)
@@ -67,6 +76,7 @@ final class KakaLockSession: ObservableObject {
         switch screen {
         case .setup, .offerBiometrics: show(.open)
         case .verify(.unlock), .checking, .unavailable, .open: break
+        case .migrate: break
         case .verify: show(.open)
         case .reset: lock()
         }
@@ -175,6 +185,8 @@ final class KakaLockSession: ObservableObject {
 
     private func handle(_ failure: Error) {
         switch failure as? KakaAppLockError {
+        case .migrationRequired:
+            show(.migrate)
         case .wrongPIN, .invalidPIN:
             error = KakaL("密码不正确，请重试。", "Incorrect passcode. Try again.")
         case .throttled(let seconds):

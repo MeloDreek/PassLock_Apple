@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import XCTest
 import PassLockKit
 
@@ -26,11 +27,7 @@ final class KakaVaultStoreTests: XCTestCase {
         XCTAssertEqual(try store.list(), [])
         XCTAssertEqual(try store.create("  旅行 📷 .PassLock \n"), "旅行 📷")
         let bytes = try Data(contentsOf: directory.appendingPathComponent("旅行 📷.passlock"))
-        let text = try XCTUnwrap(String(data: bytes, encoding: .utf8))
-        let fields = text.components(separatedBy: "\n")
-        XCTAssertEqual(fields.count, 2)
-        XCTAssertEqual(fields.first, "PassLock.Empty/1")
-        XCTAssertNotNil(UUID(uuidString: try XCTUnwrap(fields.last)))
+        XCTAssertTrue(bytes.starts(with: Data("PassLock.Vault/1\n".utf8)))
         XCTAssertEqual(try store.list(), ["旅行 📷"])
         try store.create("Work")
         XCTAssertNotEqual(try Data(contentsOf: directory.appendingPathComponent("Work.passlock")), bytes)
@@ -147,5 +144,12 @@ final class KakaVaultStoreTests: XCTestCase {
             }
         }
         XCTAssertEqual(try store.list().map { $0.lowercased() }, ["one"])
+    }
+}
+
+extension KakaVaultStore {
+    @discardableResult func create(_ name: String) throws -> String {
+        let secret = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
+        return try create(name, archive: KakaVaultArchive.create(keyData: secret))
     }
 }

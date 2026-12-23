@@ -7,6 +7,7 @@ public enum KakaAppLockError: Error, Equatable, Sendable {
     case invalidPIN, wrongPIN, throttled(Int), locked
     case biometricsUnavailable, biometricsChanged, authenticationFailed, cancelled
     case unavailable
+    case migrationRequired
 }
 
 /// Background timeout only. Cold starts and manual locks always require authentication.
@@ -38,7 +39,14 @@ public enum KakaLockDelay: Int, CaseIterable, Sendable {
 
 /// One local application lock for all windows. Vault files never contain this PIN.
 public actor KakaAppLock {
-    public static let shared = KakaAppLock(storage: KakaAppLockKeychain())
+    public static let shared = KakaAppLock(storage: KakaAppLockDefaults())
+
+    public func migrateLegacyLock() throws -> State {
+        guard let local = storage as? KakaAppLockDefaults else { throw KakaAppLockError.unavailable }
+        try local.migrate { _ = try Self.decode($0) }
+        lock()
+        return try status()
+    }
 
     public enum Biometry: Equatable, Sendable { case faceID, touchID, none }
     public static var biometry: Biometry { KakaAppLockPrompt.biometry }
@@ -150,7 +158,7 @@ public actor KakaAppLock {
         prompt = pending
         defer { if prompt === pending { prompt = nil } }
         let enrollment = try await pending.authenticate(reason: reason)
-        // Account for a background lock, a cancelled view or a changed keychain
+        // Account for a background lock, a cancelled view or a changed lock
         // record while the system dialog suspended this actor.
         guard prompt === pending, !Task.isCancelled, try read() == record else {
             throw KakaAppLockError.cancelled
@@ -177,6 +185,10 @@ public actor KakaAppLock {
 
     private func read() throws -> Record? {
         guard let data = try storage.read() else { return nil }
+        return try Self.decode(data)
+    }
+
+    private static func decode(_ data: Data) throws -> Record {
         guard let r = try? JSONDecoder().decode(Record.self, from: data),
               r.version == 1, r.salt.count == 16, r.verifier.count == 32,
               r.pinLength == 4 || r.pinLength == 6, r.enrollment?.isEmpty != true,

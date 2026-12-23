@@ -91,7 +91,9 @@ public enum KakaVaultMigration {
                   filename == name + KakaVaultStore.suffix,
                   fstatat(directory, filename, &status, AT_SYMLINK_NOFOLLOW) == 0,
                   status.st_mode & S_IFMT == S_IFREG, status.st_nlink == 1,
-                  let bytes = try? KakaVaultStore.read(directoryURL.appendingPathComponent(filename)) else {
+                  status.st_size == KakaVaultStore.marker.count + 36,
+                  let bytes = try? KakaVaultStore.read(directoryURL.appendingPathComponent(filename)),
+                  KakaVaultArchive.emptyID(in: bytes) != nil else {
                 return nil
             }
             return Vault(name: name, bytes: bytes)

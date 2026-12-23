@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 /// Shown before choosing a document. Opening one hands the window to the split workspace.
 struct KakaMacWelcome: View {
     @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.accessibilityReduceTransparency) private var opaque
     @State private var selection: String?
     @FocusState private var listFocused: Bool
     @State private var trashTarget: KakaMacVaultFiles.TrashTarget?
@@ -14,7 +15,8 @@ struct KakaMacWelcome: View {
 
     private static let documentIcon = NSWorkspace.shared.icon(for: UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data))
     private var trashLabel: String { KakaL("移到废纸篓", "Move to Trash") }
-    private var theme: KakaTheme { nav.theme }
+    private let ink = KakaTheme.glacier
+    private let selectedFill = Color(red: 0.14, green: 0.31, blue: 0.33)
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
     }
@@ -34,10 +36,8 @@ struct KakaMacWelcome: View {
             .frame(maxWidth: 1100, maxHeight: 735)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background {
-            KakaBackdrop(theme: theme)
-            blueprint.ignoresSafeArea()
-        }
+        .background(blueprint.ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
         .navigationTitle(KakaL("欢迎使用", "Welcome"))
         .onAppear {
             selection = nav.recentVaults.first
@@ -100,7 +100,7 @@ struct KakaMacWelcome: View {
         Button(action: action) {
             HStack(spacing: 12) {
                 Image(systemName: symbol).font(.system(size: 18, weight: .medium))
-                    .frame(width: 22).foregroundColor(theme.accent)
+                    .frame(width: 22).foregroundColor(ink)
                 Text(title).font(.system(size: 14, weight: .medium))
                     .lineLimit(2).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
                     .foregroundColor(KakaTheme.primary)
@@ -113,7 +113,8 @@ struct KakaMacWelcome: View {
             .frame(maxWidth: .infinity, minHeight: 48)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain).kakaGlass(15)
+        .buttonStyle(.plain)
+        .background(panel(radius: 15))
     }
 
     private var recentPane: some View {
@@ -125,7 +126,7 @@ struct KakaMacWelcome: View {
             KakaDivider()
             if nav.recentVaults.isEmpty {
                 VStack(spacing: 12) {
-                    KakaGlyph("clock", color: theme.accent, size: 54)
+                    KakaGlyph("clock", color: ink, size: 54)
                     Text(KakaL("暂无最近使用的保险库", "No recent vaults"))
                         .font(.headline)
                     Text(KakaL("新建或打开保险库后，就能在这里再次打开。", "Vaults you create or open will appear here."))
@@ -149,37 +150,45 @@ struct KakaMacWelcome: View {
             }
         }
         .frame(maxHeight: .infinity)
-        .kakaGlass(23)
+        .background(panel(radius: 23))
     }
 
     @ViewBuilder private var recentList: some View {
         let list = List(nav.recentVaults, id: \.self, selection: $selection) { name in
+            let location = nav.library.location(name)
             HStack(spacing: 10) {
                 Image(nsImage: Self.documentIcon)
                     .resizable().scaledToFit().frame(width: 38, height: 38)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: name).font(.system(size: 14, weight: .semibold))
-                    Text(verbatim: nav.isPreview ? KakaL("在我的 Mac 上", "On My Mac") + " / " + name + ".passlock" : nav.library.location(name))
-                        .font(.callout).foregroundColor(.secondary)
+                        .foregroundStyle(KakaTheme.primary)
+                    Text(verbatim: location)
+                        .font(.callout)
+                        .foregroundStyle(Color(white: 0.86))
                 }
                 .lineLimit(1).truncationMode(.middle)
                 Spacer(minLength: 0)
                 Button { nav.openVault(name) } label: {
                     Image(systemName: "arrow.right.circle").font(.system(size: 17))
+                        .foregroundStyle(ink)
                         .frame(width: 26, height: 30).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(KakaL("打开保险库", "Open vault") + " " + name))
             }
+            .padding(.horizontal, 9)
             .padding(.vertical, 9)
+            .background(selection == name ? selectedFill : Color.clear,
+                        in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             .contentShape(Rectangle())
-            .help(nav.library.location(name))
+            .help(Text(verbatim: location))
             .simultaneousGesture(TapGesture(count: 2).onEnded { nav.openVault(name) })
             .contextMenu { recentActions(for: name) }
             .tag(name)
         }
         .listStyle(.sidebar)
+        .tint(selectedFill)
         if #available(macOS 13, *) {
             list.scrollContentBackground(.hidden)
         } else {
@@ -194,7 +203,6 @@ struct KakaMacWelcome: View {
         } label: {
             Label(KakaL("在访达中显示", "Show in Finder"), systemImage: "folder")
         }
-        .disabled(nav.isPreview)
         Button {
             nav.library.removeFromRecents(name)
         } label: {
@@ -206,7 +214,6 @@ struct KakaMacWelcome: View {
         } label: {
             Label(trashLabel, systemImage: "trash")
         }
-        .disabled(nav.isPreview)
     }
 
     private func perform(_ action: () throws -> Void) {
@@ -217,8 +224,36 @@ struct KakaMacWelcome: View {
         }
     }
 
-    /// A faint drawing grid behind the brand recalls the macOS document welcome screen.
+    private func panel(radius: CGFloat) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        return shape.fill(LinearGradient(
+            colors: opaque ? [KakaTheme.surface, KakaTheme.surface] :
+                [.white.opacity(0.09), .white.opacity(0.04)],
+            startPoint: .topLeading, endPoint: .bottomTrailing
+        ))
+        .overlay(shape.strokeBorder(Color.white.opacity(0.15), lineWidth: 1))
+    }
+
+    /// The document chooser keeps its own cool drafting-grid background.
     private var blueprint: some View {
+        let graphite = [Color(red: 0.14, green: 0.14, blue: 0.17),
+                        Color(red: 0.09, green: 0.09, blue: 0.11),
+                        Color(red: 0.055, green: 0.059, blue: 0.075)]
+        let glow = Color(red: 0, green: 0.55, blue: 0.61)
+        return ZStack {
+            LinearGradient(colors: graphite, startPoint: .top, endPoint: .bottom)
+            LinearGradient(colors: [glow.opacity(0.13), .clear],
+                           startPoint: .top, endPoint: .center)
+            RadialGradient(colors: [glow.opacity(0.27), .clear],
+                           center: UnitPoint(x: 0.88, y: -0.07), startRadius: 0, endRadius: 470)
+            RadialGradient(colors: [glow.opacity(0.065), .clear],
+                           center: UnitPoint(x: 0, y: 0.48), startRadius: 0, endRadius: 410)
+            grid
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+
+    private var grid: some View {
         Canvas { context, size in
             var grid = Path()
             for x in stride(from: CGFloat.zero, to: size.width, by: 28) {
@@ -230,11 +265,10 @@ struct KakaMacWelcome: View {
                 grid.addLine(to: CGPoint(x: size.width, y: y))
             }
             let origin = CGPoint(x: size.width * 0.15, y: size.height * 0.21)
-            context.stroke(grid, with: .radialGradient(Gradient(colors: [theme.accent.opacity(0.14), .clear]),
+            context.stroke(grid, with: .radialGradient(Gradient(colors: [ink.opacity(0.16), .clear]),
                                                         center: origin, startRadius: 0, endRadius: size.width * 0.48),
                            lineWidth: 0.65)
         }
-        .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 #endif

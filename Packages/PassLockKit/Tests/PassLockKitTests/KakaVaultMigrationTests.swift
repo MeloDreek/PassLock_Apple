@@ -18,13 +18,19 @@ final class KakaVaultMigrationTests: XCTestCase {
         try files.removeItem(at: root)
     }
 
+    private func createMarker(_ name: String) throws {
+        try files.createDirectory(at: legacy, withIntermediateDirectories: true)
+        let marker = Data(("PassLock.Empty/1\n" + UUID().uuidString).utf8)
+        try marker.write(to: legacy.appendingPathComponent(name + ".passlock"))
+    }
+
     private func migrate() throws -> [String: String] {
         try KakaVaultMigration.migrate(from: legacy, to: documents)
     }
 
     func testCleanInstallAndMigrationDoNotResurrectDeletedVaults() throws {
         XCTAssertTrue(try migrate().isEmpty)
-        try old.create("Home")
+        try createMarker("Home")
         let data = try Data(contentsOf: legacy.appendingPathComponent("Home.passlock"))
         XCTAssertEqual(try migrate(), ["Home": "Home"])
         let url = documents.appendingPathComponent("Home.passlock")
@@ -36,7 +42,7 @@ final class KakaVaultMigrationTests: XCTestCase {
     }
 
     func testMatchingIdentityUnderAnotherNameIsNotImportedTwice() throws {
-        try old.create("Before")
+        try createMarker("Before")
         let copy = documents.appendingPathComponent("After.passlock")
         try files.createDirectory(at: documents, withIntermediateDirectories: true)
         try files.copyItem(at: legacy.appendingPathComponent("Before.passlock"), to: copy)
@@ -49,8 +55,8 @@ final class KakaVaultMigrationTests: XCTestCase {
 
     func testCaseFoldedConflictReservesOtherNamesAndPreservesBytes() throws {
         try current.create("TRAVEL")
-        try old.create("Travel")
-        try old.create("Travel 2")
+        try createMarker("Travel")
+        try createMarker("Travel 2")
         let existing = documents.appendingPathComponent("TRAVEL.passlock")
         let before = try Data(contentsOf: existing)
         let incoming = try Data(contentsOf: legacy.appendingPathComponent("Travel.passlock"))
@@ -62,14 +68,14 @@ final class KakaVaultMigrationTests: XCTestCase {
 
     func testMaximumNameTruncatesOnWholeCharacter() throws {
         let longest = String(repeating: "家", count: 82)
-        try old.create(longest)
+        try createMarker(longest)
         try current.create(longest)
         XCTAssertEqual(try migrate()[longest], String(longest.dropLast()) + " 2")
         XCTAssertEqual(try current.list().count, 2)
     }
 
     func testUnrecognizedRecordsLinksAndOccupiedDestinationsAreUntouched() throws {
-        try old.create("Actual")
+        try createMarker("Actual")
         try current.create("Other")
         let other = documents.appendingPathComponent("Other.passlock")
         let link = legacy.appendingPathComponent("Linked.passlock")
@@ -85,7 +91,7 @@ final class KakaVaultMigrationTests: XCTestCase {
     }
 
     func testAliasedAndLinkedDirectoriesAreRejected() throws {
-        try old.create("One")
+        try createMarker("One")
         XCTAssertThrowsError(try KakaVaultMigration.migrate(from: legacy, to: legacy))
         try files.createSymbolicLink(at: documents, withDestinationURL: root)
         XCTAssertThrowsError(try migrate())

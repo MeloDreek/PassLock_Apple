@@ -3,7 +3,6 @@ import Combine
 import PassLockKit
 
 /// File-backed windows share a catalog, but each window selects its own vault.
-/// Preview routes receive a separate, memory-only catalog.
 final class KakaVaultLibrary {
     static let shared = KakaVaultLibrary()
     enum Change {
@@ -17,33 +16,19 @@ final class KakaVaultLibrary {
     private let hiddenKey = "PassLock.v3.removedFromRecents"
     private var hidden: Set<String> = []
     #endif
-    private let preferences: UserDefaults?
+    private let preferences = UserDefaults.standard
     private let recentKey = "PassLock.v3.recentVaults"
     private let pinKey = "PassLock.v3.pinnedVault"
     private(set) var names: [String] = []
     private(set) var recent: [String] = []
     private(set) var pinned: String?
-    private(set) var demoName: String?
     private(set) var loadError: Error?
 
-    var isPreview: Bool { preferences == nil }
-
-    init(preview: Bool = false) {
-        if preview {
-            store = nil
-            directory = nil
-            preferences = nil
-            names = [KakaL("日常", "Everyday"), KakaL("工作室", "Studio"), KakaL("旅行", "Travel")]
-            recent = names
-            pinned = names.first
-            demoName = names.first
-            return
-        }
-        preferences = .standard
+    private init() {
         #if os(iOS)
         directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         #else
-        hidden = Set(preferences?.stringArray(forKey: hiddenKey) ?? [])
+        hidden = Set(preferences.stringArray(forKey: hiddenKey) ?? [])
         directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first?.appendingPathComponent("Vaults", isDirectory: true)
         #endif
@@ -53,7 +38,8 @@ final class KakaVaultLibrary {
 
     /// Files and Finder can rename, move or remove documents while the app is away.
     func refresh() {
-        guard let defaults = preferences, let store = store, let directory = directory else { return }
+        let defaults = preferences
+        guard let store = store, let directory = directory else { return }
         do {
             let files = FileManager.default
             try files.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -103,7 +89,7 @@ final class KakaVaultLibrary {
 
     private func checkRecent(_ name: String) throws {
         try checkStorage()
-        guard !isPreview, recent.contains(name) else { throw KakaVaultError.unavailable }
+        guard recent.contains(name) else { throw KakaVaultError.unavailable }
     }
 
     @MainActor func showInFinder(_ name: String) throws {
@@ -114,9 +100,9 @@ final class KakaVaultLibrary {
     func removeFromRecents(_ name: String) {
         guard recent.contains(name) else { return }
         hidden.insert(recentID(name))
-        preferences?.set(Array(hidden), forKey: hiddenKey)
+        preferences.set(Array(hidden), forKey: hiddenKey)
         recent.removeAll { $0 == name }
-        preferences?.set(recent, forKey: recentKey)
+        preferences.set(recent, forKey: recentKey)
         changes.send(.update)
     }
 
@@ -131,10 +117,10 @@ final class KakaVaultLibrary {
         try external.moveToTrash(target)
         names.removeAll { $0 == name }
         recent.removeAll { $0 == name }
-        preferences?.set(recent, forKey: recentKey)
+        preferences.set(recent, forKey: recentKey)
         if pinned == name {
             pinned = nil
-            preferences?.removeObject(forKey: pinKey)
+            preferences.removeObject(forKey: pinKey)
         }
         changes.send(.trashed(name))
     }
@@ -150,16 +136,17 @@ final class KakaVaultLibrary {
 
     private func checkStorage() throws {
         if let error = loadError { throw error }
-        if !isPreview && store == nil { throw KakaVaultError.unavailable }
+        if store == nil { throw KakaVaultError.unavailable }
     }
 
-    @MainActor func create(_ raw: String) throws -> String {
+    @MainActor func create(_ raw: String, archive: KakaVaultArchive) throws -> String {
         try checkStorage()
         let valid = try validated(raw)
         #if os(macOS)
-        let name = isPreview ? valid : try external.create(valid, excluding: names)
+        let name = try external.create(valid, excluding: names, archive: archive)
         #else
-        let name = try store?.create(valid) ?? valid
+        guard let store = store else { throw KakaVaultError.unavailable }
+        let name = try store.create(valid, archive: archive)
         #endif
         names.append(name)
         return name
@@ -178,26 +165,25 @@ final class KakaVaultLibrary {
             if external.contains(old) {
                 name = try external.rename(old, to: valid, excluding: names)
             } else {
-                name = try store?.rename(old, to: valid) ?? valid
+                name = try localStore().rename(old, to: valid)
             }
             #else
-            name = try store?.rename(old, to: valid) ?? valid
+            name = try localStore().rename(old, to: valid)
             #endif
         }
         // A native save panel can run a nested event loop. Recheck the index.
         if let i = names.firstIndex(of: old) { names[i] = name }
         else { refresh() }
-        if demoName == old { demoName = name }
         #if os(macOS)
         if hidden.remove(oldID) != nil {
             hidden.insert(recentID(name))
-            preferences?.set(Array(hidden), forKey: hiddenKey)
+            preferences.set(Array(hidden), forKey: hiddenKey)
         }
         #endif
         if pin { pinned = name } else if pinned == old { pinned = nil }
-        preferences?.set(pinned, forKey: pinKey)
+        preferences.set(pinned, forKey: pinKey)
         recent = recent.map { $0 == old ? name : $0 }
-        preferences?.set(recent, forKey: recentKey)
+        preferences.set(recent, forKey: recentKey)
         changes.send(.rename(old, name))
     }
 
@@ -205,28 +191,41 @@ final class KakaVaultLibrary {
         try checkStorage()
         guard names.contains(name) else { throw KakaVaultError.unavailable }
         #if os(macOS)
-        if external.contains(name) {
-            try external.verify(name)
-        } else if let store = store, try !store.list().contains(name) { throw KakaVaultError.invalidFile }
-        if hidden.remove(recentID(name)) != nil { preferences?.set(Array(hidden), forKey: hiddenKey) }
-        #else
-        if let store = store, try !store.list().contains(name) { throw KakaVaultError.invalidFile }
+        if hidden.remove(recentID(name)) != nil { preferences.set(Array(hidden), forKey: hiddenKey) }
         #endif
         recent = [name] + recent.filter { $0 != name }
-        preferences?.set(recent, forKey: recentKey)
+        preferences.set(recent, forKey: recentKey)
         changes.send(.update)
     }
 
-    #if os(iOS)
+    private func localStore() throws -> KakaVaultStore {
+        guard let store = store else { throw KakaVaultError.unavailable }
+        return store
+    }
+
     func exportData(for name: String) throws -> Data {
         try checkStorage()
-        guard let store = store, names.contains(name) else { throw KakaVaultError.unavailable }
-        return try store.exportData(for: name)
+        guard names.contains(name) else { throw KakaVaultError.unavailable }
+        #if os(macOS)
+        if external.contains(name) { return try external.data(for: name) }
+        #endif
+        return try localStore().exportData(for: name)
     }
-    #endif
+
+    func save(_ archive: KakaVaultArchive, for name: String, replacing expected: Data) throws {
+        try checkStorage()
+        guard names.contains(name) else { throw KakaVaultError.unavailable }
+        #if os(macOS)
+        if external.contains(name) {
+            try external.save(archive, for: name, replacing: expected)
+            return
+        }
+        #endif
+        try localStore().save(archive, for: name, replacing: expected)
+    }
 
     func openFile(_ url: URL) throws -> String {
-        guard url.isFileURL, url.pathExtension.lowercased() == "passlock", !isPreview else {
+        guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
             throw KakaVaultError.invalidFile
         }
         refresh()
@@ -239,13 +238,19 @@ final class KakaVaultLibrary {
             }
             return name
         }
+        // Authenticate the same bytes before importing or creating a persistent bookmark.
+        func validate(_ data: Data) throws {
+            if KakaVaultArchive.emptyID(in: data) == nil {
+                _ = try KakaVaultArchive.open(data, keyData: KakaVaultKey.load())
+            }
+        }
         #if os(macOS)
-        let name = try external.open(url, excluding: names)
+        let name = try external.open(url, excluding: names, validate: validate)
         #else
         guard let store = store else { throw KakaVaultError.unavailable }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let name = try store.importVault(from: url, reusingIdenticalCopy: true)
+        let name = try store.importVault(from: url, reusingIdenticalCopy: true, validate: validate)
         #endif
         if !names.contains(name) { names.append(name) }
         return name
@@ -258,7 +263,15 @@ final class KakaVaultLibrary {
         case .invalidName:
             return KakaL("请缩短名称，避免以点开头或使用斜杠、冒号等特殊字符。", "Use a shorter name without a leading dot, slashes, colons or other special characters.")
         case .invalidFile:
-            return KakaL("无法识别这个文件。当前版本仅能打开本版创建的空保险库。", "Unrecognized file. This build can only open empty vaults created with this version.")
+            return KakaL("无法读取保险库。文件可能已损坏或来自更新的版本。", "This vault may be damaged or require a newer version.")
+        case .authentication:
+            return KakaL("无法解密。文件可能已损坏或使用了不同的密钥。", "The vault may be damaged or encrypted with a different key.")
+        case .conflict:
+            return KakaL("保险库已在别处更改。请重新打开后再编辑，原文件未被覆盖。", "This vault has changed. Reopen it before editing. The file was not overwritten.")
+        case .tooLarge:
+            return KakaL("保险库上限为 64 MB。请减少图片数量或缩小图片。", "The vault limit is 64 MB. Remove some images or use smaller files.")
+        case .invalidItem:
+            return KakaL("请检查标题和必填内容。", "Check the title and required fields.")
         default:
             return KakaL("无法访问保险库，请检查本机存储空间和文件权限。", "Couldn’t access the vault. Check local storage and file permissions.")
         }

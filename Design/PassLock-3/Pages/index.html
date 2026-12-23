@@ -3,59 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <title>密码卫士 3.0 · 界面原型</title>
 <style>
 :root {
-  color-scheme: dark;
-  --accent: #66E5DF;
-  --action: linear-gradient(105deg, #46CFDC, #8BE8C3);
-  --ink: #faf9f7;
-  --dim: #b6b5bb;
-  --line: rgb(255 255 255 / .11);
-  --surface: #101115;
-  --shadow: 0 12px 26px #0005;
+  color-scheme: light;
+  --accent: #000;
+  --inverse: #fff;
+  --ink: #171717;
+  --dim: #626262;
+  --line: #0002;
+  --surface: #f5f5f5;
+  --panel: #fff;
+  --raised: #eaeaea;
+  --shadow: 0 3px 10px #00000009;
   font: 15px/1.45 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
-* { box-sizing: border-box }
-body {
-  margin: 0; color: var(--ink); background: var(--surface);
-  background-image: radial-gradient(80% 600px at 78% 0, #2baca528, transparent);
-  background-repeat: no-repeat;
+:root[data-tone="dark"] {
+  color-scheme: dark;
+  --accent: #fff;
+  --inverse: #000;
+  --ink: #f5f5f5;
+  --dim: #b1b1b1;
+  --line: #fff2;
+  --surface: #101010;
+  --panel: #191919;
+  --raised: #282828;
+  --shadow: none;
 }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); background: var(--surface) }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; padding: 0; background: none; -webkit-tap-highlight-color: transparent }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 button, img { -webkit-user-select: none; user-select: none }
 button:hover, a:hover { color: var(--accent) }
 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
-.reviewLinks { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 16px }
-.reviewLinks a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; font-weight: 550 }
-.reviewLinks svg { color: var(--accent) }
-.reviewLinks .compareLink {
-  border: 1px solid #66e5df42; color: var(--accent); padding: 0 17px; border-radius: 99px;
-  background: #66e5df0a;
-}
-.reviewLinks .compareLink:hover { background: #66e5df17 }
+.reviewLinks { display: flex; align-items: center; gap: 8px 23px; overflow-x: auto; scrollbar-width: thin }
+.reviewLinks a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; font-weight: 500; white-space: nowrap }
+.reviewLinks a:hover { text-decoration: underline; text-underline-offset: 4px }
+.reviewLinks .compareLink { font-weight: 620; margin-left: auto }
 img { display: block }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.75 }
-header { border-bottom: 1px solid var(--line) }
+header { background: var(--panel); border-bottom: 1px solid var(--line) }
 .wrap { width: min(1620px, 93%); margin: 0 auto }
 .bar, .brand, .platforms, .platforms button, nav, .summary, .caption, .tools, .counter { display: flex; align-items: center }
-.bar { justify-content: space-between; padding: 30px 0 24px; gap: 16px; flex-wrap: wrap }
-.brand { gap: 12px }
+.bar { justify-content: space-between; padding: 24px 0 15px; gap: 16px; flex-wrap: wrap }
+.brand { gap: 12px; white-space: nowrap }
+.brand img { width: 40px; height: 40px; border-radius: 9px; outline: 1px solid var(--line); outline-offset: -1px }
 h1, h2, p, figure { margin: 0 }
 h1 { font-size: clamp(23px, 2.2vw, 34px); font-weight: 680; letter-spacing: -.04em }
-.brand span { color: var(--accent); font-size: 17px; font-weight: 550; letter-spacing: -.02em; font-family: ui-rounded, -apple-system, sans-serif }
-.brand + p { margin-top: 3px; color: var(--dim); font-size: 13px }
-.platforms { padding: 4px; background: #0003; border-radius: 99px; border: 1px solid var(--line) }
-.platforms button { gap: 7px; min-height: 38px; padding: 0 21px; border-radius: inherit; justify-content: center; color: var(--dim); font-weight: 550 }
-.platforms button[aria-pressed=true] { background: var(--action); color: #0b2527 }
+.brand span { color: var(--dim); font-size: 16px; font-weight: 500; letter-spacing: -.02em }
+.filters { display: flex; flex-wrap: wrap; gap: 12px }
+.platforms { padding: 3px; background: var(--surface); border-radius: 11px; border: 1px solid var(--line) }
+.platforms button { gap: 6px; min-height: 37px; padding: 0 15px; border-radius: 8px; justify-content: center; color: var(--dim); font-size: 14px; font-weight: 550 }
+.platforms svg { width: 17px; height: 17px }
+.platforms button[aria-pressed=true] { background: var(--accent); color: var(--inverse) }
 .platforms button:hover:not([aria-pressed=true]) { color: var(--ink) }
-@media (max-width: 930px) {
-  header .platforms { flex-basis: 100%; margin-bottom: 3px }
-  header .platforms button { flex: 1 }
+@media (max-width: 1000px) {
+  header .filters { width: 100% }
+  header .platforms { flex: 1 1 300px }
+  .platforms button { flex: 1; white-space: nowrap }
 }
-#categories { position: sticky; top: 0; z-index: 1; background: #15161aec; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line) }
+#categories { position: sticky; top: 0; z-index: 1; background: var(--panel); border-bottom: 1px solid var(--line) }
 nav { overflow-x: auto; gap: 22px; white-space: nowrap; scrollbar-width: thin }
 nav button { position: relative; padding: 16px 2px; color: var(--dim); font-size: 14px }
 nav button[aria-pressed=true] { color: var(--accent); font-weight: 600 }
@@ -66,7 +75,7 @@ h2 span { color: var(--dim); font-size: 14px; font-weight: 400; margin-left: 10p
 #grid { display: grid; gap: 32px 22px; padding-bottom: 68px; grid-template-columns: repeat(auto-fill, minmax(213px, 1fr)) }
 #grid.mac { grid-template-columns: repeat(auto-fill, minmax(min(448px, 100%), 1fr)) }
 .tile { min-width: 0; text-align: left; align-self: start; border-radius: 18px }
-.tile img, #overview img { width: 100%; border-radius: 12% / 5.52%; aspect-ratio: 402/874; object-fit: contain; background: #1a1b20; box-shadow: var(--shadow); outline: 1px solid #ffffff26; outline-offset: -1px; transition: outline-color .18s }
+.tile img { width: 100%; border-radius: 12% / 5.52%; aspect-ratio: 402/874; object-fit: contain; background: var(--panel); box-shadow: var(--shadow); outline: 1px solid var(--line); outline-offset: -1px; transition: outline-color .18s }
 .tile:hover img { outline-color: var(--accent) }
 .mac img { aspect-ratio: auto; min-height: 90px; border-radius: 12px }
 #grid.pad { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)) }
@@ -75,15 +84,15 @@ h2 span { color: var(--dim); font-size: 14px; font-weight: 400; margin-left: 10p
 .tile .more { margin-left: auto; font-size: 12px; color: var(--dim) }
 .viewerActions { display: flex; align-items: center; gap: 10px }
 .caption { gap: 10px; padding: 13px 5px 0; font-weight: 520 }
-.num { color: var(--accent); font-family: ui-rounded, -apple-system, sans-serif; font-weight: 570; font-variant-numeric: tabular-nums; font-size: 13px }
-dialog { color: var(--ink); border: 0; padding: 0; background: #0c0d10f7; height: 100%; width: 100%; max-width: none; max-height: none; position: fixed; inset: 0; margin: 0; z-index: 5 }
-dialog::backdrop { background: #0b0c10c0; backdrop-filter: blur(15px) }
+.num { color: var(--accent); font-family: ui-monospace, Menlo, monospace; font-weight: 570; font-variant-numeric: tabular-nums; font-size: 13px }
+dialog { color: var(--ink); border: 0; padding: 0; background: var(--surface); height: 100%; width: 100%; max-width: none; max-height: none; position: fixed; inset: 0; margin: 0; z-index: 5 }
+dialog::backdrop { background: var(--surface) }
 dialog[open] { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; grid-template-rows: 64px minmax(0, 1fr); padding: 0 10px 18px }
 .tools { grid-column: 1/-1; justify-content: space-between; padding: 0 12px; gap: 8px }
 .counter { gap: 14px; font-size: 16px; font-weight: 580 }
 #position { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 450; color: var(--accent) }
-.round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #ffffff09; border: 1px solid var(--line); place-self: center }
-.round:hover { background: #ffffff16 }
+.round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); place-self: center }
+.round:hover { background: var(--raised) }
 #stage { overflow: auto; display: flex; min-width: 0; min-height: 0 }
 #zoomImage { margin: auto; height: 100%; width: 100%; cursor: zoom-in; object-fit: contain }
 #stage.zoomed #zoomImage { flex: none; width: auto; height: auto; max-width: none; cursor: zoom-out; object-fit: initial }
@@ -91,8 +100,9 @@ dialog[open] { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; g
 #zoom[aria-pressed=true] #zoomOut { display: block }
 @media (max-width: 750px) {
   .bar { padding: 20px 0 17px; gap: 14px }
-  .reviewLinks { gap: 0 14px }
-  .platforms button { flex: 1; min-height: 36px; padding: 0 12px }
+  .reviewLinks { gap: 0 16px }
+  .filters { gap: 8px }
+  .platforms button { flex: 1; min-height: 40px; padding: 0 6px; gap: 4px }
   nav { gap: 15px }
   .summary { padding: 16px 0 }
   .summary p { display: none }
@@ -115,9 +125,7 @@ dialog[open] { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; g
 /* Four full screens at desktop size. Smaller displays can scroll and zoom. */
 body.overview {
   min-height: 100vh; display: grid; place-content: center; padding-block: 20px;
-  background: radial-gradient(ellipse at 70% -35%, #174043, transparent 68%), linear-gradient(#182123, #0d0e12);
 }
-body.compare { background: radial-gradient(ellipse at 50% -35%, #28303c, transparent 65%), #111316 }
 #overview {
   --w: min(calc((100vw - 92px) / 4), max(216px, calc((100vh - 156px) * 402 / 874)));
   display: grid; grid-template-columns: repeat(4, var(--w)); gap: 18px 16px;
@@ -126,13 +134,12 @@ body.compare { background: radial-gradient(ellipse at 50% -35%, #28303c, transpa
 #overview .brand { gap: 15px }
 #overview .brand span { font-size: 19px }
 #overview h1 { font-size: 29px }
-#overview p { color: #c5cfd1; font-size: 15px; letter-spacing: .04em }
+#overview p { color: var(--dim); font-size: 15px; letter-spacing: .04em }
 #overview .reviewLinks a { color: var(--accent) }
-#overview .caption { justify-content: center; font-size: 17px; color: #eceff0 }
+#overview .caption { justify-content: center; font-size: 17px; color: var(--ink) }
 #overview .num { font-size: 14px }
-#overview img { box-shadow: 0 14px 26px #0006 }
-#overview .swatch { width: 15px; height: 15px; border-radius: 50%; background: var(--sample); box-shadow: inset 0 0 0 1px #ffffff36 }
-#overview .hex { font: 500 13px/1.4 ui-monospace, Menlo, monospace; color: var(--sample) }
+#overview .reviewLinks { flex-wrap: wrap; gap: 6px 14px }
+#overview .platforms button { min-height: 34px; padding-inline: 11px }
 @media (max-width: 950px) {
   #overview { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(93vw, 730px); gap: 25px 15px }
   #overview .bar { gap: 6px 14px }
@@ -141,22 +148,54 @@ body.compare { background: radial-gradient(ellipse at 50% -35%, #28303c, transpa
 @media (max-width: 520px) {
   #overview { gap: 20px 12px }
   #overview .caption { flex-wrap: wrap; column-gap: 7px; row-gap: 3px; font-size: 15px }
-  #overview .hex { flex-basis: 100%; text-align: center; font-size: 12px }
+  #overview .platforms { width: 100% }
   #overview .brand span { font-size: 16px }
   #overview h1 { font-size: 24px }
   #overview p { font-size: 13px; letter-spacing: 0 }
 }
+@media (max-width: 340px) {
+  .platforms svg { display: none }
+  .platforms button { padding-inline: 4px }
+  #overview .platforms button { padding-inline: 4px }
+}
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none } }
 </style>
 </head>
 <body>
 <div id="gallery">
   <header>
     <div class="wrap bar">
-      <div>
-        <div class="brand"><h1>密码卫士</h1><span>PassLock 3.0</span></div>
-        <p>界面原型 · 冰川青 · 仅展示示例数据</p>
+      <div class="brand">
+        <img src="../Monochrome/Mark.png" alt="" width="40" height="40">
+        <h1>密码卫士</h1>
+        <span>PassLock 3.0</span>
       </div>
-      <div class="reviewLinks">
+      <div class="filters">
+        <div class="platforms" role="group" aria-label="选择平台">
+          <button data-platform="iPhone" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone
+          </button>
+          <button data-platform="iPad" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M11 19h2"/></svg>iPad
+          </button>
+          <button data-platform="Mac" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M12 17v3m-4 0h8"/></svg>Mac
+          </button>
+        </div>
+        <div id="modes" class="platforms" role="group" aria-label="外观模式">
+          <button data-mode="system" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18z"/></svg>跟随系统
+          </button>
+          <button data-mode="light" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>浅色
+          </button>
+          <button data-mode="dark" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z"/></svg>深色
+          </button>
+        </div>
+      </div>
+    </div>
+      <div class="wrap reviewLinks">
         <a href="?overview">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
           四屏总览
@@ -166,23 +205,11 @@ body.compare { background: radial-gradient(ellipse at 50% -35%, #28303c, transpa
         <a href="?offers">会员与建库</a>
         <a href="?lock">应用锁</a>
         <a href="?trust">透明度</a>
-        <a class="compareLink" href="?themes">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6" fill="#66e5df66"/><circle cx="8" cy="15" r="6" fill="#ceb1ff66"/><circle cx="16" cy="15" r="6" fill="#f3cb8066"/></svg>
-          主题对比
+        <a class="compareLink" href="?appearance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18z"/></svg>
+          浅深色对比
         </a>
       </div>
-      <div class="platforms" role="group" aria-label="选择平台">
-        <button data-platform="iPhone" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>iPhone
-        </button>
-        <button data-platform="iPad" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M11 19h2"/></svg>iPad
-        </button>
-        <button data-platform="Mac" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2.5"/><path d="M12 17v3m-4 0h8"/></svg>Mac
-        </button>
-      </div>
-    </div>
   </header>
   <div id="categories"><nav class="wrap" aria-label="页面分类"></nav></div>
   <main class="wrap">
@@ -378,6 +405,10 @@ const groups = [
     "新手引导与专业版",
     [
       [
+        "launch",
+        "启动页"
+      ],
+      [
         "welcome",
         "欢迎使用"
       ],
@@ -525,26 +556,33 @@ const groups = [
     ]
   ]
 ];
-const extended = {"iPhone": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "Mac": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "iPad": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "premium", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"]};
+const extended = {"iPhone": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "Mac": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"], "iPad": ["add", "appearance", "dataPrivacy", "editLogin", "editNote", "editPhotos", "encryption", "export", "generator", "health", "login", "newLogin", "newNote", "newPhotos", "note", "passwordImport", "photos", "privacy", "review", "search", "settings", "sourceCode", "terms", "thirdParty", "transparency", "vault"]};
 const pages = groups.flatMap(([category, records]) =>
   records.map(([id, title]) => ({id, title, category})));
 const $ = selector => document.querySelector(selector);
-const imagePath = (page, platform) => platform + '/' + page.id + (page.id === 'addMenu' ? '.png' : '.jpg');
 const number = index => String(index + 1).padStart(2, '0');
 
 const query = new URLSearchParams(location.search);
-const compare = query.has('themes');
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+let mode = ['light', 'dark'].includes(query.get('mode')) ? query.get('mode') : 'system';
+const tone = () => mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+function imagePath(page, platform, full = false) {
+  const folder = (page.tone || tone()) === 'dark' ? 'Dark/' : '';
+  const suffix = page.id === 'addMenu' ? '.png' : full ? '-full.jpg' : '.jpg';
+  return folder + platform + '/' + page.id + suffix;
+}
+const compare = query.has('appearance') || query.has('themes');
 const intro = query.has('intro');
 const trust = query.has('trust');
 const offers = query.has('offers');
 const lock = query.has('lock');
 const changes = query.has('changes');
 const board = lock || changes || offers || compare || intro || trust || query.has('overview');
-const themes = [
-  { id: 'aurora', title: '冰川青', hex: '#66E5DF' },
-  { id: 'iris', title: '黑莓紫', hex: '#CEB1FF' },
-  { id: 'rose', title: '酒红', hex: '#FFA9B5' },
-  { id: 'gold', title: '钛黑金', hex: '#F3CB80' }
+const appearances = [
+  { id: 'vault', title: '保险库 · 浅色', tone: 'light' },
+  { id: 'vault', title: '保险库 · 深色', tone: 'dark' },
+  { id: 'appearance', title: '外观设置 · 浅色', tone: 'light' },
+  { id: 'appearance', title: '外观设置 · 深色', tone: 'dark' }
 ];
 const highlights = lock ? [
   { id: 'createVault', title: '新建保险库' },
@@ -581,7 +619,7 @@ const highlights = lock ? [
 function card(page, platform, index) {
   const element = document.createElement('button');
   const image = new Image();
-  image.alt = (compare ? '付费墙' : platform) + ' · ' + page.title;
+  image.alt = platform + ' · ' + page.title;
   if (!board) image.loading = 'lazy';
   element.className = 'tile';
   element.setAttribute('aria-label', '查看' + image.alt);
@@ -590,18 +628,9 @@ function card(page, platform, index) {
   const caption = document.createElement('span');
   caption.className = 'caption';
   const marker = document.createElement('span');
-  if (page.hex) {
-    element.style.setProperty('--sample', page.hex);
-    marker.className = 'swatch';
-    const hex = document.createElement('span');
-    hex.className = 'hex';
-    hex.textContent = page.hex;
-    caption.append(marker, page.title, hex);
-  } else {
-    marker.className = 'num';
-    marker.textContent = number(index);
-    caption.append(marker, page.title);
-  }
+  marker.className = 'num';
+  marker.textContent = number(index);
+  caption.append(marker, page.title);
   if (!board && extended[platform].includes(page.id)) {
     const extra = document.createElement('span');
     extra.className = 'more';
@@ -614,8 +643,7 @@ function card(page, platform, index) {
 
 function makeBoard() {
   document.body.classList.add('overview');
-  document.body.classList.toggle('compare', compare);
-  const subtitle = lock ? '应用锁' : changes ? '引导与保险库' : offers ? '会员与建库' : compare ? '付费墙主题对比' : intro ? '首次使用' : trust ? '透明度与开源' : '四屏总览';
+  const subtitle = lock ? '应用锁' : changes ? '引导与保险库' : offers ? '会员与建库' : compare ? '浅深色对比' : intro ? '首次使用' : trust ? '透明度与开源' : '四屏总览';
   document.title = '密码卫士 3.0 · ' + subtitle;
   const main = document.createElement('main');
   main.id = 'overview';
@@ -629,16 +657,16 @@ function makeBoard() {
   back.href = 'index.html';
   back.textContent = '← 返回图册';
   links.append(label, back);
-  heading.append($('.brand'), links);
+  heading.append($('.brand'), $('#modes'), links);
   main.append(heading);
   $('#gallery').replaceWith(main);
   return main;
 }
 
 function gallery() {
-  let platform = compare ? 'Themes' : 'iPhone';
+  let platform = 'iPhone';
   let category = '全部';
-  let list = compare ? themes : board ? highlights : pages;
+  let list = compare ? appearances : board ? highlights : pages;
   let index = 0;
   let origin = null;
   const grid = $('#grid');
@@ -666,8 +694,11 @@ function gallery() {
       makeBoard().append(...tiles());
       return;
     }
-    list = pages.filter(p => (p.id !== 'addMenu' || platform === 'iPhone') && (p.id !== 'macWelcome' || platform === 'Mac') &&
-                              (category === '全部' || p.category === category));
+    list = pages.filter(p =>
+      (p.id !== 'launch' || platform !== 'Mac') &&
+      (p.id !== 'addMenu' || platform === 'iPhone') &&
+      (p.id !== 'macWelcome' || platform === 'Mac') &&
+      (category === '全部' || p.category === category));
     for (const button of document.querySelectorAll('[data-platform]')) {
       button.setAttribute('aria-pressed', button.dataset.platform === platform);
     }
@@ -681,6 +712,27 @@ function gallery() {
     grid.classList.toggle('pad', platform === 'iPad');
     grid.replaceChildren(...tiles());
     window.scrollTo(0, 0);
+  }
+
+  function applyMode() {
+    document.documentElement.dataset.tone = tone();
+    for (const button of document.querySelectorAll('[data-mode]')) {
+      button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    }
+    // Preserve this choice when opening a board from the local gallery.
+    for (const link of document.querySelectorAll('.reviewLinks a')) {
+      const url = new URL(link.href);
+      if (mode === 'system') url.searchParams.delete('mode');
+      else url.searchParams.set('mode', mode);
+      link.href = url.href;
+    }
+    document.querySelectorAll('.tile img').forEach((tile, i) => {
+      const path = imagePath(list[i], platform);
+      if (tile.getAttribute('src') !== path) tile.src = path;
+    });
+    if (viewer.hasAttribute('open')) {
+      image.src = imagePath(list[index], platform, image.src.endsWith('-full.jpg'));
+    }
   }
 
   function zoom(active) {
@@ -701,12 +753,12 @@ function gallery() {
   function show(next) {
     index = (next + list.length) % list.length;
     const page = list[index];
-    $('#length').hidden = compare || !extended[platform].includes(page.id);
+    $('#length').hidden = !extended[platform].includes(page.id);
     $('#length').textContent = '完整内容';
     $('#length').onclick = () => {
       if (image.src.endsWith('-full.jpg')) return show(index);
       zoom(false);
-      image.src = imagePath(page, platform).replace('.jpg', '-full.jpg');
+      image.src = imagePath(page, platform, true);
       $('#length').textContent = '查看首屏';
       zoom(true);
       image.style.width = Math.min(stage.clientWidth, platform === 'iPhone' ? 440 : 720) + 'px';
@@ -716,7 +768,7 @@ function gallery() {
     zoom(false);
     $('#current').textContent = page.title;
     $('#position').textContent = number(index) + ' / ' + list.length;
-    image.alt = (compare ? '付费墙' : platform) + ' · ' + page.title;
+    image.alt = platform + ' · ' + page.title;
     image.src = imagePath(page, platform);
   }
 
@@ -743,6 +795,13 @@ function gallery() {
       render();
     };
   }
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.onclick = () => {
+      mode = button.dataset.mode;
+      applyMode();
+    };
+  }
+  media.addEventListener('change', () => { if (mode === 'system') applyMode(); });
   $('#close').onclick = close;
   viewer.oncancel = event => { event.preventDefault(); close(); };
   $('#prev').onclick = () => show(index - 1);
@@ -770,6 +829,7 @@ function gallery() {
     if (Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
   };
   render();
+  applyMode();
 }
 
 gallery();

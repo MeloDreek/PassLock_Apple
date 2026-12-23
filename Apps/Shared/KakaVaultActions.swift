@@ -1,4 +1,59 @@
+import PassLockKit
 import SwiftUI
+
+/// The title pushes into the current detail stack. Only the plus opens a menu.
+struct KakaVaultToolbar: ViewModifier {
+    var visible = true
+
+    func body(content: Content) -> some View {
+        #if os(iOS)
+        content.toolbar {
+            ToolbarItem(placement: .navigationBarLeading) { KakaMark(size: 30) }
+            ToolbarItem(placement: .principal) { KakaVaultSwitch() }
+            ToolbarItem(placement: .navigationBarTrailing) { KakaVaultActions() }
+        }
+        #else
+        // Keep the host's identity stable while pushing or popping a detail page.
+        if #available(macOS 26, *) {
+            content.toolbar {
+                ToolbarItem(placement: .principal) { if visible { KakaVaultSwitch() } }
+                    .sharedBackgroundVisibility(.hidden)
+                ToolbarItem(placement: .primaryAction) { if visible { KakaVaultActions() } }
+                    .sharedBackgroundVisibility(.hidden)
+            }
+        } else {
+            content.toolbar {
+                ToolbarItem(placement: .principal) { if visible { KakaVaultSwitch() } }
+                ToolbarItem(placement: .primaryAction) { if visible { KakaVaultActions() } }
+            }
+        }
+        #endif
+    }
+}
+
+private struct KakaVaultSwitch: View {
+    @EnvironmentObject private var nav: KakaNavigator
+    var body: some View {
+        let file = nav.vaultName.isEmpty ? KakaPage.vault.title : nav.vaultName + KakaVaultStore.suffix
+        Button {
+            nav.go(.vaults)
+        } label: {
+            HStack(spacing: 6) {
+                Text(verbatim: file).font(.headline).lineLimit(1).truncationMode(.middle)
+                    .foregroundStyle(KakaTheme.primary)
+                Image(systemName: "chevron.forward").font(.caption2.bold())
+                    .foregroundStyle(KakaTheme.secondary)
+            }
+            .frame(maxWidth: 212, minHeight: 32)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: file))
+        .accessibilityHint(Text(KakaPage.vaults.title))
+        .accessibilityIdentifier("vault.switch")
+        .help(Text(verbatim: file))
+    }
+}
 
 enum KakaImportSource: String, CaseIterable, Identifiable {
     case google, microsoft, apple, onePassword, csv
@@ -36,8 +91,8 @@ enum KakaImportSource: String, CaseIterable, Identifiable {
             return KakaL("在 Mac 的「密码」App 中打开「文件」菜单，将所选密码或全部密码导出为 CSV 文件。",
                          "In Passwords on your Mac, use the File menu to export selected passwords or all passwords as a CSV file.")
         case .onePassword:
-            return KakaL("在电脑版 1Password 中导出登录项，格式选 CSV。此预览只展示登录信息，不包含附件。",
-                         "Export logins from the 1Password desktop app in CSV format. This preview shows logins only and excludes attachments.")
+            return KakaL("在电脑版 1Password 中导出登录项，格式选 CSV。附件需另行保存。",
+                         "Export your logins as CSV in the 1Password desktop app. Save attachments separately.")
         case .csv:
             return KakaL("从密码管理器导出 CSV 文件。每行对应一个登录项，首行应标明网址、用户名和密码等列名。",
                          "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password.")
@@ -50,16 +105,23 @@ enum KakaImportSource: String, CaseIterable, Identifiable {
     }
 }
 
-/// The toolbar and the full Add Item page use the same set of destinations.
+/// Keep common actions one tap away and expose the complete catalog in Add Item.
 struct KakaVaultActions: View {
     @EnvironmentObject private var nav: KakaNavigator
 
     var body: some View {
         Menu {
             Section(header: Text(KakaL("新建", "Create"))) {
-                Button { nav.go(.newLogin) } label: { Label(KakaPage.newLogin.title, systemImage: "key.fill") }
-                Button { nav.go(.newNote) } label: { Label(KakaPage.newNote.title, systemImage: "note.text") }
-                Button { nav.go(.newPhotos) } label: { Label(KakaPage.newPhotos.title, systemImage: "photo.on.rectangle") }
+                ForEach([KakaKind.login, .password, .card, .note]) { kind in
+                    Button { nav.beginNew(kind) } label: {
+                        Label(kind.title, systemImage: kind.symbol)
+                    }
+                    .accessibilityIdentifier("vault.create." + kind.rawValue)
+                }
+                Button { nav.go(.add) } label: {
+                    Label(KakaL("所有类型…", "All Categories…"), systemImage: "square.grid.2x2")
+                }
+                .accessibilityIdentifier("vault.categories")
             }
             #if os(iOS)
             Section {
@@ -69,20 +131,29 @@ struct KakaVaultActions: View {
                 .accessibilityIdentifier("vault.generator")
             }
             #endif
-            Section(header: Text(KakaPage.passwordImport.title)) {
+            Menu {
                 ForEach(KakaImportSource.allCases) { source in
                     Button { source.open(in: nav) } label: { Label(source.title, systemImage: source.symbol) }
                 }
+            } label: {
+                Label(KakaPage.passwordImport.title, systemImage: "square.and.arrow.down")
             }
         } label: {
+            #if os(macOS)
+            Image(systemName: "plus")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(KakaTheme.primary)
+                .frame(width: 30, height: 30).contentShape(Rectangle())
+            #else
             Image(systemName: "plus")
                 .font(.system(size: 18, weight: .semibold))
                 .frame(minWidth: 28, minHeight: 30).contentShape(Rectangle())
+            #endif
         }
         #if os(macOS)
-        .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
-        .fixedSize()
+        .menuStyle(.borderlessButton)
+        .frame(width: 32, height: 32)
         #endif
         .accessibilityLabel(Text(KakaPage.add.title))
         .accessibilityIdentifier("vault.add")
@@ -90,18 +161,17 @@ struct KakaVaultActions: View {
     }
 }
 
-/// This prototype deliberately has no access to the file picker or any passwords.
+/// Source-specific instructions only. No credential rows are simulated or imported.
 struct KakaPasswordImport: View {
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var reviewing = false
     private var source: KakaImportSource { nav.importSource }
     private var accent: Color { nav.theme.accent }
 
     var body: some View {
         VStack(spacing: 18) {
             HStack(spacing: 17) {
-                KakaGlyph(source.symbol, color: KakaTheme.blue, size: 64).id(source)
+                KakaGlyph(source.symbol, color: KakaTheme.primary, size: 64).id(source)
                 Image(systemName: "arrow.forward").font(.title3.weight(.semibold))
                     .foregroundColor(KakaTheme.secondary)
                 KakaGlyph("lock.shield.fill", color: accent, size: 64)
@@ -121,39 +191,19 @@ struct KakaPasswordImport: View {
                 KakaRow(KakaL("导入到", "Destination"), icon: "lock.shield.fill",
                         color: accent, value: nav.vaultName, chevron: false)
             }
-            if reviewing {
-                example
-            } else {
-                KakaSection(KakaL("准备 CSV 文件", "Prepare a CSV file")) {
-                    KakaRow(source.title, icon: "square.and.arrow.up", color: KakaTheme.blue,
-                            detail: source.instructions)
-                    KakaDivider()
-                    KakaRow(KakaL("请保护导出文件", "Keep the export private"),
-                            icon: "exclamationmark.triangle.fill", color: KakaTheme.amber,
-                            detail: KakaL("CSV 中的密码是明文。不要分享文件，确认导入成功后请删除导出的副本。",
-                                          "Passwords in a CSV are readable. Keep the file private and delete the exported copy after verifying the import."))
-                }
+            KakaHint(KakaL("暂不支持批量导入。你可以先手动添加登录项。",
+                           "Bulk import isn’t available yet. You can add logins manually."))
+            KakaAction(KakaL("手动添加登录项", "Add a Login Manually"), icon: "plus") { nav.beginNew(.login) }
+            KakaSection(KakaL("CSV 导出说明", "CSV export instructions")) {
+                KakaRow(source.title, icon: "square.and.arrow.up", color: KakaTheme.primary,
+                        detail: source.instructions)
+                KakaDivider()
+                KakaRow(KakaL("请保护导出文件", "Keep the export private"),
+                        icon: "exclamationmark.triangle.fill", color: KakaTheme.primary,
+                        detail: KakaL("CSV 文件中的密码是明文。请妥善保管，用完后删除。",
+                                      "CSV files contain readable passwords. Keep them private and delete them when you’re done."))
             }
-            KakaAction(reviewing ? KakaL("返回导出说明", "Back to instructions") :
-                        KakaL("预览示例登录项", "Preview sample login"),
-                       icon: reviewing ? "arrow.backward" : "doc.text.magnifyingglass", primary: !reviewing) {
-                reviewing.toggle()
-            }.accessibilityIdentifier("import.preview")
-            KakaHint(KakaL("当前仅演示导入流程，不会读取文件或更改保险库。",
-                           "This preview does not read files or change your vault."))
         }
-        .onChange(of: source) { _ in reviewing = false }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: reviewing)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: source)
-    }
-
-    private var example: some View {
-        KakaSection(KakaL("核对示例字段", "Review sample fields")) {
-            KakaRow(KakaL("网址", "Website"), icon: "globe", color: KakaTheme.blue, value: "example.com")
-            KakaDivider()
-            KakaRow(KakaL("用户名", "Username"), icon: "person.fill", color: accent, value: "mia@example.com")
-            KakaDivider()
-            KakaRow(KakaL("密码", "Password"), icon: "key.fill", color: KakaTheme.mint, value: "••••••••••")
-        }
     }
 }

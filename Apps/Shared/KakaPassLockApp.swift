@@ -76,8 +76,7 @@ private final class KakaMacLifecycle: NSObject, NSApplicationDelegate {
 }
 #endif
 
-/// Keep the system grant alive while the user unlocks the app. Never pass a
-/// document URL to an in-memory preview or use it as an authentication shortcut.
+/// Keep the system grant alive until application authentication succeeds.
 private final class KakaPendingDocument: Equatable {
     static func == (lhs: KakaPendingDocument, rhs: KakaPendingDocument) -> Bool { lhs === rhs }
     let url: URL
@@ -108,14 +107,14 @@ private struct KakaWindow: View {
             #else
             KakaRootView()
             #endif
-        }.environmentObject(nav).environmentObject(session).preferredColorScheme(.dark)
+        }.environmentObject(nav).environmentObject(session)
+            .kakaAppearance(session.screen == .open ? nav.windowAppearance : .dark)
             .tint(nav.theme.accent)
             .onAppear {
-                guard !nav.isPreview else { return }
                 session.start()
             }
             .onOpenURL { url in
-                guard !nav.isPreview, url.isFileURL, url.pathExtension.lowercased() == "passlock" else { return }
+                guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else { return }
                 pending = KakaPendingDocument(url)
             }
             .onChange(of: readyDocument) { document in
@@ -124,13 +123,12 @@ private struct KakaWindow: View {
                 nav.handleFile(.success(document.url))
             }
             .onChange(of: session.screen) { screen in
-                guard !nav.isPreview else { return }
                 if screen == .open {
                     nav.refreshVaults()
                 }
             }
             .onChange(of: phase) { phase in
-                guard !nav.isPreview, phase == .active, session.screen == .open else { return }
+                guard phase == .active, session.screen == .open else { return }
                 nav.refreshVaults()
             }
     }
@@ -146,7 +144,7 @@ struct KakaProtectedWorkspace: View {
 
     var body: some View {
         ZStack {
-            if nav.isPreview || session.screen == .open {
+            if session.screen == .open {
                 KakaWorkspace()
             } else {
                 KakaLockScreen(session: session).id(session.screen)
@@ -154,7 +152,7 @@ struct KakaProtectedWorkspace: View {
             #if os(iOS)
             // Conceal the app-switcher snapshot. On Mac the user can keep
             // the window visible beside other apps until App Lock expires.
-            if !nav.isPreview && (phase != .active || session.hidden) && (privacyCover || session.enabled) {
+            if (phase != .active || session.hidden) && (privacyCover || session.enabled) {
                 KakaTheme.base.ignoresSafeArea()
                 KakaMark(size: 76)
             }
