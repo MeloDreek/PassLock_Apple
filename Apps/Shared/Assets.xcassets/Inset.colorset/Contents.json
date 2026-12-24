@@ -5,10 +5,10 @@
       "color": {
         "color-space": "srgb",
         "components": {
-          "red": "0xEA",
-          "green": "0xEA",
-          "blue": "0xEA",
-          "alpha": "1.000"
+          "red": "0x66",
+          "green": "0x51",
+          "blue": "0xAA",
+          "alpha": "0.078"
         }
       }
     },
@@ -17,10 +17,10 @@
       "color": {
         "color-space": "srgb",
         "components": {
-          "red": "0x28",
-          "green": "0x28",
-          "blue": "0x28",
-          "alpha": "1.000"
+          "red": "0xE5",
+          "green": "0xDC",
+          "blue": "0xFF",
+          "alpha": "0.100"
         }
       },
       "appearances": [

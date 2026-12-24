@@ -52,14 +52,6 @@ private struct KakaProBenefit: Identifiable {
     ]
 }
 
-private enum KakaProStyle {
-    static let gold = Color(red: 1, green: 0.82, blue: 0.53)
-    static let gradient = LinearGradient(
-        colors: [Color(red: 1, green: 0.90, blue: 0.71), gold, Color(red: 0.94, green: 0.72, blue: 0.42)],
-        startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let background = Color(red: 0.058, green: 0.062, blue: 0.078)
-}
-
 struct KakaPaywall: View {
     let onboarding: Bool
     let dismiss: () -> Void
@@ -70,8 +62,6 @@ struct KakaPaywall: View {
     @State private var showingPreview = false
     @State private var restoring = false
     @State private var appeared = false
-
-    static var background: Color { KakaProStyle.background }
 
     static var summary: String {
         KakaL("多保险库、多图附件和历史密码。", "Multiple vaults, more photos and password history.")
@@ -93,19 +83,10 @@ struct KakaPaywall: View {
             let margin = max(compact ? 24 : 20, (viewport.size.width - 430) / 2)
             let top = max(12, min((viewport.size.height - (compact ? 530 : 635)) / 2.5, 230))
             scrollingContent(margin: margin, top: top)
-                .background {
-                    ZStack {
-                        KakaProStyle.background
-                        RadialGradient(colors: [KakaProStyle.gold.opacity(0.17), .clear],
-                                       center: UnitPoint(x: 0.5, y: 0.12), startRadius: 0, endRadius: top + 240)
-                            .mask(LinearGradient(colors: [onboarding ? .clear : .white, .white],
-                                                 startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.12)))
-                    }
-                    .ignoresSafeArea()
-                }
+                .background(KakaBackdrop())
         }
-        .foregroundColor(.white)
-        .tint(.white)
+        .foregroundColor(KakaTheme.primary)
+        .tint(KakaTheme.violet)
         .buttonStyle(.plain)
         .environment(\.colorScheme, .dark)
     }
@@ -140,10 +121,10 @@ struct KakaPaywall: View {
                 .overlay(alignment: .bottomTrailing) {
                     Image(systemName: "crown.fill")
                         .font(.system(size: size * 0.2, weight: .semibold))
-                        .foregroundStyle(KakaProStyle.background)
+                        .foregroundStyle(KakaTheme.onBrand)
                         .frame(width: size * 0.44, height: size * 0.44)
-                        .background(KakaProStyle.gradient, in: Circle())
-                        .overlay(Circle().strokeBorder(KakaProStyle.background, lineWidth: 2))
+                        .background(KakaTheme.brandGradient, in: Circle())
+                        .overlay(Circle().strokeBorder(KakaTheme.base, lineWidth: 2))
                         .offset(x: 6, y: 4)
                 }
                 .accessibilityHidden(true)
@@ -152,7 +133,7 @@ struct KakaPaywall: View {
                 .onAppear { appeared = true }
             HStack(spacing: 7) {
                 Text(verbatim: KakaBrand.name)
-                Text(verbatim: "Pro").foregroundColor(KakaProStyle.gold)
+                Text(verbatim: "Pro").foregroundColor(KakaTheme.violet)
             }
             .environment(\.layoutDirection, .leftToRight)
             .accessibilityElement(children: .combine)
@@ -177,19 +158,14 @@ struct KakaPaywall: View {
 
     private func benefit(_ item: KakaProBenefit) -> some View {
         HStack(spacing: 13) {
-            Image(systemName: item.symbol)
-                .font(.system(size: compact ? 15 : 17, weight: .medium))
-                .foregroundStyle(KakaProStyle.gold)
-                .frame(width: compact ? 28 : 32, height: compact ? 28 : 32)
-                .background(KakaProStyle.gold.opacity(0.11), in: RoundedRectangle(cornerRadius: 9))
-                .accessibilityHidden(true)
+            KakaGlyph(item.symbol, color: KakaTheme.violet, size: compact ? 28 : 32)
             Text(item.title)
                 .font(.body.weight(.medium))
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Image(systemName: "checkmark")
                 .font(.subheadline.bold())
-                .foregroundStyle(KakaProStyle.gold)
+                .foregroundStyle(KakaTheme.violet)
                 .accessibilityHidden(true)
         }
         .padding(.vertical, compact ? 7 : 9)
@@ -254,19 +230,19 @@ struct KakaPaywall: View {
                         Spacer(minLength: 0)
                         Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                             .font(.headline)
-                            .foregroundColor(selected ? KakaProStyle.gold : KakaTheme.muted)
+                            .foregroundColor(selected ? KakaTheme.violet : KakaTheme.muted)
                             .accessibilityHidden(true)
                     }
                     Text(verbatim: option.price)
                         .font(.title.bold().monospacedDigit()).lineLimit(1).minimumScaleFactor(0.62)
-                        .foregroundColor(selected ? KakaProStyle.gold : .white)
+                        .foregroundColor(selected ? KakaTheme.violet : KakaTheme.primary)
                 }
                 .multilineTextAlignment(.leading)
                 .padding(compact ? 13 : 16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(shape.fill(selected ? KakaProStyle.gold.opacity(0.12) : .white.opacity(0.05)))
-                .overlay(shape.strokeBorder(selected ? KakaProStyle.gold : .white.opacity(0.18),
-                                            lineWidth: selected ? 1.5 : 1))
+                .background(shape.fill(selected ? KakaTheme.selection.opacity(0.18) : .clear))
+                .kakaSurface()
+                .overlay(shape.strokeBorder(selected ? KakaTheme.violet : .clear, lineWidth: 1.5))
                 .contentShape(shape)
             }
             .buttonStyle(KakaPressStyle(pressedScale: 0.984))
@@ -278,10 +254,10 @@ struct KakaPaywall: View {
 
     @ViewBuilder private var checkout: some View {
         Button { showingPreview = true } label: {
-            Text(plan.action).font(.headline).foregroundStyle(KakaProStyle.background)
+            Text(plan.action).font(.headline).foregroundStyle(KakaTheme.onBrand)
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .frame(maxWidth: .infinity, minHeight: compact ? 46 : 52)
-                .background(KakaProStyle.gradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .background(KakaTheme.brandGradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
         }
         .buttonStyle(KakaPressStyle())
         .accessibilityIdentifier("offer.purchase")

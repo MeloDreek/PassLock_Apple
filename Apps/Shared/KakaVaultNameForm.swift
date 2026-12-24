@@ -156,16 +156,16 @@ struct KakaVaultNameForm: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: selected ? "checkmark" : icon)
-                    .font(.subheadline.weight(.semibold)).foregroundColor(selected ? nav.theme.onAccent : accent)
+                    .font(.subheadline.weight(.semibold)).foregroundColor(selected ? KakaTheme.onBrand : accent)
                     .accessibilityHidden(true)
                 Text(name).font(.subheadline.weight(.medium))
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundColor(selected ? nav.theme.onAccent : KakaTheme.primary)
+            .foregroundColor(selected ? KakaTheme.onBrand : KakaTheme.primary)
             .padding(.horizontal, 7).padding(.vertical, 7)
             .frame(maxWidth: .infinity, minHeight: compact ? 36 : 44)
-            .background(shape.fill(selected ? accent : KakaTheme.surface))
-            .overlay(shape.strokeBorder(selected ? accent : KakaTheme.line))
+            .background(shape.fill(selected ? KakaTheme.selection : KakaTheme.surface))
+            .overlay(shape.strokeBorder(KakaTheme.line))
             .contentShape(shape)
             .animation(feedback, value: selected)
         }
@@ -192,7 +192,7 @@ struct KakaSafeIllustration: View {
         Image("SteelVault")
             .resizable().interpolation(.high).scaledToFit()
             .shadow(color: .black.opacity(scheme == .dark ? 0.46 : 0.18), radius: 10, y: 8)
-            .background(Circle().fill(Color.teal.opacity(ready ? 0.22 : 0.1)).blur(radius: 24))
+            .background(Circle().fill(KakaTheme.selection.opacity(ready ? 0.25 : 0.12)).blur(radius: 24))
             .scaleEffect(appeared || reduceMotion ? 1 : 0.93)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: appeared)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: ready)

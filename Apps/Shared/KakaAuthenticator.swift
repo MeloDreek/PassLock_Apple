@@ -22,14 +22,17 @@ struct KakaAuthenticator: View {
         ZStack {
             Circle().fill(KakaTheme.surface)
             Circle().strokeBorder(nav.theme.accent.opacity(0.25), lineWidth: 1)
-            Image(systemName: "checkmark.shield.fill")
-                .font(.system(size: 74)).foregroundStyle(nav.theme.action)
+            Image(systemName: "lock.shield.fill")
+                .font(.system(size: 74))
+                .foregroundStyle(LinearGradient(colors: [nav.theme.accent, KakaTheme.selection],
+                                                startPoint: .top, endPoint: .bottom))
+                .shadow(color: KakaTheme.selection.opacity(0.22), radius: 9, y: 4)
             HStack(spacing: 7) {
                 ForEach(0..<6, id: \.self) { _ in Circle().frame(width: 6, height: 6) }
             }
-            .foregroundColor(nav.theme.accent).padding(12)
-            .background(.regularMaterial, in: Capsule())
-            .overlay(Capsule().strokeBorder(nav.theme.accent.opacity(0.42)))
+            .foregroundColor(KakaTheme.onBrand).padding(12)
+            .background(KakaTheme.brandGradient, in: Capsule())
+            .overlay(Capsule().strokeBorder(KakaTheme.line))
             .offset(y: 52)
         }
         .frame(width: 146, height: 146)

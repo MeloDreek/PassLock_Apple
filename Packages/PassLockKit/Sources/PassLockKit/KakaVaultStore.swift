@@ -92,16 +92,21 @@ public final class KakaVaultStore {
 
     @discardableResult public func importVault(from url: URL, reusingIdenticalCopy: Bool = false,
                                                validate: (Data) throws -> Void = { _ in }) throws -> String {
-        guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
-            throw KakaVaultError.invalidFile
-        }
-        let data = try Self.read(url)
+        let data = try Self.readCandidate(at: url)
         try validate(data)
         let name = try Self.displayName(url.lastPathComponent)
         // Opening a saved copy should return to the identical local vault. An
         // unrelated vault with the same name must never replace the original.
         if reusingIdenticalCopy, (try? exportData(for: name)) == data { return name }
         return try install(data, as: name)
+    }
+
+    /// No copy, bookmark or changes to Recents until the preview is confirmed.
+    public static func readCandidate(at url: URL) throws -> Data {
+        guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
+            throw KakaVaultError.invalidFile
+        }
+        return try read(url)
     }
 
     @discardableResult public func rename(_ old: String, to raw: String) throws -> String {

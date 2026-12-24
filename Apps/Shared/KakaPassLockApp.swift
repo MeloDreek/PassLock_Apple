@@ -77,12 +77,14 @@ private final class KakaMacLifecycle: NSObject, NSApplicationDelegate {
 #endif
 
 /// Keep the system grant alive until application authentication succeeds.
-private final class KakaPendingDocument: Equatable {
+final class KakaPendingDocument: Identifiable, Equatable {
     static func == (lhs: KakaPendingDocument, rhs: KakaPendingDocument) -> Bool { lhs === rhs }
     let url: URL
+    let destination: String
     private let scoped: Bool
-    init(_ url: URL) {
+    init(_ url: URL, destination: String = "") {
         self.url = url
+        self.destination = destination
         scoped = url.startAccessingSecurityScopedResource()
     }
     deinit { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -92,12 +94,11 @@ private struct KakaWindow: View {
     @StateObject private var nav = KakaNavigator()
     @ObservedObject private var session = KakaLockSession.shared
     @Environment(\.scenePhase) private var phase
-    @State private var pending: KakaPendingDocument?
 
     // Files can deliver a URL while the scene is still in the background.
     // Observe the combined state so callback ordering can't strand a document.
     private var readyDocument: KakaPendingDocument? {
-        phase == .active && session.screen == .open && !session.hidden ? pending : nil
+        phase == .active && session.screen == .open && !session.hidden ? nav.nextDocument : nil
     }
 
     var body: some View {
@@ -115,12 +116,10 @@ private struct KakaWindow: View {
             }
             .onOpenURL { url in
                 guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else { return }
-                pending = KakaPendingDocument(url)
+                nav.enqueue(KakaPendingDocument(url))
             }
             .onChange(of: readyDocument) { document in
-                guard let document = document, pending === document else { return }
-                pending = nil
-                nav.handleFile(.success(document.url))
+                if let document = document { nav.present(document) }
             }
             .onChange(of: session.screen) { screen in
                 if screen == .open {
@@ -135,12 +134,7 @@ private struct KakaWindow: View {
 }
 
 struct KakaProtectedWorkspace: View {
-    @EnvironmentObject private var nav: KakaNavigator
     @EnvironmentObject private var session: KakaLockSession
-    #if os(iOS)
-    @Environment(\.scenePhase) private var phase
-    @AppStorage("PassLock.v3.privacyCover") private var privacyCover = true
-    #endif
 
     var body: some View {
         ZStack {
@@ -150,13 +144,25 @@ struct KakaProtectedWorkspace: View {
                 KakaLockScreen(session: session).id(session.screen)
             }
             #if os(iOS)
-            // Conceal the app-switcher snapshot. On Mac the user can keep
-            // the window visible beside other apps until App Lock expires.
-            if (phase != .active || session.hidden) && (privacyCover || session.enabled) {
-                KakaTheme.base.ignoresSafeArea()
-                KakaMark(size: 76)
-            }
+            KakaPrivacyCover()
             #endif
         }
     }
 }
+
+#if os(iOS)
+/// Each presented sheet has its own surface above the workspace's privacy cover.
+struct KakaPrivacyCover: View {
+    @EnvironmentObject private var session: KakaLockSession
+    @Environment(\.scenePhase) private var phase
+    @AppStorage("PassLock.v3.privacyCover") private var privacyCover = true
+    var body: some View {
+        if (phase != .active || session.hidden) && (privacyCover || session.enabled) {
+            ZStack {
+                KakaTheme.base.ignoresSafeArea()
+                KakaMark(size: 76)
+            }
+        }
+    }
+}
+#endif

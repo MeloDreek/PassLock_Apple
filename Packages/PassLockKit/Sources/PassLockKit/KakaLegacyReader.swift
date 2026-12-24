@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import SmartCodable
 
-/// 2.7.0 的 JSON 是 Base64 文本，图片是 AES.GCM combined 原始字节。
+/// Version 2.7.0 stores encrypted JSON as Base64 text and images as raw AES.GCM combined bytes.
 public struct KakaLegacyReader {
     public enum KakaFailure: Error {
         case missingKey, invalidKeySize, invalidBase64, invalidRecord
@@ -24,7 +24,7 @@ public struct KakaLegacyReader {
         return try decryptAttachment(combined)
     }
 
-    /// 仅供旧版预检。迁移原文另存，避免默认值掩盖缺失字段。
+    /// Legacy preflight only. Preserve the original payload separately so defaults cannot hide missing fields.
     public func recordID(in base64: Data) throws -> String {
         let json = try decryptJSON(base64)
         guard let fields = try JSONSerialization.jsonObject(with: json) as? [String: Any],

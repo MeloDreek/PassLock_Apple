@@ -224,7 +224,7 @@ final class KakaVaultLibrary {
         try localStore().save(archive, for: name, replacing: expected)
     }
 
-    func openFile(_ url: URL) throws -> String {
+    func openFile(_ url: URL, matching reviewed: Data) throws -> String {
         guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else {
             throw KakaVaultError.invalidFile
         }
@@ -236,13 +236,12 @@ final class KakaVaultLibrary {
             guard names.contains(name), url.lastPathComponent == name + KakaVaultStore.suffix else {
                 throw KakaVaultError.invalidFile
             }
+            guard try exportData(for: name) == reviewed else { throw KakaVaultError.conflict }
             return name
         }
-        // Authenticate the same bytes before importing or creating a persistent bookmark.
+        // Only install the bytes that were authenticated for the preview.
         func validate(_ data: Data) throws {
-            if KakaVaultArchive.emptyID(in: data) == nil {
-                _ = try KakaVaultArchive.open(data, keyData: KakaVaultKey.load())
-            }
+            guard data == reviewed else { throw KakaVaultError.conflict }
         }
         #if os(macOS)
         let name = try external.open(url, excluding: names, validate: validate)

@@ -7,7 +7,6 @@ import UniformTypeIdentifiers
 /// Shown before choosing a document. Opening one hands the window to the split workspace.
 struct KakaMacWelcome: View {
     @EnvironmentObject private var nav: KakaNavigator
-    @Environment(\.accessibilityReduceTransparency) private var opaque
     @State private var selection: String?
     @FocusState private var listFocused: Bool
     @State private var trashTarget: KakaMacVaultFiles.TrashTarget?
@@ -15,8 +14,7 @@ struct KakaMacWelcome: View {
 
     private static let documentIcon = NSWorkspace.shared.icon(for: UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data))
     private var trashLabel: String { KakaL("移到废纸篓", "Move to Trash") }
-    private let ink = KakaTheme.glacier
-    private let selectedFill = Color(red: 0.14, green: 0.31, blue: 0.33)
+    private let ink = KakaTheme.violet
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
     }
@@ -36,7 +34,10 @@ struct KakaMacWelcome: View {
             .frame(maxWidth: 1100, maxHeight: 735)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(blueprint.ignoresSafeArea())
+        .background {
+            KakaBackdrop()
+            grid.ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+        }
         .environment(\.colorScheme, .dark)
         .navigationTitle(KakaL("欢迎使用", "Welcome"))
         .onAppear {
@@ -114,7 +115,7 @@ struct KakaMacWelcome: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .background(panel(radius: 15))
+        .kakaSurface(15)
     }
 
     private var recentPane: some View {
@@ -150,28 +151,29 @@ struct KakaMacWelcome: View {
             }
         }
         .frame(maxHeight: .infinity)
-        .background(panel(radius: 23))
+        .kakaSurface(23)
     }
 
     @ViewBuilder private var recentList: some View {
         let list = List(nav.recentVaults, id: \.self, selection: $selection) { name in
             let location = nav.library.location(name)
+            let selected = selection == name
             HStack(spacing: 10) {
                 Image(nsImage: Self.documentIcon)
                     .resizable().scaledToFit().frame(width: 38, height: 38)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: name).font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(KakaTheme.primary)
+                        .foregroundStyle(selected ? KakaTheme.onBrand : KakaTheme.primary)
                     Text(verbatim: location)
                         .font(.callout)
-                        .foregroundStyle(Color(white: 0.86))
+                        .foregroundStyle(selected ? KakaTheme.onBrand : KakaTheme.secondary)
                 }
                 .lineLimit(1).truncationMode(.middle)
                 Spacer(minLength: 0)
                 Button { nav.openVault(name) } label: {
                     Image(systemName: "arrow.right.circle").font(.system(size: 17))
-                        .foregroundStyle(ink)
+                        .foregroundStyle(selected ? KakaTheme.onBrand : ink)
                         .frame(width: 26, height: 30).contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -179,7 +181,7 @@ struct KakaMacWelcome: View {
             }
             .padding(.horizontal, 9)
             .padding(.vertical, 9)
-            .background(selection == name ? selectedFill : Color.clear,
+            .background(selected ? KakaTheme.selection : Color.clear,
                         in: RoundedRectangle(cornerRadius: 9, style: .continuous))
             .contentShape(Rectangle())
             .help(Text(verbatim: location))
@@ -188,7 +190,7 @@ struct KakaMacWelcome: View {
             .tag(name)
         }
         .listStyle(.sidebar)
-        .tint(selectedFill)
+        .tint(KakaTheme.selection)
         if #available(macOS 13, *) {
             list.scrollContentBackground(.hidden)
         } else {
@@ -222,35 +224,6 @@ struct KakaMacWelcome: View {
             nav.refreshVaults()
             actionError = KakaVaultLibrary.explanation(error)
         }
-    }
-
-    private func panel(radius: CGFloat) -> some View {
-        let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        return shape.fill(LinearGradient(
-            colors: opaque ? [KakaTheme.surface, KakaTheme.surface] :
-                [.white.opacity(0.09), .white.opacity(0.04)],
-            startPoint: .topLeading, endPoint: .bottomTrailing
-        ))
-        .overlay(shape.strokeBorder(Color.white.opacity(0.15), lineWidth: 1))
-    }
-
-    /// The document chooser keeps its own cool drafting-grid background.
-    private var blueprint: some View {
-        let graphite = [Color(red: 0.14, green: 0.14, blue: 0.17),
-                        Color(red: 0.09, green: 0.09, blue: 0.11),
-                        Color(red: 0.055, green: 0.059, blue: 0.075)]
-        let glow = Color(red: 0, green: 0.55, blue: 0.61)
-        return ZStack {
-            LinearGradient(colors: graphite, startPoint: .top, endPoint: .bottom)
-            LinearGradient(colors: [glow.opacity(0.13), .clear],
-                           startPoint: .top, endPoint: .center)
-            RadialGradient(colors: [glow.opacity(0.27), .clear],
-                           center: UnitPoint(x: 0.88, y: -0.07), startRadius: 0, endRadius: 470)
-            RadialGradient(colors: [glow.opacity(0.065), .clear],
-                           center: UnitPoint(x: 0, y: 0.48), startRadius: 0, endRadius: 410)
-            grid
-        }
-        .allowsHitTesting(false).accessibilityHidden(true)
     }
 
     private var grid: some View {

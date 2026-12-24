@@ -1,7 +1,28 @@
 import Foundation
 import PassLockKit
+import SwiftUI
 
 extension KakaKind {
+    /// Keep a category recognizable in the picker, editor, detail and import review.
+    var tint: Color {
+        switch self {
+        case .login: return .blue
+        case .password: return .indigo
+        case .note: return .orange
+        case .card: return .teal
+        case .identity: return .purple
+        case .wifi: return .cyan
+        case .photos: return .pink
+        case .bank: return .green
+        case .passport: return .indigo
+        case .email: return .blue
+        case .membership: return .pink
+        case .license: return .orange
+        case .server: return .teal
+        case .api: return .purple
+        }
+    }
+
     var title: String {
         switch self {
         case .login: return KakaL("登录项", "Login")

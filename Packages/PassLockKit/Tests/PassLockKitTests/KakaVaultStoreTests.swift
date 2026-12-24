@@ -73,6 +73,22 @@ final class KakaVaultStoreTests: XCTestCase {
         XCTAssertEqual(try store.list(), ["Travel"])
     }
 
+    func testPreviewDoesNotInstallOrAcceptAChangedFile() throws {
+        let source = KakaVaultStore(directory: root)
+        try source.create("Shared")
+        let url = root.appendingPathComponent("Shared.passlock")
+        let reviewed = try KakaVaultStore.readCandidate(at: url)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: directory.path))
+        try source.create("Replacement")
+        let replacement = try source.exportData(for: "Replacement")
+        try replacement.write(to: url, options: .atomic)
+        expect(.conflict, try store.importVault(from: url) { current in
+            guard current == reviewed else { throw KakaVaultError.conflict }
+        })
+        XCTAssertEqual(try store.list(), [])
+        XCTAssertEqual(try KakaVaultStore.readCandidate(at: url), replacement)
+    }
+
     func testOpenExportedCopyReusesOnlyIdenticalOriginal() throws {
         let name = try store.create("Home")
         let original = directory.appendingPathComponent("Home.passlock")

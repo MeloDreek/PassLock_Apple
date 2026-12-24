@@ -9,13 +9,7 @@ struct KakaIntroductionPager: View {
 
     var body: some View {
         pager
-            .background {
-                if nav.introductionPage == .introOffer {
-                    KakaPaywall.background.ignoresSafeArea()
-                } else {
-                    KakaBackdrop(theme: nav.theme)
-                }
-            }
+            .background(KakaBackdrop())
             #if os(iOS)
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)

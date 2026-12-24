@@ -66,6 +66,8 @@ struct KakaMacDetailStack: View {
         let current = path.last ?? root
         KakaMacDetail(routes: [root] + path)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Keep the sky under the native title bar and stationary during a push.
+            .background(KakaBackdrop())
             .navigationTitle(current == .vault ? "" : current.title)
             .modifier(KakaVaultToolbar(visible: current == .vault))
             .toolbar {

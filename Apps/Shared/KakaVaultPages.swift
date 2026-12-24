@@ -1,8 +1,6 @@
 import SwiftUI
 import PassLockKit
-#if os(iOS)
 import UniformTypeIdentifiers
-#endif
 
 struct KakaVaultPages: View {
     @EnvironmentObject private var nav: KakaNavigator
@@ -21,9 +19,9 @@ struct KakaVaultPages: View {
 
     // Only search the unlocked document's visible metadata. Notes, passwords,
     // historical values, private fields and attachments stay out of the index.
-    private var results: [KakaItem] {
+    private var scopedItems: [KakaItem] {
         let query = nav.query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let matches = nav.items.filter { item in
+        return nav.items.filter { item in
             if page == .search {
                 if query.isEmpty { return true }
                 return item.title.localizedStandardContains(query)
@@ -33,7 +31,6 @@ struct KakaVaultPages: View {
             }
             return (nav.filter == nil || nav.filter == item.kind) && (!nav.favoritesOnly || item.favorite)
         }
-        return matches.sorted(by: sorting.precedes)
     }
 
     private func websiteHost(_ website: String) -> String {
@@ -49,14 +46,17 @@ struct KakaVaultPages: View {
                 if nav.items.isEmpty {
                     empty
                 } else {
+                    let scope = scopedItems
                     Button { nav.go(.search) } label: { searchBox }
                         .accessibilityIdentifier("vault.search")
-                    if nav.items.contains(where: { !$0.password.isEmpty }) { securityCheck }
-                    itemList
+                    if !nav.passwordCheck.checked.isEmpty {
+                        KakaSecurityFilters()
+                    }
+                    itemList(scope, filter: nav.passwordFilter)
                 }
             case .search:
                 searchBox.onAppear { searching = true }
-                itemList
+                itemList(scopedItems, filter: nil)
             case .vaults, .manageVaults:
                 KakaVaultDirectory(managing: page == .manageVaults)
             case .createVault, .renameVault:
@@ -93,23 +93,29 @@ struct KakaVaultPages: View {
         .padding(.horizontal, 15).frame(minHeight: 46).kakaSurface(16).contentShape(Rectangle())
     }
 
-    private var securityCheck: some View {
-        let flagged = Set(nav.weakItems.map(\.id)).union(nav.reusedItems.map(\.id))
-        return KakaPanel {
-            KakaRow(KakaPage.health.title, icon: "checkmark.shield.fill", color: accent,
-                    value: flagged.isEmpty ? "" : KakaL("需关注", "To review") + " · \(flagged.count)") {
-                nav.go(.health)
-            }
-        }
-    }
-
-    private var itemList: some View {
-        let rows = results
+    private func itemList(_ scope: [KakaItem], filter: KakaPasswordCheck.Filter?) -> some View {
+        let matches = filter.map { nav.passwordCheck[$0] }
+        let filtered = matches.map { ids in scope.filter { ids.contains($0.id) } } ?? scope
+        let rows = filtered.sorted(by: sorting.precedes)
         return VStack(spacing: 4) {
             HStack(spacing: 6) {
                 if page == .search {
                     Text(nav.query.isEmpty ? nav.vaultName : KakaL("搜索结果", "Results"))
                         .font(.headline).lineLimit(1).truncationMode(.middle)
+                } else if let filter {
+                    Button {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
+                            nav.applyPasswordFilter(nil)
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text(filter.title).font(.headline).lineLimit(2)
+                            Image(systemName: "xmark").font(.caption2.bold())
+                        }
+                        .foregroundColor(accent).frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("vault.security.results")
+                    .accessibilityHint(Text(KakaL("清除筛选条件", "Clear filters")))
                 } else {
                     categories
                 }
@@ -145,6 +151,9 @@ struct KakaVaultPages: View {
                 }
                 .kakaSurface()
             }
+        }
+        .onChange(of: column ? rows.map(\.id) : []) { ids in
+            if column { nav.alignColumnSelection(with: ids) }
         }
     }
 
@@ -185,7 +194,7 @@ struct KakaVaultPages: View {
                 }
             }
         } label: {
-            Image(systemName: "arrow.up.arrow.down").foregroundColor(KakaTheme.secondary)
+            Image(systemName: "arrow.up.arrow.down").foregroundColor(accent)
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .menuIndicator(.hidden)
@@ -209,9 +218,10 @@ struct KakaVaultPages: View {
                     .font(.subheadline).foregroundColor(KakaTheme.secondary)
             } else {
                 Button(KakaL("清除筛选条件", "Clear filters")) {
-                    nav.filter = nil
-                    nav.favoritesOnly = false
-                }.frame(minHeight: 44)
+                    nav.applyPasswordFilter(nil)
+                }
+                .frame(minHeight: 44).foregroundColor(accent)
+                .accessibilityIdentifier("vault.clearAll")
             }
         }
         .frame(maxWidth: .infinity).padding(.vertical, 42)
@@ -231,7 +241,7 @@ struct KakaVaultPages: View {
                         HStack(spacing: 6) {
                             Text(verbatim: item.title).font(.body.weight(.semibold)).lineLimit(1)
                             if item.favorite && !item.password.isEmpty {
-                                Image(systemName: "star.fill").font(.caption2)
+                                Image(systemName: "star.fill").font(.caption2).foregroundColor(accent)
                                     .accessibilityLabel(Text(favorites))
                             }
                             if !item.attachments.isEmpty {
@@ -250,7 +260,7 @@ struct KakaVaultPages: View {
             .accessibilityIdentifier("vault.item." + item.id.uuidString)
             if !item.password.isEmpty {
                 Button { copyPassword(item) } label: {
-                    Image(systemName: "doc.on.doc").font(.body).foregroundColor(KakaTheme.secondary)
+                    Image(systemName: "doc.on.doc").font(.body).foregroundColor(accent)
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                 }
                 .accessibilityLabel(Text(copy + " · " + item.title))
@@ -266,7 +276,7 @@ struct KakaVaultPages: View {
             }
         }
         .padding(.leading, 15).padding(.trailing, 7).padding(.vertical, 9)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(selected ? accent.opacity(0.105) : .clear))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(selected ? accent.opacity(0.18) : .clear))
         .contextMenu {
             if !item.password.isEmpty {
                 Button { copyPassword(item) } label: { Label(copy, systemImage: "doc.on.doc") }
@@ -325,28 +335,13 @@ private enum KakaVaultOrder: CaseIterable {
     }
 }
 
-/// Use a small amount of reflected steel blue on document screens, keeping
-/// system text and control contrast independent of the decorative background.
-struct KakaVaultBackdrop: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        let dark = scheme == .dark
-        LinearGradient(colors: dark
-            ? [Color(red: 0.105, green: 0.155, blue: 0.185), Color(red: 0.077, green: 0.084, blue: 0.11), Color(red: 0.063, green: 0.065, blue: 0.082)]
-            : [Color(red: 0.88, green: 0.935, blue: 0.96), Color(red: 0.94, green: 0.955, blue: 0.97), KakaTheme.base],
-            startPoint: .top, endPoint: .bottom)
-            .ignoresSafeArea().accessibilityHidden(true)
-    }
-}
-
 private struct KakaEmptyVaultArt: View {
     private let card = RoundedRectangle(cornerRadius: 13, style: .continuous)
     private let highlight = LinearGradient(colors: [.white.opacity(0.58), .white.opacity(0.06), .white.opacity(0.24)],
                                            startPoint: .topLeading, endPoint: .bottomTrailing)
     var body: some View {
         ZStack {
-            card.fill(LinearGradient(colors: [.teal, .blue.opacity(0.6)], startPoint: .top, endPoint: .bottom))
+            card.fill(LinearGradient(colors: [KakaTheme.violet, KakaTheme.selection], startPoint: .top, endPoint: .bottom))
                 .overlay(card.strokeBorder(highlight)).rotationEffect(.degrees(-14)).offset(x: -23, y: -10)
             card.fill(LinearGradient(colors: [Color(white: 0.87), Color(white: 0.43)], startPoint: .top, endPoint: .bottom))
                 .overlay(card.strokeBorder(highlight)).rotationEffect(.degrees(13)).offset(x: 22, y: -11)
@@ -359,7 +354,7 @@ private struct KakaEmptyVaultArt: View {
                         HStack {
                             Image(systemName: "key.fill").font(.system(size: 22))
                             Spacer()
-                            Image(systemName: "lock.fill").font(.system(size: 12)).foregroundColor(.mint)
+                            Image(systemName: "lock.fill").font(.system(size: 12)).foregroundColor(KakaTheme.violet)
                         }
                         Spacer()
                         HStack(spacing: 6) {
@@ -442,9 +437,8 @@ private struct KakaVaultDirectory: View {
                     Label(KakaL("欢迎窗口", "Welcome Window"), systemImage: "macwindow")
                         .frame(minHeight: 34).contentShape(Rectangle())
                 }.foregroundColor(KakaTheme.secondary)
-                #else
-                if files.contains(nav.vaultName) { KakaExportVaultButton() }
                 #endif
+                if files.contains(nav.vaultName) { KakaExportVaultButton() }
             }
         }
         .frame(maxWidth: 480)
@@ -487,7 +481,7 @@ private struct KakaVaultDirectory: View {
                 Spacer(minLength: 0)
                 if active {
                     Image(systemName: "checkmark.circle.fill").font(.title3)
-                        .foregroundColor(.teal).accessibilityLabel(Text(KakaL("当前使用","Current")))
+                        .foregroundColor(KakaTheme.tint).accessibilityLabel(Text(KakaL("当前使用","Current")))
                 }
                 if managing {
                     Image(systemName: "chevron.forward").font(.caption.bold())
@@ -496,7 +490,7 @@ private struct KakaVaultDirectory: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
             .frame(minHeight: 64)
-            .background(active ? Color.teal.opacity(0.075) : .clear)
+            .background(active ? KakaTheme.tint.opacity(0.10) : .clear)
             .contentShape(Rectangle())
         }
         .buttonStyle(KakaPressStyle(pressedScale: 0.99))
@@ -505,14 +499,13 @@ private struct KakaVaultDirectory: View {
     }
 }
 
-#if os(iOS)
-/// A one-time snapshot. The picker owns the destination and the original stays in Documents.
-private struct KakaVaultCopy: FileDocument {
+/// The file exporter writes an immutable snapshot of the verified vault.
+struct KakaVaultCopy: FileDocument {
     static let type = UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data)
     static var readableContentTypes: [UTType] { [type] }
     let data: Data
 
-    init(data: Data) { self.data = data }
+    init(current nav: KakaNavigator) throws { data = try nav.exportCurrentVault() }
     init(configuration: ReadConfiguration) throws {
         guard let bytes = configuration.file.regularFileContents else { throw CocoaError(.fileReadCorruptFile) }
         data = bytes
@@ -528,21 +521,28 @@ struct KakaExportVaultButton: View {
     @State private var copy: KakaVaultCopy?
     @State private var filename = ""
     @State private var presenting = false
+    private var label: String {
+        #if os(macOS)
+        return KakaL("导出保险库副本…", "Export Vault Copy…")
+        #else
+        return KakaL("将副本存储到“文件”…", "Save a Copy to Files…")
+        #endif
+    }
 
     var body: some View {
         Button {
             do {
                 filename = nav.vaultName
-                copy = KakaVaultCopy(data: try nav.exportCurrentVault())
+                copy = try KakaVaultCopy(current: nav)
                 presenting = true
             } catch {
                 nav.fileError = KakaVaultLibrary.explanation(error)
             }
         } label: {
-            Label(KakaL("将副本存储到“文件”…", "Save a Copy to Files…"), systemImage: "square.and.arrow.up")
+            Label(label, systemImage: "square.and.arrow.up")
                 .font(.subheadline.weight(.medium)).frame(minHeight: 44).contentShape(Rectangle())
         }
-        .foregroundColor(KakaTheme.secondary)
+        .foregroundColor(KakaTheme.tint)
         .accessibilityIdentifier("vault.saveCopy")
         .fileExporter(isPresented: $presenting, document: copy, contentType: KakaVaultCopy.type,
                       defaultFilename: filename) { result in
@@ -555,4 +555,3 @@ struct KakaExportVaultButton: View {
         }
     }
 }
-#endif

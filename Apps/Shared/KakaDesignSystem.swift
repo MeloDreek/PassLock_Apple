@@ -83,25 +83,56 @@ extension View {
 
 /// Semantic assets resolve against the host window, including system appearance changes.
 struct KakaTheme {
+    static func rgb(_ value: Int) -> Color {
+        Color(.sRGB, red: Double((value >> 16) & 255) / 255,
+              green: Double((value >> 8) & 255) / 255, blue: Double(value & 255) / 255)
+    }
+
     static let primary = Color("TextPrimary")
     static let secondary = Color("TextSecondary")
     static let muted = Color("TextMuted")
     static let base = Color("Canvas")
     static let surface = Color("Surface")
     static let subtle = Color("Inset")
-    static let line = Color("AccentColor").opacity(0.13)
+    static let line = primary.opacity(0.115)
     static let red = Color.red
-    // The two fixed dark surfaces use the original Glacier accent.
-    static let glacier = Color(red: 0.40, green: 0.898, blue: 0.875)
-    let accent = Color("AccentColor")
-    let onAccent = Color("OnAccent")
-    var action: Color { accent }
+    // Tint is for interactive ink. White labels need a deeper purple fill in both appearances.
+    static let tint = Color("AccentColor")
+    static let violet = rgb(0xB197FF)
+    static let selection = rgb(0x6942ED)
+    static let onBrand = Color("OnAccent")
+    static let brandGradient = LinearGradient(colors: [rgb(0x6832F8), rgb(0x8944ED)],
+                                              startPoint: .leading, endPoint: .trailing)
+    static let sidebar = rgb(0x201E36)
+    static let sidebarIcon = rgb(0x9663FF)
+    let accent = Self.tint
 }
 
 struct KakaBackdrop: View {
-    let theme: KakaTheme
+    var column = false
+    @Environment(\.colorScheme) private var scheme
+
     var body: some View {
-        KakaTheme.base.ignoresSafeArea().accessibilityHidden(true)
+        let dark = scheme == .dark
+        ZStack {
+            KakaTheme.base
+            #if os(macOS)
+            if column {
+                // The middle pane picks up only the faint edge of the light from the right.
+                LinearGradient(colors: [KakaTheme.tint.opacity(dark ? 0.055 : 0.025), .clear],
+                               startPoint: .top, endPoint: .bottom)
+            } else {
+                LinearGradient(colors: [dark ? KakaTheme.rgb(0x21184D) : KakaTheme.tint.opacity(0.075), .clear],
+                               startPoint: .topTrailing, endPoint: UnitPoint(x: 0.40, y: 0.66))
+            }
+            #else
+            LinearGradient(colors: dark
+                           ? [KakaTheme.rgb(0x21194A), KakaTheme.rgb(0x181433), KakaTheme.base]
+                           : [KakaTheme.tint.opacity(0.055), .clear, .clear],
+                           startPoint: .top, endPoint: UnitPoint(x: 0.49, y: 0.80))
+            #endif
+        }
+        .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
@@ -118,11 +149,23 @@ struct KakaMark: View {
 
 private struct KakaSurface: ViewModifier {
     let radius: CGFloat
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceTransparency) private var opaque
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        content.background(shape.fill(KakaTheme.surface))
-            .overlay(shape.strokeBorder(KakaTheme.line, lineWidth: 0.75).allowsHitTesting(false))
+        let translucent = scheme == .dark && !opaque && contrast == .standard
+        let edge = contrast == .increased ? KakaTheme.primary.opacity(0.35) : KakaTheme.line
+        return content.background {
+            if translucent {
+                shape.fill(LinearGradient(colors: [.white.opacity(0.073), .white.opacity(0.05)],
+                                          startPoint: .topLeading, endPoint: .bottomTrailing))
+            } else {
+                shape.fill(KakaTheme.surface)
+            }
+        }
+        .overlay(shape.strokeBorder(edge, lineWidth: 0.9).allowsHitTesting(false))
     }
 }
 
@@ -146,8 +189,8 @@ struct KakaSection<Content: View>: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Text(title).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
-                .padding(.horizontal, 6).accessibilityAddTraits(.isHeader)
+            Text(title).font(.headline).foregroundColor(KakaTheme.primary)
+                .padding(.horizontal, 2).accessibilityAddTraits(.isHeader)
             KakaPanel(content: content)
         }
     }
@@ -171,7 +214,7 @@ struct KakaGlyph: View {
     var body: some View {
         Image(systemName: symbol).font(.system(size: size * 0.5, weight: .medium))
             .foregroundColor(color).frame(width: size, height: size)
-            .background(KakaTheme.subtle, in: RoundedRectangle(cornerRadius: size * 0.25, style: .continuous))
+            .background(color.opacity(0.13), in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous))
             .accessibilityHidden(true)
     }
 }
@@ -240,7 +283,6 @@ struct KakaRow: View {
 }
 
 struct KakaAction: View {
-    @EnvironmentObject private var nav: KakaNavigator
     let title: String
     let icon: String
     let primary: Bool
@@ -259,24 +301,18 @@ struct KakaAction: View {
                 Text(title).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             }.font(.body.weight(.semibold)).padding(.horizontal, 12).padding(.vertical, 10)
                 .frame(maxWidth: .infinity, minHeight: 48)
-                .foregroundColor(primary ? nav.theme.onAccent : nav.theme.accent)
-                .background(primary ? nav.theme.accent : KakaTheme.surface, in: shape)
-                .overlay(shape.strokeBorder(primary ? .clear : KakaTheme.line, lineWidth: 1))
+                .foregroundColor(primary ? KakaTheme.onBrand : KakaTheme.tint)
+                .background {
+                    if primary { shape.fill(KakaTheme.brandGradient) }
+                    else { shape.fill(KakaTheme.subtle) }
+                }
+                .overlay(shape.strokeBorder(primary ? .white.opacity(0.18) : KakaTheme.line, lineWidth: 1))
                 .contentShape(shape)
         }.buttonStyle(KakaPressStyle())
     }
 }
 
 struct KakaToggle: View {
-    @EnvironmentObject private var nav: KakaNavigator
-    @Environment(\.colorScheme) private var scheme
-    private var track: Color {
-        #if os(iOS)
-        // UISwitch keeps a white thumb even when the surrounding controls invert.
-        if scheme == .dark { return Color(white: 0.56) }
-        #endif
-        return nav.theme.accent
-    }
     let title: String
     let icon: String
     let color: Color
@@ -292,7 +328,7 @@ struct KakaToggle: View {
             KakaGlyph(icon, color: color, size: 31)
             Text(title).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(track)
+            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(KakaTheme.selection)
         }.accessibilityElement(children: .combine)
             .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 56)
     }
@@ -313,7 +349,7 @@ struct KakaCircleButton: View {
     let name: String
     let color: Color
     let action: () -> Void
-    init(_ symbol: String, _ name: String, _ color: Color = KakaTheme.primary, action: @escaping () -> Void) {
+    init(_ symbol: String, _ name: String, _ color: Color = KakaTheme.tint, action: @escaping () -> Void) {
         self.symbol = symbol
         self.name = name
         self.color = color

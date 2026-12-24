@@ -165,9 +165,10 @@ struct KakaIntroduction: View {
                     Image(systemName: "lock.fill").font(.title3)
                 }
             }
-            .foregroundColor(theme.onAccent)
+            .foregroundColor(KakaTheme.onBrand)
             .padding(20).frame(width: 232)
-            .background(theme.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(KakaTheme.brandGradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .shadow(color: KakaTheme.selection.opacity(0.24), radius: 13, y: 7)
             .offset(y: expanded ? 55 : 20)
         }
         .accessibilityHidden(true)
@@ -176,7 +177,7 @@ struct KakaIntroduction: View {
     private func attachment(_ icon: String, width: CGFloat) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
-                Image(systemName: icon).font(.headline).frame(width: 22)
+                Image(systemName: icon).font(.headline).frame(width: 22).foregroundStyle(theme.accent)
                 Capsule().fill(KakaTheme.muted.opacity(0.5)).frame(width: 65, height: 5)
                 Spacer(minLength: 0)
             }
@@ -206,9 +207,9 @@ struct KakaIntroduction: View {
                         .id(filled)
                         .transition(reduceMotion ? .identity : .scale.combined(with: .opacity))
                     Text(filled ? KakaL("已填入 · 重试", "Filled · Try again") : KakaL("填入示例账号", "Fill sample login"))
-                }.font(.subheadline.weight(.semibold)).foregroundColor(theme.onAccent)
+                }.font(.subheadline.weight(.semibold)).foregroundColor(KakaTheme.onBrand)
                     .frame(maxWidth: .infinity, minHeight: 46)
-                    .background(theme.accent, in: RoundedRectangle(cornerRadius: 10))
+                    .background(KakaTheme.brandGradient, in: RoundedRectangle(cornerRadius: 10))
             }
         }.padding(17).frame(maxWidth: 296)
             .background(KakaIntroSurface())
@@ -232,8 +233,9 @@ struct KakaIntroduction: View {
         VStack(spacing: 20) {
             VStack(spacing: 13) {
                 Image(systemName: "doc.fill").font(.system(size: 67, weight: .regular))
+                    .foregroundStyle(KakaTheme.brandGradient)
                     .overlay(Image(systemName: "lock.fill").font(.title3)
-                        .foregroundColor(theme.onAccent).offset(y: 8))
+                        .foregroundColor(KakaTheme.onBrand).offset(y: 8))
                 Text(verbatim: ".passlock").font(.system(.subheadline, design: .monospaced).weight(.medium))
             }
             .offset(y: expanded ? 0 : 12)

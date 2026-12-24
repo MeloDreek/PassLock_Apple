@@ -2,11 +2,12 @@ import SwiftUI
 import PassLockKit
 import ImageIO
 import UniformTypeIdentifiers
-#if os(iOS)
 import PhotosUI
+#if os(iOS)
 import UIKit
 #else
 import AppKit
+import CoreTransferable
 #endif
 
 @MainActor enum KakaClipboard {
@@ -67,7 +68,12 @@ struct KakaDetailPages: View {
                     }
                     #endif
             case .record:
-                if let item = nav.selected { detail(item) }
+                if let item = nav.selected {
+                    detail(item)
+                } else {
+                    KakaGlyph("line.3.horizontal.decrease.circle", color: KakaTheme.tint, size: 54)
+                    Text(KakaL("没有匹配的项目", "No matches")).font(.headline)
+                }
             case .history:
                 if let item = nav.selected { history(item) }
             default: EmptyView()
@@ -93,30 +99,64 @@ struct KakaDetailPages: View {
     @ViewBuilder private var choices: some View {
         let common: [KakaKind] = [.login, .password, .note, .card, .wifi, .photos]
         let personal: [KakaKind] = [.identity, .passport, .bank, .membership]
+        KakaPanel {
+            KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"), icon: "square.and.arrow.down.fill",
+                    color: KakaTheme.tint, action: nav.chooseVaultFile)
+                .accessibilityIdentifier("item.import.passlock")
+        }
         kindGroup(KakaL("常用", "Essentials"), common)
         kindGroup(KakaL("身份与财务", "Identity & finances"), personal)
         kindGroup(KakaL("账户与技术", "Accounts & technology"),
                   KakaKind.allCases.filter { !common.contains($0) && !personal.contains($0) })
-        #if os(iOS)
-        KakaPanel {
-            KakaRow(KakaPage.generator.title, icon: "dice.fill", color: nav.theme.accent) { nav.go(.generator) }
-        }
-        #endif
         KakaSection(KakaPage.passwordImport.title) {
             ForEach(KakaImportSource.allCases) { source in
                 if source != KakaImportSource.allCases.first { KakaDivider() }
-                KakaRow(source.title, icon: source.symbol, color: nav.theme.accent) { source.open(in: nav) }
+                KakaRow(source.title, icon: source.symbol, color: sourceTint(source)) { source.open(in: nav) }
+                    .accessibilityIdentifier("item.import." + source.rawValue)
             }
         }
+    }
+
+    private func sourceTint(_ source: KakaImportSource) -> Color {
+        switch source {
+        case .google: return .blue
+        case .microsoft: return .teal
+        case .apple: return KakaTheme.primary
+        case .onePassword: return .indigo
+        case .csv: return .green
+        }
+    }
+
+    private func badge(_ kind: KakaKind, size: CGFloat) -> some View {
+        Image(systemName: kind.symbol)
+            .font(.system(size: size * 0.48, weight: .semibold))
+            .foregroundColor(kind.tint)
+            .frame(width: size, height: size)
+            .background(kind.tint.opacity(0.13), in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous))
+            .accessibilityHidden(true)
     }
 
     private func kindGroup(_ title: String, _ kinds: [KakaKind]) -> some View {
         KakaSection(title) {
             ForEach(kinds) { kind in
                 if kind != kinds.first { KakaDivider() }
-                KakaRow(kind.title, icon: kind.symbol, color: nav.theme.accent, detail: kind.summary) {
-                    nav.beginNew(kind)
+                Button { nav.beginNew(kind) } label: {
+                    HStack(spacing: 12) {
+                        badge(kind, size: 38)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(kind.title).font(.body.weight(.semibold))
+                            Text(kind.summary).font(.subheadline).foregroundColor(KakaTheme.secondary)
+                        }
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.forward").font(.caption.bold()).foregroundColor(KakaTheme.muted)
+                            .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal, 16).padding(.vertical, 11)
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(KakaPressStyle(pressedScale: 0.99))
                 .accessibilityIdentifier("item.new." + kind.rawValue)
             }
         }
@@ -140,22 +180,50 @@ struct KakaDetailPages: View {
         }
     }
 
-    @ViewBuilder private func detail(_ item: KakaItem) -> some View {
-        HStack(spacing: 10) {
-            KakaItemIcon(item: item, size: 50)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: item.title).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
-                Text(item.kind.title).font(.subheadline).foregroundColor(KakaTheme.secondary)
-            }
-            Spacer(minLength: 0)
-            KakaCircleButton(item.favorite ? "star.fill" : "star",
-                             item.favorite ? KakaL("取消收藏", "Unfavorite") : KakaL("收藏", "Favorite")) {
-                nav.toggleFavorite(item)
-            }
-            KakaCircleButton("pencil", KakaL("编辑", "Edit"), action: nav.beginEditing)
-                .accessibilityIdentifier("item.edit")
-        }.padding(.vertical, 4)
+    private func favoriteButton(_ selected: Bool, action: @escaping () -> Void) -> some View {
+        KakaCircleButton(selected ? "star.fill" : "star",
+                         selected ? KakaL("取消收藏", "Unfavorite") : KakaL("收藏", "Favorite"),
+                         selected ? .orange : KakaTheme.tint, action: action)
+            .accessibilityIdentifier("item.favorite")
+    }
 
+    private func detailHeader(_ item: KakaItem) -> some View {
+        VStack(spacing: 9) {
+            HStack(spacing: 8) {
+                favoriteButton(item.favorite) { nav.toggleFavorite(item) }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                if item.kind == .login {
+                    KakaItemIcon(item: item, size: 62)
+                } else {
+                    badge(item.kind, size: 62)
+                }
+                Button(action: nav.beginEditing) {
+                    Text(KakaL("编辑", "Edit"))
+                        .font(.subheadline.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 15).padding(.vertical, 9)
+                        .foregroundColor(KakaTheme.onBrand)
+                        .background(KakaTheme.brandGradient, in: Capsule())
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("item.edit")
+                .buttonStyle(KakaPressStyle())
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+            Text(verbatim: item.title).font(.title2.bold())
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            Text(item.kind.title + "  ·  " + nav.vaultName)
+                .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 6)
+    }
+
+    @ViewBuilder private func detail(_ item: KakaItem) -> some View {
+        detailHeader(item)
         let fields = item.kind.fields.filter { !item[$0].isEmpty }
         if !fields.isEmpty || item.kind.hasPassword {
             KakaPanel {
@@ -166,7 +234,7 @@ struct KakaDetailPages: View {
                 if item.kind.hasPassword {
                     if !fields.isEmpty { KakaDivider() }
                     KakaRow(KakaPage.history.title, icon: "clock.arrow.circlepath",
-                            color: KakaTheme.primary, value: String(item.history.count)) {
+                            color: item.kind.tint, value: item.history.count.formatted()) {
                         nav.go(.history)
                     }.accessibilityIdentifier("item.history")
                 }
@@ -180,10 +248,15 @@ struct KakaDetailPages: View {
         if !item.attachments.isEmpty {
             KakaPhotosPanel(owner: item.id, attachments: item.attachments, editable: false, importing: .constant(false))
         }
-        KakaPanel {
-            KakaRow(KakaL("删除项目", "Delete item"), icon: "trash", color: KakaTheme.red, chevron: false) {
-                deleting = item.id
-            }.accessibilityIdentifier("item.delete")
+        VStack(spacing: 12) {
+            Text(KakaL("最近修改", "Last modified") + "  " + item.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                .font(.footnote).foregroundColor(KakaTheme.secondary).multilineTextAlignment(.center)
+            Button(role: .destructive) { deleting = item.id } label: {
+                Label(KakaL("删除项目", "Delete item"), systemImage: "trash")
+                    .font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.red)
+                    .padding(.horizontal, 12).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(KakaPressStyle()).accessibilityIdentifier("item.delete")
         }
         .alert(KakaL("删除这个项目？", "Delete this item?"),
                isPresented: Binding(get: { deleting == item.id }, set: { if !$0 { deleting = nil } })) {
@@ -196,7 +269,6 @@ struct KakaDetailPages: View {
             Text(KakaL("项目、历史密码和附件将从此保险库中永久删除。已导出的副本会保留。",
                        "The item, password history and attachments will be permanently deleted from this vault. Existing backups won’t change."))
         }
-        KakaHint(KakaL("最近修改", "Last modified") + "  " + item.updatedAt.formatted(date: .abbreviated, time: .shortened))
     }
 
     private func revealButton(_ key: String) -> some View {
@@ -210,9 +282,10 @@ struct KakaDetailPages: View {
         let masked = secret != nil && revealed != secret
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.subheadline).foregroundColor(KakaTheme.secondary)
+                Text(title).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
                 Text(verbatim: masked ? "••••••••••••" : value)
                     .font(secret == nil ? .body : .system(.body, design: .monospaced))
+                    .lineLimit(masked ? 1 : nil)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityHidden(masked)
             }
@@ -275,35 +348,48 @@ struct KakaDetailPages: View {
 
     private var readyToSave: Bool {
         let item = nav.draft
-        guard !importing, !item.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        guard !importing, !nav.saving, !item.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         if item.kind == .photos { return !item.attachments.isEmpty }
         if item.kind == .password { return !item.password.isEmpty }
         return true
     }
 
-    @ViewBuilder private var editor: some View {
-        let kind = nav.draft.kind
-        HStack(spacing: 12) {
-            KakaGlyph(kind.symbol, color: KakaTheme.primary, size: 46)
+    private var editorHeader: some View {
+        HStack(spacing: 10) {
+            badge(nav.draft.kind, size: 44)
             VStack(alignment: .leading, spacing: 4) {
-                Text(kind.title).font(.title3.bold())
+                Text(nav.draft.kind.title).font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
                 Label(nav.vaultName, systemImage: "lock.fill").font(.subheadline)
                     .foregroundColor(KakaTheme.secondary).lineLimit(1).truncationMode(.middle)
             }
-            Spacer()
+            Spacer(minLength: 0)
+            favoriteButton(nav.draft.favorite) { nav.draft.favorite.toggle() }
+            #if os(macOS)
+            Button(KakaL("保存", "Save"), action: nav.saveItem)
+                .buttonStyle(.borderedProminent)
+                .tint(KakaTheme.selection)
+                .controlSize(.large)
+                .disabled(!readyToSave)
+                .keyboardShortcut("s", modifiers: .command)
+                .accessibilityIdentifier("item.save")
+            #endif
         }
+        .padding(.horizontal, 4)
+    }
+
+    @ViewBuilder private var editor: some View {
+        let kind = nav.draft.kind
+        editorHeader
         KakaPanel {
             entry(KakaL("标题", "Title"), text: $nav.draft.title)
-                .accessibilityIdentifier("item.title")
-            ForEach(kind.fields) { field in
-                KakaDivider()
-                entry(label(field, in: kind), text: Binding(get: { nav.draft[field] }, set: { nav.draft[field] = $0 }), field: field)
-                    .accessibilityIdentifier("item.field." + field.rawValue)
-                if field == .password {
-                    KakaDivider()
-                    KakaRow(KakaL("生成密码", "Generate password"), icon: "wand.and.stars", color: nav.theme.accent) {
-                        nav.go(.generator)
-                    }
+        }
+        if !kind.fields.isEmpty {
+            KakaPanel {
+                ForEach(kind.fields) { field in
+                    if field != kind.fields.first { KakaDivider() }
+                    entry(label(field, in: kind),
+                          text: Binding(get: { nav.draft[field] }, set: { nav.draft[field] = $0 }), field: field)
                 }
             }
         }
@@ -324,14 +410,6 @@ struct KakaDetailPages: View {
             }.padding(16)
         }
         if kind != .photos { photoEditor }
-        KakaPanel {
-            KakaToggle(KakaL("收藏", "Favorite"), icon: "star.fill", color: nav.theme.accent, isOn: $nav.draft.favorite)
-        }
-        KakaAction(KakaL("保存", "Save"), icon: "checkmark", action: nav.saveItem)
-            .disabled(!readyToSave).accessibilityIdentifier("item.save")
-            #if os(macOS)
-            .keyboardShortcut("s", modifiers: .command)
-            #endif
     }
 
     private var photoEditor: some View {
@@ -345,7 +423,7 @@ struct KakaDetailPages: View {
         let prompt = required ? KakaL("必填", "Required") : KakaL("选填", "Optional")
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(label).font(.subheadline).foregroundColor(KakaTheme.secondary)
+                Text(label).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
                 Group {
                     if secret && revealed != field?.rawValue {
                         SecureField(prompt, text: text)
@@ -354,12 +432,20 @@ struct KakaDetailPages: View {
                     }
                 }
                 .accessibilityLabel(Text(label))
+                .accessibilityIdentifier(field.map { "item.field." + $0.rawValue } ?? "item.title")
                 .textFieldStyle(.plain).disableAutocorrection(true).privacySensitive(secret)
+                .font(field == nil ? .title3.weight(.semibold) : .body)
                 #if os(iOS)
                 .textInputAutocapitalization(field == nil ? .sentences : .never)
                 .keyboardType(field == .email ? .emailAddress : field == .website ? .URL : .default)
                 #endif
             }.frame(minHeight: 44)
+            if field == .password {
+                KakaCircleButton("wand.and.stars", KakaL("生成密码", "Generate password"), nav.draft.kind.tint) {
+                    nav.go(.generator)
+                }
+                .accessibilityIdentifier("item.generatePassword")
+            }
             if let field = field, secret { revealButton(field.rawValue) }
         }.padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 11)
     }
@@ -426,13 +512,11 @@ private struct KakaPhotosPanel: View {
 
     var body: some View {
         KakaPanel {
-            HStack {
-                Label(KakaL("图片附件", "Photos"), systemImage: "photo.on.rectangle")
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
-                if importing { ProgressView().controlSize(.small) }
-                Text(String(attachments.count)).font(.subheadline).foregroundColor(KakaTheme.secondary)
-            }.padding(.horizontal, 16).padding(.vertical, 14)
+            if editable {
+                addMenu
+            } else {
+                heading
+            }
             if !attachments.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 128), spacing: 12)], spacing: 12) {
                     ForEach(attachments) { photo in
@@ -448,22 +532,37 @@ private struct KakaPhotosPanel: View {
                     }
                 }.padding(.horizontal, 14).padding(.bottom, 12)
             }
-            if editable {
-                KakaDivider()
-                addButtons.disabled(importing || remaining <= 0)
-                Text(KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each."))
-                    .font(.footnote).foregroundColor(KakaTheme.secondary)
+            if editable, let error = error {
+                Text(error).font(.footnote).foregroundColor(KakaTheme.red)
                     .padding(.horizontal, 16).padding(.bottom, 14)
-                if let error = error {
-                    Text(error).font(.footnote).foregroundColor(KakaTheme.red)
-                        .padding(.horizontal, 16).padding(.bottom, 14)
-                }
             }
         }
         .sheet(item: $preview) { photo in
             KakaPhotoViewer(photos: attachments, selected: photo)
         }
         .onChange(of: scene) { if $0 != .active { preview = nil } }
+    }
+
+    private var heading: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "photo.on.rectangle").foregroundColor(KakaKind.photos.tint)
+            Text(KakaL("图片附件", "Photos")).font(.body.weight(.medium))
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            if importing { ProgressView().controlSize(.small) }
+            let count = attachments.count.formatted()
+            Text(verbatim: editable ? count + " / " + KakaAttachment.maxCount.formatted() : count)
+                .font(.subheadline.monospacedDigit()).foregroundColor(KakaTheme.secondary)
+                .fixedSize()
+            if editable && remaining > 0 {
+                Image(systemName: "plus.circle.fill").font(.title3)
+                    .foregroundColor(nav.theme.accent)
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .frame(maxWidth: .infinity, minHeight: 54)
+        .contentShape(Rectangle())
     }
 
     private func controls(_ photo: KakaAttachment) -> some View {
@@ -489,25 +588,30 @@ private struct KakaPhotosPanel: View {
         nav.draft.attachments.swapAt(current, current + offset)
     }
 
-    @ViewBuilder private var addButtons: some View {
-        #if os(iOS)
-        KakaRow(KakaL("从照片中选取", "Choose from Photos"), icon: "photo", color: nav.theme.accent) {
-            pickingPhotos = true
-        }
-        .sheet(isPresented: $pickingPhotos) {
-            KakaPhotoPicker(limit: max(1, remaining)) { results in
-                pickingPhotos = false
-                guard !results.isEmpty else { return }
-                load(count: results.count) { index in
-                    try await KakaPhotoPicker.read(results[index].itemProvider)
+    private var menu: some View {
+        Menu {
+            if #available(macOS 13, *) {
+                Button { pickingPhotos = true } label: {
+                    Label(KakaL("从照片中选取", "Choose from Photos"), systemImage: "photo.on.rectangle")
                 }
-            }.ignoresSafeArea()
+                .accessibilityIdentifier("item.attachments.photos")
+            }
+            Button { pickingFiles = true } label: {
+                Label(KakaL("从文件中选取", "Choose from Files"), systemImage: "folder")
+            }
+            .accessibilityIdentifier("item.attachments.files")
+            Divider()
+            Text(KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each."))
+        } label: {
+            heading
         }
-        KakaDivider()
+        .menuIndicator(.hidden)
+        #if os(macOS)
+        .menuStyle(.borderlessButton)
         #endif
-        KakaRow(KakaL("从文件中选取", "Choose from Files"), icon: "folder", color: nav.theme.accent) {
-            pickingFiles = true
-        }
+        .disabled(importing || remaining <= 0)
+        .accessibilityIdentifier("item.attachments.menu")
+        .accessibilityHint(Text(KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")))
         .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
@@ -518,6 +622,33 @@ private struct KakaPhotosPanel: View {
                 if (failure as NSError).code != NSUserCancelledError { error = Self.readError }
             }
         }
+    }
+
+    @ViewBuilder private var addMenu: some View {
+        #if os(iOS)
+        menu
+        .sheet(isPresented: $pickingPhotos) {
+            KakaPhotoPicker(limit: max(1, remaining)) { results in
+                pickingPhotos = false
+                guard !results.isEmpty else { return }
+                load(count: results.count) { index in
+                    try await KakaPhotoPicker.read(results[index].itemProvider)
+                }
+            }.ignoresSafeArea()
+        }
+        #else
+        if #available(macOS 13, *) {
+            menu.modifier(KakaMacPhotoPicker(presented: $pickingPhotos, limit: max(1, remaining)) { selection in
+                load(count: selection.count) { index in
+                    guard let image = try await selection[index].loadTransferable(type: KakaPhotoTransfer.self)
+                    else { throw KakaVaultError.invalidFile }
+                    return image.photo
+                }
+            })
+        } else {
+            menu
+        }
+        #endif
     }
 
     private static var readError: String {
@@ -590,6 +721,35 @@ private struct KakaPhotoPicker: UIViewControllerRepresentable {
                 }
                 continuation.resume(with: Result { try KakaPhotoReader.read(url) })
             }
+        }
+    }
+}
+#else
+@available(macOS 13, *)
+private struct KakaMacPhotoPicker: ViewModifier {
+    @Binding var presented: Bool
+    let limit: Int
+    let finish: ([PhotosPickerItem]) -> Void
+    @State private var selection: [PhotosPickerItem] = []
+
+    func body(content: Content) -> some View {
+        content.photosPicker(isPresented: $presented, selection: $selection, maxSelectionCount: limit,
+                             selectionBehavior: .ordered, matching: .images, preferredItemEncoding: .current)
+            .onChange(of: selection) { items in
+                guard !items.isEmpty else { return }
+                selection = []
+                finish(items)
+            }
+    }
+}
+
+@available(macOS 13, *)
+private struct KakaPhotoTransfer: Transferable {
+    let photo: KakaAttachment
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(importedContentType: .image) { file in
+            Self(photo: try KakaPhotoReader.read(file.file))
         }
     }
 }

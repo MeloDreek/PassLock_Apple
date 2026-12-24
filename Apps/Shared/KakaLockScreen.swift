@@ -102,7 +102,7 @@ struct KakaLockScreen: View {
             Circle().strokeBorder(nav.theme.accent.opacity(0.32), lineWidth: 1)
             Image(systemName: session.screen == .offerBiometrics ? session.symbol : "lock.shield.fill")
                 .resizable().scaledToFit().padding(16)
-                .foregroundStyle(nav.theme.action)
+                .foregroundStyle(KakaTheme.violet)
         }.aspectRatio(1, contentMode: .fit).accessibilityHidden(true)
     }
 
@@ -141,7 +141,7 @@ struct KakaLockScreen: View {
         case .verify(.unlock):
             if session.biometrics {
                 Button(KakaL("忘记密码？", "Forgot your passcode?")) { session.useBiometrics(reset: true) }
-                    .foregroundColor(KakaTheme.glacier).frame(minHeight: 44)
+                    .foregroundColor(KakaTheme.violet).frame(minHeight: 44)
                     .accessibilityIdentifier("appLock.recover")
             }
         case .unavailable:
@@ -196,7 +196,7 @@ struct KakaLockOptions: View {
                 if session.biometrics || session.biometricType != .none {
                     KakaDivider()
                     let action = session.biometrics ? KakaL("停用 %@", "Turn off %@") : KakaL("启用 %@", "Use %@")
-                    KakaRow(String(format: action, session.method), icon: session.symbol, color: KakaTheme.primary) {
+                    KakaRow(String(format: action, session.method), icon: session.symbol, color: nav.theme.accent) {
                         session.request(.biometrics(!session.biometrics))
                     }
                 }
@@ -234,20 +234,8 @@ struct KakaLockOptions: View {
 /// Kept independent of the workspace so light mode never exposes a white lock surface.
 struct KakaLockBackdrop: View {
     var body: some View {
-        GeometryReader { viewport in
-            let radius = max(340, min(720, viewport.size.width * 0.76))
-            ZStack {
-                LinearGradient(colors: [Color(red: 0.065, green: 0.135, blue: 0.16),
-                                        Color(red: 0.045, green: 0.079, blue: 0.104),
-                                        Color(red: 0.032, green: 0.043, blue: 0.067)],
-                               startPoint: .top, endPoint: .bottom)
-                RadialGradient(colors: [Color(red: 0.03, green: 0.49, blue: 0.46).opacity(0.41), .clear],
-                               center: UnitPoint(x: 0.5, y: 0.1), startRadius: 0, endRadius: radius)
-                RadialGradient(colors: [Color(red: 0.08, green: 0.26, blue: 0.37).opacity(0.24), .clear],
-                               center: .bottomTrailing, startRadius: 0, endRadius: radius)
-            }
-        }
-        .ignoresSafeArea().allowsHitTesting(false).accessibilityHidden(true)
+        KakaBackdrop()
+            .environment(\.colorScheme, .dark)
     }
 }
 
@@ -257,7 +245,7 @@ private struct KakaLockDial: View {
         Canvas { context, size in
             context.translateBy(x: size.width / 2, y: size.height / 2)
             let radius = size.width / 16
-            let ink = KakaTheme.glacier
+            let ink = KakaTheme.violet
             for ring in [1.0, 1.24, 1.69, 2.37, 3.25, 4.33, 5.61, 7.09] {
                 let r = radius * CGFloat(ring)
                 let circle = Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
@@ -326,9 +314,9 @@ private struct KakaPINPanel: View {
                     let side: CGFloat = compact ? 19 : 26
                     Image(systemName: "lock.fill")
                         .font(.system(size: side * 0.47, weight: .semibold))
-                        .foregroundColor(Color(red: 0.02, green: 0.13, blue: 0.14))
+                        .foregroundColor(KakaTheme.onBrand)
                         .frame(width: side, height: side)
-                        .background(KakaTheme.glacier, in: Circle())
+                        .background(KakaTheme.brandGradient, in: Circle())
                         .overlay(Circle().strokeBorder(KakaTheme.base, lineWidth: 2))
                         .offset(x: side * 0.22, y: side * 0.16)
                 }
@@ -363,7 +351,7 @@ private struct KakaPINPanel: View {
             HStack(spacing: compact ? 13 : 17) {
                 ForEach(0..<length, id: \.self) { index in
                     let filled = index < count
-                    let ink = problem ? KakaTheme.red : KakaTheme.glacier
+                    let ink = problem ? KakaTheme.red : KakaTheme.violet
                     Circle()
                         .fill(filled ? ink : Color.clear)
                         .overlay(Circle().strokeBorder(problem || filled ? ink : .white.opacity(0.64), lineWidth: 1.5))
@@ -396,7 +384,7 @@ private struct KakaPINPanel: View {
                 if let key = biometry {
                     Button(action: key.action) {
                         Image(systemName: key.symbol).font(.system(size: diameter * 0.48))
-                            .foregroundColor(KakaTheme.glacier)
+                            .foregroundColor(KakaTheme.violet)
                             .frame(width: diameter, height: diameter).contentShape(Circle())
                     }
                     .buttonStyle(KakaPressStyle(pressedScale: 0.9))
@@ -434,10 +422,10 @@ private struct KakaPINPanel: View {
                 .foregroundColor(.white)
                 .background {
                     Circle().fill(LinearGradient(
-                        colors: opaque ? [Color(white: 0.21), Color(white: 0.16)] :
-                            [.white.opacity(0.15), .white.opacity(0.065)],
+                        colors: opaque ? [KakaTheme.surface, KakaTheme.surface] :
+                            [KakaTheme.violet.opacity(0.21), .white.opacity(0.065)],
                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                    Circle().strokeBorder(LinearGradient(colors: [.white.opacity(0.34), .white.opacity(0.08)],
+                    Circle().strokeBorder(LinearGradient(colors: [KakaTheme.violet.opacity(0.5), .white.opacity(0.08)],
                                                           startPoint: .top, endPoint: .bottom), lineWidth: 0.9)
                 }
                 .contentShape(Circle())

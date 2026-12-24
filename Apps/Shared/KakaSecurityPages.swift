@@ -23,27 +23,30 @@ struct KakaSecurityPages: View {
     }
 
     private var health: some View {
-        let checked = nav.items.filter { !$0.password.isEmpty }.count
-        let weak = nav.weakItems
-        let reused = nav.reusedItems
-        let affected = Set(weak.map(\.id)).union(reused.map(\.id)).count
+        let check = nav.passwordCheck
+        let checked = check.checked.count
+        let weak = check[.weak]
+        let reused = check[.reused]
+        let affected = check.flagged.count
 
         return VStack(spacing: 18) {
             if checked > 0 {
                 KakaHealthDial(theme: nav.theme, checked: checked, affected: affected)
                 KakaPanel {
                     KakaRow(KakaPage.weak.title, icon: "exclamationmark.triangle.fill",
-                            color: weak.isEmpty ? KakaTheme.primary : KakaTheme.red,
+                            color: weak.isEmpty ? nav.theme.accent : KakaTheme.red,
                             value: weak.count.formatted()) { nav.go(.weak) }
                     KakaDivider()
                     KakaRow(KakaPage.reused.title, icon: "square.on.square.fill",
-                            color: KakaTheme.primary, value: reused.count.formatted()) { nav.go(.reused) }
+                            color: nav.theme.accent, value: reused.count.formatted()) { nav.go(.reused) }
                 }
+                KakaHint(KakaL("少于 12 个字符，或不同字符少于 4 种，会被标为弱密码。重复使用只在当前保险库内检查。「未见异常」表示这两项检查均未发现问题。",
+                               "We flag passwords with fewer than 12 characters or fewer than 4 distinct characters. We also check for reuse within this vault. No flags means neither check found a problem."))
                 KakaHint(KakaL("仅在本机检查当前保险库中的现用密码。一个项目即使有多个问题，也只计入总数一次。",
                                "Only current passwords in this vault are checked, on this device. An item with multiple issues counts once in the total."))
             } else {
                 KakaPanel {
-                    KakaIntro(icon: "checkmark.shield", color: nav.theme.accent,
+                    KakaIntro(icon: "checkmark.shield",
                               title: KakaL("暂无可检查的密码", "No passwords to check"),
                               detail: KakaL("保存密码后，可在这里检查弱密码和重复使用的密码。",
                                             "Save a password to check for weak or reused passwords here."))
@@ -97,7 +100,7 @@ struct KakaSecurityPages: View {
         VStack(spacing: 16) {
             if !nav.hasProAccess {
                 KakaPanel {
-                    KakaIntro(icon: "crown.fill", color: nav.theme.accent, title: KakaBrand.name + " Pro",
+                    KakaIntro(icon: "crown.fill", title: KakaBrand.name + " Pro",
                               detail: KakaPaywall.summary)
                     KakaAction(KakaL("查看专业版", "Explore Pro"), icon: "sparkles") { nav.go(.premium) }
                         .accessibilityIdentifier("settings.pro")
@@ -105,35 +108,35 @@ struct KakaSecurityPages: View {
                 }
             }
             KakaPanel {
-                KakaRow(KakaPage.privacy.title, icon: "lock.shield.fill",
+                KakaRow(KakaPage.privacy.title, icon: "lock.shield",
                         color: nav.theme.accent) { nav.go(.privacy) }
                 KakaDivider()
-                KakaRow(KakaPage.autofill.title, icon: "key.fill",
-                        color: KakaTheme.primary) { nav.go(.autofill) }
+                KakaRow(KakaPage.autofill.title, icon: "key",
+                        color: nav.theme.accent) { nav.go(.autofill) }
                 KakaDivider()
                 KakaRow(KakaPage.appearance.title, icon: "circle.lefthalf.filled",
                         color: nav.theme.accent, value: mode.title) { nav.go(.appearance) }
                     .accessibilityIdentifier("settings.appearance")
             }
             KakaPanel {
-                KakaRow(KakaPage.manageVaults.title, icon: "folder.fill",
+                KakaRow(KakaPage.manageVaults.title, icon: "folder",
                         color: nav.theme.accent) { nav.go(.manageVaults) }
                 KakaDivider()
-                KakaRow(KakaPage.backup.title, icon: "externaldrive.fill",
-                        color: KakaTheme.primary) { nav.go(.backup) }
+                KakaRow(KakaPage.backup.title, icon: "externaldrive",
+                        color: nav.theme.accent) { nav.go(.backup) }
                 KakaDivider()
-                KakaRow(KakaPage.migration.title, icon: "icloud.and.arrow.down.fill",
-                        color: KakaTheme.primary) { nav.go(.migration) }
+                KakaRow(KakaPage.migration.title, icon: "icloud.and.arrow.down",
+                        color: nav.theme.accent) { nav.go(.migration) }
             }
             KakaPanel {
                 KakaRow(KakaL("重看新手引导", "Replay onboarding"), icon: "sparkles",
                         color: nav.theme.accent) { nav.go(.welcome) }
                 KakaDivider()
-                KakaRow(KakaPage.help.title, icon: "questionmark.circle.fill",
-                        color: KakaTheme.primary) { nav.go(.help) }
+                KakaRow(KakaPage.help.title, icon: "questionmark.circle",
+                        color: nav.theme.accent) { nav.go(.help) }
                 KakaDivider()
-                KakaRow(KakaPage.about.title, icon: "info.circle.fill",
-                        color: KakaTheme.primary, value: "3.0.0") { nav.go(.about) }
+                KakaRow(KakaPage.about.title, icon: "info.circle",
+                        color: nav.theme.accent, value: "3.0.0") { nav.go(.about) }
             }
             KakaAction(KakaL("立即锁定", "Lock now"), icon: "lock.fill", primary: false) { nav.go(.lock) }
                 .accessibilityIdentifier("lock.now")
@@ -184,7 +187,7 @@ struct KakaSecurityPages: View {
                                          "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."))
             }
             KakaPanel {
-                KakaRow(KakaPage.autofill.title, icon: "key.fill", color: KakaTheme.primary) { nav.go(.autofill) }
+                KakaRow(KakaPage.autofill.title, icon: "key", color: nav.theme.accent) { nav.go(.autofill) }
                 KakaDivider()
                 contact
             }
@@ -194,7 +197,7 @@ struct KakaSecurityPages: View {
     }
 
     private var contact: some View {
-        KakaRow(KakaL("联系支持", "Contact support"), icon: "envelope.fill", color: KakaTheme.primary,
+        KakaRow(KakaL("联系支持", "Contact support"), icon: "envelope", color: nav.theme.accent,
                 detail: KakaBrand.supportEmail, chevron: false)
     }
 
@@ -204,18 +207,18 @@ struct KakaSecurityPages: View {
             Text(KakaBrand.name).font(.title.bold())
             Text(KakaL("版本", "Version") + " 3.0.0").foregroundColor(KakaTheme.secondary)
             KakaPanel {
-                KakaIntro(icon: "internaldrive.fill", color: nav.theme.accent, title: KakaL("本地离线", "Local & offline"),
+                KakaIntro(icon: "internaldrive.fill", title: KakaL("本地离线", "Local & offline"),
                           detail: KakaL("项目、图片附件和历史密码保存在本机。请定期备份保险库。",
                                         "Items, photos and password history stay on your device. Back up your vault regularly."))
                 KakaDivider()
-                KakaRow(KakaPage.privacy.title, icon: "hand.raised.fill",
-                        color: KakaTheme.primary) { nav.go(.privacy) }
+                KakaRow(KakaPage.privacy.title, icon: "hand.raised",
+                        color: nav.theme.accent) { nav.go(.privacy) }
                 KakaDivider()
-                KakaRow(KakaPage.transparency.title, icon: "eye.fill", color: nav.theme.accent) { nav.go(.transparency) }
+                KakaRow(KakaPage.transparency.title, icon: "eye", color: nav.theme.accent) { nav.go(.transparency) }
                 KakaDivider()
-                KakaRow(KakaPage.thirdParty.title, icon: "shippingbox.fill", color: KakaTheme.primary) { nav.go(.thirdParty) }
+                KakaRow(KakaPage.thirdParty.title, icon: "shippingbox", color: nav.theme.accent) { nav.go(.thirdParty) }
                 KakaDivider()
-                KakaRow(KakaPage.terms.title, icon: "doc.text", color: KakaTheme.primary) { nav.go(.terms) }
+                KakaRow(KakaPage.terms.title, icon: "doc.text", color: nav.theme.accent) { nav.go(.terms) }
                 KakaDivider()
                 contact
             }
@@ -239,7 +242,7 @@ private struct KakaModePreview: View {
                             path.addLine(to: CGPoint(x: geometry.size.width, y: geometry.size.height))
                             path.addLine(to: CGPoint(x: geometry.size.width * 0.34, y: geometry.size.height))
                             path.closeSubpath()
-                        }.fill(Color.black)
+                        }
                     }
                 }
             }
@@ -251,37 +254,40 @@ private struct KakaModePreview: View {
     }
 
     private func window(dark: Bool) -> some View {
-        let ink = dark ? Color.white : Color.black
-        return VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 3) {
                 ForEach(0..<3, id: \.self) { _ in Circle().frame(width: 3, height: 3) }
                 Spacer()
-                Capsule().frame(width: 14, height: 4)
+                Capsule().fill(KakaTheme.brandGradient).frame(width: 14, height: 4)
             }
             ForEach(0..<2, id: \.self) { index in
                 HStack(spacing: 5) {
-                    RoundedRectangle(cornerRadius: 2).frame(width: 9, height: 9)
+                    RoundedRectangle(cornerRadius: 2).fill(KakaTheme.tint).frame(width: 9, height: 9)
                     Capsule().frame(width: index == 0 ? 30 : 23, height: 3)
                     Spacer(minLength: 0)
                 }
-                .padding(3).background(ink.opacity(0.075), in: RoundedRectangle(cornerRadius: 4))
+                .padding(3).kakaSurface(4)
             }
         }
         .padding(.horizontal, 7).frame(maxHeight: .infinity)
-        .foregroundColor(ink).background(Color(white: dark ? 0.085 : 0.975))
+        .foregroundColor(KakaTheme.primary)
+        .background(KakaBackdrop())
+        .environment(\.colorScheme, dark ? .dark : .light)
     }
 }
 
 private struct KakaIntro: View {
     let icon: String
-    let color: Color
     let title: String
     let detail: String
 
     var body: some View {
         HStack(spacing: 13) {
-            Image(systemName: icon).font(.title2).foregroundColor(color)
-                .frame(width: 54, height: 54).background(color.opacity(0.13), in: Circle()).accessibilityHidden(true)
+            Image(systemName: icon).font(.title2).foregroundColor(KakaTheme.onBrand)
+                .frame(width: 54, height: 54)
+                .background(KakaTheme.brandGradient, in: Circle())
+                .shadow(color: KakaTheme.selection.opacity(0.25), radius: 9, y: 3)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 5) {
                 Text(title).font(.title3.bold())
                 Text(detail).font(.subheadline).foregroundColor(KakaTheme.secondary)
@@ -330,10 +336,15 @@ private struct KakaHealthDial: View {
                              style: StrokeStyle(lineWidth: major ? 2.2 : 1.2, lineCap: .round))
                 }
                 arc(1, center, radius).stroke(theme.accent.opacity(0.22), style: stroke)
-                arc(value, center, radius).stroke(theme.accent, style: stroke)
-                Circle().fill(theme.onAccent)
+                arc(value, center, radius).stroke(
+                    LinearGradient(colors: [KakaTheme.selection, theme.accent],
+                                   startPoint: .leading, endPoint: .trailing),
+                    style: stroke
+                )
+                Circle().fill(KakaTheme.onBrand)
                     .overlay(Circle().stroke(theme.accent, lineWidth: 2))
                     .frame(width: width * 0.058, height: width * 0.058)
+                    .shadow(color: theme.accent.opacity(0.55), radius: 6)
                     .position(point(value, center, radius))
                 VStack(spacing: 4) {
                     Image(systemName: affected == 0 ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
@@ -386,8 +397,8 @@ private struct KakaPrivacyOptions: View {
             KakaLockOptions()
             KakaSection(KakaL("隐私保护", "Privacy")) {
                 #if os(iOS)
-                KakaToggle(KakaL("在后台隐藏内容", "Hide content in background"), icon: "eye.slash.fill",
-                           color: KakaTheme.primary, isOn: session.enabled ? .constant(true) : $cover)
+                KakaToggle(KakaL("在后台隐藏内容", "Hide content in background"), icon: "eye.slash",
+                           color: nav.theme.accent, isOn: session.enabled ? .constant(true) : $cover)
                     .disabled(session.enabled)
                 KakaDivider()
                 #endif
@@ -395,8 +406,8 @@ private struct KakaPrivacyOptions: View {
                           [KakaL("30 秒", "30 seconds"), minute, five, KakaL("永不", "Never")])
             }
             KakaPanel {
-                KakaRow(KakaPage.health.title, icon: "checkmark.shield.fill",
-                        color: KakaTheme.primary) { nav.go(.health) }
+                KakaRow(KakaPage.health.title, icon: "checkmark.shield",
+                        color: nav.theme.accent) { nav.go(.health) }
             }
             KakaHint(KakaL("仅清理本应用复制且未被改写的内容。", "Only unchanged clipboard items copied from this app are cleared."))
         }
@@ -530,9 +541,9 @@ private struct KakaGenerator: View {
                 KakaToggle(KakaL("大写字母", "Uppercase letters"), icon: "textformat",
                            color: nav.theme.accent, isOn: $options.uppercase)
                 KakaDivider()
-                KakaToggle(KakaL("数字", "Numbers"), icon: "number", color: KakaTheme.primary, isOn: $options.digits)
+                KakaToggle(KakaL("数字", "Numbers"), icon: "number", color: nav.theme.accent, isOn: $options.digits)
                 KakaDivider()
-                KakaToggle(KakaL("特殊符号", "Symbols"), icon: "asterisk", color: KakaTheme.primary, isOn: $options.symbols)
+                KakaToggle(KakaL("特殊符号", "Symbols"), icon: "asterisk", color: nav.theme.accent, isOn: $options.symbols)
             } else if options.kind == .memorable {
                 KakaDivider()
                 HStack {

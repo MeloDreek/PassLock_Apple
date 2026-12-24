@@ -1,14 +1,22 @@
 import PassLockKit
 import SwiftUI
 
-/// The title pushes into the current detail stack. Only the plus opens a menu.
+/// Open the generator in the detail stack and present the add/import sheet from the plus.
 struct KakaVaultToolbar: ViewModifier {
+    @EnvironmentObject private var nav: KakaNavigator
     var visible = true
 
     func body(content: Content) -> some View {
         #if os(iOS)
         content.toolbar {
-            ToolbarItem(placement: .navigationBarLeading) { KakaMark(size: 30) }
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button { nav.go(.generator) } label: {
+                    Label(KakaL("强密码生成器", "Strong Password Generator"), systemImage: "dice.fill")
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(KakaTheme.tint)
+                }
+                .accessibilityIdentifier("vault.generator")
+            }
             ToolbarItem(placement: .principal) { KakaVaultSwitch() }
             ToolbarItem(placement: .navigationBarTrailing) { KakaVaultActions() }
         }
@@ -19,7 +27,6 @@ struct KakaVaultToolbar: ViewModifier {
                 ToolbarItem(placement: .principal) { if visible { KakaVaultSwitch() } }
                     .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .primaryAction) { if visible { KakaVaultActions() } }
-                    .sharedBackgroundVisibility(.hidden)
             }
         } else {
             content.toolbar {
@@ -105,57 +112,15 @@ enum KakaImportSource: String, CaseIterable, Identifiable {
     }
 }
 
-/// Keep common actions one tap away and expose the complete catalog in Add Item.
 struct KakaVaultActions: View {
     @EnvironmentObject private var nav: KakaNavigator
 
     var body: some View {
-        Menu {
-            Section(header: Text(KakaL("新建", "Create"))) {
-                ForEach([KakaKind.login, .password, .card, .note]) { kind in
-                    Button { nav.beginNew(kind) } label: {
-                        Label(kind.title, systemImage: kind.symbol)
-                    }
-                    .accessibilityIdentifier("vault.create." + kind.rawValue)
-                }
-                Button { nav.go(.add) } label: {
-                    Label(KakaL("所有类型…", "All Categories…"), systemImage: "square.grid.2x2")
-                }
-                .accessibilityIdentifier("vault.categories")
-            }
-            #if os(iOS)
-            Section {
-                Button { nav.go(.generator) } label: {
-                    Label(KakaPage.generator.title, systemImage: "dice.fill")
-                }
-                .accessibilityIdentifier("vault.generator")
-            }
-            #endif
-            Menu {
-                ForEach(KakaImportSource.allCases) { source in
-                    Button { source.open(in: nav) } label: { Label(source.title, systemImage: source.symbol) }
-                }
-            } label: {
-                Label(KakaPage.passwordImport.title, systemImage: "square.and.arrow.down")
-            }
-        } label: {
-            #if os(macOS)
-            Image(systemName: "plus")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(KakaTheme.primary)
-                .frame(width: 30, height: 30).contentShape(Rectangle())
-            #else
-            Image(systemName: "plus")
-                .font(.system(size: 18, weight: .semibold))
-                .frame(minWidth: 28, minHeight: 30).contentShape(Rectangle())
-            #endif
+        Button { nav.go(.add) } label: {
+            Label(KakaPage.add.title, systemImage: "plus")
+                .labelStyle(.iconOnly)
+                .foregroundStyle(KakaTheme.tint)
         }
-        #if os(macOS)
-        .menuIndicator(.hidden)
-        .menuStyle(.borderlessButton)
-        .frame(width: 32, height: 32)
-        #endif
-        .accessibilityLabel(Text(KakaPage.add.title))
         .accessibilityIdentifier("vault.add")
         .help(KakaPage.add.title)
     }
@@ -195,7 +160,7 @@ struct KakaPasswordImport: View {
                            "Bulk import isn’t available yet. You can add logins manually."))
             KakaAction(KakaL("手动添加登录项", "Add a Login Manually"), icon: "plus") { nav.beginNew(.login) }
             KakaSection(KakaL("CSV 导出说明", "CSV export instructions")) {
-                KakaRow(source.title, icon: "square.and.arrow.up", color: KakaTheme.primary,
+                KakaRow(source.title, icon: "square.and.arrow.up", color: accent,
                         detail: source.instructions)
                 KakaDivider()
                 KakaRow(KakaL("请保护导出文件", "Keep the export private"),
