@@ -725,6 +725,9 @@ private struct KakaPhotosPanel: View {
         }
         .sheet(item: $preview) { photo in
             KakaPhotoViewer(photos: attachments, selected: photo)
+                #if os(iOS)
+                .overlay { KakaPrivacyCover() }
+                #endif
         }
         .onChange(of: scene) { phase in
             if phase != .active {

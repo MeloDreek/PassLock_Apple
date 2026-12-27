@@ -68,7 +68,11 @@ struct KakaLockScreen: View {
 
     var body: some View {
         GeometryReader { viewport in
+            #if os(iOS)
+            let compact = viewport.size.height < 730
+            #else
             let compact = viewport.size.height < 675
+            #endif
             let landscape = viewport.size.height < 420 && viewport.size.width > 530
             ScrollView {
                 VStack(spacing: compact ? 8 : 18) {
@@ -245,11 +249,16 @@ struct KakaLockOptions: View {
 /// Kept independent of the workspace so light mode never exposes a white lock surface.
 struct KakaLockBackdrop: View {
     var body: some View {
+        #if os(iOS)
+        Color("LaunchBackground").ignoresSafeArea()
+        #else
         KakaBackdrop()
             .environment(\.colorScheme, .dark)
+        #endif
     }
 }
 
+#if os(macOS)
 /// Engraved dial centred on the mark, even when the keypad moves beside it.
 private struct KakaLockDial: View {
     var body: some View {
@@ -276,6 +285,7 @@ private struct KakaLockDial: View {
         .allowsHitTesting(false).accessibilityHidden(true)
     }
 }
+#endif
 
 private struct KakaBiometricKey {
     let symbol: String
@@ -319,6 +329,13 @@ private struct KakaPINPanel: View {
 
     private var heading: some View {
         VStack(spacing: compact ? 9 : 15) {
+            #if os(iOS)
+            let side: CGFloat = compact ? 168 : 258
+            // The outer glow can extend behind the surrounding whitespace.
+            KakaLaunchArtwork(side: side)
+                .frame(height: side * 0.54)
+                .padding(.bottom, side * 0.14)
+            #else
             KakaMark(size: compact ? 46 : 68)
                 .shadow(color: .black.opacity(0.32), radius: 9, y: 5)
                 .overlay(alignment: .bottomTrailing) {
@@ -337,9 +354,15 @@ private struct KakaPINPanel: View {
                         .frame(width: compact ? 560 : 880, height: compact ? 560 : 880)
                 }
                 .accessibilityHidden(true)
+            #endif
 
             Text(title)
+                #if os(iOS)
+                .font(.headline)
+                .foregroundColor(KakaTheme.secondary)
+                #else
                 .font(.system(compact ? .title3 : .title, design: .rounded).bold())
+                #endif
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($focus, equals: .title)

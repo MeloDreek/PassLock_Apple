@@ -4,12 +4,14 @@ import PassLockKit
 struct KakaVaultNameForm: View {
     @EnvironmentObject private var nav: KakaNavigator
     var editing = false
+    private let formWidth: CGFloat = 410
     @State private var raw = ""
     @State private var pinned = false
     @State private var saveError: String?
     @FocusState private var typing: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .subheadline) private var symbolWidth: CGFloat = 20
 
     #if os(macOS)
     private let compact = true
@@ -18,7 +20,7 @@ struct KakaVaultNameForm: View {
     #endif
 
     private var suggestions: [(String, String)] {
-        [(KakaL("个人", "Personal"), "person.fill"),
+        [(KakaL("我的", "My Vault"), "person.fill"),
          (KakaL("家庭", "Family"), "house.fill"),
          (KakaL("工作", "Work"), "briefcase.fill"),
          (KakaL("旅行", "Travel"), "airplane"),
@@ -59,10 +61,7 @@ struct KakaVaultNameForm: View {
                 .padding(.top, compact ? 13 : 21)
             nameField.padding(.top, compact ? 16 : 24)
             feedbackLine.padding(.vertical, compact ? 3 : 8)
-            let count = typeSize.isAccessibilitySize ? 1 : (typeSize >= .xLarge ? 2 : 3)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: count), spacing: 10) {
-                ForEach(suggestions.indices, id: \.self) { i in suggestion(i) }
-            }
+            suggestedNames
             if editing {
                 KakaToggle(KakaL("置顶保险库", "Pin vault"), icon: "pin.fill", color: accent,
                            isOn: $pinned).kakaSurface(16).padding(.top, compact ? 13 : 22)
@@ -82,7 +81,7 @@ struct KakaVaultNameForm: View {
                 }.foregroundColor(accent).padding(.top, 6)
             }
         }
-        .frame(maxWidth: 410)
+        .frame(maxWidth: formWidth)
         .frame(maxWidth: .infinity)
         .onAppear {
             if editing {
@@ -105,7 +104,7 @@ struct KakaVaultNameForm: View {
         let hasError = validation != nil || saveError != nil
         let outline = RoundedRectangle(cornerRadius: 13, style: .continuous)
         return HStack(spacing: 10) {
-            TextField(KakaL("保险库名称", "Vault name"), text: $raw)
+            TextField(KakaL("保险库名称", "Vault name"), text: $raw, prompt: Text(KakaL("名称", "Name")))
                 .focused($typing).textFieldStyle(.plain).disableAutocorrection(true)
                 .onSubmit(save).accessibilityIdentifier("vault.name")
                 #if os(iOS)
@@ -146,8 +145,21 @@ struct KakaVaultNameForm: View {
         .frame(minHeight: 30).animation(feedback, value: issue)
     }
 
-    private func suggestion(_ index: Int) -> some View {
-        let (name, icon) = suggestions[index]
+    @ViewBuilder private var suggestedNames: some View {
+        let count = typeSize.isAccessibilitySize ? 1 : (typeSize >= .xLarge ? 2 : 3)
+        let names = suggestions
+        let buttons = ForEach(names.indices, id: \.self) { i in suggestion(names[i], index: i) }
+        if #available(iOS 16, macOS 13, *) {
+            KakaNameGrid(maxColumns: count, maxWidth: formWidth) { buttons }
+        } else {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: count), spacing: 10) {
+                buttons
+            }
+        }
+    }
+
+    private func suggestion(_ value: (String, String), index: Int) -> some View {
+        let (name, icon) = value
         let selected = clean == name
         let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
         return Button {
@@ -157,6 +169,7 @@ struct KakaVaultNameForm: View {
             HStack(spacing: 6) {
                 Image(systemName: selected ? "checkmark" : icon)
                     .font(.subheadline.weight(.semibold)).foregroundColor(selected ? KakaTheme.onBrand : accent)
+                    .frame(width: symbolWidth)
                     .accessibilityHidden(true)
                 Text(name).font(.subheadline.weight(.medium))
                     .fixedSize(horizontal: false, vertical: true)
@@ -178,6 +191,39 @@ struct KakaVaultNameForm: View {
         do { try nav.saveVault(raw, editing: editing, pinned: pinned) }
         catch CocoaError.userCancelled { return }
         catch { saveError = KakaVaultLibrary.explanation(error) }
+    }
+}
+
+/// Fit the widest localized suggestion, keeping all six buttons the same size.
+@available(iOS 16, macOS 13, *)
+private struct KakaNameGrid: Layout {
+    let maxColumns: Int
+    let maxWidth: CGFloat
+    private let gap: CGFloat = 10
+
+    private func grid(width: CGFloat, views: Subviews) -> (columns: Int, cell: CGSize) {
+        let widest = views.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
+        let columns = (1...maxColumns).last { CGFloat($0) * (widest + gap) <= width + gap } ?? 1
+        let cellWidth = max(0, (width + gap) / CGFloat(columns) - gap)
+        let proposal = ProposedViewSize(width: cellWidth, height: nil)
+        let height = views.map { $0.sizeThatFits(proposal).height }.max() ?? 0
+        return (columns, CGSize(width: cellWidth, height: height))
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = min(proposal.width ?? maxWidth, maxWidth)
+        let (columns, cell) = grid(width: width, views: subviews)
+        let rows = (subviews.count + columns - 1) / columns
+        return CGSize(width: width, height: max(0, CGFloat(rows) * (cell.height + gap) - gap))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let (columns, cell) = grid(width: bounds.width, views: subviews)
+        for (i, view) in subviews.enumerated() {
+            let x = bounds.minX + CGFloat(i % columns) * (cell.width + gap)
+            let y = bounds.minY + CGFloat(i / columns) * (cell.height + gap)
+            view.place(at: CGPoint(x: x, y: y), anchor: .topLeading, proposal: ProposedViewSize(cell))
+        }
     }
 }
 

@@ -72,6 +72,7 @@ struct KakaWorkspace: View {
         #if os(iOS)
         .fullScreenCover(item: $nav.presentedFlow) { start in
             KakaPresentedFlow(start: start, owner: nav)
+                .overlay { KakaPrivacyCover() }
         }
         #else
         .sheet(item: $nav.presentedFlow) { start in

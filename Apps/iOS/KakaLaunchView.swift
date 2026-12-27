@@ -20,7 +20,9 @@ struct KakaRootView: View {
                 Color("LaunchBackground").ignoresSafeArea()
                     .transition(reduceMotion ? .identity : .opacity.animation(.easeInOut(duration: 0.16).delay(0.09)))
                     .zIndex(1)
-                KakaLaunchView(showName: showName)
+                KakaLaunchArtwork(showName: showName)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .ignoresSafeArea()
                     .transition(.opacity)
                     .zIndex(2)
             }
@@ -40,24 +42,25 @@ struct KakaRootView: View {
     }
 }
 
-private struct KakaLaunchView: View {
-    let showName: Bool
+/// Share the storyboard's artwork, brand typography and relative spacing with App Lock.
+struct KakaLaunchArtwork: View {
+    var side: CGFloat = 312
+    var showName = true
 
     var body: some View {
-        // Match LaunchScreen.storyboard in window coordinates, including the safe areas.
         ZStack {
             Image("LaunchMark")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 312, height: 312)
                 .accessibilityHidden(true)
             Text(verbatim: KakaBrand.name)
-                .font(.system(size: 26, weight: .semibold))
+                .font(.system(size: max(18, side / 12), weight: .semibold))
+                .lineLimit(1).minimumScaleFactor(0.7)
                 .foregroundColor(.white)
-                .offset(y: showName ? 111 : 117)
+                .offset(y: side * (showName ? 111 : 117) / 312)
                 .opacity(showName ? 1 : 0)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .ignoresSafeArea()
+        .frame(width: side, height: side)
+        .allowsHitTesting(false)
     }
 }

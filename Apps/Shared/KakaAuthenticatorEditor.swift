@@ -99,27 +99,14 @@ struct KakaAuthenticatorEditor: View {
             }
         }
         .fullScreenCover(isPresented: $camera) {
-            ZStack(alignment: .topTrailing) {
-                KakaAuthenticatorScanner { result in
-                    camera = false
-                    if let result {
-                        accept(result)
-                    } else {
-                        notice = KakaL("相机不可用。请在设置中允许使用相机，或选取二维码图片。",
-                                      "Camera unavailable. Allow camera access in Settings or choose a QR code image.")
-                    }
-                }.ignoresSafeArea()
-                Image(systemName: "viewfinder").font(.system(size: 220, weight: .ultraLight))
-                    .foregroundStyle(.white.opacity(0.8)).shadow(radius: 6)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity).allowsHitTesting(false)
-                    .accessibilityHidden(true)
-                Button { camera = false } label: {
-                    Image(systemName: "xmark").font(.headline).frame(width: 44, height: 44)
-                        .background(.ultraThinMaterial, in: Circle())
+            KakaScannerCover { result in
+                if let result {
+                    accept(result)
+                } else {
+                    notice = KakaL("相机不可用。请在设置中允许使用相机，或选取二维码图片。",
+                                  "Camera unavailable. Allow camera access in Settings or choose a QR code image.")
                 }
-                .foregroundColor(.white).accessibilityLabel(KakaL("关闭", "Close")).padding()
-                KakaPrivacyCover()
-            }.preferredColorScheme(.dark)
+            }
         }
         #endif
         .onDisappear { work?.cancel() }

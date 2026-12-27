@@ -33,7 +33,8 @@ struct KakaTerms: View {
                 KakaDivider()
                 KakaRow(KakaPage.dataPrivacy.title, icon: "hand.raised.fill", color: nav.theme.accent) { nav.go(.dataPrivacy) }
             }
-            KakaHint(KakaL("购买问题请联系 ", "Purchase questions? Contact ") + KakaBrand.supportEmail)
+            KakaHint(String(format: KakaL("购买问题请联系 %@", "Purchase questions? Contact %@"),
+                            KakaBrand.supportEmail))
         }
     }
 }

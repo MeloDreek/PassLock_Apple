@@ -38,6 +38,53 @@ enum KakaAuthenticatorQR {
 }
 
 #if os(iOS)
+/// Read the dismissal action inside the full-screen presentation, not the account sheet.
+struct KakaScannerCover: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var closing = false
+    let onResult: (String?) -> Void
+
+    var body: some View {
+        Color.black
+            .background(Color.black.ignoresSafeArea())
+            .overlay {
+                KakaAuthenticatorScanner { result in
+                    finish { onResult(result) }
+                }
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
+            .overlay {
+                Image(systemName: "viewfinder").font(.system(size: 220, weight: .ultraLight))
+                    .foregroundStyle(.white.opacity(0.8)).shadow(radius: 6)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+            }
+            .overlay(alignment: .topTrailing) {
+                Button { finish() } label: {
+                    Image(systemName: "xmark").font(.headline).foregroundColor(.white)
+                        .frame(width: 48, height: 48)
+                        .background(.ultraThinMaterial, in: Circle())
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(KakaL("关闭", "Close"))
+                .accessibilityIdentifier("totp.scan.close")
+                .padding(16)
+            }
+            .overlay { KakaPrivacyCover() }
+            .preferredColorScheme(.dark)
+    }
+
+    // A detection queued just before Close must not overwrite the user's draft.
+    private func finish(_ apply: () -> Void = {}) {
+        guard !closing else { return }
+        closing = true
+        dismiss()
+        apply()
+    }
+}
+
 struct KakaAuthenticatorScanner: UIViewControllerRepresentable {
     @Environment(\.scenePhase) private var phase
     /// nil means the camera is unavailable. An empty string means an unsupported or ambiguous QR.
@@ -61,11 +108,13 @@ struct KakaAuthenticatorScanner: UIViewControllerRepresentable {
         private var visible = false
         private var requestingAccess = false
         private var completed = false
+        private var stopping = false
         private var camera: Camera?
         private let preview = AVCaptureVideoPreviewLayer()
 
         override func viewDidLoad() {
             super.viewDidLoad()
+            view.isUserInteractionEnabled = false
             view.backgroundColor = .black
             preview.videoGravity = .resizeAspectFill
             view.layer.addSublayer(preview)
@@ -86,7 +135,7 @@ struct KakaAuthenticatorScanner: UIViewControllerRepresentable {
         override func viewDidLayoutSubviews() {
             super.viewDidLayoutSubviews()
             preview.frame = view.bounds
-            guard let scene = view.window?.windowScene, let connection = preview.connection else { return }
+            guard !stopping, let scene = view.window?.windowScene, let connection = preview.connection else { return }
             let orientation: UIInterfaceOrientation
             if #available(iOS 26, *) { orientation = scene.effectiveGeometry.interfaceOrientation }
             else { orientation = scene.interfaceOrientation }
@@ -105,10 +154,20 @@ struct KakaAuthenticatorScanner: UIViewControllerRepresentable {
         }
 
         private func updateCamera() {
+            guard !stopping else { return }
             guard active, visible, !completed else {
-                camera?.stop()
-                camera = nil
-                preview.session = nil
+                guard let camera else { return }
+                self.camera = nil
+                preview.isHidden = true
+                stopping = true
+                // Detaching a preview while the capture queue starts or stops the
+                // session can block the dismissal animation on the main thread.
+                camera.stop { [weak self] in
+                    guard let self else { return }
+                    self.preview.session = nil
+                    self.stopping = false
+                    self.updateCamera()
+                }
                 return
             }
             guard camera == nil, !requestingAccess else { return }
@@ -122,8 +181,10 @@ struct KakaAuthenticatorScanner: UIViewControllerRepresentable {
                 self.camera = camera
                 preview.session = camera.session
                 camera.start { [weak self] in
+                    guard let self, self.camera === camera else { return }
                     // A preview connection only exists once the capture input has been attached.
-                    self?.viewIfLoaded?.setNeedsLayout()
+                    self.preview.isHidden = false
+                    self.viewIfLoaded?.setNeedsLayout()
                 }
             case .notDetermined:
                 guard AVCaptureDevice.default(for: .video) != nil else { return finish(nil) }
@@ -186,8 +247,11 @@ private final class Camera: NSObject, AVCaptureMetadataOutputObjectsDelegate, @u
         }
     }
 
-    func stop() {
-        Self.queue.async { [self] in session.stopRunning() }
+    func stop(onStopped: @escaping @MainActor @Sendable () -> Void) {
+        Self.queue.async { [self] in
+            session.stopRunning()
+            DispatchQueue.main.async(execute: onStopped)
+        }
     }
 
     @objc private func failed() {

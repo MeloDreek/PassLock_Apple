@@ -159,10 +159,15 @@ struct KakaPrivacyCover: View {
     @AppStorage("PassLock.v3.privacyCover") private var privacyCover = true
     var body: some View {
         if (phase != .active || session.hidden) && (privacyCover || session.enabled) {
-            ZStack {
-                KakaTheme.base.ignoresSafeArea()
-                KakaMark(size: 76)
+            // Present the complete launch artwork immediately for the app switcher snapshot.
+            GeometryReader { area in
+                KakaLaunchArtwork(side: min(312, area.size.width, area.size.height))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .background(Color("LaunchBackground").ignoresSafeArea())
+            .ignoresSafeArea(.container)
+            .accessibilityHidden(true)
+            .transition(.identity)
         }
     }
 }
