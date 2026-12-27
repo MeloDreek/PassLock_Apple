@@ -8,13 +8,6 @@ struct KakaTransferPages: View {
     var body: some View {
         VStack(spacing: 16) {
             switch page {
-            case .migration:
-                KakaPanel {
-                    KakaRow(KakaL("旧版数据迁移尚未开放", "Legacy import isn’t available yet"),
-                            icon: "icloud.and.arrow.down", color: nav.theme.accent,
-                            detail: KakaL("请保留旧设备上的资料和 iCloud 原件。此版本不会读取或修改这些数据。",
-                                          "Keep your old device’s data and the originals in iCloud. This version won’t read or change them."))
-                }
             case .backup: backup
             case .autofill:
                 KakaPanel {

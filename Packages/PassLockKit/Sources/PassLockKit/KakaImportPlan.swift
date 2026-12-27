@@ -29,24 +29,26 @@ public struct KakaImportPlan: Sendable {
         self.source = source
         self.destination = destination
         var byID: [UUID: KakaItem] = [:]
-        var byAccount: [KakaAccountKey: [KakaItem]] = [:]
+        var byAccount: [KakaAccountKey: [UUID]] = [:]
         var byContent: [KakaItemContent: KakaItem] = [:]
         for item in destination.items {
             byID[item.id] = item
-            if let key = KakaAccountKey(item) { byAccount[key, default: []].append(item) }
+            for key in KakaAccountKey.candidates(for: item) { byAccount[key, default: []].append(item.id) }
             byContent[KakaItemContent(item)] = item
         }
 
         // The same local row cannot be the target of two different incoming edits.
         // Reserve stable ID matches before considering heuristic matches.
-        let reservedIDs = Set(source.items.map(\.id))
+        var reservedIDs = Set(source.items.map(\.id))
         var seenAccounts = Set<KakaAccountKey>()
         var seenContent = Set<KakaItemContent>()
         var result: [KakaImportRow] = []
         for incoming in source.items {
-            let key = KakaAccountKey(incoming)
-            let sameAccount = key.flatMap { byAccount[$0] } ?? []
-            let repeatedAccount = key.map { !seenAccounts.insert($0).inserted } ?? false
+            let keys = KakaAccountKey.candidates(for: incoming)
+            // Two matching domains on one login still identify just one candidate.
+            let sameAccount = Set(keys.flatMap { byAccount[$0] ?? [] })
+            let repeatedAccount = !seenAccounts.isDisjoint(with: keys)
+            seenAccounts.formUnion(keys)
             let content = KakaItemContent(incoming)
             let repeatedContent = !seenContent.insert(content).inserted
             let sameID = byID[incoming.id]
@@ -56,7 +58,7 @@ public struct KakaImportPlan: Sendable {
             } else if repeatedContent {
                 result.append(KakaImportRow(incoming: incoming, local: nil, status: .duplicate, allowed: [.skip]))
             } else if sameID != nil || !sameAccount.isEmpty || repeatedAccount {
-                let unique = sameAccount.count == 1 ? sameAccount.first : nil
+                let unique = sameAccount.count == 1 ? sameAccount.first.flatMap { byID[$0] } : nil
                 let local = sameID ?? unique
                 var allowed: [KakaImportAction] = [.skip, .keepBoth]
                 if let local = local, local.kind == incoming.kind,
@@ -65,6 +67,7 @@ public struct KakaImportPlan: Sendable {
                         result.append(KakaImportRow(incoming: incoming, local: local, status: .duplicate, allowed: [.skip]))
                         continue
                     }
+                    reservedIDs.insert(local.id)
                     allowed.append(.merge)
                 }
                 result.append(KakaImportRow(incoming: incoming, local: local, status: .conflict, allowed: allowed))
@@ -86,7 +89,8 @@ private struct KakaItemContent: Hashable {
         let a = lhs.item, b = rhs.item
         return a.kind == b.kind && a.favorite == b.favorite &&
             a.title.utf8.elementsEqual(b.title.utf8) && a.note.utf8.elementsEqual(b.note.utf8) &&
-            a.kind.fields.allSatisfy { a[$0].utf8.elementsEqual(b[$0].utf8) } &&
+            a.websites.elementsEqual(b.websites) { $0.url.utf8.elementsEqual($1.url.utf8) } &&
+            a.kind.fields.allSatisfy { $0 == .website || a[$0].utf8.elementsEqual(b[$0].utf8) } &&
             a.attachments.elementsEqual(b.attachments) {
                 $0.name.utf8.elementsEqual($1.name.utf8) && $0.data == $1.data
             } && a.history.elementsEqual(b.history) {
@@ -99,7 +103,8 @@ private struct KakaItemContent: Hashable {
         hasher.combine(item.title)
         hasher.combine(item.favorite)
         hasher.combine(item.note)
-        for field in item.kind.fields { hasher.combine(item[field]) }
+        for site in item.websites { hasher.combine(site.url) }
+        for field in item.kind.fields where field != .website { hasher.combine(item[field]) }
         for photo in item.attachments { hasher.combine(photo.data) }
         for change in item.history { hasher.combine(change.replacedAt) }
     }
@@ -111,8 +116,9 @@ private struct KakaAccountKey: Hashable {
     let kind: KakaKind
     let components: [String]
 
-    init?(_ item: KakaItem) {
-        kind = item.kind
+    static func candidates(for item: KakaItem) -> [Self] {
+        let kind = item.kind
+        let components: [String]
         func value(_ field: KakaField) -> String {
             item[field].trimmingCharacters(in: .whitespacesAndNewlines)
         }
@@ -124,8 +130,12 @@ private struct KakaAccountKey: Hashable {
         let title = item.title.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         switch kind {
         case .login:
-            let site = host(value(.website))
-            components = [site.isEmpty ? "app" : "web", site.isEmpty ? title : site, value(.username)]
+            let username = value(.username)
+            guard !username.isEmpty else { return [] }
+            if !item.websites.isEmpty {
+                return item.websiteHosts.map { Self(kind: kind, components: ["web", $0, username]) }
+            }
+            components = ["app", title, username]
         case .email:
             components = [value(.email).lowercased()]
         case .server:
@@ -147,6 +157,6 @@ private struct KakaAccountKey: Hashable {
         case .password, .note, .photos:
             components = [title]
         }
-        if components.contains(where: \.isEmpty) { return nil }
+        return components.contains(where: \.isEmpty) ? [] : [Self(kind: kind, components: components)]
     }
 }

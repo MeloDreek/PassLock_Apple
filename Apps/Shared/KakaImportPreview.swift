@@ -90,7 +90,8 @@ struct KakaDocumentSheet<Content: View>: View {
                 Divider()
                 content()
             }
-            .frame(minWidth: 474, idealWidth: 550, maxWidth: 740, minHeight: 460, idealHeight: 660)
+            .frame(minWidth: 474, idealWidth: 550, maxWidth: .infinity,
+                   minHeight: 460, idealHeight: 660)
             #endif
         }
         .background(KakaBackdrop())
@@ -207,29 +208,11 @@ struct KakaImportPreview: View {
                 Spacer()
             }
             if !nav.vaultNames.isEmpty {
-                HStack {
-                    Text(KakaL("导入到", "Destination")).font(.subheadline).foregroundColor(KakaTheme.secondary)
-                    Spacer()
-                    Menu {
-                        Picker(KakaL("导入到", "Destination"), selection: $target) {
-                            Text(separate).tag("")
-                            ForEach(nav.vaultNames, id: \.self) { name in
-                                Text(verbatim: name + KakaVaultStore.suffix).tag(name)
-                            }
-                        }
-                    } label: {
-                        HStack(spacing: 5) {
-                            Text(verbatim: target.isEmpty ? separate : target + KakaVaultStore.suffix)
-                                .lineLimit(1).truncationMode(.middle)
-                            Image(systemName: "chevron.down").font(.caption.bold())
-                        }.font(.body.weight(.medium)).frame(minHeight: 40)
-                    }
-                    .menuIndicator(.hidden)
-                    #if os(macOS)
-                    .menuStyle(.borderlessButton).fixedSize(horizontal: false, vertical: true)
-                    #endif
-                    .accessibilityIdentifier("review.destination")
-                }
+                KakaMenuRow(identifier: "review.destination",
+                            title: KakaL("导入到", "Destination"), icon: "lock.shield.fill",
+                            selection: $target, options: [""] + nav.vaultNames,
+                            label: { $0.isEmpty ? separate : $0 + KakaVaultStore.suffix })
+                    .padding(.horizontal, -16)
             }
             if !rows.isEmpty {
                 HStack(spacing: 5) {
@@ -316,7 +299,10 @@ struct KakaImportPreview: View {
             return KakaL("无法唯一匹配，建议保留两份。", "No unique match. Keep both to avoid losing changes.")
         }
         let item = row.incoming
-        var fields = item.kind.fields.filter { !old[$0].utf8.elementsEqual(item[$0].utf8) }.map(\.title)
+        var fields = item.kind.fields.filter { $0 != .website && !old[$0].utf8.elementsEqual(item[$0].utf8) }.map(\.title)
+        if !old.websites.elementsEqual(item.websites, by: { $0.url.utf8.elementsEqual($1.url.utf8) }) {
+            fields.append(KakaL("网址", "Websites"))
+        }
         if !old.title.utf8.elementsEqual(item.title.utf8) { fields.insert(KakaL("标题", "Title"), at: 0) }
         if !old.note.utf8.elementsEqual(item.note.utf8) { fields.append(KakaL("备注", "Notes")) }
         if old.favorite != item.favorite { fields.append(KakaL("收藏", "Favorite")) }

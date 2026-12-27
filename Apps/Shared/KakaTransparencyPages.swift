@@ -5,6 +5,14 @@ struct KakaTransparencyPages: View {
     @EnvironmentObject private var nav: KakaNavigator
     private var accent: Color { nav.theme.accent }
 
+    private var imageLoadingNotice: String {
+        #if os(macOS)
+        return KakaL("此页面从 Apple 加载应用信息和图片，保险库内容留在本机。", "This page loads app information and images from Apple. Your vault stays on this device.")
+        #else
+        return KakaL("用于加载图片，预览版不下载远程图片。", "For image loading. The preview doesn’t download remote images.")
+        #endif
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             switch page {
@@ -160,6 +168,10 @@ struct KakaTransparencyPages: View {
                     detail: KakaL("你可以导出 .passlock 备份。选用云盘时，文件会交给你选择的服务商。", "You can export a .passlock backup. If you choose cloud storage, the file goes to that provider."))
         }
         KakaSection(KakaL("什么时候会联网？", "When is the network used?")) {
+            #if os(macOS)
+            KakaRow(KakaPage.downloadIOS.title, icon: "iphone", color: accent, detail: imageLoadingNotice)
+            KakaDivider()
+            #endif
             KakaRow(KakaL("导入旧版资料", "Importing legacy data"), icon: "icloud.and.arrow.down", color: accent,
                     detail: KakaL("经你确认才读取旧版 iCloud 资料，不修改原件。", "Reading legacy iCloud data requires your confirmation. The originals stay intact."))
             KakaDivider()
@@ -198,7 +210,7 @@ struct KakaTransparencyPages: View {
                        copyright: "Copyright (c) 2024 RevenueCat, Inc.")
             KakaDivider()
             KakaNotice(name: "Kingfisher", version: "8.17.1", icon: "photo", color: accent,
-                       purpose: KakaL("用于加载图片，预览版不下载远程图片。", "For image loading. The preview doesn’t download remote images."),
+                       purpose: imageLoadingNotice,
                        copyright: "Copyright (c) 2019 Wei Wang")
             KakaDivider()
             KakaNotice(name: "SwiftCSV", version: "0.10.0", icon: "tablecells", color: accent,

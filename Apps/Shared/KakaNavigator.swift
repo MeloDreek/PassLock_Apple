@@ -19,9 +19,11 @@ enum KakaPage: String, CaseIterable, Identifiable {
     case weak
     case reused
     case settings
+    #if os(macOS)
+    case downloadIOS
+    #endif
     case privacy
     case lock
-    case appearance
     case premium
     case help
     case about
@@ -35,7 +37,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
     case encryption
     case dataPrivacy
     case terms
-    case migration
     case backup
     case autofill
     var id: String { rawValue }
@@ -59,9 +60,11 @@ enum KakaPage: String, CaseIterable, Identifiable {
         case .weak: return KakaL("弱密码", "Weak Passwords")
         case .reused: return KakaL("重复密码", "Reused Passwords")
         case .settings: return KakaL("设置", "Settings")
+        #if os(macOS)
+        case .downloadIOS: return KakaL("下载 iOS", "Download for iOS")
+        #endif
         case .privacy: return KakaL("安全与隐私", "Security & Privacy")
         case .lock: return KakaL("解锁", "Unlock")
-        case .appearance: return KakaL("外观", "Appearance")
         case .premium: return KakaL("升级专业版", "Upgrade to Pro")
         case .help: return KakaL("帮助与反馈", "Help & Feedback")
         case .about: return KakaL("关于", "About")
@@ -75,7 +78,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
         case .encryption: return KakaL("加密与密钥", "Encryption & Keys")
         case .dataPrivacy: return KakaL("隐私说明", "Privacy Notice")
         case .terms: return KakaL("使用条款", "Terms of Use")
-        case .migration: return KakaL("旧版数据迁移", "Move from PassLock 2")
         case .backup: return KakaL("备份与恢复", "Backup & Restore")
         case .autofill: return KakaL("密码自动填充", "Password AutoFill")
         }
@@ -110,11 +112,12 @@ final class KakaNavigator: ObservableObject {
     var inFlow: Bool { section == .welcome || section == .premium || section == .createVault }
     @Published var pickingVault = false
     @Published var showingAdd = false
+    // Include the root until onDismiss so a closing sheet cannot race another presentation.
+    @Published private(set) var addPath: [KakaPage] = []
     @Published var reviewing: KakaPendingDocument?
     @Published private var documents: [KakaPendingDocument] = []
     @Published private var presentingReview = false
     private var pickerDestination = ""
-    private var afterAdd: (() -> Void)?
     private var offerLockAfterReview = false
     @Published var fileError: String?
     @Published var showingWelcome = false
@@ -125,7 +128,8 @@ final class KakaNavigator: ObservableObject {
     var section: KakaPage { path.first ?? .vault }
     var tab: KakaPage { KakaPage.tabs.contains(section) ? section : .vault }
     private var hasEditor: Bool {
-        path.contains(where: \.isEditor) || savedPaths.values.contains { $0.contains(where: \.isEditor) }
+        addPath.contains(where: \.isEditor) || path.contains(where: \.isEditor)
+            || savedPaths.values.contains { $0.contains(where: \.isEditor) }
     }
 
     /// A window owns one draft. Switching iPhone tabs may hide its stack without closing it.
@@ -155,6 +159,19 @@ final class KakaNavigator: ObservableObject {
         })
     }
 
+    /// The sheet owns the chooser, import instructions, draft and password generator.
+    /// Keep the presenting window's navigation, filters and selection independent.
+    var addStack: Binding<[KakaPage]> {
+        Binding(get: { Array(self.addPath.dropFirst()) }, set: { pages in
+            guard self.showingAdd, !self.saving else { return }
+            let updated = [KakaPage.add] + pages
+            guard updated != self.addPath else { return }
+            let discarded = self.addPath.contains(.newItem) && !updated.contains(.newItem)
+            self.addPath = updated
+            if discarded { self.clearDraft() }
+        })
+    }
+
     func activateTab(_ target: KakaPage) {
         guard !saving, target != section else { return }
         savedPaths[section] = path
@@ -162,8 +179,8 @@ final class KakaNavigator: ObservableObject {
         path = savedPaths.removeValue(forKey: target) ?? [target]
     }
 
-    var page: KakaPage { path.last ?? .vault }
-    var previous: KakaPage? { path.dropLast().last }
+    var page: KakaPage { addPath.last ?? path.last ?? .vault }
+    var previous: KakaPage? { (addPath.isEmpty ? path : addPath).dropLast().last }
     let theme = KakaTheme()
     let library = KakaVaultLibrary.shared
     private var libraryChange: AnyCancellable?
@@ -173,6 +190,8 @@ final class KakaNavigator: ObservableObject {
     @Published var filter: KakaKind?
     @Published var favoritesOnly = false
     @Published var draft = KakaItem(kind: .login)
+    // A picker may finish after its editor has closed, including after reopening the same item.
+    @Published var attachmentImportID: UUID?
     @Published var generated = ""
     @Published var editingVault = ""
     @Published private(set) var vaultName = ""
@@ -272,21 +291,13 @@ final class KakaNavigator: ObservableObject {
         // Only the explicit import command proposes writing to the active vault.
         // Finder, Files and Open should also work when opening the active file.
         pickerDestination = showingAdd ? vaultName : ""
-        afterClosingAdd { [weak self] in self?.pickingVault = true }
-    }
-
-    // Wait for the system sheet to finish dismissing before presenting the picker
-    // or pushing the selected editor in the window's existing detail stack.
-    private func afterClosingAdd(_ action: @escaping () -> Void) {
-        guard showingAdd else { action(); return }
-        afterAdd = action
-        showingAdd = false
+        pickingVault = true
     }
 
     func didCloseAdd() {
-        let action = afterAdd
-        afterAdd = nil
-        action?()
+        guard !showingAdd else { return }
+        if addPath.contains(.newItem) { clearDraft() }
+        addPath.removeAll()
     }
 
     @MainActor func didCloseReview() {
@@ -307,6 +318,7 @@ final class KakaNavigator: ObservableObject {
     func handleFile(_ result: Result<URL, Error>) {
         do {
             enqueue(KakaPendingDocument(try result.get(), destination: pickerDestination))
+            if showingAdd { showingAdd = false }
         } catch where (error as NSError).code == NSUserCancelledError {
             return
         } catch { fileError = KakaVaultLibrary.explanation(error) }
@@ -315,7 +327,7 @@ final class KakaNavigator: ObservableObject {
     // Keep grants alive until the window is unlocked and the previous sheet
     // has finished closing. A second Open event must not replace a live review.
     var nextDocument: KakaPendingDocument? {
-        guard !saving, !presentingReview, !pickingVault, !showingAdd,
+        guard !saving, !presentingReview, !pickingVault, !showingAdd, addPath.isEmpty,
               !creatingFromWelcome, presentedFlow == nil, fileError == nil else { return nil }
         return documents.first
     }
@@ -394,6 +406,7 @@ final class KakaNavigator: ObservableObject {
     }
 
     private func clearDraft() {
+        attachmentImportID = nil
         draft = KakaItem(kind: .login)
         generated = ""
     }
@@ -404,7 +417,7 @@ final class KakaNavigator: ObservableObject {
         selectedID = nil
         vaultName = ""
         presentedFlow = nil
-        afterAdd = nil
+        addPath.removeAll()
         showingAdd = false
         savedPaths.removeAll()
         query = ""
@@ -427,11 +440,15 @@ final class KakaNavigator: ObservableObject {
     func go(_ next: KakaPage) {
         if [.add, .search, .vaults, .createVault, .manageVaults].contains(next), !canReplaceDraft() { return }
         if next == .add {
+            guard addPath.isEmpty else { return }
+            addPath = [.add]
             showingAdd = true
             return
         }
         if showingAdd {
-            afterClosingAdd { [weak self] in self?.go(next) }
+            guard !saving, next != page,
+                  [.newItem, .generator, .passwordImport].contains(next) else { return }
+            addPath.append(next)
             return
         }
         if section == .welcome && next.isIntroduction {
@@ -476,11 +493,11 @@ final class KakaNavigator: ObservableObject {
 
     func beginNew(_ kind: KakaKind) {
         guard canReplaceDraft() else { return }
-        afterClosingAdd { [weak self] in
-            self?.draft = KakaItem(kind: kind)
-            self?.generated = ""
-            self?.go(.newItem)
-        }
+        if !showingAdd { go(.add) }
+        guard showingAdd, page == .add || page == .passwordImport else { return }
+        draft = KakaItem(kind: kind)
+        generated = ""
+        go(.newItem)
     }
 
     func beginEditing() {
@@ -523,23 +540,28 @@ final class KakaNavigator: ObservableObject {
         }
     }
 
+    var canSaveItem: Bool {
+        guard page.isEditor, (page != .newItem || showingAdd), !saving, attachmentImportID == nil,
+              !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        switch draft.kind {
+        case .photos: return !draft.attachments.isEmpty
+        case .password: return !draft.password.isEmpty
+        default: return true
+        }
+    }
+
     func saveItem() {
-        guard page.isEditor else { return }
+        guard canSaveItem else { return }
         let item = draft
         let editing = page == .editItem
         guard !editing || selected?.id == item.id else { return }
         commit({ try $0.save(item) }) { [weak self] in
             guard let self = self else { return }
-            self.selectedID = item.id
-            self.clearDraft()
             if editing {
+                self.clearDraft()
                 self.back()
             } else {
-                self.passwordFilter = nil
-                self.filter = nil
-                self.favoritesOnly = false
-                self.savedPaths.removeAll()
-                self.path = [.vault, .record]
+                self.showingAdd = false
             }
         }
     }
@@ -554,7 +576,7 @@ final class KakaNavigator: ObservableObject {
         commit { try $0.save(updated) }
     }
 
-    func restorePassword(_ revision: KakaPasswordRevision) {
+    func restorePassword(_ revision: KakaPassword) {
         guard let id = selectedID else { return }
         commit({ try $0.restore(revision.id, for: id) }) { [weak self] in
             self?.toast(KakaL("已恢复密码", "Password restored"))
@@ -607,6 +629,12 @@ final class KakaNavigator: ObservableObject {
 
     func back() {
         message = nil
+        if showingAdd {
+            guard !saving else { return }
+            if addPath.count > 1 { addStack.wrappedValue.removeLast() }
+            else { showingAdd = false }
+            return
+        }
         if path.count > 1 { path.removeLast() } else { home() }
     }
 

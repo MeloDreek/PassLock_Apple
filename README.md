@@ -11,8 +11,8 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 
 ## What works today
 
-- Create and open local vaults, save [14 item types](Apps/Shared/KakaItemPresentation.swift), add photos, and restore previous passwords.
-- Search by title, type, list subtitle or website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
+- Create and open local vaults, choose from [13 templates](Apps/Shared/KakaDetailPages.swift), edit older Standalone Password items, add photos, and restore previous passwords.
+- Search by title, type, list subtitle or any associated website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
 - Export an entire vault and [preview an import](Apps/Shared/KakaImportPreview.swift) before opening it separately or merging selected records.
 - Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** shows the source publication plan, the GitHub address, privacy details, encryption limits and third-party licenses.
 
@@ -52,13 +52,17 @@ PASSLOCK_FIXTURES="$PWD/LocalOnly/Legacy-2.7.0" swift test --package-path Packag
 After onboarding, name your first vault or open an existing one. The app adds the `.passlock` extension. You can rename the file from the vault manager.
 
 - **iPhone and iPad** reopen the most recent vault. New vaults live in the app’s Documents folder. Find them in Files under **Browse → On My iPhone / iPad → PassLock**. The app can move valid empty vaults from the earlier 3.0 prototype folder at `Library/Application Support/Vaults`. It preserves both copies if names collide. Save backups outside the app’s folder before uninstalling.
-- **Mac** opens the [Welcome window](Apps/Shared/KakaMacWelcome.swift) directly. Choose a location in Finder. The sandbox stores a security-scoped bookmark for subsequent access. Reconnect external drives or reopen a file if its authorization expires. Control-click a recent vault to reveal it in Finder, remove it from Recents or confirm moving it to the Trash. Removing a recent entry leaves the file in place. Vaults in the prototype sandbox remain accessible.
+- **Mac** opens the [Welcome window](Apps/Shared/KakaMacWelcome.swift) directly. Choose a location in Finder. The sandbox stores a security-scoped bookmark for subsequent access. Reconnect external drives or reopen a file if its authorization expires. Control-click a recent vault to reveal it in Finder, remove it from Recents or confirm moving it to the Trash. Removing a recent entry leaves the file in place. Vaults in the prototype sandbox remain accessible. On Mac, **Download for iOS** requests the current listing and screenshots from Apple. The request uses the public app ID and region. Vault access works offline.
 
 ### Save and edit items
 
-Choose **+** in the vault toolbar. Select a template, enter a title and fill in the required fields. A standalone password requires a password, and a photo group requires at least one image. Every item can include notes and up to 12 photos. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
+Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes and up to 12 photos. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
 
-Open an item and select **Edit** to update fields or add, remove and reorder images. Logins, standalone passwords, Wi-Fi networks, email accounts and servers support [password history](Apps/Shared/KakaDetailPages.swift). Replacing or clearing a nonempty password saves the previous value and the time it changed. Editing metadata or photos leaves history untouched. Restoring a revision saves the current password if it differs and is nonempty. It changes the local record only. Change the password with the service separately.
+Choose **Add website** to keep several addresses with one item. Save at the top right on Mac (⌘S) or above the keyboard on iPhone and iPad. Each address can be copied separately. Editing an address preserves its original creation date.
+
+**Compatibility.** Opening a vault from an earlier 3.0 test build leaves the file unchanged. The next successful save upgrades it to [schema 3](Docs/Technical-Specification.md). Update both devices before editing a shared file. Older builds cannot reopen upgraded files. Keep a copy if you need to return to an earlier build.
+
+Open an item and select **Edit** to update its fields or add images. Tap a thumbnail to preview it. Press and hold, then drag it onto another thumbnail to change its position. Use the small × in the upper-right corner to remove an image from the draft. Save to keep the changes. Logins, standalone passwords, Wi-Fi networks, email accounts and servers support [password history](Apps/Shared/KakaDetailPages.swift). Each password version records when it first became active and, once replaced or cleared, when it stopped being active. Older files may only have the replacement date. Editing metadata or photos leaves history untouched. Restoring a revision saves the current password if it differs and is nonempty. It changes the local record only. Change the password with the service separately.
 
 Deleting an item removes its history and photos from the current file. Older backups retain their original contents.
 
@@ -77,7 +81,7 @@ The [local scanner](Packages/PassLockKit/Sources/PassLockKit/KakaPasswordCheck.s
 
 ### Export, import and merge
 
-1. Select the filename in the toolbar or go to **Settings → Backup & Restore**. Save a copy outside the app folder. The export contains all saved records, history and photos at that time. Export again after changes.
+1. Select the filename in the toolbar or open **Settings → Manage Vaults**. In **Backups & New Devices**, choose the vault to export. Use the system save panel to store the copy in a private folder or on a private cloud drive. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. Export again after changes.
 2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+ → Import from .passlock**. Changing the destination recalculates matches and clears previous decisions.
 3. Review new items, conflicts and duplicates. New items start selected. Exact duplicates are skipped. Conflicts start skipped. Keep both copies or merge when one matching record of the same type exists.
 4. Confirm any merges. Nonempty incoming fields take precedence. Notes, photos and password histories from both records are preserved. A replaced local password goes into history. Only the destination changes.
@@ -94,9 +98,19 @@ The [local preference store](Packages/PassLockKit/Sources/PassLockKit/KakaAppLoc
 
 ### Appearance and navigation
 
-Compact layouts have four tabs. The vault’s dice button opens the password generator. Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use **⌘[** to go back within the detail column.
+Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks. Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use **⌘[** to go back within the detail column.
 
-[Appearance](Docs/Technical-Specification.md#purple-theme) follows the system by default. Light and dark overrides apply across windows on this device. App Lock, Pro, the Mac welcome window and the Mac sidebar stay dark. The vault, details and toolbar follow the selected appearance.
+The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
+
+| Action | Shortcut |
+| --- | --- |
+| New vault / Open vault / Switch vault | ⇧⌘N / ⌘O / ⌥⌘O |
+| Add item / Save | ⌥⌘N / ⌘S |
+| Search / Settings | ⌘F / ⌘, |
+| Vault / Authenticator / Password Generator / Security Check | ⌘1 / ⌘2 / ⌘3 / ⌘4 |
+| Lock now or set up App Lock | ⌘L |
+
+[Appearance](Docs/Technical-Specification.md#purple-theme) starts in dark mode. Select Light mode or System default in Settings to change it across all windows on this device. The Mac sidebar, vault, details and toolbar follow the selected appearance. App Lock, Pro and the Mac welcome window stay dark.
 
 The last onboarding page and the standalone [Pro page](Apps/Shared/KakaPaywall.swift) preview an annual subscription with a three-day trial for eligible users and a one-time lifetime purchase. The annual option renews until canceled. Prices are examples. Purchase, trial and restore actions show previews. The [proposed limits](Docs/Technical-Specification.md#proposed-entitlements) are not enforced.
 

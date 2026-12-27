@@ -20,6 +20,11 @@ struct KakaLockScreen: View {
         if case .verify = session.screen { return true }
         return false
     }
+    // Verification also supports legacy four-digit passcodes.
+    private var inputComplete: Bool {
+        entering && digits.count == (verifying ? session.length : 6)
+    }
+
     private var title: String {
         if !first.isEmpty { return KakaL("再次输入密码", "Confirm your passcode") }
         switch session.screen {
@@ -52,7 +57,10 @@ struct KakaLockScreen: View {
     }
 
     private var biometricKey: KakaBiometricKey? {
-        guard session.screen == .verify(.unlock), session.biometrics else { return nil }
+        guard session.screen == .verify(.unlock) else { return nil }
+        #if os(macOS)
+        guard session.biometrics else { return nil }
+        #endif
         return KakaBiometricKey(symbol: session.symbol, method: session.method) {
             session.useBiometrics(reset: false)
         }
@@ -80,7 +88,7 @@ struct KakaLockScreen: View {
                     if !entering && (session.busy || session.screen == .checking) { ProgressView() }
                     controls
                 }
-                .disabled(session.busy || session.hidden)
+                .disabled(inputComplete || session.busy || session.hidden)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: landscape ? 700 : 385)
                 .padding(.horizontal, 20).padding(.vertical, viewport.size.height < 710 ? 10 : 20)
@@ -91,6 +99,17 @@ struct KakaLockScreen: View {
         .buttonStyle(.plain)
         .background(KakaLockBackdrop())
         .environment(\.colorScheme, .dark)
+        .task(id: inputComplete) {
+            guard inputComplete else { return }
+            let screen = session.screen
+            // Let the final dot finish its fill animation before replacing it.
+            do { try await Task.sleep(nanoseconds: 240_000_000) }
+            catch { return }
+            guard !Task.isCancelled, inputComplete, session.screen == screen,
+                  !session.busy, !session.hidden else { return }
+            submitInput()
+        }
+        .onChange(of: session.screen) { _ in clearInput() }
         .onChange(of: session.hidden) { _ in clearInput() }
         .onChange(of: session.busy) { busy in if busy { clearInput() } }
         .onDisappear { clearInput() }
@@ -102,7 +121,7 @@ struct KakaLockScreen: View {
             Circle().strokeBorder(nav.theme.accent.opacity(0.32), lineWidth: 1)
             Image(systemName: session.screen == .offerBiometrics ? session.symbol : "lock.shield.fill")
                 .resizable().scaledToFit().padding(16)
-                .foregroundStyle(KakaTheme.violet)
+                .foregroundStyle(KakaTheme.tint)
         }.aspectRatio(1, contentMode: .fit).accessibilityHidden(true)
     }
 
@@ -113,16 +132,17 @@ struct KakaLockScreen: View {
     }
 
     private func delete() {
-        guard !session.busy, !session.hidden, !digits.isEmpty else { return }
+        guard !inputComplete, !session.busy, !session.hidden, !digits.isEmpty else { return }
         digits.removeLast()
     }
 
     private func append(_ digit: Int) {
-        guard entering, !session.busy, !session.hidden else { return }
+        guard entering, !inputComplete, !session.busy, !session.hidden else { return }
         mismatch = false
         digits.append(String(digit))
-        // Existing four-digit PINs are still valid for verification.
-        guard digits.count == (verifying ? session.length : 6) else { return }
+    }
+
+    private func submitInput() {
         let pin = digits
         digits = ""
         if verifying {
@@ -141,7 +161,7 @@ struct KakaLockScreen: View {
         case .verify(.unlock):
             if session.biometrics {
                 Button(KakaL("忘记密码？", "Forgot your passcode?")) { session.useBiometrics(reset: true) }
-                    .foregroundColor(KakaTheme.violet).frame(minHeight: 44)
+                    .foregroundColor(KakaTheme.tint).frame(minHeight: 44)
                     .accessibilityIdentifier("appLock.recover")
             }
         case .unavailable:
@@ -201,21 +221,12 @@ struct KakaLockOptions: View {
                     }
                 }
                 KakaDivider()
-                HStack(spacing: 12) {
-                    KakaGlyph("lock.fill", color: nav.theme.accent, size: 31)
-                    VStack(alignment: .leading) {
-                        Text(KakaL("自动锁定", "Auto-lock")).font(.body.weight(.medium))
-                        Text(KakaL("离开应用后", "After leaving the app")).font(.footnote).foregroundColor(KakaTheme.secondary)
-                    }
-                    Spacer()
-                    Picker(KakaL("自动锁定", "Auto-lock"), selection: Binding(get: { session.delay }, set: {
-                        session.request(.delay($0))
-                    })) {
-                        ForEach(session.delay.options, id: \.self) { delay in
-                            Text(delay.title).tag(delay)
-                        }
-                    }.labelsHidden().pickerStyle(.menu).fixedSize()
-                }.padding(.horizontal, 16).padding(.vertical, 11)
+                KakaMenuRow(identifier: "privacy.autoLock",
+                            title: KakaL("自动锁定", "Auto-lock"), icon: "lock.fill",
+                            detail: KakaL("离开应用后", "After leaving the app"),
+                            selection: Binding(get: { session.delay }, set: { delay in
+                                if delay != session.delay { session.request(.delay(delay)) }
+                            }), options: session.delay.options, label: { $0.title })
                 KakaDivider()
                 KakaRow(KakaL("关闭应用锁", "Turn off App Lock"), icon: "lock.open.fill", color: KakaTheme.red) {
                     session.request(.disable)
@@ -245,7 +256,7 @@ private struct KakaLockDial: View {
         Canvas { context, size in
             context.translateBy(x: size.width / 2, y: size.height / 2)
             let radius = size.width / 16
-            let ink = KakaTheme.violet
+            let ink = KakaTheme.tint
             for ring in [1.0, 1.24, 1.69, 2.37, 3.25, 4.33, 5.61, 7.09] {
                 let r = radius * CGFloat(ring)
                 let circle = Path(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
@@ -351,7 +362,7 @@ private struct KakaPINPanel: View {
             HStack(spacing: compact ? 13 : 17) {
                 ForEach(0..<length, id: \.self) { index in
                     let filled = index < count
-                    let ink = problem ? KakaTheme.red : KakaTheme.violet
+                    let ink = problem ? KakaTheme.red : KakaTheme.tint
                     Circle()
                         .fill(filled ? ink : Color.clear)
                         .overlay(Circle().strokeBorder(problem || filled ? ink : .white.opacity(0.64), lineWidth: 1.5))
@@ -384,7 +395,7 @@ private struct KakaPINPanel: View {
                 if let key = biometry {
                     Button(action: key.action) {
                         Image(systemName: key.symbol).font(.system(size: diameter * 0.48))
-                            .foregroundColor(KakaTheme.violet)
+                            .foregroundColor(KakaTheme.tint)
                             .frame(width: diameter, height: diameter).contentShape(Circle())
                     }
                     .buttonStyle(KakaPressStyle(pressedScale: 0.9))
@@ -423,9 +434,9 @@ private struct KakaPINPanel: View {
                 .background {
                     Circle().fill(LinearGradient(
                         colors: opaque ? [KakaTheme.surface, KakaTheme.surface] :
-                            [KakaTheme.violet.opacity(0.21), .white.opacity(0.065)],
+                            [KakaTheme.tint.opacity(0.21), .white.opacity(0.065)],
                         startPoint: .topLeading, endPoint: .bottomTrailing))
-                    Circle().strokeBorder(LinearGradient(colors: [KakaTheme.violet.opacity(0.5), .white.opacity(0.08)],
+                    Circle().strokeBorder(LinearGradient(colors: [KakaTheme.tint.opacity(0.5), .white.opacity(0.08)],
                                                           startPoint: .top, endPoint: .bottom), lineWidth: 0.9)
                 }
                 .contentShape(Circle())

@@ -53,7 +53,6 @@ public struct KakaVaultArchive: Sendable {
             guard withUnsafeBytes(of: vault.id.uuid, { Data($0) }) == header.dropLast(4).suffix(16) else {
                 throw KakaVaultError.invalidFile
             }
-            try vault.validate()
             return Self(document: vault, bytes: data, key: key)
         } catch { throw KakaVaultError.invalidFile }
     }

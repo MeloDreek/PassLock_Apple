@@ -71,6 +71,12 @@ struct KakaMacDetailStack: View {
             .navigationTitle(current == .vault ? "" : current.title)
             .modifier(KakaVaultToolbar(visible: current == .vault))
             .toolbar {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    if current.isEditor {
+                        KakaEditorFavorite()
+                        KakaSaveItemButton()
+                    }
+                }
                 ToolbarItem(placement: .navigation) {
                     if !path.isEmpty {
                         Button {
@@ -87,7 +93,7 @@ struct KakaMacDetailStack: View {
     }
 }
 
-private struct KakaMacDetail: NSViewControllerRepresentable {
+struct KakaMacDetail: NSViewControllerRepresentable {
     @EnvironmentObject private var nav: KakaNavigator
     let routes: [KakaPage]
 
@@ -112,7 +118,7 @@ private struct KakaMacDetail: NSViewControllerRepresentable {
     }
 }
 
-private final class KakaMacDetailController: NSViewController {
+final class KakaMacDetailController: NSViewController {
     private var current: [KakaPage] = []
     private var screens: [[KakaPage]: NSHostingController<AnyView>] = [:]
     private var transitioning = false

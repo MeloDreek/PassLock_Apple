@@ -164,7 +164,7 @@ struct KakaVaultNameForm: View {
             .foregroundColor(selected ? KakaTheme.onBrand : KakaTheme.primary)
             .padding(.horizontal, 7).padding(.vertical, 7)
             .frame(maxWidth: .infinity, minHeight: compact ? 36 : 44)
-            .background(shape.fill(selected ? KakaTheme.selection : KakaTheme.surface))
+            .background(shape.fill(selected ? accent : KakaTheme.surface))
             .overlay(shape.strokeBorder(KakaTheme.line))
             .contentShape(shape)
             .animation(feedback, value: selected)

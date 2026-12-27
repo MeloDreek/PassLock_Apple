@@ -79,31 +79,26 @@ struct KakaPaywall: View {
     #endif
 
     var body: some View {
-        GeometryReader { viewport in
-            let margin = max(compact ? 24 : 20, (viewport.size.width - 430) / 2)
-            let top = max(12, min((viewport.size.height - (compact ? 530 : 635)) / 2.5, 230))
-            scrollingContent(margin: margin, top: top)
-                .background(KakaBackdrop())
-        }
-        .foregroundColor(KakaTheme.primary)
-        .tint(KakaTheme.violet)
-        .buttonStyle(.plain)
-        .environment(\.colorScheme, .dark)
+        scrollingContent
+            .frame(maxWidth: .infinity)
+            .background(KakaBackdrop())
+            .foregroundColor(KakaTheme.primary)
+            .tint(KakaTheme.tint)
+            .buttonStyle(.plain)
+            .environment(\.colorScheme, .dark)
     }
 
     // The List owns scrolling, including long translations and additional benefits.
-    @ViewBuilder private func scrollingContent(margin: CGFloat, top: CGFloat) -> some View {
+    @ViewBuilder private var scrollingContent: some View {
         let list = List {
             Group {
-                header.padding(.top, top).padding(.bottom, compact ? 11 : 16)
+                header
                 ForEach(KakaProBenefit.items) { item in
                     benefit(item)
                 }
                 options
             }
-            .listRowInsets(EdgeInsets(top: 0, leading: margin, bottom: 0, trailing: margin))
             .listRowBackground(Color.clear)
-            .kakaOfferRow()
         }
         .listStyle(.plain)
         if #available(iOS 16, macOS 13, *) {
@@ -133,7 +128,7 @@ struct KakaPaywall: View {
                 .onAppear { appeared = true }
             HStack(spacing: 7) {
                 Text(verbatim: KakaBrand.name)
-                Text(verbatim: "Pro").foregroundColor(KakaTheme.violet)
+                Text(verbatim: "Pro").foregroundColor(KakaTheme.tint)
             }
             .environment(\.layoutDirection, .leftToRight)
             .accessibilityElement(children: .combine)
@@ -157,22 +152,16 @@ struct KakaPaywall: View {
     }
 
     private func benefit(_ item: KakaProBenefit) -> some View {
-        HStack(spacing: 13) {
-            KakaGlyph(item.symbol, color: KakaTheme.violet, size: compact ? 28 : 32)
+        HStack {
+            KakaGlyph(item.symbol, color: KakaTheme.tint, size: compact ? 28 : 32)
             Text(item.title)
                 .font(.body.weight(.medium))
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Image(systemName: "checkmark")
                 .font(.subheadline.bold())
-                .foregroundStyle(KakaTheme.violet)
+                .foregroundStyle(KakaTheme.tint)
                 .accessibilityHidden(true)
-        }
-        .padding(.vertical, compact ? 7 : 9)
-        .overlay(alignment: .bottom) {
-            if item.id != KakaProBenefit.items.last?.id {
-                Divider().padding(.leading, compact ? 41 : 45)
-            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("offer.benefit." + item.id)
@@ -205,7 +194,6 @@ struct KakaPaywall: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .multilineTextAlignment(.center)
-        .padding(.bottom, 12)
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.19), value: plan)
     }
 
@@ -230,19 +218,19 @@ struct KakaPaywall: View {
                         Spacer(minLength: 0)
                         Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                             .font(.headline)
-                            .foregroundColor(selected ? KakaTheme.violet : KakaTheme.muted)
+                            .foregroundColor(selected ? KakaTheme.tint : KakaTheme.muted)
                             .accessibilityHidden(true)
                     }
                     Text(verbatim: option.price)
                         .font(.title.bold().monospacedDigit()).lineLimit(1).minimumScaleFactor(0.62)
-                        .foregroundColor(selected ? KakaTheme.violet : KakaTheme.primary)
+                        .foregroundColor(selected ? KakaTheme.tint : KakaTheme.primary)
                 }
                 .multilineTextAlignment(.leading)
                 .padding(compact ? 13 : 16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(shape.fill(selected ? KakaTheme.selection.opacity(0.18) : .clear))
+                .background(shape.fill(selected ? KakaTheme.tint.opacity(0.18) : .clear))
                 .kakaSurface()
-                .overlay(shape.strokeBorder(selected ? KakaTheme.violet : .clear, lineWidth: 1.5))
+                .overlay(shape.strokeBorder(selected ? KakaTheme.tint : .clear, lineWidth: 1.5))
                 .contentShape(shape)
             }
             .buttonStyle(KakaPressStyle(pressedScale: 0.984))
@@ -346,16 +334,6 @@ struct KakaOfferToolbar: ViewModifier {
                     #endif
                 }
             }
-        }
-    }
-}
-
-private extension View {
-    @ViewBuilder func kakaOfferRow() -> some View {
-        if #available(iOS 15, macOS 13, *) {
-            listRowSeparator(.hidden)
-        } else {
-            self
         }
     }
 }

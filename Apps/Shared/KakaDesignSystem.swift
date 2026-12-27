@@ -10,11 +10,12 @@ func KakaL(_ chinese: String, _ english: String) -> String {
     return Bundle.main.localizedString(forKey: english, value: fallback, table: nil)
 }
 
-/// Each scene inherits the system appearance until the user makes a choice.
+/// Start in dark mode until the user explicitly selects an appearance.
 /// AppStorage propagates that choice to other windows and presented sheets.
 enum KakaAppearance: String, CaseIterable, Identifiable {
     case system, light, dark
     static let key = "PassLock.v3.appearance"
+    static let defaultMode: Self = .dark
     var id: String { rawValue }
     var scheme: ColorScheme? {
         switch self {
@@ -36,7 +37,7 @@ enum KakaAppearance: String, CaseIterable, Identifiable {
 // AppKit-backed split columns can retain the old color scheme during a window
 // transition. Carry the requested scheme independently across those boundaries.
 private struct KakaWindowSchemeKey: EnvironmentKey {
-    static let defaultValue: ColorScheme = .light
+    static let defaultValue: ColorScheme = .dark
 }
 
 extension EnvironmentValues {
@@ -49,7 +50,7 @@ extension EnvironmentValues {
 
 private struct KakaAppearancePreference: ViewModifier {
     let overrideMode: KakaAppearance?
-    @AppStorage(KakaAppearance.key) private var mode: KakaAppearance = .system
+    @AppStorage(KakaAppearance.key) private var mode: KakaAppearance = .defaultMode
 
     #if os(macOS)
     @State private var systemScheme: ColorScheme?
@@ -96,15 +97,12 @@ struct KakaTheme {
     static let subtle = Color("Inset")
     static let line = primary.opacity(0.115)
     static let red = Color.red
-    // Tint is for interactive ink. White labels need a deeper purple fill in both appearances.
+    // Use the adaptive accent for icons and selection. Decorative gradients use a deeper stop.
     static let tint = Color("AccentColor")
-    static let violet = rgb(0xB197FF)
     static let selection = rgb(0x6942ED)
     static let onBrand = Color("OnAccent")
     static let brandGradient = LinearGradient(colors: [rgb(0x6832F8), rgb(0x8944ED)],
                                               startPoint: .leading, endPoint: .trailing)
-    static let sidebar = rgb(0x201E36)
-    static let sidebarIcon = rgb(0x9663FF)
     let accent = Self.tint
 }
 
@@ -242,17 +240,17 @@ struct KakaRow: View {
     let color: Color
     let value: String
     let detail: String
-    let chevron: Bool
+    let indicator: String?
     let action: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicType
     init(_ title: String, icon: String, color: Color, value: String = "", detail: String = "",
-         chevron: Bool = true, action: (() -> Void)? = nil) {
+         indicator: String? = nil, action: (() -> Void)? = nil) {
         self.title = title
         self.icon = icon
         self.color = color
         self.value = value
         self.detail = detail
-        self.chevron = chevron
+        self.indicator = indicator ?? (action == nil ? nil : "chevron.forward")
         self.action = action
     }
     var body: some View {
@@ -273,14 +271,97 @@ struct KakaRow: View {
                 Text(value).font(.subheadline).foregroundColor(KakaTheme.secondary)
                     .multilineTextAlignment(.trailing).lineLimit(2).minimumScaleFactor(0.8)
             }
-            if chevron && action != nil {
-                Image(systemName: "chevron.forward").font(.caption.weight(.bold))
+            if let indicator = indicator {
+                Image(systemName: indicator).font(.caption.weight(.bold))
                     .foregroundColor(KakaTheme.muted).accessibilityHidden(true)
             }
         }.padding(.horizontal, 16).padding(.vertical, 12)
             .frame(minHeight: 56).contentShape(Rectangle())
     }
 }
+
+/// A single menu hit target, including the icon, title and space before the value.
+struct KakaMenuRow<Value: Hashable>: View {
+    let identifier: String
+    let title: String
+    let icon: String
+    var detail: String = ""
+    @Binding var selection: Value
+    let options: [Value]
+    let label: (Value) -> String
+    @EnvironmentObject private var nav: KakaNavigator
+
+    var body: some View {
+        let value = options.contains(selection) ? label(selection) : ""
+        let row = KakaRow(title, icon: icon, color: nav.theme.accent, value: value,
+                          detail: detail, indicator: "chevron.up.chevron.down")
+            .foregroundColor(KakaTheme.primary)
+        #if os(macOS)
+        // A macOS Menu reduces its label to a single control line. Let the row
+        // determine the size and give the native pop-up the entire hit area.
+        row.accessibilityHidden(true).overlay {
+            KakaMenuPopUp(identifier: identifier, title: title, detail: detail,
+                          items: options.map(label), selectedIndex: options.firstIndex(of: selection)) { index in
+                if options.indices.contains(index) { selection = options[index] }
+            }
+        }
+        #else
+        Menu {
+            Picker(title, selection: $selection) {
+                ForEach(options, id: \.self) { option in
+                    Text(verbatim: label(option)).tag(option)
+                }
+            }
+        } label: { row }
+        .menuIndicator(.hidden)
+        .accessibilityLabel(Text(title))
+        .accessibilityValue(Text(value))
+        .accessibilityIdentifier(identifier)
+        #endif
+    }
+}
+
+#if os(macOS)
+private struct KakaMenuPopUp: NSViewRepresentable {
+    let identifier: String
+    let title: String
+    let detail: String
+    let items: [String]
+    let selectedIndex: Int?
+    let choose: (Int) -> Void
+
+    final class KakaButton: NSPopUpButton {
+        var choose: ((Int) -> Void)?
+
+        override var intrinsicContentSize: NSSize {
+            NSSize(width: NSView.noIntrinsicMetric, height: NSView.noIntrinsicMetric)
+        }
+
+        @objc func didChoose() { choose?(indexOfSelectedItem) }
+    }
+
+    func makeNSView(context: Context) -> KakaButton {
+        let button = KakaButton(frame: .zero, pullsDown: false)
+        button.isTransparent = true
+        button.target = button
+        button.action = #selector(KakaButton.didChoose)
+        return button
+    }
+
+    func updateNSView(_ button: KakaButton, context: Context) {
+        button.isEnabled = context.environment.isEnabled
+        button.setAccessibilityIdentifier(identifier)
+        button.setAccessibilityLabel(title)
+        button.setAccessibilityHelp(detail.isEmpty ? nil : detail)
+        if button.itemTitles != items {
+            button.removeAllItems()
+            button.addItems(withTitles: items)
+        }
+        button.selectItem(at: selectedIndex ?? -1)
+        button.choose = choose
+    }
+}
+#endif
 
 struct KakaAction: View {
     let title: String
@@ -328,7 +409,7 @@ struct KakaToggle: View {
             KakaGlyph(icon, color: color, size: 31)
             Text(title).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(KakaTheme.selection)
+            Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(KakaTheme.tint)
         }.accessibilityElement(children: .combine)
             .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 56)
     }

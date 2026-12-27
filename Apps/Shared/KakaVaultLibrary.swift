@@ -83,6 +83,11 @@ final class KakaVaultLibrary {
     }
 
     #if os(macOS)
+    func folderLabel(for name: String) -> String {
+        guard let url = external.url(for: name) else { return KakaL("本地存储", "On device") }
+        return url.deletingLastPathComponent().path
+    }
+
     private func recentID(_ name: String) -> String {
         external.bookmarkID(for: name) ?? name + KakaVaultStore.suffix
     }

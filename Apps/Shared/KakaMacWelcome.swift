@@ -14,10 +14,7 @@ struct KakaMacWelcome: View {
 
     private static let documentIcon = NSWorkspace.shared.icon(for: UTType(exportedAs: "com.kakainc.passlock.vault", conformingTo: .data))
     private var trashLabel: String { KakaL("移到废纸篓", "Move to Trash") }
-    private let ink = KakaTheme.violet
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
-    }
+    private let ink = KakaTheme.tint
 
     var body: some View {
         GeometryReader { proxy in
@@ -27,11 +24,10 @@ struct KakaMacWelcome: View {
                 startPane(compact: compact)
                     .frame(maxWidth: .infinity)
                 recentPane
-                    .frame(width: min(proxy.size.width * 0.45, 500))
+                    .frame(width: proxy.size.width * 0.45)
             }
             .padding(.horizontal, margin)
-            .padding(.vertical, min(margin, 28))
-            .frame(maxWidth: 1100, maxHeight: 735)
+            .padding(.vertical, min(margin, 18))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background {
@@ -79,17 +75,15 @@ struct KakaMacWelcome: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .foregroundColor(KakaTheme.secondary)
                 .padding(.top, 8)
-            Text(KakaL("版本", "Version") + " " + version)
+            Text(KakaL("版本", "Version") + " " + KakaBrand.version)
                 .font(.callout).foregroundColor(KakaTheme.muted)
                 .padding(.top, 9)
 
             VStack(spacing: 11) {
                 command(KakaL("新建保险库…", "New Vault…"), symbol: "plus.square",
                         shortcut: compact ? nil : "⇧⌘N", action: nav.beginVaultCreation)
-                    .keyboardShortcut("n", modifiers: [.command, .shift])
                 command(KakaL("打开已有保险库…", "Open Existing Vault…"), symbol: "folder",
                         shortcut: compact ? nil : "⌘O", action: nav.chooseVaultFile)
-                    .keyboardShortcut("o")
             }
             .padding(.top, compact ? 30 : 44)
         }
@@ -139,7 +133,6 @@ struct KakaMacWelcome: View {
             } else {
                 recentList
                     .focused($listFocused)
-                    .padding(8)
                     .background {
                         Button(KakaL("打开保险库", "Open vault")) {
                             if let name = selection { nav.openVault(name) }
@@ -157,32 +150,27 @@ struct KakaMacWelcome: View {
     @ViewBuilder private var recentList: some View {
         let list = List(nav.recentVaults, id: \.self, selection: $selection) { name in
             let location = nav.library.location(name)
-            let selected = selection == name
-            HStack(spacing: 10) {
+            let filename = name + KakaVaultStore.suffix
+            let folder = (location as NSString).deletingLastPathComponent
+            HStack {
                 Image(nsImage: Self.documentIcon)
-                    .resizable().scaledToFit().frame(width: 38, height: 38)
+                    .resizable().scaledToFit().frame(width: 44, height: 44)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: name).font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(selected ? KakaTheme.onBrand : KakaTheme.primary)
-                    Text(verbatim: location)
+                VStack(alignment: .leading) {
+                    Text(verbatim: filename).font(.headline)
+                    Text(verbatim: folder)
                         .font(.callout)
-                        .foregroundStyle(selected ? KakaTheme.onBrand : KakaTheme.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .lineLimit(1).truncationMode(.middle)
                 Spacer(minLength: 0)
                 Button { nav.openVault(name) } label: {
-                    Image(systemName: "arrow.right.circle").font(.system(size: 17))
-                        .foregroundStyle(selected ? KakaTheme.onBrand : ink)
-                        .frame(width: 26, height: 30).contentShape(Rectangle())
+                    Image(systemName: "arrow.right.circle").font(.title3)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text(KakaL("打开保险库", "Open vault") + " " + name))
+                .accessibilityLabel(Text(verbatim: KakaL("打开保险库", "Open vault") + " " + filename))
             }
-            .padding(.horizontal, 9)
-            .padding(.vertical, 9)
-            .background(selected ? KakaTheme.selection : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+            .frame(minHeight: 58)
             .contentShape(Rectangle())
             .help(Text(verbatim: location))
             .simultaneousGesture(TapGesture(count: 2).onEnded { nav.openVault(name) })
@@ -190,7 +178,7 @@ struct KakaMacWelcome: View {
             .tag(name)
         }
         .listStyle(.sidebar)
-        .tint(KakaTheme.selection)
+        .tint(KakaTheme.tint)
         if #available(macOS 13, *) {
             list.scrollContentBackground(.hidden)
         } else {

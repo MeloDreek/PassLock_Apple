@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
 @main
 struct KakaPassLockApp: App {
@@ -22,13 +25,7 @@ struct KakaPassLockApp: App {
         }
         #else
         .windowToolbarStyle(.unified)
-        .commands {
-            CommandGroup(replacing: .help) {
-                if let address = KakaBrand.supportURL {
-                    Link(KakaBrand.supportEmail, destination: address)
-                }
-            }
-        }
+        .commands { KakaMacCommands() }
         #endif
     }
 }
@@ -104,7 +101,9 @@ private struct KakaWindow: View {
     var body: some View {
         Group {
             #if os(macOS)
-            KakaProtectedWorkspace().onDisappear { nav.returnToWelcome() }
+            KakaProtectedWorkspace()
+                .background(KakaMenuAnchor(navigator: nav).frame(width: 0, height: 0))
+                .onDisappear { nav.returnToWelcome() }
             #else
             KakaRootView()
             #endif

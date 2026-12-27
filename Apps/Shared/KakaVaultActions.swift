@@ -143,18 +143,12 @@ struct KakaPasswordImport: View {
             }
             .padding(.vertical, 10).accessibilityHidden(true)
             KakaPanel {
-                Picker(KakaL("密码来源", "Source"), selection: $nav.importSource) {
-                    ForEach(KakaImportSource.allCases) { entry in
-                        Text(entry.title).tag(entry)
-                    }
-                }
-                .pickerStyle(.menu).tint(accent)
-                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                .padding(.horizontal, 16).padding(.vertical, 4)
-                .accessibilityIdentifier("import.source")
+                KakaMenuRow(identifier: "import.source",
+                            title: KakaL("密码来源", "Source"), icon: source.symbol,
+                            selection: $nav.importSource, options: KakaImportSource.allCases, label: { $0.title })
                 KakaDivider()
                 KakaRow(KakaL("导入到", "Destination"), icon: "lock.shield.fill",
-                        color: accent, value: nav.vaultName, chevron: false)
+                        color: accent, value: nav.vaultName)
             }
             KakaHint(KakaL("暂不支持批量导入。你可以先手动添加登录项。",
                            "Bulk import isn’t available yet. You can add logins manually."))

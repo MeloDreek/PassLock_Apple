@@ -48,12 +48,6 @@ public struct KakaAttachment: Identifiable, Codable, Equatable, Sendable {
     }
 }
 
-public struct KakaPasswordRevision: Identifiable, Codable, Equatable, Sendable {
-    public let id: UUID
-    public let password: String
-    public let replacedAt: Date
-}
-
 public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
     public let id: UUID
     public let kind: KakaKind
@@ -65,8 +59,44 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
     public fileprivate(set) var updatedAt: Date
     // A clock reading alone cannot distinguish simultaneous edits. Older files lack this field.
     fileprivate var revision: UUID?
-    public fileprivate(set) var history: [KakaPasswordRevision] = []
+    public var websites: [KakaWebsite] = []
+    public fileprivate(set) var passwords: [KakaPassword] = []
     private var values: [String: String] = [:]
+
+    private enum CodingKeys: String, CodingKey {
+        case id, kind, title, note, favorite, attachments, createdAt, updatedAt, revision, values, websites, passwords
+    }
+    private enum LegacyKeys: String, CodingKey { case history }
+
+    public init(from decoder: Decoder) throws {
+        try self.init(from: decoder, schema: KakaVaultDocument.schema)
+    }
+
+    fileprivate init(from decoder: Decoder, schema: Int) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        id = try fields.decode(UUID.self, forKey: .id)
+        kind = try fields.decode(KakaKind.self, forKey: .kind)
+        title = try fields.decode(String.self, forKey: .title)
+        note = try fields.decode(String.self, forKey: .note)
+        favorite = try fields.decode(Bool.self, forKey: .favorite)
+        attachments = try fields.decode([KakaAttachment].self, forKey: .attachments)
+        createdAt = try fields.decode(Date.self, forKey: .createdAt)
+        updatedAt = try fields.decode(Date.self, forKey: .updatedAt)
+        revision = try fields.decodeIfPresent(UUID.self, forKey: .revision)
+        values = try fields.decode([String: String].self, forKey: .values)
+        if schema == KakaVaultDocument.schema {
+            let legacy = try decoder.container(keyedBy: LegacyKeys.self)
+            guard !legacy.contains(.history), values["password"] == nil, values["website"] == nil else {
+                throw KakaVaultError.invalidFile
+            }
+            websites = try fields.decode([KakaWebsite].self, forKey: .websites)
+            passwords = try fields.decode([KakaPassword].self, forKey: .passwords)
+        } else {
+            guard !fields.contains(.passwords) else { throw KakaVaultError.invalidFile }
+            let legacy = try KakaLegacyCredentials(from: decoder)
+            (websites, passwords) = try legacy.migrate(itemID: id, createdAt: createdAt, schema: schema, values: &values)
+        }
+    }
 
     public init(kind: KakaKind) {
         id = UUID()
@@ -76,26 +106,120 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
     }
 
     public subscript(_ field: KakaField) -> String {
-        get { values[field.rawValue] ?? "" }
-        set { values[field.rawValue] = newValue.isEmpty ? nil : newValue }
+        get {
+            switch field {
+            case .website: return site
+            case .password: return password
+            default: return values[field.rawValue] ?? ""
+            }
+        }
+        set {
+            switch field {
+            case .website:
+                if websites.isEmpty {
+                    if !newValue.isEmpty { websites.append(KakaWebsite(url: newValue)) }
+                } else if newValue.isEmpty {
+                    websites.removeFirst()
+                } else {
+                    websites[0].url = newValue
+                }
+            case .password: password = newValue
+            default: values[field.rawValue] = newValue.isEmpty ? nil : newValue
+            }
+        }
     }
-    public var password: String {
-        get { self[.password] }
-        set { self[.password] = newValue }
-    }
+
     public var account: String { self[kind == .email ? .email : .username] }
-    public var site: String { self[.website] }
+    public var site: String { websites.first?.url ?? "" }
+    public var currentPassword: KakaPassword? {
+        guard let first = passwords.first, first.replacedAt == nil else { return nil }
+        return first
+    }
+    public var history: [KakaPassword] {
+        currentPassword == nil ? passwords : Array(passwords.dropFirst())
+    }
+
+    /// Edit a draft without accumulating intermediate keystrokes in history.
+    /// Only the document can close the committed version and start another one.
+    public var password: String {
+        get { currentPassword?.password ?? "" }
+        set {
+            guard !password.utf8.elementsEqual(newValue.utf8) else { return }
+            if currentPassword != nil { passwords.removeFirst() }
+            if !newValue.isEmpty {
+                passwords.insert(KakaPassword(password: newValue, createdAt: Date()), at: 0)
+            }
+        }
+    }
+
+    /// Exact hosts only, in display order. Never infer a parent or sibling domain.
+    public var websiteHosts: [String] {
+        var seen = Set<String>()
+        return websites.compactMap { Self.websiteHost($0.url) }.filter { seen.insert($0).inserted }
+    }
+
+    private static func websiteHost(_ address: String) -> String? {
+        let value = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, !value.contains("\\"), !value.contains(where: \.isWhitespace) else { return nil }
+        // A scheme inside a redirect parameter is not the scheme of this address.
+        let prefix = value.prefix { $0 != "/" && $0 != "?" && $0 != "#" }
+        let absolute = prefix.hasSuffix(":") ? value : "https://" + value
+        guard let parts = URLComponents(string: absolute),
+              let scheme = parts.scheme?.lowercased(), scheme == "https" || scheme == "http",
+              parts.user == nil, parts.password == nil, (1...65535).contains(parts.port ?? 443),
+              var host = parts.url?.host?.lowercased(), !host.isEmpty else { return nil }
+        if parts.host?.hasPrefix("[") == true {
+            if host.hasPrefix("["), host.hasSuffix("]") { host = String(host.dropFirst().dropLast()) }
+            var bytes = in6_addr()
+            return inet_pton(AF_INET6, host, &bytes) == 1 ? host : nil
+        }
+        if host.hasSuffix(".") { host.removeLast() }
+        guard (1...253).contains(host.utf8.count),
+              host.split(separator: ".", omittingEmptySubsequences: false).allSatisfy({ label in
+                  (1...63).contains(label.utf8.count) && label.first != "-" && label.last != "-" &&
+                      label.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }
+              }) else { return nil }
+        return host
+    }
+
+    fileprivate static func cleanedWebsites(_ websites: [KakaWebsite]) -> [KakaWebsite] {
+        var seen = Set<Data>()
+        return websites.compactMap { record in
+            var copy = record
+            copy.url = record.url.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !copy.url.isEmpty, seen.insert(Data(copy.url.utf8)).inserted else { return nil }
+            return copy
+        }
+    }
+
+    fileprivate mutating func commitCredentials(previous: Self?, at now: Date) {
+        let oldSites = Dictionary(uniqueKeysWithValues: (previous?.websites ?? []).map { ($0.id, $0) })
+        websites = Self.cleanedWebsites(websites).map { $0.committed(previous: oldSites[$0.id], at: now) }
+
+        let proposed = currentPassword
+        passwords = previous?.passwords ?? []
+        guard !password.utf8.elementsEqual((proposed?.password ?? "").utf8) else { return }
+        if currentPassword != nil { passwords[0].replacedAt = now }
+        if let proposed {
+            let id = passwords.contains { $0.id == proposed.id } ? UUID() : proposed.id
+            passwords.insert(KakaPassword(id: id, password: proposed.password, createdAt: now), at: 0)
+        }
+    }
 
     fileprivate func validate() throws {
+        guard websites.isEmpty || kind.fields.contains(.website),
+              Self.cleanedWebsites(websites) == websites,
+              Set(websites.map(\.id)).count == websites.count,
+              passwords.isEmpty || kind.hasPassword,
+              !passwords.contains(where: { $0.password.isEmpty }),
+              passwords.dropFirst().allSatisfy({ $0.replacedAt != nil }),
+              Set(passwords.map(\.id)).count == passwords.count else { throw KakaVaultError.invalidItem }
         guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               kind != .photos || !attachments.isEmpty, kind != .password || !password.isEmpty,
               values.keys.allSatisfy({ name in
                   guard let field = KakaField(rawValue: name) else { return false }
                   return kind.fields.contains(field)
               }),
-              history.isEmpty || kind.hasPassword,
-              !history.contains(where: { $0.password.isEmpty }),
-              Set(history.map(\.id)).count == history.count,
               Set(attachments.map(\.id)).count == attachments.count else { throw KakaVaultError.invalidItem }
         guard attachments.count <= KakaAttachment.maxCount,
               attachments.allSatisfy({ !$0.data.isEmpty && $0.data.count <= KakaAttachment.maxBytes }) else {
@@ -107,11 +231,31 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
 public struct KakaVaultDocument: Codable, Equatable, Sendable {
     public let id: UUID
     public private(set) var items: [KakaItem] = []
-    private let schema: Int
+    // Only the encrypted payload changes. Old writers must reject the new records.
+    fileprivate static let schema = 3
+    private enum CodingKeys: CodingKey { case id, items, schema }
 
     public init(id: UUID = UUID()) {
         self.id = id
-        schema = 1
+    }
+
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        let version = try fields.decode(Int.self, forKey: .schema)
+        guard (1...Self.schema).contains(version) else { throw KakaVaultError.invalidFile }
+        id = try fields.decode(UUID.self, forKey: .id)
+        var records = try fields.nestedUnkeyedContainer(forKey: .items)
+        while !records.isAtEnd {
+            items.append(try KakaItem(from: records.superDecoder(), schema: version))
+        }
+        try validate()
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var fields = encoder.container(keyedBy: CodingKeys.self)
+        try fields.encode(Self.schema, forKey: .schema)
+        try fields.encode(id, forKey: .id)
+        try fields.encode(items, forKey: .items)
     }
 
     /// History always comes from the committed record. UI drafts cannot rewrite it.
@@ -127,18 +271,14 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
             }
             item.createdAt = previous.createdAt
             item.revision = UUID()
-            item.history = previous.history
-            // Passwords are byte-sensitive, even when Unicode strings compare equal.
-            if !previous.password.isEmpty && !previous.password.utf8.elementsEqual(item.password.utf8) {
-                item.history.insert(KakaPasswordRevision(id: UUID(), password: previous.password, replacedAt: now), at: 0)
-            }
+            item.commitCredentials(previous: previous, at: now)
             try item.validate()
             items[index] = item
         } else {
             guard draft.revision == nil else { throw KakaVaultError.conflict }
             item.createdAt = now
             item.revision = UUID()
-            item.history = []
+            item.commitCredentials(previous: nil, at: now)
             try item.validate()
             items.append(item)
         }
@@ -157,7 +297,7 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
     }
 
     func validate() throws {
-        guard schema == 1, Set(items.map(\.id)).count == items.count else { throw KakaVaultError.invalidFile }
+        guard Set(items.map(\.id)).count == items.count else { throw KakaVaultError.invalidFile }
         var bytes = 0
         for item in items {
             try item.validate()
@@ -216,12 +356,13 @@ extension KakaItem {
         var copy = Self(kind: kind)
         copy.title = title
         copy.values = values
+        copy.websites = websites
         copy.note = note
         copy.favorite = favorite
         copy.attachments = attachments
         copy.createdAt = createdAt
         copy.updatedAt = updatedAt
-        copy.history = history
+        copy.passwords = passwords
         copy.revision = UUID()
         return copy
     }
@@ -229,8 +370,16 @@ extension KakaItem {
     fileprivate func merging(_ incoming: Self, at now: Date) throws -> Self {
         var merged = self
         merged.title = incoming.title
-        for field in kind.fields where !incoming[field].isEmpty {
+        for field in kind.fields where field != .website && field != .password && !incoming[field].isEmpty {
             merged[field] = incoming[field]
+        }
+        // A branch may edit the same row to a different address. Keep both
+        // addresses after an explicit merge, with independent row identities.
+        var addresses = Set(websites.map { Data($0.url.utf8) })
+        var siteIDs = Set(websites.map(\.id))
+        for var site in incoming.websites where addresses.insert(Data(site.url.utf8)).inserted {
+            if !siteIDs.insert(site.id).inserted { site.id = UUID() }
+            merged.websites.append(site)
         }
         merged.favorite = favorite || incoming.favorite
         merged.note = combinedNote(with: incoming.note)
@@ -240,25 +389,48 @@ extension KakaItem {
             let collision = merged.attachments.contains { $0.id == photo.id }
             merged.attachments.append(collision ? KakaAttachment(name: photo.name, data: photo.data) : photo)
         }
-        let changedPassword = !password.isEmpty && !merged.password.utf8.elementsEqual(password.utf8)
-        var ids = Set(history.map(\.id))
-        var events = Set(history.map(KakaHistoryEvent.init))
-        for entry in incoming.history where events.insert(KakaHistoryEvent(entry)).inserted {
-            let collision = !ids.insert(entry.id).inserted
-            merged.history.append(collision ? KakaPasswordRevision(id: UUID(), password: entry.password,
-                                                                    replacedAt: entry.replacedAt) : entry)
-        }
-        // A newer copy of the same login may already contain the local password
-        // as its most recent replacement. Keep that original replacement time.
-        if changedPassword && incoming.history.first?.password.utf8.elementsEqual(password.utf8) != true {
-            merged.history.insert(KakaPasswordRevision(id: UUID(), password: password, replacedAt: now), at: 0)
-        }
-        merged.history.sort { $0.replacedAt > $1.replacedAt }
+        merged.passwords = mergedPasswords(with: incoming, at: now)
         guard self != merged || kind.fields.contains(where: { !self[$0].utf8.elementsEqual(merged[$0].utf8) }) ||
                 !title.utf8.elementsEqual(merged.title.utf8) else { return self }
         merged.revision = UUID()
         merged.updatedAt = now
         return merged
+    }
+
+    private func mergedPasswords(with incoming: Self, at now: Date) -> [KakaPassword] {
+        let imported = incoming.history
+        let localClosed = currentPassword.map { local in
+            imported.contains { $0.id == local.id && $0.password.utf8.elementsEqual(local.password.utf8) }
+        } ?? false
+        // Even identical text may represent a later restore of a closed version.
+        let changed = incoming.currentPassword != nil && (localClosed || !incoming.password.utf8.elementsEqual(password.utf8))
+        var current = changed ? incoming.currentPassword : currentPassword
+        var prior = history
+        var events = Set(prior.map(KakaHistoryEvent.init))
+        var ids = Set(prior.map(\.id))
+        if let active = current, !ids.insert(active.id).inserted {
+            // Explicitly merging an older backup can reinstate a retired password.
+            current = KakaPassword(password: active.password, createdAt: now)
+            if let current { ids.insert(current.id) }
+        }
+        func append(_ version: KakaPassword) {
+            guard events.insert(KakaHistoryEvent(version)).inserted else { return }
+            var entry = version
+            if !ids.insert(entry.id).inserted { entry.id = UUID() }
+            prior.append(entry)
+        }
+
+        for entry in imported { append(entry) }
+        // A later backup may already have closed this version several edits ago.
+        // Preserve the original end date instead of adding an artificial change today.
+        if changed, !localClosed, var local = currentPassword,
+           imported.first?.password.utf8.elementsEqual(local.password.utf8) != true {
+            local.replacedAt = now
+            append(local)
+        }
+        prior.sort { ($0.replacedAt ?? .distantPast) > ($1.replacedAt ?? .distantPast) }
+        if let current { prior.insert(current, at: 0) }
+        return prior
     }
 
     // A round trip can bring back the note from either side of a prior merge.
@@ -277,9 +449,9 @@ extension KakaItem {
 
 private struct KakaHistoryEvent: Hashable {
     let bytes: Data
-    let replacedAt: Date
+    let replacedAt: Date?
 
-    init(_ entry: KakaPasswordRevision) {
+    init(_ entry: KakaPassword) {
         bytes = Data(entry.password.utf8)
         replacedAt = entry.replacedAt
     }

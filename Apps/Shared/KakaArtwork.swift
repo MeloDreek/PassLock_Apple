@@ -17,7 +17,7 @@ struct KakaItemIcon: View {
                 .overlay(alignment: .bottomTrailing) {
                     Image(systemName: item.kind.symbol)
                         .font(.system(size: size * 0.22, weight: .semibold))
-                        .foregroundColor(KakaTheme.selection)
+                        .foregroundColor(KakaTheme.tint)
                         .frame(width: size * 0.42, height: size * 0.42)
                         .background(KakaTheme.onBrand, in: Circle())
                         .overlay(Circle().strokeBorder(KakaTheme.line))

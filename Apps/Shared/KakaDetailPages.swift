@@ -43,6 +43,109 @@ import CoreTransferable
     }
 }
 
+struct KakaEditorFavorite: View {
+    @EnvironmentObject private var nav: KakaNavigator
+
+    var body: some View {
+        let active = nav.draft.favorite
+        let title = active ? KakaL("取消收藏", "Unfavorite") : KakaL("收藏", "Favorite")
+        Button { nav.draft.favorite.toggle() } label: {
+            Label(title, systemImage: active ? "star.fill" : "star")
+                .labelStyle(.iconOnly).foregroundStyle(active ? Color.orange : KakaTheme.tint)
+        }
+        .disabled(nav.saving)
+        .help(title)
+        .accessibilityIdentifier("item.favorite")
+    }
+}
+
+struct KakaSaveItemButton: View {
+    @EnvironmentObject private var nav: KakaNavigator
+
+    var body: some View {
+        let title = KakaL("保存", "Save")
+        Button(action: nav.saveItem) {
+            #if os(macOS)
+            Text(title).fontWeight(.semibold)
+                .frame(minWidth: 86)
+            #else
+            Label(title, systemImage: "checkmark")
+                .font(.headline).foregroundColor(KakaTheme.onBrand)
+                .padding(.horizontal, 20).padding(.vertical, 12)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .frame(maxWidth: 460)
+                .background(KakaTheme.brandGradient, in: Capsule())
+                .overlay(Capsule().strokeBorder(.white.opacity(0.18)))
+                .contentShape(Capsule())
+                .shadow(color: KakaTheme.selection.opacity(0.28), radius: 12, y: 5)
+            #endif
+        }
+        #if os(macOS)
+        .buttonStyle(.borderedProminent).controlSize(.large).tint(KakaTheme.tint)
+        #else
+        .buttonStyle(KakaPressStyle())
+        #endif
+        .disabled(!nav.canSaveItem)
+        .accessibilityIdentifier("item.save")
+    }
+}
+
+struct KakaAddItemList: View {
+    @EnvironmentObject private var nav: KakaNavigator
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 16) {
+                KakaPanel {
+                    KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"),
+                            icon: "square.and.arrow.down.fill", color: nav.theme.accent,
+                            action: nav.chooseVaultFile)
+                        .accessibilityIdentifier("item.import.passlock")
+                }
+                // Older password-only items remain editable. New logins can omit the username.
+                templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
+                templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
+                templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
+                KakaSection(KakaPage.passwordImport.title) {
+                    ForEach(KakaImportSource.allCases) { source in
+                        if source != KakaImportSource.allCases.first { KakaDivider() }
+                        KakaRow(source.title, icon: source.symbol, color: sourceTint(source)) {
+                            source.open(in: nav)
+                        }
+                        .accessibilityIdentifier("item.import." + source.rawValue)
+                    }
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 13)
+            .padding(.bottom, 28)
+            .foregroundColor(KakaTheme.primary)
+        }
+    }
+
+    private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
+        KakaSection(title) {
+            ForEach(kinds) { kind in
+                if kind != kinds.first { KakaDivider() }
+                KakaRow(kind.title, icon: kind.symbol, color: kind.tint, detail: kind.summary) {
+                    nav.beginNew(kind)
+                }
+                .accessibilityIdentifier("item.new." + kind.rawValue)
+            }
+        }
+    }
+
+    private func sourceTint(_ source: KakaImportSource) -> Color {
+        switch source {
+        case .google: return .blue
+        case .microsoft: return .teal
+        case .apple: return KakaTheme.primary
+        case .onePassword: return .indigo
+        case .csv: return .green
+        }
+    }
+}
+
 struct KakaDetailPages: View {
     let page: KakaPage
     @EnvironmentObject private var nav: KakaNavigator
@@ -50,21 +153,15 @@ struct KakaDetailPages: View {
     @State private var revealed: String?
     @State private var deleting: UUID?
     @State private var restoring: UUID?
-    @State private var importing = false
 
     var body: some View {
         VStack(spacing: 16) {
             switch page {
-            case .add: choices
             case .newItem, .editItem:
-                VStack(spacing: 16) { editor }
+                VStack(spacing: 10) { editor }
                     #if os(iOS)
                     .toolbar {
-                        ToolbarItem(placement: .navigationBarTrailing) {
-                            Button(KakaL("保存", "Save"), action: nav.saveItem)
-                                .disabled(!readyToSave)
-                                .accessibilityIdentifier("item.save.toolbar")
-                        }
+                        ToolbarItem(placement: .navigationBarTrailing) { KakaEditorFavorite() }
                     }
                     #endif
             case .record:
@@ -94,38 +191,7 @@ struct KakaDetailPages: View {
         .onDisappear { revealed = nil }
     }
 
-    // MARK: - Choose a template
-
-    @ViewBuilder private var choices: some View {
-        let common: [KakaKind] = [.login, .password, .note, .card, .wifi, .photos]
-        let personal: [KakaKind] = [.identity, .passport, .bank, .membership]
-        KakaPanel {
-            KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"), icon: "square.and.arrow.down.fill",
-                    color: KakaTheme.tint, action: nav.chooseVaultFile)
-                .accessibilityIdentifier("item.import.passlock")
-        }
-        kindGroup(KakaL("常用", "Essentials"), common)
-        kindGroup(KakaL("身份与财务", "Identity & finances"), personal)
-        kindGroup(KakaL("账户与技术", "Accounts & technology"),
-                  KakaKind.allCases.filter { !common.contains($0) && !personal.contains($0) })
-        KakaSection(KakaPage.passwordImport.title) {
-            ForEach(KakaImportSource.allCases) { source in
-                if source != KakaImportSource.allCases.first { KakaDivider() }
-                KakaRow(source.title, icon: source.symbol, color: sourceTint(source)) { source.open(in: nav) }
-                    .accessibilityIdentifier("item.import." + source.rawValue)
-            }
-        }
-    }
-
-    private func sourceTint(_ source: KakaImportSource) -> Color {
-        switch source {
-        case .google: return .blue
-        case .microsoft: return .teal
-        case .apple: return KakaTheme.primary
-        case .onePassword: return .indigo
-        case .csv: return .green
-        }
-    }
+    // MARK: - Saved item
 
     private func badge(_ kind: KakaKind, size: CGFloat) -> some View {
         Image(systemName: kind.symbol)
@@ -135,34 +201,6 @@ struct KakaDetailPages: View {
             .background(kind.tint.opacity(0.13), in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous))
             .accessibilityHidden(true)
     }
-
-    private func kindGroup(_ title: String, _ kinds: [KakaKind]) -> some View {
-        KakaSection(title) {
-            ForEach(kinds) { kind in
-                if kind != kinds.first { KakaDivider() }
-                Button { nav.beginNew(kind) } label: {
-                    HStack(spacing: 12) {
-                        badge(kind, size: 38)
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(kind.title).font(.body.weight(.semibold))
-                            Text(kind.summary).font(.subheadline).foregroundColor(KakaTheme.secondary)
-                        }
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                        Image(systemName: "chevron.forward").font(.caption.bold()).foregroundColor(KakaTheme.muted)
-                            .accessibilityHidden(true)
-                    }
-                    .padding(.horizontal, 16).padding(.vertical, 11)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(KakaPressStyle(pressedScale: 0.99))
-                .accessibilityIdentifier("item.new." + kind.rawValue)
-            }
-        }
-    }
-
-    // MARK: - Saved item
 
     private func label(_ field: KakaField, in kind: KakaKind) -> String {
         switch (field, kind) {
@@ -224,7 +262,7 @@ struct KakaDetailPages: View {
 
     @ViewBuilder private func detail(_ item: KakaItem) -> some View {
         detailHeader(item)
-        let fields = item.kind.fields.filter { !item[$0].isEmpty }
+        let fields = item.kind.fields.filter { $0 != .website && !item[$0].isEmpty }
         if !fields.isEmpty || item.kind.hasPassword {
             KakaPanel {
                 ForEach(fields) { field in
@@ -240,13 +278,23 @@ struct KakaDetailPages: View {
                 }
             }
         }
+        if !item.websites.isEmpty {
+            KakaPanel {
+                ForEach(Array(item.websites.enumerated()), id: \.element.id) { index, website in
+                    if index > 0 { KakaDivider() }
+                    let suffix = item.websites.count == 1 ? "" : " " + (index + 1).formatted()
+                    valueRow(KakaField.website.title + suffix, website.url)
+                        .accessibilityIdentifier("item.website.value." + String(index))
+                }
+            }
+        }
         if !item.note.isEmpty {
             KakaPanel {
                 valueRow(item.kind == .note ? KakaL("正文", "Note text") : KakaL("备注", "Notes"), item.note)
             }
         }
         if !item.attachments.isEmpty {
-            KakaPhotosPanel(owner: item.id, attachments: item.attachments, editable: false, importing: .constant(false))
+            KakaPhotosPanel(owner: item.id, attachments: item.attachments, editable: false)
         }
         VStack(spacing: 12) {
             Text(KakaL("最近修改", "Last modified") + "  " + item.updatedAt.formatted(date: .abbreviated, time: .shortened))
@@ -299,20 +347,31 @@ struct KakaDetailPages: View {
 
     // MARK: - Password revisions
 
+    private func lifetime(_ version: KakaPassword) -> String {
+        guard let end = version.replacedAt else { return "" }
+        guard !version.createdAtIsEstimated, version.createdAt <= end else {
+            return end.formatted(date: .abbreviated, time: .standard)
+        }
+        let sameDay = Calendar.autoupdatingCurrent.isDate(version.createdAt, inSameDayAs: end)
+        let start = version.createdAt.formatted(date: .abbreviated, time: .standard)
+        return start + " – " + end.formatted(date: sameDay ? .omitted : .abbreviated, time: .standard)
+    }
+
     @ViewBuilder private func history(_ item: KakaItem) -> some View {
-        if !item.password.isEmpty {
+        if let current = item.currentPassword {
+            let date = current.createdAtIsEstimated ? "" : " · " + current.createdAt.formatted(date: .abbreviated, time: .standard)
             KakaPanel {
-                valueRow(KakaL("当前密码", "Current password"), item.password, secret: "current")
+                valueRow(KakaL("当前密码", "Current password") + date, current.password, secret: current.id.uuidString)
             }
         }
-        if item.history.isEmpty {
+        let previous = item.history
+        if previous.isEmpty {
             KakaHint(KakaL("更改密码并保存后，旧密码会出现在这里。", "When you save a new password, your previous password will appear here."))
         } else {
             KakaSection(KakaL("之前使用的密码", "Previous passwords")) {
-                ForEach(item.history) { revision in
-                    if revision.id != item.history.first?.id { KakaDivider() }
-                    valueRow(revision.replacedAt.formatted(date: .abbreviated, time: .standard),
-                             revision.password, secret: revision.id.uuidString)
+                ForEach(previous) { revision in
+                    if revision.id != previous.first?.id { KakaDivider() }
+                    valueRow(lifetime(revision), revision.password, secret: revision.id.uuidString)
                     if !revision.password.utf8.elementsEqual(item.password.utf8) {
                         Button { restoring = revision.id } label: {
                             Label(KakaL("恢复为当前密码", "Restore password"), systemImage: "arrow.uturn.backward")
@@ -323,7 +382,7 @@ struct KakaDetailPages: View {
             }
             .alert(KakaL("恢复这个密码？", "Restore this password?"),
                    isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }),
-                   presenting: item.history.first(where: { $0.id == restoring })) { revision in
+                   presenting: previous.first(where: { $0.id == restoring })) { revision in
                 Button(KakaL("恢复", "Restore")) {
                     guard nav.selected?.id == item.id else { return }
                     revealed = nil
@@ -346,36 +405,30 @@ struct KakaDetailPages: View {
         nav.generated = ""
     }
 
-    private var readyToSave: Bool {
-        let item = nav.draft
-        guard !importing, !nav.saving, !item.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
-        if item.kind == .photos { return !item.attachments.isEmpty }
-        if item.kind == .password { return !item.password.isEmpty }
-        return true
-    }
-
     private var editorHeader: some View {
-        HStack(spacing: 10) {
-            badge(nav.draft.kind, size: 44)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(nav.draft.kind.title).font(.headline)
-                    .fixedSize(horizontal: false, vertical: true)
-                Label(nav.vaultName, systemImage: "lock.fill").font(.subheadline)
-                    .foregroundColor(KakaTheme.secondary).lineLimit(1).truncationMode(.middle)
-            }
-            Spacer(minLength: 0)
-            favoriteButton(nav.draft.favorite) { nav.draft.favorite.toggle() }
-            #if os(macOS)
-            Button(KakaL("保存", "Save"), action: nav.saveItem)
-                .buttonStyle(.borderedProminent)
-                .tint(KakaTheme.selection)
-                .controlSize(.large)
-                .disabled(!readyToSave)
-                .keyboardShortcut("s", modifiers: .command)
-                .accessibilityIdentifier("item.save")
-            #endif
+        let kind = nav.draft.kind
+        let tile = RoundedRectangle(cornerRadius: 21, style: .continuous)
+        return VStack(spacing: 6) {
+            Image(systemName: kind.symbol)
+                .font(.system(size: 33, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 72, height: 72)
+                .background(tile.fill(kind.tint).overlay(tile.fill(
+                    LinearGradient(colors: [.white.opacity(0.14), .clear, .black.opacity(0.25)],
+                                   startPoint: .topLeading, endPoint: .bottomTrailing))))
+                .overlay(tile.strokeBorder(.white.opacity(0.22)))
+                .shadow(color: kind.tint.opacity(0.24), radius: 12, y: 5)
+                .padding(.bottom, 5).accessibilityHidden(true)
+            Text(kind.title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Label(nav.vaultName + KakaVaultStore.suffix, systemImage: "lock.fill")
+                .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                .lineLimit(1).truncationMode(.middle)
         }
-        .padding(.horizontal, 4)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        #if os(macOS)
+        .padding(.vertical, 5)
+        #endif
     }
 
     @ViewBuilder private var editor: some View {
@@ -383,15 +436,14 @@ struct KakaDetailPages: View {
         editorHeader
         KakaPanel {
             entry(KakaL("标题", "Title"), text: $nav.draft.title)
-        }
-        if !kind.fields.isEmpty {
-            KakaPanel {
-                ForEach(kind.fields) { field in
-                    if field != kind.fields.first { KakaDivider() }
-                    entry(label(field, in: kind),
-                          text: Binding(get: { nav.draft[field] }, set: { nav.draft[field] = $0 }), field: field)
-                }
+            ForEach(kind.fields.filter { $0 != .website }) { field in
+                KakaDivider()
+                entry(label(field, in: kind),
+                      text: Binding(get: { nav.draft[field] }, set: { nav.draft[field] = $0 }), field: field)
             }
+        }
+        if kind.fields.contains(.website) {
+            KakaWebsiteEditor(websites: $nav.draft.websites)
         }
         if kind == .photos { photoEditor }
         KakaPanel {
@@ -404,16 +456,16 @@ struct KakaDetailPages: View {
                     } else { TextEditor(text: $nav.draft.note) }
                 }
                 .disableAutocorrection(true)
-                .font(.body).frame(minHeight: kind == .note ? 160 : 76)
+                .font(.body).frame(minHeight: kind == .note ? 160 : 44)
                 .accessibilityLabel(Text(label)).accessibilityIdentifier("item.note")
                 .clipShape(RoundedRectangle(cornerRadius: 8))
-            }.padding(16)
+            }.padding(.horizontal, 16).padding(.vertical, 10)
         }
         if kind != .photos { photoEditor }
     }
 
     private var photoEditor: some View {
-        KakaPhotosPanel(owner: nav.draft.id, attachments: nav.draft.attachments, editable: true, importing: $importing)
+        KakaPhotosPanel(owner: nav.draft.id, attachments: nav.draft.attachments, editable: true)
             .id(nav.draft.id)
     }
 
@@ -437,17 +489,93 @@ struct KakaDetailPages: View {
                 .font(field == nil ? .title3.weight(.semibold) : .body)
                 #if os(iOS)
                 .textInputAutocapitalization(field == nil ? .sentences : .never)
-                .keyboardType(field == .email ? .emailAddress : field == .website ? .URL : .default)
+                .keyboardType(field == .email ? .emailAddress : .default)
                 #endif
             }.frame(minHeight: 44)
             if field == .password {
                 KakaCircleButton("wand.and.stars", KakaL("生成密码", "Generate password"), nav.draft.kind.tint) {
+                    #if os(iOS)
+                    // A field restored during the pop can reopen the keyboard over Save.
+                    // End editing before pushing, including for nested website and note fields.
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                                    to: nil, from: nil, for: nil)
+                    #endif
                     nav.go(.generator)
                 }
                 .accessibilityIdentifier("item.generatePassword")
             }
             if let field = field, secret { revealButton(field.rawValue) }
-        }.padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 11)
+        }.padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 8)
+    }
+}
+
+/// Stable row identities keep focus on the right address when removing a sibling.
+/// Values live in the window's draft, including while visiting the password generator.
+private struct KakaWebsiteEditor: View {
+    @Binding var websites: [KakaWebsite]
+    @State private var placeholder = KakaWebsite(url: "")
+    @FocusState private var focused: UUID?
+
+    var body: some View {
+        let rows = websites.isEmpty ? [placeholder] : websites
+        KakaPanel {
+            HStack {
+                Text(KakaL("网址", "Websites")).font(.subheadline.weight(.medium))
+                    .foregroundColor(KakaTheme.secondary)
+                Spacer()
+                Button {
+                    let newSite = KakaWebsite(url: "")
+                    websites = rows + [newSite]
+                    focused = newSite.id
+                } label: {
+                    Label(KakaL("添加网址", "Add website"), systemImage: "plus.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(KakaTheme.tint).frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("item.website.add")
+            }
+            .padding(.horizontal, 16)
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                let id = row.id
+                if index > 0 { KakaDivider() }
+                HStack(spacing: 10) {
+                    Image(systemName: "globe").foregroundColor(KakaTheme.muted).accessibilityHidden(true)
+                    TextField("https://", text: address(id))
+                        .textFieldStyle(.plain)
+                        .disableAutocorrection(true)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never).keyboardType(.URL)
+                        #endif
+                        .focused($focused, equals: id)
+                        .accessibilityLabel(Text(KakaField.website.title + " " + (index + 1).formatted()))
+                        .accessibilityIdentifier(index == 0 ? "item.field.website" : "item.field.website." + String(index))
+                    if rows.count > 1 {
+                        Button(role: .destructive) {
+                            if focused == id { focused = nil }
+                            websites.removeAll { $0.id == id }
+                        } label: {
+                            Image(systemName: "minus.circle.fill").foregroundColor(KakaTheme.red)
+                                .frame(width: 44, height: 44).contentShape(Rectangle())
+                        }
+                        .accessibilityLabel(Text(KakaL("移除网址", "Remove website") + " " + (index + 1).formatted()))
+                        .accessibilityIdentifier("item.website.remove." + String(index))
+                    }
+                }
+                .padding(.leading, 16).padding(.trailing, rows.count > 1 ? 6 : 16)
+                .frame(minHeight: 44)
+            }
+        }
+    }
+
+    private func address(_ id: UUID) -> Binding<String> {
+        Binding(get: {
+            websites.first { $0.id == id }?.url ?? ""
+        }, set: { value in
+            if websites.isEmpty, id == placeholder.id { websites = [placeholder] }
+            guard let index = websites.firstIndex(where: { $0.id == id }) else { return }
+            websites[index].url = value
+        })
     }
 }
 
@@ -496,17 +624,79 @@ private enum KakaPhotoReader {
     }
 }
 
+private struct KakaPhotoFrames: PreferenceKey {
+    static var defaultValue: [UUID: CGRect] { [:] }
+
+    static func reduce(value: inout [UUID: CGRect], nextValue: () -> [UUID: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+#if os(iOS)
+// A single recognizer fails on a quick swipe, leaving the editor free to scroll.
+// Track movement in the window because the thumbnail itself follows the finger.
+private struct KakaPhotoHold: UIViewRepresentable {
+    let update: (UIGestureRecognizer.State, CGPoint, CGSize) -> Void
+
+    final class TouchView: UIView {
+        var update: ((UIGestureRecognizer.State, CGPoint, CGSize) -> Void)?
+        private var start = CGPoint.zero
+        private var anchor = CGPoint.zero
+
+        @objc func hold(_ gesture: UILongPressGestureRecognizer) {
+            let point = gesture.location(in: window)
+            if gesture.state == .began {
+                start = point
+                anchor = gesture.location(in: self)
+            }
+            update?(gesture.state, anchor, CGSize(width: point.x - start.x, height: point.y - start.y))
+        }
+    }
+
+    func makeUIView(context: Context) -> TouchView {
+        let view = TouchView()
+        let press = UILongPressGestureRecognizer(target: view, action: #selector(TouchView.hold(_:)))
+        press.minimumPressDuration = 0.35
+        view.addGestureRecognizer(press)
+        return view
+    }
+
+    func updateUIView(_ view: TouchView, context: Context) {
+        view.update = update
+    }
+}
+#endif
+
 private struct KakaPhotosPanel: View {
     let owner: UUID
     let attachments: [KakaAttachment]
     let editable: Bool
-    @Binding var importing: Bool
+    private var importing: Bool { editable && nav.attachmentImportID != nil }
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.scenePhase) private var scene
     @State private var preview: KakaAttachment?
     @State private var pickingFiles = false
     @State private var pickingPhotos = false
     @State private var error: String?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var frames: [UUID: CGRect] = [:]
+    #if os(iOS)
+    @State private var lift: Lift?
+    #else
+    @GestureState private var lift: Lift?
+    #endif
+
+    private struct Lift {
+        let id: UUID
+        let location: CGPoint?
+        let translation: CGSize
+    }
+
+    private let gap: CGFloat = 10
+    private var canEdit: Bool {
+        editable && !importing && !nav.saving && nav.page.isEditor && nav.draft.id == owner
+    }
 
     private var remaining: Int { KakaAttachment.maxCount - attachments.count }
 
@@ -518,19 +708,14 @@ private struct KakaPhotosPanel: View {
                 heading
             }
             if !attachments.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 128), spacing: 12)], spacing: 12) {
-                    ForEach(attachments) { photo in
-                        VStack(spacing: 2) {
-                            Button { preview = photo } label: {
-                                KakaPhotoImage(photo: photo, large: false).frame(height: 108)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(Text(KakaL("查看图片", "View photo") + " " + photo.name))
-                            if editable { controls(photo) }
-                        }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: gap)], spacing: gap) {
+                    ForEach(Array(attachments.enumerated()), id: \.element.id) { index, photo in
+                        tile(photo, at: index)
                     }
-                }.padding(.horizontal, 14).padding(.bottom, 12)
+                }
+                .coordinateSpace(name: owner)
+                .onPreferenceChange(KakaPhotoFrames.self) { frames = $0 }
+                .padding(.horizontal, 14).padding(.bottom, 14)
             }
             if editable, let error = error {
                 Text(error).font(.footnote).foregroundColor(KakaTheme.red)
@@ -540,14 +725,26 @@ private struct KakaPhotosPanel: View {
         .sheet(item: $preview) { photo in
             KakaPhotoViewer(photos: attachments, selected: photo)
         }
-        .onChange(of: scene) { if $0 != .active { preview = nil } }
+        .onChange(of: scene) { phase in
+            if phase != .active {
+                preview = nil
+                #if os(iOS)
+                lift = nil
+                #endif
+            }
+        }
     }
 
     private var heading: some View {
         HStack(spacing: 10) {
-            Image(systemName: "photo.on.rectangle").foregroundColor(KakaKind.photos.tint)
-            Text(KakaL("图片附件", "Photos")).font(.body.weight(.medium))
-                .multilineTextAlignment(.leading)
+            KakaGlyph("photo.on.rectangle", color: KakaKind.photos.tint, size: 34)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(KakaL("图片附件", "Photos")).font(.body.weight(.medium))
+                if editable {
+                    Text(limitHint).font(.footnote).foregroundColor(KakaTheme.secondary)
+                }
+            }
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             if importing { ProgressView().controlSize(.small) }
             let count = attachments.count.formatted()
@@ -565,53 +762,169 @@ private struct KakaPhotosPanel: View {
         .contentShape(Rectangle())
     }
 
-    private func controls(_ photo: KakaAttachment) -> some View {
-        HStack(spacing: 0) {
-            Button { move(photo.id, -1) } label: { Image(systemName: "arrow.backward").frame(width: 42, height: 44) }
-                .disabled(photo.id == attachments.first?.id)
-                .accessibilityLabel(Text(KakaL("前移", "Move earlier")))
-            Button { move(photo.id, 1) } label: { Image(systemName: "arrow.forward").frame(width: 42, height: 44) }
-                .disabled(photo.id == attachments.last?.id)
-                .accessibilityLabel(Text(KakaL("后移", "Move later")))
-            Button(role: .destructive) {
-                nav.draft.attachments.removeAll { $0.id == photo.id }
-            } label: {
-                Image(systemName: "trash").foregroundColor(KakaTheme.red).frame(width: 42, height: 44)
+    private func tile(_ photo: KakaAttachment, at index: Int) -> some View {
+        let lifted = lift?.id == photo.id
+        let offset = displacement(at: index)
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        // A button moving with the pointer can activate on drop. Only a tap opens the preview.
+        let thumbnail = KakaPhotoImage(photo: photo, large: false)
+            .aspectRatio(1, contentMode: .fit)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(lifted ? nav.theme.accent : KakaTheme.line, lineWidth: lifted ? 2 : 1))
+            #if os(iOS)
+            .overlay {
+                if canEdit && attachments.count > 1 { reorder(photo.id) }
             }
-            .accessibilityLabel(Text(KakaL("移除图片", "Remove photo")))
-        }.buttonStyle(.plain).disabled(importing)
-    }
+            #endif
+            .contentShape(shape)
+            .onTapGesture { preview = photo }
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { preview = photo }
+            .accessibilityLabel(Text(KakaL("查看图片", "View photo") + " " + photo.name))
+            .accessibilityIdentifier("item.attachments.photo." + String(index))
 
-    private func move(_ id: UUID, _ offset: Int) {
-        guard let current = nav.draft.attachments.firstIndex(where: { $0.id == id }),
-              nav.draft.attachments.indices.contains(current + offset) else { return }
-        nav.draft.attachments.swapAt(current, current + offset)
-    }
-
-    private var menu: some View {
-        Menu {
-            if #available(macOS 13, *) {
-                Button { pickingPhotos = true } label: {
-                    Label(KakaL("从照片中选取", "Choose from Photos"), systemImage: "photo.on.rectangle")
+        return ZStack(alignment: .topTrailing) {
+            if canEdit && attachments.count > 1 {
+                thumbnail
+                    #if os(macOS)
+                    .simultaneousGesture(reorder(photo.id))
+                    #endif
+                    .accessibilityAction(named: Text(KakaL("前移", "Move earlier"))) { move(photo.id, to: index - 1) }
+                    .accessibilityAction(named: Text(KakaL("后移", "Move later"))) { move(photo.id, to: index + 1) }
+            } else {
+                thumbnail
+            }
+            if editable {
+                Button(role: .destructive) {
+                    guard canEdit else { return }
+                    nav.draft.attachments.removeAll { $0.id == photo.id }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
+                        .frame(width: 21, height: 21)
+                        .background(.black.opacity(0.60), in: Circle())
+                        .overlay(Circle().strokeBorder(.white.opacity(0.24)))
+                        .padding([.top, .trailing], 6)
+                        .frame(width: 44, height: 44, alignment: .topTrailing)
+                        .contentShape(Rectangle())
                 }
-                .accessibilityIdentifier("item.attachments.photos")
+                .buttonStyle(.plain)
+                .disabled(!canEdit || lift != nil)
+                .opacity(lifted ? 0 : 1)
+                .accessibilityLabel(Text(KakaL("移除图片", "Remove photo") + " " + photo.name))
+                .accessibilityIdentifier("item.attachments.remove." + String(index))
             }
+        }
+        .scaleEffect(lifted && !reduceMotion ? 1.04 : 1)
+        .shadow(color: .black.opacity(lifted ? 0.26 : 0), radius: 8, y: 3)
+        .offset(offset)
+        .animation(reduceMotion || lifted || lift == nil ? nil : .easeOut(duration: 0.16), value: offset)
+        // Measure the stationary grid slots, not the moving thumbnails.
+        .background {
+            if editable && attachments.count > 1 {
+                GeometryReader { slot in
+                    Color.clear.preference(key: KakaPhotoFrames.self, value: [photo.id: slot.frame(in: .named(owner))])
+                }
+            }
+        }
+        .zIndex(lifted ? 1 : 0)
+    }
+
+    // A local gesture keeps private photos out of system drag sessions. Preview
+    // the insertion using offsets, so cancellation leaves the draft untouched.
+    #if os(iOS)
+    private func reorder(_ id: UUID) -> some View {
+        KakaPhotoHold { state, anchor, translation in
+            guard canEdit, let frame = frames[id],
+                  state == .began ? lift == nil : lift?.id == id else { return }
+            let point = CGPoint(x: frame.minX + anchor.x + translation.width,
+                                y: frame.minY + anchor.y + translation.height)
+            switch state {
+            case .began, .changed:
+                lift = Lift(id: id, location: point, translation: translation)
+            case .ended:
+                lift = nil
+                if let target = destination(at: point) { move(id, to: target) }
+            default:
+                lift = nil
+            }
+        }
+        .onDisappear { if lift?.id == id { lift = nil } }
+    }
+    #else
+    private func reorder(_ id: UUID) -> some Gesture {
+        LongPressGesture(minimumDuration: 0.35)
+            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(owner)))
+            .updating($lift) { value, state, _ in
+                if case .second(true, let drag) = value {
+                    state = Lift(id: id, location: drag?.location, translation: drag?.translation ?? .zero)
+                }
+            }
+            .onEnded { value in
+                guard case .second(true, let drag?) = value, let target = destination(at: drag.location) else { return }
+                move(id, to: target)
+            }
+    }
+    #endif
+
+    private func destination(at point: CGPoint) -> Int? {
+        attachments.firstIndex { photo in
+            frames[photo.id]?.insetBy(dx: -gap / 2, dy: -gap / 2).contains(point) == true
+        }
+    }
+
+    private func displacement(at index: Int) -> CGSize {
+        guard let lift = lift, let location = lift.location else { return .zero }
+        if attachments[index].id == lift.id { return lift.translation }
+        guard let from = attachments.firstIndex(where: { $0.id == lift.id }),
+              let to = destination(at: location),
+              (min(from, to)...max(from, to)).contains(index),
+              let slot = frames[attachments[index].id],
+              let next = frames[attachments[index + (from < to ? -1 : 1)].id] else { return .zero }
+        return CGSize(width: next.midX - slot.midX, height: next.midY - slot.midY)
+    }
+
+    private func move(_ id: UUID, to target: Int) {
+        guard canEdit, scene == .active, attachments.indices.contains(target),
+              let source = attachments.firstIndex(where: { $0.id == id }), source != target,
+              nav.draft.attachments.map(\.id) == attachments.map(\.id) else { return }
+        nav.draft.attachments.move(fromOffsets: IndexSet(integer: source), toOffset: target > source ? target + 1 : target)
+    }
+
+    private var limitHint: String {
+        KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")
+    }
+
+    @ViewBuilder private var pickerMenu: some View {
+        #if os(macOS)
+        // A native menu label would collapse the entire attachment row to one line.
+        heading.accessibilityHidden(true).overlay {
+            KakaAttachmentMenu(count: attachments.count, limit: limitHint,
+                               photos: { pickingPhotos = true }, files: { pickingFiles = true })
+        }
+        #else
+        Menu {
+            Button { pickingPhotos = true } label: {
+                Label(KakaL("从照片中选取", "Choose from Photos"), systemImage: "photo.on.rectangle")
+            }
+            .accessibilityIdentifier("item.attachments.photos")
             Button { pickingFiles = true } label: {
                 Label(KakaL("从文件中选取", "Choose from Files"), systemImage: "folder")
             }
             .accessibilityIdentifier("item.attachments.files")
-            Divider()
-            Text(KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each."))
         } label: {
             heading
         }
         .menuIndicator(.hidden)
-        #if os(macOS)
-        .menuStyle(.borderlessButton)
-        #endif
-        .disabled(importing || remaining <= 0)
         .accessibilityIdentifier("item.attachments.menu")
-        .accessibilityHint(Text(KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")))
+        #endif
+    }
+
+    private var menu: some View {
+        pickerMenu
+        .disabled(importing || remaining <= 0)
+        .accessibilityHint(Text(limitHint))
         .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
@@ -661,21 +974,24 @@ private struct KakaPhotosPanel: View {
             return
         }
         error = nil
-        importing = true
+        let request = UUID()
+        nav.attachmentImportID = request
         Task { @MainActor in
-            defer { importing = false }
+            defer {
+                if nav.attachmentImportID == request { nav.attachmentImportID = nil }
+            }
             do {
                 var images: [KakaAttachment] = []
                 var bytes = attachments.reduce(0) { $0 + $1.data.count }
                 for index in 0..<count {
-                    guard nav.draft.id == owner else { return }
+                    guard nav.attachmentImportID == request, nav.draft.id == owner else { return }
                     let image = try await imageAt(index)
                     bytes += image.data.count
                     guard bytes <= KakaVaultArchive.maxBytes else { throw KakaVaultError.tooLarge }
                     images.append(image)
                 }
                 // A picker can complete after a vault or window has changed.
-                guard nav.draft.id == owner, nav.page == .editItem || nav.page == .newItem else { return }
+                guard nav.attachmentImportID == request, nav.draft.id == owner, nav.page.isEditor else { return }
                 nav.draft.attachments.append(contentsOf: images)
             } catch KakaVaultError.tooLarge {
                 self.error = KakaL("图片过大，请压缩或减少图片后重试。", "These photos are too large. Try smaller or fewer photos.")
@@ -725,6 +1041,55 @@ private struct KakaPhotoPicker: UIViewControllerRepresentable {
     }
 }
 #else
+/// Match the SwiftUI header's bounds while keeping native menu tracking and keyboard access.
+private struct KakaAttachmentMenu: NSViewRepresentable {
+    let count: Int
+    let limit: String
+    let photos: () -> Void
+    let files: () -> Void
+
+    final class KakaButton: NSPopUpButton {
+        var photos: (() -> Void)?
+        var files: (() -> Void)?
+        @objc func choosePhotos() { photos?() }
+        @objc func chooseFiles() { files?() }
+
+        override var intrinsicContentSize: NSSize {
+            NSSize(width: NSView.noIntrinsicMetric, height: NSView.noIntrinsicMetric)
+        }
+    }
+
+    func makeNSView(context: Context) -> KakaButton {
+        let button = KakaButton(frame: .zero, pullsDown: true)
+        button.isTransparent = true
+        button.setAccessibilityIdentifier("item.attachments.menu")
+        button.setAccessibilityLabel(KakaL("图片附件", "Photos"))
+        button.setAccessibilityHelp(limit)
+        button.addItem(withTitle: "")
+        func add(_ title: String, _ symbol: String, _ id: String, _ action: Selector) {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.target = button
+            item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+            item.setAccessibilityIdentifier(id)
+            button.menu?.addItem(item)
+        }
+        if #available(macOS 13, *) {
+            add(KakaL("从照片中选取", "Choose from Photos"), "photo.on.rectangle",
+                "item.attachments.photos", #selector(KakaButton.choosePhotos))
+        }
+        add(KakaL("从文件中选取", "Choose from Files"), "folder",
+            "item.attachments.files", #selector(KakaButton.chooseFiles))
+        return button
+    }
+
+    func updateNSView(_ button: KakaButton, context: Context) {
+        button.photos = photos
+        button.files = files
+        button.isEnabled = context.environment.isEnabled
+        button.setAccessibilityValue(count.formatted() + " / " + KakaAttachment.maxCount.formatted())
+    }
+}
+
 @available(macOS 13, *)
 private struct KakaMacPhotoPicker: ViewModifier {
     @Binding var presented: Bool

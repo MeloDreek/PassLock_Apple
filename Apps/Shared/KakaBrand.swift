@@ -3,9 +3,11 @@ import Foundation
 enum KakaBrand {
     // The launch page and the OS both read the localized InfoPlist.strings.
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PassLock"
+    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
     static let supportEmail = "support@kakainc.com"
     static let supportURL = URL(string: "mailto:\(supportEmail)")
-    static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id1669178334")!
+    static let iOSStoreID = 1669178334
+    static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)")!
 
     static let repository = "MeloDreek/PassLock_Apple"
     static let sourceURL = URL(string: "https://github.com/\(repository)")!

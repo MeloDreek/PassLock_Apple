@@ -1,5 +1,8 @@
 import SwiftUI
 import PassLockKit
+#if os(iOS)
+import LocalAuthentication
+#endif
 
 /// The protection boundary is the application. All windows share one session.
 /// Storage is device-local. Only the authorized session lives in memory.
@@ -33,14 +36,30 @@ final class KakaLockSession: ObservableObject {
         delay = KakaLockDelay(storedSeconds: UserDefaults.standard.object(forKey: Self.preference) as? Int)
     }
 
+    #if os(iOS)
+    // Sensor identity is only a presentation hint. It never grants access.
+    private static let unlockIconType: KakaAppLock.Biometry = {
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: nil)
+        return context.biometryType == .touchID ? .touchID : .faceID
+    }()
+    #endif
+
+    private var displayType: KakaAppLock.Biometry {
+        #if os(iOS)
+        if biometricType == .none { return Self.unlockIconType }
+        #endif
+        return biometricType
+    }
+
     var method: String {
-        switch biometricType {
+        switch displayType {
         case .faceID: return "Face ID"
         case .touchID: return "Touch ID"
         case .none: return KakaL("生物识别", "Biometrics")
         }
     }
-    var symbol: String { biometricType == .faceID ? "faceid" : "touchid" }
+    var symbol: String { displayType == .faceID ? "faceid" : "touchid" }
 
     func start() {
         guard screen == .checking || screen == .unavailable else { return }
@@ -115,7 +134,17 @@ final class KakaLockSession: ObservableObject {
     }
 
     func useBiometrics(reset: Bool) {
-        guard screen == .verify(.unlock), biometrics else { return }
+        guard screen == .verify(.unlock), !busy, !hidden else { return }
+        guard biometrics else {
+            biometricType = KakaAppLock.biometry
+            if biometricType == .none {
+                handle(KakaAppLockError.biometricsUnavailable)
+            } else {
+                error = String(format: KakaL("请先用密码解锁，再到「安全与隐私」启用 %@。",
+                                              "Enter your passcode, then turn on %@ in Security & Privacy."), method)
+            }
+            return
+        }
         let reason = reset ? KakaL("验证身份后重设应用密码。", "Verify your identity to reset your passcode.")
                            : KakaL("验证身份以解锁应用。", "Verify your identity to unlock the app.")
         perform {
