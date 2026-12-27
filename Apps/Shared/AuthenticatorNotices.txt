@@ -1,0 +1,229 @@
+Data sourced from 2FA Directory by 2factorauth.
+https://2fa.directory/api/
+https://github.com/2factorauth/twofactorauth
+
+Service icons from SVG Logos by Gil Barbara and Simple Icons by the Simple Icons Collaborators via Iconify.
+https://github.com/gilbarbara/logos
+https://github.com/simple-icons/simple-icons
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Brand names and logos belong to their respective owners. They identify services and do not imply endorsement or affiliation.
+
+# 2021-
+### The MIT License (MIT)
+
+Copyright © 2021 [2factorauth](https://github.com/2factorauth) and Contributors.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+
+# 2014-2020
+The MIT License (MIT)
+
+Copyright (c) 2014-2020 Josh Davis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Directory entries and icon identifiers
+
+1Password • 1password.com • simple-icons:1password
+500px • 500px.com • simple-icons:500px
+ASUS • asus.com • simple-icons:asus
+AWS • aws.amazon.com • logos:aws
+Activision • activision.com • simple-icons:activision
+Airtable • airtable.com • logos:airtable
+Alibaba Cloud • aliyun.com • simple-icons:alibabacloud
+Amazon • amazon.com • simple-icons:amazon
+AnyDesk • anydesk.com • simple-icons:anydesk
+Asana • asana.com • logos:asana-icon
+Atlassian • id.atlassian.com • simple-icons:atlassian
+Autodesk • autodesk.com • simple-icons:autodesk
+Backblaze • backblaze.com • simple-icons:backblaze
+Basecamp • basecamp.com • simple-icons:basecamp
+Binance • binance.com • simple-icons:binance
+Bitbucket • bitbucket.org • simple-icons:bitbucket
+Bitwarden • bitwarden.com • simple-icons:bitwarden
+Box • box.com • simple-icons:box
+Buffer • buffer.com • simple-icons:buffer
+Buy Me a Coffee • buymeacoffee.com • simple-icons:buymeacoffee
+Calendly • calendly.com • simple-icons:calendly
+Canva • canva.com • simple-icons:canva
+ChatGPT • chatgpt.com • logos:openai-icon
+ClickUp • clickup.com • simple-icons:clickup
+Cloudflare • cloudflare.com • logos:cloudflare-icon
+Codeberg • codeberg.org • simple-icons:codeberg
+Coinbase • coinbase.com • simple-icons:coinbase
+Coursera • coursera.org • simple-icons:coursera
+Dashlane • dashlane.com • simple-icons:dashlane
+Datadog • datadoghq.com • logos:datadog-icon
+DeepL • deepl.com • simple-icons:deepl
+DigitalOcean • digitalocean.com • logos:digital-ocean-icon
+Discogs • discogs.com • simple-icons:discogs
+Discord • discord.com • logos:discord-icon
+Docker • docker.com • logos:docker-icon
+Docusign • docusign.com • simple-icons:docusign
+Dropbox • dropbox.com • logos:dropbox
+EA • ea.com • simple-icons:ea
+Elastic • elastic.co • simple-icons:elastic
+Epic Games • epicgames.com • simple-icons:epicgames
+Etsy • etsy.com • simple-icons:etsy
+Evernote • evernote.com • simple-icons:evernote
+Expo • expo.dev • simple-icons:expo
+FACEIT • faceit.com • simple-icons:faceit
+Facebook • facebook.com • logos:facebook
+Fandom • fandom.com • simple-icons:fandom
+Fastly • fastly.com • simple-icons:fastly
+Figma • figma.com • logos:figma
+Filen • filen.io • simple-icons:filen
+GMX • gmx.com • simple-icons:gmx
+GOG • gog.com • simple-icons:gogdotcom
+GitHub • github.com • logos:github-icon
+GitLab • gitlab.com • logos:gitlab-icon
+GoDaddy • godaddy.com • simple-icons:godaddy
+Google • gmail.com • logos:google-icon
+Grammarly • grammarly.com • simple-icons:grammarly
+Heroku • heroku.com • logos:heroku-icon
+Hetzner • hetzner.com • simple-icons:hetzner
+Home Assistant • home-assistant.io • simple-icons:homeassistant
+Hootsuite • hootsuite.com • simple-icons:hootsuite
+Hostinger • hostinger.com • simple-icons:hostinger
+Huawei Cloud • huaweicloud.com • simple-icons:huawei
+HubSpot • hubspot.com • simple-icons:hubspot
+Hugging Face • huggingface.co • logos:hugging-face-icon
+Humble Bundle • humblebundle.com • simple-icons:humblebundle
+IBM Cloud • cloud.ibm.com • simple-icons:ibmcloud
+Instagram • instagram.com • simple-icons:instagram
+Intercom • intercom.com • simple-icons:intercom
+Intuit • intuit.com • simple-icons:intuit
+JetBrains • jetbrains.com • simple-icons:jetbrains
+Keeper • keepersecurity.com • simple-icons:keeper
+Kick • kick.com • simple-icons:kick
+Kickstarter • kickstarter.com • simple-icons:kickstarter
+Ko-fi • ko-fi.com • simple-icons:kofi
+LastPass • lastpass.com • simple-icons:lastpass
+LeetCode • leetcode.com • simple-icons:leetcode
+Letterboxd • letterboxd.com • simple-icons:letterboxd
+Lichess • lichess.org • simple-icons:lichess
+LinkedIn • linkedin.com • logos:linkedin-icon
+Linktree • linktr.ee • simple-icons:linktree
+Linode • linode.com • logos:linode
+MEGA • mega.io • simple-icons:mega
+Mailchimp • mailchimp.com • simple-icons:mailchimp
+Mastodon • joinmastodon.org • logos:mastodon-icon
+Microsoft • outlook.com • logos:microsoft-icon
+MongoDB • mongodb.com • logos:mongodb-icon
+Mozilla • accounts.firefox.com • simple-icons:mozilla
+NVIDIA • nvidia.com • simple-icons:nvidia
+Namecheap • namecheap.com • simple-icons:namecheap
+Netlify • netlify.com • logos:netlify-icon
+Newegg • newegg.com • simple-icons:newegg
+Nexus Mods • nexusmods.com • simple-icons:nexusmods
+Nintendo • accounts.nintendo.com • simple-icons:nintendo
+Nord Account • nordaccount.com • simple-icons:nordvpn
+Notion • notion.so • logos:notion-icon
+NuGet • nuget.org • logos:nuget-icon
+OKX • okx.com • simple-icons:okx
+Obsidian • obsidian.md • simple-icons:obsidian
+Paddle • paddle.com • simple-icons:paddle
+Patreon • patreon.com • simple-icons:patreon
+PayPal • paypal.com • logos:paypal
+PlayStation • playstation.com • simple-icons:playstation
+Plex • plex.tv • simple-icons:plex
+Postman • postman.com • logos:postman-icon
+Proton • proton.me • simple-icons:proton
+PyPI • pypi.org • logos:pypi
+QNAP • qnap.com • simple-icons:qnap
+Railway • railway.app • simple-icons:railway
+Razer • razer.com • simple-icons:razer
+Reddit • reddit.com • logos:reddit-icon
+Render • render.com • simple-icons:render
+RevenueCat • revenuecat.com • simple-icons:revenuecat
+Roblox • roblox.com • simple-icons:roblox
+Rockstar Games • rockstargames.com • simple-icons:rockstargames
+RubyGems • rubygems.org • logos:rubygems
+Salesforce • salesforce.com • logos:salesforce
+Samsung • samsung.com • simple-icons:samsung
+Sentry • sentry.io • simple-icons:sentry
+Shopify • shopify.com • simple-icons:shopify
+Sketch • sketch.com • logos:sketch
+Slack • slack.com • logos:slack-icon
+Snapchat • snapchat.com • simple-icons:snapchat
+SoundCloud • soundcloud.com • simple-icons:soundcloud
+Square • squareup.com • simple-icons:square
+Squarespace • squarespace.com • simple-icons:squarespace
+Stripe • stripe.com • simple-icons:stripe
+Substack • substack.com • simple-icons:substack
+Supabase • supabase.com • simple-icons:supabase
+Surfshark • surfshark.com • simple-icons:surfshark
+Synology • synology.com • simple-icons:synology
+TeamViewer • teamviewer.com • simple-icons:teamviewer
+Tesla • tesla.com • simple-icons:tesla
+TickTick • ticktick.com • simple-icons:ticktick
+TikTok • tiktok.com • logos:tiktok-icon
+Todoist • todoist.com • simple-icons:todoist
+TradingView • tradingview.com • simple-icons:tradingview
+Trello • trello.com • simple-icons:trello
+Tresorit • tresorit.com • simple-icons:tresorit
+Tumblr • tumblr.com • simple-icons:tumblr
+Tuta • tuta.com • simple-icons:tuta
+Twilio • twilio.com • logos:twilio-icon
+Twitch • twitch.tv • simple-icons:twitch
+Uber • uber.com • simple-icons:uber
+Ubiquiti • ui.com • simple-icons:ubiquiti
+Ubisoft • ubisoft.com • simple-icons:ubisoft
+Unity • unity.com • simple-icons:unity
+Upwork • upwork.com • simple-icons:upwork
+VK • vk.com • simple-icons:vk
+Vimeo • vimeo.com • simple-icons:vimeo
+Vultr • vultr.com • logos:vultr-icon
+WeTransfer • wetransfer.com • simple-icons:wetransfer
+Webflow • webflow.com • simple-icons:webflow
+Wikipedia • wikipedia.org • simple-icons:wikipedia
+Wise • wise.com • simple-icons:wise
+Wix • wix.com • simple-icons:wix
+WordPress.com • wordpress.com • logos:wordpress-icon
+X • x.com • simple-icons:x
+Xero • xero.com • simple-icons:xero
+Yahoo • yahoo.com • simple-icons:yahoo
+Zapier • zapier.com • simple-icons:zapier
+Zendesk • zendesk.com • simple-icons:zendesk
+Zoho • zoho.com • logos:zoho
+Zoom • zoom.us • simple-icons:zoom
+eBay • ebay.com • simple-icons:ebay
+itch.io • itch.io • simple-icons:itchdotio
+ngrok • ngrok.com • simple-icons:ngrok
+pixiv • pixiv.net • simple-icons:pixiv

@@ -7,6 +7,7 @@ import PhotosUI
 
 struct KakaAuthenticatorEditor: View {
     let existing: KakaTOTP?
+    let service: KakaAuthenticatorService?
     let finished: () -> Void
     @State private var issuer: String
     @State private var account: String
@@ -23,10 +24,11 @@ struct KakaAuthenticatorEditor: View {
     @State private var notice: String?
     @State private var work: Task<Void, Never>?
 
-    init(existing: KakaTOTP?, finished: @escaping () -> Void) {
+    init(existing: KakaTOTP?, service: KakaAuthenticatorService?, finished: @escaping () -> Void) {
         self.existing = existing
+        self.service = service
         self.finished = finished
-        _issuer = State(initialValue: existing?.issuer ?? "")
+        _issuer = State(initialValue: existing?.issuer ?? service?.name ?? "")
         _account = State(initialValue: existing?.account ?? "")
     }
 
@@ -44,7 +46,7 @@ struct KakaAuthenticatorEditor: View {
                           beforeCancel: { secret = "" }) {
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: service == nil ? 16 : 12) {
                         if add { importOptions }
                         KakaPanel {
                             field(KakaL("服务", "Service"), $issuer, id: "totp.issuer", optional: true)
@@ -61,7 +63,9 @@ struct KakaAuthenticatorEditor: View {
                                 .font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.tint)
                         }
                         KakaHint(KakaAuthenticatorText.storage)
-                    }.padding(18)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, service == nil ? 18 : 12)
                 }
                 if let notice {
                     Text(notice).font(.callout).foregroundColor(KakaTheme.red)
@@ -128,6 +132,18 @@ struct KakaAuthenticatorEditor: View {
 
     @ViewBuilder private var importOptions: some View {
         if scanned == nil {
+            if let service {
+                HStack(spacing: 13) {
+                    KakaServiceLogo(service: service, size: 42)
+                    Text(verbatim: String(format: KakaL(
+                        "在 %@ 的安全设置中开启双重验证，选择「验证器应用」，再用二维码或设置密钥在这里添加账号。",
+                        "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+                    ), service.name))
+                    .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, 3)
+            }
             KakaPanel {
                 #if os(iOS)
                 KakaRow(scanTitle, icon: "qrcode.viewfinder", color: KakaTheme.tint) { camera = true }
@@ -149,7 +165,7 @@ struct KakaAuthenticatorEditor: View {
         } else {
             Button {
                 scanned = nil
-                issuer = ""
+                issuer = service?.name ?? ""
                 account = ""
                 notice = nil
             } label: {
@@ -245,7 +261,7 @@ struct KakaAuthenticatorEditor: View {
     }
 
     private func review(_ token: KakaTOTP) {
-        issuer = token.issuer
+        issuer = token.issuer.isEmpty ? (service?.name ?? "") : token.issuer
         account = token.account
         secret = ""
         scanned = token

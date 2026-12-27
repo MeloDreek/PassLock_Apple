@@ -8147,6 +8147,341 @@
         }
       }
     },
+    "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "بعد إدخال كلمة السر، أكمل تسجيل الدخول برمز لمرة واحدة من PassLock. يمكنك الحصول على الرموز دون اتصال بالإنترنت."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাসওয়ার্ড দেওয়ার পর PassLock-এর এককালীন কোড দিয়ে সাইন ইন করুন। ইন্টারনেট ছাড়াও কোড পাওয়া যায়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Després d’introduir la contrasenya, inicia la sessió amb un codi d’un sol ús de PassLock. Els codis funcionen sense connexió."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zadání hesla dokončete přihlášení jednorázovým kódem z aplikace PassLock. Kódy fungují i offline."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du har indtastet din adgangskode, skal du bruge en engangskode fra PassLock for at logge ind. Koderne virker også offline."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib nach deinem Passwort einen Einmalcode aus PassLock ein, um dich anzumelden. Die Codes funktionieren auch offline."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αφού εισαγάγετε το συνθηματικό σας, ολοκληρώστε τη σύνδεση με έναν κωδικό μίας χρήσης από το PassLock. Οι κωδικοί λειτουργούν και εκτός σύνδεσης."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After entering your password, use a one-time code from PassLock to finish signing in. Codes work offline."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de introducir tu contraseña, usa un código de un solo uso de PassLock para iniciar sesión. Los códigos funcionan sin conexión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de ingresar tu contraseña, usa un código de un solo uso de PassLock para iniciar sesión. Los códigos funcionan sin conexión."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de introducir tu contraseña, usa un código de un solo uso de PassLock para iniciar sesión. Los códigos funcionan sin conexión."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Después de ingresar tu contraseña, usa un código de un solo uso de PassLock para iniciar sesión. Los códigos funcionan sin conexión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimeistele kirjautuminen syöttämällä salasanan jälkeen PassLockin kertakäyttökoodi. Koodit toimivat myös ilman verkkoyhteyttä."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après votre mot de passe, saisissez un code à usage unique de PassLock pour vous connecter. Les codes fonctionnent hors ligne."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Après votre mot de passe, entrez un code à usage unique de PassLock pour ouvrir une session. Les codes fonctionnent hors ligne."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પાસવર્ડ દાખલ કર્યા પછી સાઇન ઇન કરવા માટે PassLockનો એક વખત વાપરી શકાય એવો કોડ દાખલ કરો. કોડ ઑફલાઇન પણ કામ કરે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לאחר הזנת הסיסמה יש להזין קוד חד־פעמי מ־PassLock להשלמת הכניסה. הקודים פועלים גם ללא חיבור לאינטרנט."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड डालने के बाद PassLock का वन-टाइम कोड डालकर साइन इन पूरा करें। कोड ऑफ़लाइन भी काम करते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nakon unosa lozinke dovršite prijavu jednokratnim kodom iz aplikacije PassLock. Kodovi rade i bez internetske veze."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jelszava megadása után a PassLock egyszer használatos kódjával fejezheti be a bejelentkezést. A kódok internet nélkül is működnek."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setelah memasukkan kata sandi, gunakan kode sekali pakai dari PassLock untuk masuk. Kode tetap berfungsi tanpa internet."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo aver inserito la password, usa un codice monouso di PassLock per completare l’accesso. I codici funzionano anche offline."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードの後に PassLock のワンタイムコードを入力すると、ログインが完了します。コードはオフラインでも生成できます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿದ ನಂತರ PassLock ನೀಡುವ ಒನ್‌ಟೈಮ್ ಕೋಡ್ ಬಳಸಿ ಸೈನ್ ಇನ್ ಪೂರ್ಣಗೊಳಿಸಿ. ಕೋಡ್‌ಗಳು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "비밀번호를 입력한 다음 PassLock의 일회용 코드를 입력하면 로그인이 완료됩니다. 오프라인에서도 코드를 생성할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പാസ്‌വേഡ് നൽകിയ ശേഷം PassLock നൽകുന്ന ഒറ്റത്തവണ കോഡ് ഉപയോഗിച്ച് സൈൻ ഇൻ പൂർത്തിയാക്കുക. കോഡുകൾ ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड टाकल्यानंतर PassLock मधील एकदाच वापरता येणारा कोड टाकून साइन इन पूर्ण करा. कोड ऑफलाइनही काम करतात."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selepas memasukkan kata laluan, gunakan kod sekali guna daripada PassLock untuk melengkapkan log masuk. Kod juga berfungsi di luar talian."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du har skrevet inn passordet, bruker du en engangskode fra PassLock for å fullføre påloggingen. Kodene virker også uten nett."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer na je wachtwoord een eenmalige code van PassLock in om in te loggen. De codes werken ook offline."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପାସୱାର୍ଡ ଦେବା ପରେ PassLockର ଏକକାଳୀନ କୋଡ୍‌ ଦେଇ ସାଇନ୍‌ ଇନ୍‌ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ। କୋଡ୍‌ ଅଫଲାଇନ୍‌ରେ ମଧ୍ୟ କାମ କରେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਸਵਰਡ ਪਾਉਣ ਮਗਰੋਂ PassLock ਦਾ ਇੱਕ ਵਾਰ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਕੋਡ ਪਾ ਕੇ ਸਾਈਨ ਇਨ ਪੂਰਾ ਕਰੋ। ਕੋਡ ਆਫ਼ਲਾਈਨ ਵੀ ਕੰਮ ਕਰਦੇ ਹਨ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po wpisaniu hasła podaj jednorazowy kod z aplikacji PassLock, aby dokończyć logowanie. Kody działają też offline."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de digitar sua senha, use um código de uso único do PassLock para concluir o login. Os códigos funcionam mesmo sem internet."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depois de introduzir a palavra-passe, use um código de utilização única do PassLock para iniciar sessão. Os códigos funcionam mesmo sem internet."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "După ce introduci parola, folosește un cod de unică folosință din PassLock pentru a finaliza autentificarea. Codurile funcționează și offline."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После пароля укажите одноразовый код из PassLock, чтобы завершить вход. Коды работают и без интернета."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zadaní hesla dokončite prihlásenie jednorazovým kódom z apky PassLock. Kódy fungujú aj bez internetu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po vnosu gesla dokončajte prijavo z enkratno kodo iz aplikacije PassLock. Kode delujejo tudi brez povezave."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När du har angett lösenordet använder du en engångskod från PassLock för att logga in. Koderna fungerar även utan internet."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடவுச்சொல்லை உள்ளிட்ட பிறகு, PassLock வழங்கும் ஒருமுறைக் குறியீட்டை உள்ளிட்டு உள்நுழையுங்கள். இணையம் இல்லாமலும் குறியீடுகள் செயல்படும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాస్‌వర్డ్ నమోదు చేసిన తర్వాత, PassLock అందించే వన్‌టైమ్ కోడ్‌తో సైన్ ఇన్ పూర్తి చేయండి. కోడ్‌లు ఆఫ్‌లైన్‌లోనూ పనిచేస్తాయి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หลังป้อนรหัสผ่าน ให้ใช้รหัสแบบใช้ครั้งเดียวจาก PassLock เพื่อเข้าสู่ระบบ รหัสใช้ได้แม้ไม่ได้เชื่อมต่ออินเทอร์เน็ต"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parolanı girdikten sonra PassLock’taki tek kullanımlık kodla girişini tamamla. Kodlar çevrimdışı da çalışır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Після введення пароля скористайтеся одноразовим кодом із PassLock, щоб завершити вхід. Коди працюють і без інтернету."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاس ورڈ درج کرنے کے بعد PassLock کا ایک بار استعمال ہونے والا کوڈ درج کر کے سائن ان مکمل کریں۔ کوڈ انٹرنیٹ کے بغیر بھی کام کرتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau khi nhập mật khẩu, hãy dùng mã một lần từ PassLock để hoàn tất đăng nhập. Mã vẫn hoạt động khi không có mạng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码卫士可离线生成一次性验证码。登录时，先输入密码，再填入验证码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入密碼後，再用 PassLock 產生的一次性驗證碼登入。離線時也能產生驗證碼。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "輸入密碼後，再用 PassLock 產生的一次性驗證碼登入。離線時也可產生驗證碼。"
+          }
+        }
+      }
+    },
     "After leaving the app" : {
       "comment" : "App-wide screen lock. A passcode is a numeric PIN for this device, separate from the document.",
       "extractionState" : "manual",
@@ -27996,6 +28331,341 @@
         }
       }
     },
+    "Data sourced from 2FA Directory by 2factorauth." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مصدر بيانات المنصات هو 2FA Directory الذي تديره 2factorauth."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্ল্যাটফর্মের তথ্য 2factorauth পরিচালিত 2FA Directory থেকে নেওয়া হয়েছে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dades provenen de 2FA Directory, de 2factorauth."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Údaje pocházejí z adresáře 2FA Directory od 2factorauth."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene kommer fra 2FA Directory, som vedligeholdes af 2factorauth."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Daten stammen aus dem von 2factorauth gepflegten 2FA Directory."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα δεδομένα προέρχονται από το 2FA Directory της 2factorauth."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sourced from 2FA Directory by 2factorauth."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos proceden de 2FA Directory, de 2factorauth."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos proceden de 2FA Directory, de 2factorauth."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos proceden de 2FA Directory, de 2factorauth."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos proceden de 2FA Directory, de 2factorauth."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiedot ovat peräisin 2factorauth-ryhmän ylläpitämästä 2FA Directory -hakemistosta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données proviennent de 2FA Directory, géré par 2factorauth."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données proviennent de 2FA Directory, géré par 2factorauth."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પ્લેટફૉર્મની માહિતી 2factorauth દ્વારા સંચાલિત 2FA Directoryમાંથી લેવામાં આવી છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מקור הנתונים הוא 2FA Directory של 2factorauth."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्लेटफ़ॉर्म की जानकारी 2factorauth की 2FA Directory से ली गई है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci su preuzeti iz imenika 2FA Directory koji održava 2factorauth."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az adatok forrása a 2factorauth által karbantartott 2FA Directory."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data berasal dari 2FA Directory yang dikelola oleh 2factorauth."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati provengono da 2FA Directory, gestito da 2factorauth."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス情報は 2factorauth が管理する 2FA Directory をもとにしています。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸೇವೆಗಳ ಮಾಹಿತಿಯನ್ನು 2factorauth ನಿರ್ವಹಿಸುವ 2FA Directory ನಿಂದ ಪಡೆಯಲಾಗಿದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스 정보는 2factorauth에서 관리하는 2FA Directory에서 가져왔습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സേവന വിവരങ്ങൾ 2factorauth പരിപാലിക്കുന്ന 2FA Directory-യിൽ നിന്നാണ്."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेवांची माहिती 2factorauth च्या 2FA Directory मधून घेतली आहे."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data diperoleh daripada 2FA Directory yang diselenggara oleh 2factorauth."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dataene er hentet fra 2FA Directory, som vedlikeholdes av 2factorauth."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gegevens komen uit 2FA Directory van 2factorauth."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେବା ସମ୍ବନ୍ଧୀୟ ତଥ୍ୟ 2factorauth ପରିଚାଳିତ 2FA Directoryରୁ ନିଆଯାଇଛି।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੇਵਾਵਾਂ ਦੀ ਜਾਣਕਾਰੀ 2factorauth ਵੱਲੋਂ ਸੰਭਾਲੀ ਜਾਂਦੀ 2FA Directory ਤੋਂ ਲਈ ਗਈ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane pochodzą z katalogu 2FA Directory prowadzonego przez 2factorauth."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados vêm do 2FA Directory, mantido por 2factorauth."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os dados vêm do 2FA Directory, mantido por 2factorauth."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele provin din 2FA Directory, administrat de 2factorauth."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные взяты из каталога 2FA Directory, который ведёт 2factorauth."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Údaje pochádzajú z adresára 2FA Directory od 2factorauth."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatki so iz imenika 2FA Directory, ki ga vzdržuje 2factorauth."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uppgifterna kommer från 2FA Directory som underhålls av 2factorauth."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேவைத் தகவல்கள் 2factorauth பராமரிக்கும் 2FA Directory இலிருந்து பெறப்பட்டவை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సేవల సమాచారం 2factorauth నిర్వహించే 2FA Directory నుంచి తీసుకోబడింది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ข้อมูลบริการมาจาก 2FA Directory ซึ่งดูแลโดย 2factorauth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hizmet bilgileri 2factorauth tarafından yönetilen 2FA Directory’den alınmıştır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані взято з каталогу 2FA Directory, який веде 2factorauth."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سروسز کی معلومات 2factorauth کی 2FA Directory سے لی گئی ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dữ liệu được lấy từ 2FA Directory do 2factorauth quản lý."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平台信息来自 2factorauth 维护的 2FA Directory。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平台資訊來自 2factorauth 維護的 2FA Directory。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "平台資料來自 2factorauth 維護的 2FA Directory。"
+          }
+        }
+      }
+    },
     "Date of birth" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -44139,6 +44809,341 @@
         }
       }
     },
+    "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في إعدادات الأمان في %@، فعّل المصادقة الثنائية واختر تطبيق مصادقة. ثم أضف هنا رمز QR أو مفتاح الإعداد."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-এর নিরাপত্তা সেটিংসে দুই ধাপে যাচাইকরণ চালু করে প্রমাণীকরণ অ্যাপ বেছে নিন। তারপর এখানে QR কোড বা সেটআপ কী যোগ করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A la configuració de seguretat de %@, activa l’autenticació de doble factor i tria una app d’autenticació. Després, afegeix aquí el codi QR o la clau de configuració."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavení zabezpečení služby %@ zapněte dvoufaktorové ověřování a zvolte ověřovací aplikaci. Pak sem přidejte QR kód nebo klíč nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå tofaktorgodkendelse til i sikkerhedsindstillingerne for %@, og vælg en godkendelsesapp. Tilføj derefter QR-koden eller indstillingsnøglen her."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere in den Sicherheitseinstellungen von %@ die Zwei-Faktor-Authentifizierung und wähle eine Authentifizierungs-App aus. Füge dann hier den QR-Code oder den Einrichtungsschlüssel hinzu."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στις ρυθμίσεις ασφαλείας της υπηρεσίας %@, ενεργοποιήστε τον έλεγχο ταυτότητας δύο παραγόντων και επιλέξτε μια εφαρμογή ελέγχου ταυτότητας. Έπειτα, προσθέστε εδώ τον κωδικό QR ή το κλειδί διαμόρφωσης."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the security settings for %@, turn on two-factor authentication and choose an authenticator app. Then add the QR code or setup key here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En los ajustes de seguridad de %@, activa la autenticación de dos factores y elige una app de autenticación. Luego añade aquí el código QR o la clave de configuración."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la configuración de seguridad de %@, activa la autenticación de dos factores y elige una app de autenticación. Luego agrega aquí el código QR o la clave de configuración."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En los ajustes de seguridad de %@, activa la autenticación de dos factores y elige una app de autenticación. Luego añade aquí el código QR o la clave de configuración."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la configuración de seguridad de %@, activa la autenticación de dos factores y elige una app de autenticación. Luego agrega aquí el código QR o la clave de configuración."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa palvelun %@ suojausasetukset, ota kaksiosainen todennus käyttöön ja valitse todennussovellus. Lisää sitten QR-koodi tai käyttöönottoavain tähän."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les réglages de sécurité de %@, activez l’authentification à deux facteurs et choisissez une app d’authentification. Ajoutez ensuite le code QR ou la clé de configuration ici."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans les réglages de sécurité de %@, activez l’authentification à deux facteurs et choisissez une app d’authentification. Ajoutez ensuite le code QR ou la clé de configuration ici."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ના સુરક્ષા સેટિંગમાં બે પરિબળો વડે પ્રમાણીકરણ ચાલુ કરો અને પ્રમાણીકરણ ઍપ પસંદ કરો. પછી અહીં QR કોડ અથવા સેટઅપ કી ઉમેરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהגדרות האבטחה של %@ יש להפעיל אימות דו־שלבי ולבחור באפליקציית אימות. לאחר מכן יש להוסיף כאן את קוד ה־QR או את מפתח ההגדרה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ की सुरक्षा सेटिंग में दो-कारक प्रमाणीकरण चालू करें और ऑथेंटिकेटर ऐप चुनें। फिर यहाँ QR कोड या सेटअप कुंजी जोड़ें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U sigurnosnim postavkama usluge %@ uključite dvofaktorsku autentifikaciju i odaberite aplikaciju za autentifikaciju. Zatim ovdje dodajte QR kod ili ključ za postavljanje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A(z) %@ biztonsági beállításaiban kapcsolja be a kétlépéses hitelesítést, és válasszon hitelesítő appot. Ezután adja hozzá itt a QR-kódot vagy a beállítási kulcsot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di pengaturan keamanan %@, aktifkan autentikasi dua faktor dan pilih aplikasi autentikator. Lalu tambahkan kode QR atau kunci penyiapan di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nelle impostazioni di sicurezza di %@, attiva l’autenticazione a due fattori e scegli un’app di autenticazione. Poi aggiungi qui il codice QR o la chiave di configurazione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ のセキュリティ設定で2ファクタ認証をオンにし、認証アプリを選びます。次に、ここでQRコードまたはセットアップキーを使ってアカウントを追加します。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ಸೇವೆಯ ಭದ್ರತಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣವನ್ನು ಆನ್ ಮಾಡಿ ಮತ್ತು ದೃಢೀಕರಣ ಆ್ಯಪ್ ಆಯ್ಕೆಮಾಡಿ. ನಂತರ ಇಲ್ಲಿ QR ಕೋಡ್ ಅಥವಾ ಸೆಟಪ್ ಕೀ ಸೇರಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 보안 설정에서 2단계 인증을 켜고 인증 앱을 선택하세요. 그런 다음 여기에서 QR 코드 또는 설정 키로 계정을 추가하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ സേവനത്തിന്റെ സുരക്ഷാ ക്രമീകരണങ്ങളിൽ ദ്വിഘടക സ്ഥിരീകരണം ഓണാക്കി ഒരു ഓതന്റിക്കേറ്റർ ആപ്പ് തിരഞ്ഞെടുക്കുക. തുടർന്ന് ഇവിടെ QR കോഡോ സജ്ജീകരണ കീയോ ചേർക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ च्या सुरक्षा सेटिंग्जमध्ये द्वि-घटक प्रमाणीकरण सुरू करा आणि ऑथेंटिकेटर ॲप निवडा. त्यानंतर येथे QR कोड किंवा सेटअप की जोडा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam tetapan keselamatan %@, aktifkan pengesahan dua faktor dan pilih app pengesah. Kemudian tambahkan kod QR atau kunci persediaan di sini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på tofaktorautentisering i sikkerhetsinnstillingene for %@, og velg en autentiseringsapp. Legg deretter til QR-koden eller oppsettnøkkelen her."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schakel tweefactorauthenticatie in bij de beveiligingsinstellingen van %@ en kies een authenticatie-app. Voeg hier vervolgens de QR-code of configuratiesleutel toe."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ର ସୁରକ୍ଷା ସେଟିଂସ୍‌ରେ ଦୁଇ-ସ୍ତରୀୟ ପ୍ରମାଣୀକରଣ ଚାଲୁ କରି ଏକ ପ୍ରମାଣୀକରଣ ଆପ୍‌ ବାଛନ୍ତୁ। ତା’ପରେ ଏଠାରେ QR କୋଡ୍‌ କିମ୍ବା ସେଟଅପ୍‌ କୀ ଯୋଡ଼ନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ਦੀਆਂ ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਦੋ-ਪੜਾਵੀ ਪੁਸ਼ਟੀ ਚਾਲੂ ਕਰੋ ਅਤੇ ਪੁਸ਼ਟੀਕਰਨ ਐਪ ਚੁਣੋ। ਫਿਰ ਇੱਥੇ QR ਕੋਡ ਜਾਂ ਸੈੱਟਅੱਪ ਕੁੰਜੀ ਜੋੜੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W ustawieniach zabezpieczeń usługi %@ włącz uwierzytelnianie dwuskładnikowe i wybierz aplikację uwierzytelniającą. Następnie dodaj tutaj kod QR lub klucz konfiguracji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos ajustes de segurança do serviço %@, ative a autenticação de dois fatores e escolha um app de autenticação. Em seguida, adicione aqui o código QR ou a chave de configuração."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nas definições de segurança do serviço %@, ative a autenticação de dois fatores e escolha uma aplicação de autenticação. Em seguida, adicione aqui o código QR ou a chave de configuração."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În configurările de securitate ale serviciului %@, activează autentificarea cu doi factori și alege o aplicație de autentificare. Apoi adaugă aici codul QR sau cheia de configurare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В настройках безопасности сервиса %@ включите двухфакторную аутентификацию и выберите приложение для аутентификации. Затем добавьте сюда QR-код или ключ настройки."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastaveniach zabezpečenia služby %@ zapnite dvojfaktorovú autentifikáciu a vyberte overovaciu apku. Potom sem pridajte QR kód alebo kľúč nastavenia."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V varnostnih nastavitvah storitve %@ vklopite dvostopenjsko preverjanje pristnosti in izberite aplikacijo za preverjanje pristnosti. Nato sem dodajte kodo QR ali ključ za nastavitev."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slå på tvåfaktorsautentisering i säkerhetsinställningarna för %@ och välj en autentiseringsapp. Lägg sedan till QR-koden eller inställningsnyckeln här."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ சேவையின் பாதுகாப்பு அமைப்புகளில் இரு காரணி அங்கீகாரத்தை இயக்கி, அங்கீகரிப்புச் செயலியைத் தேர்ந்தெடுங்கள். பிறகு இங்கே QR குறியீட்டையோ அமைவு விசையையோ சேருங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ భద్రతా సెట్టింగ్‌లలో రెండు దశల ప్రామాణీకరణను ఆన్ చేసి, ప్రామాణీకరణ యాప్‌ను ఎంచుకోండి. తర్వాత ఇక్కడ QR కోడ్ లేదా సెటప్ కీని జోడించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดการยืนยันตัวตนแบบสองปัจจัยในการตั้งค่าความปลอดภัยของ %@ แล้วเลือกแอปยืนยันตัวตน จากนั้นเพิ่มรหัส QR หรือรหัสสำหรับตั้งค่าที่นี่"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ güvenlik ayarlarında iki faktörlü kimlik doğrulamayı aç ve bir doğrulama uygulaması seç. Ardından QR kodunu veya kurulum anahtarını buraya ekle."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У налаштуваннях безпеки сервісу %@ увімкніть двофакторну автентифікацію та виберіть програму для автентифікації. Потім додайте сюди QR-код або ключ налаштування."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ کی سیکیورٹی سیٹنگز میں دو مرحلوں میں تصدیق آن کریں اور تصدیقی ایپ منتخب کریں۔ پھر یہاں QR کوڈ یا سیٹ اپ کلید شامل کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong phần cài đặt bảo mật của %@, hãy bật xác thực hai yếu tố và chọn ứng dụng xác thực. Sau đó thêm mã QR hoặc khóa thiết lập tại đây."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 的安全设置中开启双重验证，选择「验证器应用」，再用二维码或设置密钥在这里添加账号。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 的安全性設定中開啟雙重驗證，選擇「驗證器 App」，再用 QR 碼或設定密鑰在這裡加入帳號。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 %@ 的保安設定中開啟雙重認證，選擇「認證器 App」，再用二維碼或設定密鑰在此加入帳戶。"
+          }
+        }
+      }
+    },
     "Incorrect passcode. Try again." : {
       "comment" : "App-wide screen lock. A passcode is a numeric PIN for this device, separate from the document.",
       "extractionState" : "manual",
@@ -54090,6 +55095,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "要將「%@」移至垃圾桶嗎？"
+          }
+        }
+      }
+    },
+    "More services" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خدمات أخرى"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আরও পরিষেবা"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Més serveis"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další služby"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flere tjenester"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Dienste"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περισσότερες υπηρεσίες"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más servicios"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más servicios"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más servicios"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más servicios"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää palveluja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres services"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres services"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વધુ સેવાઓ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירותים נוספים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अन्य सेवाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostale usluge"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "További szolgáltatások"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layanan lainnya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altri servizi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "その他のサービス"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಇನ್ನಷ್ಟು ಸೇವೆಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기타 서비스"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "കൂടുതൽ സേവനങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इतर सेवा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkhidmatan lain"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flere tjenester"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer diensten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅନ୍ୟ ସେବା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹੋਰ ਸੇਵਾਵਾਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Więcej usług"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais serviços"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais serviços"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte servicii"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие сервисы"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalšie služby"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druge storitve"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fler tjänster"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மேலும் சேவைகள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మరిన్ని సేవలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บริการอื่น ๆ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diğer hizmetler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інші сервіси"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مزید سروسز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ khác"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多平台"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多平台"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多平台"
           }
         }
       }
@@ -74741,6 +76081,341 @@
         }
       }
     },
+    "Popular services" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الخدمات الشائعة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "জনপ্রিয় পরিষেবা"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveis populars"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oblíbené služby"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populære tjenester"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beliebte Dienste"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δημοφιλείς υπηρεσίες"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popular services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios populares"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios populares"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios populares"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios populares"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suositut palvelut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services populaires"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services populaires"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "લોકપ્રિય સેવાઓ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירותים פופולריים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोकप्रिय सेवाएँ"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popularne usluge"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Népszerű szolgáltatások"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layanan populer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizi più usati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "よく使われるサービス"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಜನಪ್ರಿಯ ಸೇವೆಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인기 서비스"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ജനപ്രിയ സേവനങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लोकप्रिय सेवा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkhidmatan popular"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populære tjenester"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populaire diensten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲୋକପ୍ରିୟ ସେବା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪ੍ਰਸਿੱਧ ਸੇਵਾਵਾਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popularne usługi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviços populares"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serviços populares"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicii populare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Популярные сервисы"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obľúbené služby"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priljubljene storitve"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populära tjänster"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பிரபலமான சேவைகள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "జనాదరణ పొందిన సేవలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บริการยอดนิยม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popüler hizmetler"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Популярні сервіси"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مقبول سروسز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ phổ biến"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常用平台"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常用平台"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常用平台"
+          }
+        }
+      }
+    },
     "Port" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -83994,16 +85669,334 @@
     "Results" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نتائج البحث"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অনুসন্ধানের ফলাফল"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultats de la cerca"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky hledání"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søgeresultater"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suchergebnisse"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποτελέσματα αναζήτησης"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Results"
           }
         },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados de búsqueda"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados de búsqueda"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados de búsqueda"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados de búsqueda"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hakutulokset"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultats de recherche"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultats de recherche"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "શોધનાં પરિણામો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוצאות חיפוש"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खोज परिणाम"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezultati pretraživanja"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keresési találatok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasil pencarian"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risultati di ricerca"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "検索結果"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검색 결과"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "തിരയൽ ഫലങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "शोध परिणाम"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasil carian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søkeresultater"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoekresultaten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସନ୍ଧାନ ଫଳାଫଳ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖੋਜ ਨਤੀਜੇ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wyniki wyszukiwania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados da pesquisa"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resultados da pesquisa"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezultatele căutării"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результаты поиска"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky vyhľadávania"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezultati iskanja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sökresultat"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தேடல் முடிவுகள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "శోధన ఫలితాలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ผลการค้นหา"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arama sonuçları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результати пошуку"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تلاش کے نتائج"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết quả tìm kiếm"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索结果"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋結果"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋結果"
           }
         }
       }
@@ -87423,6 +89416,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜尋"
+          }
+        }
+      }
+    },
+    "Search services" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن خدمة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পরিষেবা খুঁজুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca serveis"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hledat služby"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søg efter tjenester"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dienste suchen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αναζήτηση υπηρεσιών"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servicios"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servicios"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servicios"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar servicios"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Etsi palveluja"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un service"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher un service"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સેવાઓ શોધો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיפוש שירותים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेवाएँ खोजें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraži usluge"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szolgáltatások keresése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari layanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca servizi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービスを検索"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸೇವೆಗಳನ್ನು ಹುಡುಕಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스 검색"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സേവനങ്ങൾ തിരയുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेवा शोधा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari perkhidmatan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Søk etter tjenester"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek een dienst"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେବା ଖୋଜନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੇਵਾਵਾਂ ਖੋਜੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Szukaj usług"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar serviços"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisar serviços"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caută servicii"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск сервисов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať služby"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poišči storitve"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sök efter tjänster"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேவைகளைத் தேடுங்கள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సేవలను వెతకండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ค้นหาบริการ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hizmet ara"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пошук сервісів"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سروسز تلاش کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm dịch vụ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索平台"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋平台"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜尋平台"
           }
         }
       }
@@ -103734,341 +106062,6 @@
         }
       }
     },
-    "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تعمل الرموز المستندة إلى الوقت دون اتصال. امسح رمز QR أو أدخل مفتاح الإعداد من إعدادات أمان حسابك."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সময়ভিত্তিক কোড অফলাইনেও কাজ করে। অ্যাকাউন্টের নিরাপত্তা সেটিংস থেকে QR কোড স্ক্যান করুন বা সেটআপ কী লিখুন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Els codis temporals funcionen sense connexió. Als ajustos de seguretat del compte, escaneja el codi QR o introdueix la clau de configuració indicada."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Časové kódy fungují i offline. Naskenujte QR kód nebo zadejte klíč nastavení ze zabezpečení účtu."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tidsbaserede koder virker offline. Scan QR-koden, eller indtast indstillingsnøglen fra kontoens sikkerhedsindstillinger."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zeitbasierte Codes funktionieren offline. Scanne den QR-Code aus den Sicherheitseinstellungen deines Kontos oder gib den dort angezeigten Einrichtungsschlüssel ein."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Οι κωδικοί βάσει χρόνου λειτουργούν εκτός σύνδεσης. Σαρώστε τον κωδικό QR ή εισαγάγετε το κλειδί από τις ρυθμίσεις ασφαλείας του λογαριασμού."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los códigos temporales funcionan sin conexión. En los ajustes de seguridad de la cuenta, escanea el código QR o introduce la clave de configuración indicada."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los códigos temporales funcionan sin conexión. En los opciones de seguridad de la cuenta, escanea el código QR o ingresa la clave de configuración indicada."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los códigos temporales funcionan sin conexión. En los ajustes de seguridad de la cuenta, escanea el código QR o introduce la clave de configuración indicada."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los códigos temporales funcionan sin conexión. En los opciones de seguridad de la cuenta, escanea el código QR o ingresa la clave de configuración indicada."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aikaperusteiset koodit toimivat ilman verkkoyhteyttä. Skannaa tilin suojausasetuksissa näkyvä QR-koodi tai syötä siellä annettu käyttöönottoavain."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les codes temporaires fonctionnent hors ligne. Dans les réglages de sécurité du compte, scannez le code QR ou saisissez la clé de configuration indiquée."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les codes temporaires fonctionnent hors ligne. Dans les réglages de sécurité du compte, scannez le code QR ou saisissez la clé de configuration indiquée."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "સમય આધારિત કોડ ઑફલાઇન પણ કામ કરે છે. એકાઉન્ટના સુરક્ષા સેટિંગ્સમાંથી QR કોડ સ્કૅન કરો અથવા સેટઅપ કી દાખલ કરો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "קודים מבוססי זמן פועלים גם ללא אינטרנט. יש לסרוק את קוד ה־QR או להזין את המפתח מהגדרות האבטחה של החשבון."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "समय पर आधारित कोड ऑफ़लाइन भी काम करते हैं। अपने खाते की सुरक्षा सेटिंग्ज़ से QR कोड स्कैन करें या सेटअप कुंजी डालें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vremenski kodovi rade izvan mreže. Skenirajte QR kod ili unesite ključ iz sigurnosnih postavki računa."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az időalapú kódok offline is működnek. Olvassa be a QR-kódot, vagy adja meg a fiók biztonsági beállításainál látható kulcsot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kode berbasis waktu berfungsi tanpa internet. Pindai kode QR atau masukkan kunci penyiapan dari pengaturan keamanan akun Anda."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I codici a tempo funzionano offline. Nelle impostazioni di sicurezza dell’account, scansiona il codice QR o inserisci la chiave di configurazione indicata."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時刻に基づく確認コードはオフラインでも生成できます。アカウントのセキュリティ設定でQRコードをスキャンするか、セットアップキーを入力してください。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಸಮಯ ಆಧಾರಿತ ಕೋಡ್‌ಗಳು ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಖಾತೆಯ ಭದ್ರತಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿರುವ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಸೆಟಪ್ ಕೀ ನಮೂದಿಸಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "시간 기반 코드는 오프라인에서도 생성됩니다. 계정 보안 설정에서 QR 코드를 스캔하거나 설정 키를 입력하세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "സമയാധിഷ്ഠിത കോഡുകൾ ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കും. അക്കൗണ്ടിന്റെ സുരക്ഷാ ക്രമീകരണങ്ങളിലെ QR കോഡ് സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ സജ്ജീകരണ കീ നൽകുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "वेळेवर आधारित कोड ऑफलाइनही काम करतात. खात्याच्या सुरक्षा सेटिंग्जमधील QR कोड स्कॅन करा किंवा सेटअप की टाका."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kod berasaskan masa berfungsi di luar talian. Imbas kod QR atau masukkan kunci persediaan daripada seting keselamatan akaun anda."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tidsbaserte koder fungerer uten nett. Skann QR-koden eller skriv inn oppsettnøkkelen fra sikkerhetsinnstillingene for kontoen."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tijdgebonden codes werken offline. Scan de QR-code uit de beveiligingsinstellingen van je account of voer de configuratiesleutel in die je daar vindt."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ସମୟ ଆଧାରିତ କୋଡ୍ ଅଫଲାଇନରେ ବି କାମ କରେ। ଆକାଉଣ୍ଟର ସୁରକ୍ଷା ସେଟିଂସରୁ QR କୋଡ୍ ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ସେଟଅପ୍ କୀ ଦିଅନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਸਮੇਂ ’ਤੇ ਆਧਾਰਿਤ ਕੋਡ ਆਫ਼ਲਾਈਨ ਵੀ ਕੰਮ ਕਰਦੇ ਹਨ। ਖਾਤੇ ਦੀਆਂ ਸੁਰੱਖਿਆ ਸੈਟਿੰਗਾਂ ਤੋਂ QR ਕੋਡ ਸਕੈਨ ਕਰੋ ਜਾਂ ਸੈੱਟਅੱਪ ਕੁੰਜੀ ਦਾਖਲ ਕਰੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kody czasowe działają bez internetu. Zeskanuj kod QR lub wpisz klucz konfiguracji z ustawień zabezpieczeń konta."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os códigos temporários funcionam offline. Nos ajustes de segurança da conta, escaneie o código QR ou insira a chave de configuração exibida."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os códigos temporários funcionam sem internet. Nas definições de segurança da conta, leia o código QR ou introduza a chave de configuração apresentada."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Codurile temporare funcționează offline. Scanează codul QR sau introdu cheia din configurările de securitate ale contului."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Временные коды работают без интернета. Отсканируйте QR-код или введите ключ настройки из раздела безопасности аккаунта."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Časové kódy fungujú aj offline. Naskenujte QR kód alebo zadajte kľúč z nastavení zabezpečenia účtu."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Časovne kode delujejo brez povezave. Optično preberite kodo QR ali vnesite ključ iz varnostnih nastavitev računa."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tidsbaserade koder fungerar offline. Skanna QR-koden eller ange inställningsnyckeln från kontots säkerhetsinställningar."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "நேர அடிப்படையிலான குறியீடுகள் இணையமின்றியும் செயல்படும். கணக்கின் பாதுகாப்பு அமைப்புகளில் உள்ள QR குறியீட்டை ஸ்கேன் செய்யவும் அல்லது அமைவு விசையை உள்ளிடவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "సమయ ఆధారిత కోడ్‌లు ఆఫ్‌లైన్‌లోనూ పనిచేస్తాయి. మీ ఖాతా భద్రతా సెట్టింగ్‌లలోని QR కోడ్‌ను స్కాన్ చేయండి లేదా సెటప్ కీని నమోదు చేయండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "รหัสที่อิงตามเวลาใช้ได้แบบออฟไลน์ สแกนคิวอาร์โค้ดหรือป้อนรหัสสำหรับตั้งค่าจากการตั้งค่าความปลอดภัยของบัญชี"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zamana dayalı kodlar çevrimdışı çalışır. Hesabının güvenlik ayarlarındaki QR kodunu tara veya kurulum anahtarını gir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Часові коди працюють без інтернету. Відскануйте QR-код або введіть ключ із параметрів безпеки облікового запису."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وقت پر مبنی کوڈ آف لائن بھی کام کرتے ہیں۔ اکاؤنٹ کی سیکیورٹی ترتیبات سے QR کوڈ اسکین کریں یا سیٹ اپ کلید درج کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mã theo thời gian hoạt động cả khi ngoại tuyến. Quét mã QR hoặc nhập khóa thiết lập trong phần cài đặt bảo mật của tài khoản."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无需联网即可生成动态验证码。请扫描账号安全设置中的二维码，或输入设置密钥。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動態驗證碼可離線產生。請掃描帳號安全設定中的 QR 碼，或輸入設定密鑰。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "動態驗證碼可離線產生。請掃描帳戶安全設定中的 QR 碼，或輸入設定密鑰。"
-          }
-        }
-      }
-    },
     "Title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -107454,6 +109447,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關閉 App 鎖定"
+          }
+        }
+      }
+    },
+    "Two-factor authentication" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المصادقة الثنائية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "দুই ধাপে যাচাইকরণ"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticació de doble factor"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dvoufaktorové ověřování"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofaktorgodkendelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei-Faktor-Authentifizierung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος ταυτότητας δύο παραγόντων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two-factor authentication"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticación de dos factores"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticación de dos factores"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticación de dos factores"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticación de dos factores"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaksiosainen todennus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentification à deux facteurs"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authentification à deux facteurs"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "બે પરિબળો વડે પ્રમાણીકરણ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אימות דו־שלבי"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "दो-कारक प्रमाणीकरण"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dvofaktorska autentifikacija"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kétlépéses hitelesítés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentikasi dua faktor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticazione a due fattori"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2ファクタ認証"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಎರಡು ಅಂಶಗಳ ದೃಢೀಕರಣ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2단계 인증"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ദ്വിഘടക സ്ഥിരീകരണം"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "द्वि-घटक प्रमाणीकरण"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengesahan dua faktor"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tofaktorautentisering"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tweefactorauthenticatie"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଦୁଇ-ସ୍ତରୀୟ ପ୍ରମାଣୀକରଣ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਦੋ-ਪੜਾਵੀ ਪੁਸ਼ਟੀ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uwierzytelnianie dwuskładnikowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticação de dois fatores"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autenticação de dois fatores"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autentificare cu doi factori"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двухфакторная аутентификация"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dvojfaktorová autentifikácia"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dvostopenjsko preverjanje pristnosti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvåfaktorsautentisering"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இரு காரணி அங்கீகாரம்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "రెండు దశల ప్రామాణీకరణ"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การยืนยันตัวตนแบบสองปัจจัย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İki faktörlü kimlik doğrulama"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двофакторна автентифікація"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "دو مرحلوں میں تصدیق"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xác thực hai yếu tố"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "双重验证"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雙重驗證"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雙重認證"
           }
         }
       }

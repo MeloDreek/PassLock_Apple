@@ -17,6 +17,7 @@ struct KakaAuthenticator: View {
     private struct Editor: Identifiable {
         let id = UUID()
         var account: KakaTOTP?
+        var service: KakaAuthenticatorService?
     }
 
     @EnvironmentObject private var nav: KakaNavigator
@@ -49,7 +50,9 @@ struct KakaAuthenticator: View {
                         }
                     } else if let accounts {
                         if accounts.isEmpty {
-                            empty
+                            KakaAuthenticatorDirectory(width: viewport.size.width) { service in
+                                editor = Editor(service: service)
+                            }
                         } else {
                             list(width: viewport.size.width)
                         }
@@ -59,7 +62,7 @@ struct KakaAuthenticator: View {
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, minHeight: viewport.size.height,
-                       alignment: accounts?.isEmpty == false ? .top : .center)
+                       alignment: accounts == nil ? .center : .top)
             }
         }
         .foregroundColor(KakaTheme.primary)
@@ -88,7 +91,7 @@ struct KakaAuthenticator: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: KakaAuthenticatorStore.changed)) { _ in reload() }
         .sheet(item: $editor) { draft in
-            KakaAuthenticatorEditor(existing: draft.account) {
+            KakaAuthenticatorEditor(existing: draft.account, service: draft.service) {
                 query = ""
                 editor = nil
                 notifyChanges()
@@ -119,26 +122,6 @@ struct KakaAuthenticator: View {
 
     private func notifyChanges() {
         NotificationCenter.default.post(name: KakaAuthenticatorStore.changed, object: nil)
-    }
-
-    private var empty: some View {
-        VStack(spacing: 15) {
-            KakaCodeDial()
-            Text(KakaL("验证码", "Verification codes"))
-                .font(.system(.title, design: .rounded).bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(KakaL("无需联网即可生成动态验证码。请扫描账号安全设置中的二维码，或输入设置密钥。",
-                       "Time-based codes work offline. Scan a QR code or enter the setup key from your account’s security settings."))
-                .foregroundColor(KakaTheme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            KakaAction(KakaAuthenticatorText.add, icon: "plus") { editor = Editor() }
-                .frame(maxWidth: 310).padding(.top, 9)
-                .accessibilityIdentifier("totp.add")
-            Text(KakaAuthenticatorText.storage).font(.footnote).foregroundColor(KakaTheme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: 400)
     }
 
     private func list(width: CGFloat) -> some View {
@@ -262,32 +245,5 @@ private struct KakaCodeCard: View {
         let expiry = Double(token.remaining(at: now)) - now.timeIntervalSince1970.truncatingRemainder(dividingBy: 1)
         let success = KakaClipboard.copy(token.code(at: now), expiresIn: expiry)
         nav.toast(success ? KakaL("已复制", "Copied") : KakaL("复制失败", "Couldn’t copy"))
-    }
-}
-
-private struct KakaCodeDial: View {
-    var body: some View {
-        ZStack {
-            Circle().fill(KakaTheme.tint.opacity(0.09)).frame(width: 156, height: 156)
-            ForEach(0..<60, id: \.self) { n in
-                Capsule().fill(KakaTheme.tint.opacity(n % 5 == 0 ? 0.85 : 0.35))
-                    .frame(width: n % 5 == 0 ? 2 : 1, height: n % 5 == 0 ? 9 : 4)
-                    .offset(y: -70).rotationEffect(.degrees(Double(n) * 6))
-            }
-            Image(systemName: "checkmark.shield.fill")
-                .font(.system(size: 78, weight: .medium))
-                .foregroundStyle(LinearGradient(colors: [KakaTheme.rgb(0xBBA3FF), KakaTheme.selection],
-                                                startPoint: .top, endPoint: .bottom))
-                .shadow(color: KakaTheme.selection.opacity(0.38), radius: 12, y: 7)
-            HStack(spacing: 7) {
-                ForEach(0..<6, id: \.self) { _ in Circle().frame(width: 6, height: 6) }
-            }
-            .foregroundColor(.white).padding(12)
-            .background(KakaTheme.brandGradient, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.3)))
-            .shadow(color: KakaTheme.selection.opacity(0.28), radius: 8, y: 4)
-            .offset(y: 62)
-        }
-        .frame(width: 166, height: 166).accessibilityHidden(true)
     }
 }
