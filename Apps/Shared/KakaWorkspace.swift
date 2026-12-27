@@ -558,6 +558,8 @@ struct KakaScreen: View {
                     #endif
             } else if route == .generator {
                 KakaGenerator()
+            } else if route == .authenticator {
+                KakaAuthenticator()
             } else if route == .premium {
                 KakaPaywall(onboarding: false, dismiss: nav.home)
             } else if route == .vault && !emptyVault {
@@ -631,7 +633,6 @@ struct KakaScreen: View {
             KakaVaultPages(page: route, column: column)
         case .record,.history,.newItem,.editItem:
             KakaDetailPages(page: route).id(route.isEditor ? nav.draft.id : nav.selected?.id)
-        case .authenticator: KakaAuthenticator()
         #if os(macOS)
         case .downloadIOS: KakaDownloadIOS()
         #endif
@@ -641,7 +642,7 @@ struct KakaScreen: View {
             EmptyView()
         case .passwordImport:
             KakaPasswordImport()
-        case .premium,.introOffer,.generator,.add:
+        case .premium,.introOffer,.generator,.add,.authenticator:
             // These pages own their scrolling and measure the available viewport.
             EmptyView()
         case .welcome,.introFill,.introBackup:

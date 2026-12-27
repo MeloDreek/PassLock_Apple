@@ -15,9 +15,20 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 - Search by title, type, list subtitle or any associated website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
 - Export an entire vault and [preview an import](Apps/Shared/KakaImportPreview.swift) before opening it separately or merging selected records.
 - Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** links to the source on GitHub and explains local storage, encryption and the shared key. The same page lists the third-party components and their license.
+- Generate [verification codes](#authenticator) offline on iPhone, iPad and Mac.
 - Use [Password AutoFill](#password-autofill) with a verified account from the most recently opened vault.
 
-The authenticator, purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently generate TOTP codes, charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+Purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+
+## Authenticator
+
+1. In the account's security settings, choose an authenticator app for two-factor authentication. Keep the service's recovery codes somewhere safe.
+2. In PassLock, open **Authenticator → Add account**. On iPhone or iPad, scan the setup QR code or select a photo. All platforms accept a QR image from Files or Finder, a Base32 setup key or an `otpauth://totp` URI pasted into the key field.
+3. Review the service and account name and save. Tap the current code to copy it, then enter it at the service to finish enrollment. If the code is rejected, check the device clock and the service's algorithm, digit count and interval.
+
+**Device only.** Authenticator accounts stay in the host app’s private device keychain. They remain available when switching vaults and are omitted from vault exports, password suggestions and iCloud sync. Before removing an account or retiring a device, confirm you can sign in another way. Removing an entry from PassLock leaves the service’s two-factor setting unchanged.
+
+This version supports time-based codes (RFC 6238). It does not approve Duo Push requests or import HOTP counters or proprietary transfer codes.
 
 ## Password AutoFill
 

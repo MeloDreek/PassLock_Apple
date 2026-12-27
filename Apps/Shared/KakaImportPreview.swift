@@ -64,12 +64,16 @@ struct KakaDocumentSheet<Content: View>: View {
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.dismiss) private var dismiss
     let title: String
+    var beforeCancel: (() -> Void)? = nil
     @ViewBuilder let content: () -> Content
 
     private var cancel: some View {
-        Button(KakaL("取消", "Cancel")) { dismiss() }
-            .keyboardShortcut(.cancelAction).disabled(nav.saving)
-            .accessibilityIdentifier("document.cancel")
+        Button(KakaL("取消", "Cancel")) {
+            beforeCancel?()
+            dismiss()
+        }
+        .keyboardShortcut(.cancelAction).disabled(nav.saving)
+        .accessibilityIdentifier("document.cancel")
     }
 
     var body: some View {

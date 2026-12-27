@@ -11,15 +11,16 @@ import CoreTransferable
 #endif
 
 @MainActor enum KakaClipboard {
-    @discardableResult static func copy(_ value: String) -> Bool {
+    @discardableResult static func copy(_ value: String, expiresIn: TimeInterval? = nil) -> Bool {
         guard !value.isEmpty else { return false }
-        let delay: TimeInterval?
+        var delay: TimeInterval?
         switch UserDefaults.standard.integer(forKey: "PassLock.v3.clipboardDelay") {
         case 1: delay = 60
         case 2: delay = 300
         case 3: delay = nil
         default: delay = 30
         }
+        if let expiresIn { delay = min(delay ?? expiresIn, expiresIn) }
         #if os(iOS)
         var options: [UIPasteboard.OptionsKey: Any] = [.localOnly: true]
         if let delay = delay { options[.expirationDate] = Date().addingTimeInterval(delay) }
@@ -582,7 +583,7 @@ private struct KakaWebsiteEditor: View {
 // MARK: - Encrypted item attachments
 
 /// Decode only a bounded preview. Preserve the original file bytes in the vault.
-private enum KakaPhotoReader {
+enum KakaPhotoReader {
     // Core image formats also work when the process cannot consult Launch Services.
     private static let formats: Set<UTType> = [.jpeg, .png, .heic, .heif, .tiff, .gif, .bmp, .webP]
 
@@ -1004,7 +1005,7 @@ private struct KakaPhotosPanel: View {
 
 #if os(iOS)
 /// PHPicker grants access only to photos the user selects, including on iOS 15.
-private struct KakaPhotoPicker: UIViewControllerRepresentable {
+struct KakaPhotoPicker: UIViewControllerRepresentable {
     let limit: Int
     let finish: ([PHPickerResult]) -> Void
 
