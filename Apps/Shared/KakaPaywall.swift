@@ -18,6 +18,8 @@ enum KakaProPlan: CaseIterable {
         return dollars.formatted(.currency(code: "USD").locale(Locale(identifier: language)))
     }
 
+    var subtitle: String { self == .annual ? action : details }
+
     var action: String {
         switch self {
         case .annual: return KakaL("免费试用 3 天", "Try free for 3 days")
@@ -40,15 +42,20 @@ enum KakaProPlan: CaseIterable {
 private struct KakaProBenefit: Identifiable {
     let id: String
     let symbol: String
+    let tint: Color
     let title: String
+    let detail: String
 
     static let items = [
-        Self(id: "vaults", symbol: "square.stack.3d.up.fill",
-             title: KakaL("工作和生活，分库存放", "Separate work and personal vaults")),
-        Self(id: "photos", symbol: "photo.on.rectangle.angled",
-             title: KakaL("每条记录可附多张图片", "Attach multiple photos per item")),
-        Self(id: "history", symbol: "clock.arrow.circlepath",
-             title: KakaL("随时查看历史密码", "Look up past passwords"))
+        Self(id: "vaults", symbol: "square.stack.3d.up.fill", tint: KakaTheme.tint,
+             title: KakaPage.vault.title,
+             detail: KakaL("工作和生活，分库存放", "Separate work and personal vaults")),
+        Self(id: "photos", symbol: "photo.on.rectangle.angled", tint: KakaTheme.rgb(0xE24E97),
+             title: KakaL("图片附件", "Photos"),
+             detail: KakaL("每条记录可附多张图片", "Attach multiple photos per item")),
+        Self(id: "history", symbol: "clock.arrow.circlepath", tint: KakaTheme.rgb(0x3980ED),
+             title: KakaPage.history.title,
+             detail: KakaL("随时查看历史密码", "Look up past passwords"))
     ]
 }
 
@@ -79,28 +86,72 @@ struct KakaPaywall: View {
     #endif
 
     var body: some View {
-        scrollingContent
+        GeometryReader { viewport in
+            // Keep the controls scrollable in landscape and at large text sizes.
+            let pinned = viewport.size.height >= 440 && !typeSize.isAccessibilitySize
+            VStack(spacing: 0) {
+                scrollingContent(pinned: pinned, short: viewport.size.height < 625)
+                if pinned {
+                    checkout
+                        .padding(.horizontal, 18)
+                        .frame(maxWidth: 600)
+                        .frame(maxWidth: .infinity)
+                        .background(KakaTheme.base.opacity(0.92).ignoresSafeArea(edges: .bottom))
+                        .overlay(alignment: .top) { Divider() }
+                }
+            }
             .frame(maxWidth: .infinity)
-            .background(KakaBackdrop())
-            .foregroundColor(KakaTheme.primary)
-            .tint(KakaTheme.tint)
-            .buttonStyle(.plain)
-            .environment(\.colorScheme, .dark)
+        }
+        .background(KakaBackdrop())
+        .foregroundColor(KakaTheme.primary)
+        .tint(KakaTheme.tint)
+        .buttonStyle(.plain)
+        .environment(\.colorScheme, .dark)
     }
 
-    // The List owns scrolling, including long translations and additional benefits.
-    @ViewBuilder private var scrollingContent: some View {
-        let list = List {
-            Group {
-                header
-                ForEach(KakaProBenefit.items) { item in
-                    benefit(item)
-                }
-                options
+    @ViewBuilder private func scrollingContent(pinned: Bool, short: Bool) -> some View {
+        let inset: CGFloat = compact ? 10 : 18
+        let rows = Group {
+            VStack(spacing: 0) {
+                header(short: short)
+                plans
+                Text(KakaL("会员权益", "What’s included"))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 16)
+                    .padding(.bottom, 5)
             }
-            .listRowBackground(Color.clear)
+            ForEach(KakaProBenefit.items) { item in
+                benefit(item)
+            }
+            VStack(spacing: 0) {
+                if !onboarding {
+                    Text(KakaL("免费版含 1 个保险库，密码不限量，支持导出。",
+                               "Free includes one vault, unlimited passwords and export."))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 10)
+                }
+                if !pinned { checkout.foregroundColor(KakaTheme.primary) }
+                footer
+            }
+            .font(.footnote)
+            .foregroundColor(KakaTheme.secondary)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, 6)
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 0, leading: inset, bottom: 0, trailing: inset))
+        let list = List {
+            if #available(iOS 15, macOS 13, *) {
+                rows.listRowSeparator(.hidden)
+            } else {
+                rows
+            }
         }
         .listStyle(.plain)
+        .frame(maxWidth: 600)
         if #available(iOS 16, macOS 13, *) {
             list.scrollContentBackground(.hidden)
         } else {
@@ -108,75 +159,143 @@ struct KakaPaywall: View {
         }
     }
 
-    private var header: some View {
-        VStack(spacing: compact ? 10 : 14) {
-            let size: CGFloat = compact ? 62 : 72
-            KakaMark(size: size)
-                .shadow(color: .black.opacity(0.42), radius: 10, y: 5)
-                .overlay(alignment: .bottomTrailing) {
-                    Image(systemName: "crown.fill")
-                        .font(.system(size: size * 0.2, weight: .semibold))
-                        .foregroundStyle(KakaTheme.onBrand)
-                        .frame(width: size * 0.44, height: size * 0.44)
-                        .background(KakaTheme.brandGradient, in: Circle())
-                        .overlay(Circle().strokeBorder(KakaTheme.base, lineWidth: 2))
-                        .offset(x: 6, y: 4)
+    private func header(short: Bool) -> some View {
+        VStack(spacing: 6) {
+            Image("ProCrown")
+                .resizable().interpolation(.high).scaledToFit()
+                .frame(height: short ? 72 : 88)
+                .shadow(color: .black.opacity(0.25), radius: 5, y: 4)
+                .background {
+                    RadialGradient(colors: [KakaTheme.tint.opacity(0.34), .clear],
+                                   center: .center, startRadius: 2, endRadius: short ? 70 : 107)
+                        .frame(width: 230, height: 230)
                 }
                 .accessibilityHidden(true)
-                .scaleEffect(appeared || reduceMotion ? 1 : 0.92)
-                .animation(reduceMotion ? nil : .easeOut(duration: 0.24), value: appeared)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.9)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.28), value: appeared)
                 .onAppear { appeared = true }
+                .padding(.bottom, short ? 2 : 6)
             HStack(spacing: 7) {
                 Text(verbatim: KakaBrand.name)
-                Text(verbatim: "Pro").foregroundColor(KakaTheme.tint)
+                Text(verbatim: "Pro")
+                    .foregroundStyle(LinearGradient(colors: [KakaTheme.rgb(0xFFD29E), KakaTheme.rgb(0xFFA0DE)],
+                                                    startPoint: .topLeading, endPoint: .bottomTrailing))
             }
             .environment(\.layoutDirection, .leftToRight)
             .accessibilityElement(children: .combine)
             .font(.title.bold())
-            .multilineTextAlignment(.center)
             .accessibilityAddTraits(.isHeader)
+            Text(Self.summary)
+                .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+        .padding(.top, compact ? 14 : 6)
+        .padding(.bottom, short ? 14 : 16)
         #if os(macOS)
-        // A sheet hides the window's primary toolbar action. Keep the close
-        // control with the header so it never covers rows as the list scrolls.
         .overlay(alignment: .topTrailing) {
             if nav.isPresentedFlow {
                 KakaOfferCloseButton()
                     .buttonStyle(.plain)
                     .background(Color.white.opacity(0.1), in: Circle())
                     .keyboardShortcut(.cancelAction)
+                    .padding(.top, 12)
             }
         }
         #endif
     }
 
-    private func benefit(_ item: KakaProBenefit) -> some View {
-        HStack {
-            KakaGlyph(item.symbol, color: KakaTheme.tint, size: compact ? 28 : 32)
-            Text(item.title)
-                .font(.body.weight(.medium))
+    private var plans: some View {
+        KakaPanel {
+            ForEach(KakaProPlan.allCases, id: \.self) { option in
+                if option != KakaProPlan.allCases.first { KakaDivider() }
+                choice(option)
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.16), value: plan)
+    }
+
+    private func choice(_ option: KakaProPlan) -> some View {
+        let selected = option == plan
+        let price = Text(verbatim: option.price)
+            .font(.title3.bold().monospacedDigit())
+            .fixedSize(horizontal: false, vertical: true)
+        return Button { plan = option } label: {
+            HStack(spacing: 12) {
+                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 22, weight: .medium))
+                    .foregroundColor(selected ? KakaTheme.tint : KakaTheme.muted)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(option.title).font(.headline)
+                    Text(option.subtitle).font(.subheadline)
+                        .foregroundColor(selected ? KakaTheme.primary : KakaTheme.secondary)
+                    if typeSize.isAccessibilitySize { price }
+                }
+                .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-            Image(systemName: "checkmark")
-                .font(.subheadline.bold())
-                .foregroundStyle(KakaTheme.tint)
+                Spacer(minLength: 0)
+                if !typeSize.isAccessibilitySize {
+                    price.layoutPriority(1)
+                }
+            }
+            .padding(.horizontal, 16).padding(.vertical, 9)
+            .frame(maxWidth: .infinity, minHeight: compact ? 58 : 60)
+            .background(selected ? KakaTheme.tint.opacity(0.2) : Color.clear)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(KakaPressStyle(pressedScale: 0.99))
+        .accessibilityLabel(Text([option.title, option.subtitle, option.price].joined(separator: ", ")))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier(option == .annual ? "offer.annual" : "offer.lifetime")
+    }
+
+    private func benefit(_ item: KakaProBenefit) -> some View {
+        HStack(spacing: 13) {
+            Image(systemName: item.symbol)
+                .font(.system(size: compact ? 16 : 18, weight: .semibold))
+                .foregroundColor(.white)
+                .frame(width: compact ? 32 : 36, height: compact ? 32 : 36)
+                .background(LinearGradient(colors: [item.tint, item.tint.opacity(0.72)], startPoint: .top, endPoint: .bottom),
+                            in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(item.title).font(.body.weight(.semibold))
+                Text(item.detail).font(.subheadline).foregroundColor(KakaTheme.secondary)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, compact ? 10 : 8)
+        .overlay(alignment: .top) {
+            if #available(iOS 15, macOS 13, *), item.id != KakaProBenefit.items.first?.id {
+                Divider().padding(.leading, compact ? 45 : 49)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("offer.benefit." + item.id)
     }
 
-    private var options: some View {
+    private var checkout: some View {
         VStack(spacing: 0) {
-            if !onboarding {
-                Text(KakaL("免费版含 1 个保险库，密码不限量，支持自动填充和导出。",
-                           "Free includes one vault, unlimited passwords, AutoFill and export."))
-                    .font(.footnote).foregroundColor(KakaTheme.secondary)
+            if onboarding { KakaIntroductionProgress(page: .introOffer) }
+            Button { showingPreview = true } label: {
+                let action = plan == .annual ? plan.action : plan.action + " · " + plan.price
+                Text(action).font(.headline).foregroundStyle(KakaTheme.onBrand)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 10)
+                    .padding(.horizontal, 14).padding(.vertical, 10)
+                    .frame(maxWidth: .infinity, minHeight: compact ? 44 : 52)
+                    .background(KakaTheme.brandGradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
             }
-            plans.padding(.top, compact ? 18 : 22)
+            .buttonStyle(KakaPressStyle())
+            .accessibilityIdentifier("offer.purchase")
+            .alert(KakaL("购买预览", "Purchase preview"), isPresented: $showingPreview) {
+                Button(KakaL("知道了", "OK")) {}
+            } message: {
+                Text(plan.title + " · " + plan.price + "\n" + KakaL("预览不会开始试用或扣费。", "This preview won’t start a trial or charge you."))
+            }
             ZStack {
                 // Reserve the longer notice so switching plans keeps the button still.
                 ForEach(KakaProPlan.allCases, id: \.self) { option in
@@ -186,96 +305,32 @@ struct KakaPaywall: View {
             }
             .font(.footnote).foregroundColor(KakaTheme.secondary)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.vertical, compact ? 12 : 16)
-            if onboarding { KakaIntroductionProgress(page: .introOffer) }
-            checkout
-            footer
-                .font(.footnote).foregroundColor(KakaTheme.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+            Button(action: dismiss) {
+                Text(KakaL("继续免费使用", "Continue for free"))
+                    .font(.body.weight(.medium)).frame(maxWidth: .infinity, minHeight: compact ? 34 : 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("offer.free")
         }
         .multilineTextAlignment(.center)
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.19), value: plan)
-    }
-
-    @ViewBuilder private var plans: some View {
-        if typeSize >= .xxLarge {
-            VStack(spacing: 10) { choices }
-        } else {
-            HStack(spacing: 12) { choices }
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    private var choices: some View {
-        ForEach(KakaProPlan.allCases, id: \.self) { option in
-            let selected = option == plan
-            let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
-            Button { plan = option } label: {
-                VStack(alignment: .leading, spacing: compact ? 9 : 12) {
-                    HStack(alignment: .top, spacing: 6) {
-                        Text(option.title).font(.subheadline.weight(.semibold))
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                        Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                            .font(.headline)
-                            .foregroundColor(selected ? KakaTheme.tint : KakaTheme.muted)
-                            .accessibilityHidden(true)
-                    }
-                    Text(verbatim: option.price)
-                        .font(.title.bold().monospacedDigit()).lineLimit(1).minimumScaleFactor(0.62)
-                        .foregroundColor(selected ? KakaTheme.tint : KakaTheme.primary)
-                }
-                .multilineTextAlignment(.leading)
-                .padding(compact ? 13 : 16)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(shape.fill(selected ? KakaTheme.tint.opacity(0.18) : .clear))
-                .kakaSurface()
-                .overlay(shape.strokeBorder(selected ? KakaTheme.tint : .clear, lineWidth: 1.5))
-                .contentShape(shape)
-            }
-            .buttonStyle(KakaPressStyle(pressedScale: 0.984))
-            .accessibilityLabel(Text(option.title + " · " + option.price))
-            .accessibilityAddTraits(selected ? .isSelected : [])
-            .accessibilityIdentifier(option == .annual ? "offer.annual" : "offer.lifetime")
-        }
-    }
-
-    @ViewBuilder private var checkout: some View {
-        Button { showingPreview = true } label: {
-            Text(plan.action).font(.headline).foregroundStyle(KakaTheme.onBrand)
-                .padding(.horizontal, 14).padding(.vertical, 10)
-                .frame(maxWidth: .infinity, minHeight: compact ? 46 : 52)
-                .background(KakaTheme.brandGradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-        }
-        .buttonStyle(KakaPressStyle())
-        .accessibilityIdentifier("offer.purchase")
-        .alert(KakaL("购买预览", "Purchase preview"), isPresented: $showingPreview) {
-            Button(KakaL("知道了", "OK")) {}
-        } message: {
-            Text(plan.title + " · " + plan.price + "\n" + KakaL("预览不会开始试用或扣费。", "This preview won’t start a trial or charge you."))
-        }
-        Button(action: dismiss) {
-            Text(KakaL("继续免费使用", "Continue for free"))
-                .font(.body.weight(.medium)).frame(maxWidth: .infinity, minHeight: compact ? 34 : 48)
-                .contentShape(Rectangle())
-        }
-        .padding(.top, 4)
-        .accessibilityIdentifier("offer.free")
+        .padding(.top, compact && onboarding ? 3 : 12)
+        .padding(.bottom, compact ? 5 : 0)
     }
 
     @ViewBuilder private var footer: some View {
         if typeSize.isAccessibilitySize {
-            VStack(spacing: 0) { restore; legal }
+            VStack(spacing: 0) { restore; privacy; terms }
         } else if #available(iOS 16.0, macOS 13.0, *) {
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 16) { restore; legal }.fixedSize()
+                HStack(spacing: 16) { privacy; restore; terms }.fixedSize()
                 VStack(spacing: 0) {
                     restore
-                    HStack(spacing: 16) { legal }
+                    HStack(spacing: 16) { privacy; terms }
                 }
             }
         } else {
-            VStack(spacing: 0) { restore; HStack(spacing: 16) { legal } }
+            VStack(spacing: 0) { restore; HStack(spacing: 16) { privacy; terms } }
         }
     }
 
@@ -290,20 +345,18 @@ struct KakaPaywall: View {
             }
     }
 
-    @ViewBuilder private var legal: some View {
-        let privacy = KakaL("隐私政策", "Privacy Policy")
-        let terms = KakaL("服务条款", "Terms of Service")
-        if onboarding {
-            if let url = KakaBrand.legalLinks.privacy {
-                Link(privacy, destination: url).frame(minHeight: compact ? 32 : 44)
-            }
-            if let url = KakaBrand.legalLinks.terms {
-                Link(terms, destination: url).frame(minHeight: compact ? 32 : 44)
-            }
-        } else {
-            Button(privacy) { nav.go(.dataPrivacy) }.frame(minHeight: compact ? 32 : 44)
+    @ViewBuilder private var privacy: some View {
+        if let url = KakaBrand.legalLinks.privacy {
+            Link(KakaL("隐私政策", "Privacy Policy"), destination: url)
+                .frame(minHeight: compact ? 32 : 44)
                 .accessibilityIdentifier("offer.privacy")
-            Button(terms) { nav.go(.terms) }.frame(minHeight: compact ? 32 : 44)
+        }
+    }
+
+    @ViewBuilder private var terms: some View {
+        if let url = KakaBrand.legalLinks.terms {
+            Link(KakaL("服务条款", "Terms of Service"), destination: url)
+                .frame(minHeight: compact ? 32 : 44)
                 .accessibilityIdentifier("offer.terms")
         }
     }

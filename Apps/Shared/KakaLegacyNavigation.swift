@@ -72,6 +72,9 @@ struct KakaMacDetailStack: View {
             .modifier(KakaVaultToolbar(visible: current == .vault))
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
+                    if current == .transparency {
+                        KakaTransparencyHelp()
+                    }
                     if current.isEditor {
                         KakaEditorFavorite()
                         KakaSaveItemButton()

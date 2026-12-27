@@ -323,6 +323,7 @@ private struct KakaPrivacyOptions: View {
         let intervals = [KakaL("30 秒", "30 seconds"), KakaL("1 分钟", "1 minute"),
                          KakaL("5 分钟", "5 minutes"), KakaL("永不", "Never")]
         VStack(spacing: 16) {
+            KakaPrivacyArtwork()
             KakaLockOptions()
             KakaSection(KakaL("隐私保护", "Privacy")) {
                 #if os(iOS)
@@ -341,5 +342,89 @@ private struct KakaPrivacyOptions: View {
             }
             KakaHint(KakaL("仅清理本应用复制且未被改写的内容。", "Only unchanged clipboard items copied from this app are cleared."))
         }
+    }
+}
+
+private struct KakaPrivacyArtwork: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var appeared = false
+
+    var body: some View {
+        ZStack {
+            Ellipse().fill(KakaTheme.tint.opacity(0.21))
+                .frame(width: 154, height: 84).blur(radius: 25)
+            ForEach(0..<3, id: \.self) { layer in
+                Ellipse()
+                    .stroke(KakaTheme.tint.opacity(0.30 - Double(layer) * 0.07), lineWidth: 1)
+                    .frame(width: 188 + CGFloat(layer * 42), height: 66 + CGFloat(layer * 19))
+                    .rotationEffect(.degrees(-12))
+            }
+            badge("key.fill").offset(x: -104, y: 21)
+            badge("eye.slash.fill").offset(x: 104, y: -21)
+            shield
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.9)
+                .offset(y: appeared || reduceMotion ? 0 : 6)
+        }
+        .frame(maxWidth: .infinity).frame(height: 148)
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+        .onAppear {
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.38)) { appeared = true }
+        }
+    }
+
+    private func badge(_ icon: String) -> some View {
+        Image(systemName: icon).font(.system(size: 16, weight: .semibold))
+            .foregroundColor(KakaTheme.tint)
+            .frame(width: 39, height: 39)
+            .background(KakaTheme.surface, in: Circle())
+            .overlay(Circle().strokeBorder(KakaTheme.tint.opacity(0.43)))
+            .shadow(color: KakaTheme.selection.opacity(0.22), radius: 8, y: 4)
+    }
+
+    private var shield: some View {
+        let shape = KakaPrivacyShield()
+        let edge = LinearGradient(colors: [.white, KakaTheme.rgb(0xA4ACFF), KakaTheme.rgb(0x7045EC),
+                                            KakaTheme.rgb(0xC4ACFF)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        return ZStack {
+            shape.fill(KakaTheme.rgb(0x351194)).offset(y: 4)
+            shape.fill(edge)
+            shape.fill(LinearGradient(colors: [KakaTheme.rgb(0xBFA3FF), KakaTheme.rgb(0x8750FF),
+                                                KakaTheme.rgb(0x5131E4), KakaTheme.rgb(0x2C1399)],
+                                      startPoint: .topLeading, endPoint: .bottomTrailing))
+                .overlay(alignment: .trailing) {
+                    Rectangle().fill(LinearGradient(colors: [.white.opacity(0.27), .clear, .black.opacity(0.17)],
+                                                     startPoint: .topTrailing, endPoint: .bottomLeading))
+                        .frame(width: 50)
+                }
+                .clipShape(shape)
+                .overlay(shape.stroke(.white.opacity(0.53), lineWidth: 1))
+                .scaleEffect(0.915)
+            Image(systemName: "lock.fill")
+                .font(.system(size: 40, weight: .semibold))
+                .foregroundStyle(LinearGradient(colors: [.white, KakaTheme.rgb(0xE2DEFF)],
+                                                startPoint: .top, endPoint: .bottom))
+                .shadow(color: .black.opacity(0.28), radius: 3, y: 4)
+                .offset(y: -4)
+        }
+        .frame(width: 100, height: 114)
+        .shadow(color: KakaTheme.selection.opacity(0.46), radius: 14, y: 10)
+    }
+}
+
+private struct KakaPrivacyShield: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: 50, y: 0))
+            path.addCurve(to: CGPoint(x: 6, y: 16), control1: CGPoint(x: 42, y: 0), control2: CGPoint(x: 26, y: 12))
+            path.addQuadCurve(to: CGPoint(x: 0, y: 24), control: CGPoint(x: 0, y: 17))
+            path.addLine(to: CGPoint(x: 0, y: 49))
+            path.addCurve(to: CGPoint(x: 50, y: 114), control1: CGPoint(x: 0, y: 80), control2: CGPoint(x: 18, y: 100))
+            path.addCurve(to: CGPoint(x: 100, y: 49), control1: CGPoint(x: 82, y: 100), control2: CGPoint(x: 100, y: 80))
+            path.addLine(to: CGPoint(x: 100, y: 24))
+            path.addQuadCurve(to: CGPoint(x: 94, y: 16), control: CGPoint(x: 100, y: 17))
+            path.addCurve(to: CGPoint(x: 50, y: 0), control1: CGPoint(x: 74, y: 12), control2: CGPoint(x: 58, y: 0))
+            path.closeSubpath()
+        }.applying(CGAffineTransform(scaleX: rect.width / 100, y: rect.height / 114))
     }
 }

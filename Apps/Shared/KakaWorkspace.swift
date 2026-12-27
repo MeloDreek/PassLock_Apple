@@ -505,6 +505,10 @@ struct KakaScreen: View {
             KakaIntroductionPager()
         } else if route == .premium {
             page.modifier(KakaOfferToolbar())
+        } else if route == .transparency {
+            page.toolbar {
+                ToolbarItem(placement: .primaryAction) { KakaTransparencyHelp() }
+            }
         } else if route == .vault {
             // The middle column's principal item would anchor Save next to the split divider.
             page.modifier(KakaVaultToolbar(visible: !nav.page.isEditor))
@@ -649,8 +653,10 @@ struct KakaScreen: View {
             }
         case .terms:
             KakaTerms()
-        case .transparency,.thirdParty,.sourceCode,.encryption,.dataPrivacy:
-            KakaTransparencyPages(page: route)
+        case .transparency:
+            KakaTransparencyPage()
+        case .dataPrivacy:
+            KakaPrivacyNotice()
         case .backup,.autofill:
             KakaTransferPages(page: route)
         }

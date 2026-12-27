@@ -11,8 +11,6 @@ enum KakaBrand {
 
     static let repository = "MeloDreek/PassLock_Apple"
     static let sourceURL = URL(string: "https://github.com/\(repository)")!
-    // Switch only after the repository is publicly readable.
-    static let sourcePublished = false
 
     /// Keep the original policy and service terms from PassLock 2 until the 3.0 documents are published.
     static let legalLinks: (privacy: URL?, terms: URL?) = {

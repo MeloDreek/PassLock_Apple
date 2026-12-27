@@ -6454,6 +6454,341 @@
         }
       }
     },
+    "AES-256-GCM encrypts your vault and checks for tampering." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُشفّر خزنتك باستخدام AES-256-GCM ويُتحقق من سلامة محتواها عند فتحها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM আপনার ভল্ট এনক্রিপ্ট করে এবং খোলার সময় ডেটা অননুমোদিতভাবে বদলানো হয়েছে কি না তা পরীক্ষা করে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM xifra la caixa forta i comprova si se n’ha alterat el contingut quan l’obres."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM šifruje trezor a při otevření kontroluje, zda s obsahem někdo nemanipuloval."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM krypterer din boks og kontrollerer, om indholdet er ændret, når du åbner den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM verschlüsselt deinen Tresor und prüft beim Öffnen, ob er manipuliert wurde."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το AES-256-GCM κρυπτογραφεί το θησαυροφυλάκιό σας και ελέγχει αν το περιεχόμενο έχει αλλοιωθεί όταν το ανοίγετε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM encrypts your vault and checks for tampering."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM cifra tu caja fuerte y, al abrirla, comprueba si se ha alterado su contenido."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM cifra tu caja fuerte y, al abrirla, comprueba si se alteró su contenido."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM cifra tu caja fuerte y, al abrirla, comprueba si se ha alterado su contenido."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM cifra tu caja fuerte y, al abrirla, comprueba si se alteró su contenido."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM salaa holvin ja tarkistaa avattaessa, onko sen sisältöä peukaloitu."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM chiffre votre coffre et vérifie à l’ouverture que son contenu n’a pas été altéré."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM chiffre votre coffre et vérifie à l’ouverture que son contenu n’a pas été altéré."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM તમારી તિજોરીને એન્ક્રિપ્ટ કરે છે અને ખોલતી વખતે ડેટા સાથે ચેડાં થયાં છે કે નહીં તે તપાસે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכספת מוצפנת באמצעות AES-256-GCM. בכל פתיחה מתבצעת בדיקה לאיתור שינויים לא מורשים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM आपकी तिजोरी को एन्क्रिप्ट करता है और खोलते समय जाँचता है कि डेटा में छेड़छाड़ तो नहीं हुई है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM šifrira vaš sef i pri otvaranju provjerava je li netko mijenjao njegov sadržaj."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az AES-256-GCM titkosítja a széfet, és megnyitáskor ellenőrzi, hogy nem manipulálták-e a tartalmát."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM mengenkripsi brankas Anda dan memeriksa apakah isinya telah dimanipulasi saat brankas dibuka."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM cifra la cassaforte e verifica all’apertura che i dati non siano stati alterati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保管庫は AES-256-GCM で暗号化され、開くときに改ざんの有無がチェックされます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM ನಿಮ್ಮ ವಾಲ್ಟ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುತ್ತದೆ. ವಾಲ್ಟ್ ತೆರೆಯುವಾಗ ಡೇಟಾದಲ್ಲಿ ಅನಧಿಕೃತ ಬದಲಾವಣೆ ಆಗಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM으로 금고를 암호화하고 열 때마다 내용이 변조되었는지 확인합니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM നിങ്ങളുടെ വോൾട്ട് എൻക്രിപ്റ്റ് ചെയ്യുന്നു. തുറക്കുമ്പോൾ ഡാറ്റയിൽ അനധികൃത മാറ്റങ്ങൾ വരുത്തിയിട്ടുണ്ടോ എന്ന് പരിശോധിക്കുന്നു."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM तुमची तिजोरी एन्क्रिप्ट करते आणि ती उघडताना डेटामध्ये छेडछाड झाली आहे का ते तपासते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM menyulitkan peti besi anda dan menyemak jika kandungannya diusik apabila anda membukanya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM krypterer hvelvet og sjekker om innholdet er endret når du åpner det."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM versleutelt je kluis en controleert bij het openen of de inhoud is gemanipuleerd."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM ଆପଣଙ୍କ ଭଲ୍ଟକୁ ଏନକ୍ରିପ୍ଟ କରେ ଏବଂ ଖୋଲିବା ସମୟରେ ଡାଟାରେ ଅନଧିକୃତ ପରିବର୍ତ୍ତନ ହୋଇଛି କି ନାହିଁ ଯାଞ୍ଚ କରେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM ਤੁਹਾਡੀ ਤਿਜੌਰੀ ਨੂੰ ਇਨਕ੍ਰਿਪਟ ਕਰਦਾ ਹੈ ਅਤੇ ਖੋਲ੍ਹਣ ਵੇਲੇ ਡਾਟੇ ਨਾਲ ਛੇੜਛਾੜ ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM szyfruje sejf i przy otwieraniu sprawdza, czy nie naruszono jego zawartości."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O AES-256-GCM criptografa seu cofre e verifica se houve adulteração ao abri-lo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O AES-256-GCM cifra o seu cofre e, ao abri-lo, verifica se o conteúdo foi adulterado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM criptează seiful și verifică la deschidere dacă cineva i-a modificat conținutul."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM шифрует хранилище и при открытии проверяет, не были ли данные изменены."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM šifruje trezor a pri otvorení overí, či niekto nemanipuloval s jeho obsahom."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM šifrira vaš trezor in ob odprtju preveri, ali je kdo posegel v vsebino."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM krypterar ditt valv och kontrollerar om innehållet har manipulerats när du öppnar det."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM உங்கள் பெட்டகத்தைக் குறியாக்குகிறது. திறக்கும்போது தரவு அனுமதியின்றி மாற்றப்பட்டுள்ளதா எனச் சரிபார்க்கிறது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM మీ వాల్ట్‌ను ఎన్‌క్రిప్ట్ చేస్తుంది. తెరిచేటప్పుడు డేటాలో మార్పులు జరిగాయో లేదో తనిఖీ చేస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM เข้ารหัสตู้นิรภัยและตรวจสอบว่ามีการแก้ไขข้อมูลโดยไม่ได้รับอนุญาตหรือไม่ทุกครั้งที่เปิด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM kasanızı şifreler ve açtığınızda içeriğin değiştirilip değiştirilmediğini kontrol eder."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM шифрує сховище й під час відкриття перевіряє, чи не було змінено його вміст."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM آپ کی تجوری کو انکرپٹ کرتا ہے اور کھولتے وقت چیک کرتا ہے کہ ڈیٹا میں رد و بدل تو نہیں ہوا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM mã hóa két và kiểm tra xem nội dung có bị sửa đổi trái phép hay không mỗi khi bạn mở két."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AES-256-GCM 加密保险库，并在打开时检查内容是否被篡改。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫採用 AES-256-GCM 加密，開啟時會檢查內容是否遭到竄改。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫採用 AES-256-GCM 加密，開啟時會檢查內容有否遭到竄改。"
+          }
+        }
+      }
+    },
     "Affected items" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21665,6 +22000,341 @@
         }
       }
     },
+    "CSV parsing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة ملفات CSV"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ফাইল পড়া"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura d’arxius CSV"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čtení souborů CSV"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læsning af CSV-filer"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-Dateien einlesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση αρχείων CSV"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV parsing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de archivos CSV"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de archivos CSV"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de archivos CSV"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de archivos CSV"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-tiedostojen luku"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des fichiers CSV"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des fichiers CSV"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ફાઇલો વાંચવી"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קריאת קובצי CSV"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV फ़ाइलें पढ़ना"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čitanje CSV datoteka"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-fájlok beolvasása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembacaan file CSV"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura dei file CSV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ファイルの解析"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ಫೈಲ್‌ಗಳನ್ನು ಓದುವುದು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 파일 분석"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ഫയലുകൾ വായിക്കൽ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV फाइल वाचणे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembacaan fail CSV"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesing av CSV-filer"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV-bestanden inlezen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ଫାଇଲ୍ ପଢ଼ିବା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ਫ਼ਾਈਲ ਪੜ੍ਹਨਾ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczyt plików CSV"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitura de arquivos CSV"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitura de ficheiros CSV"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citirea fișierelor CSV"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение файлов CSV"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítanie súborov CSV"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branje datotek CSV"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läsning av CSV-filer"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV கோப்புகளைப் படித்தல்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV ఫైళ్లను చదవడం"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านไฟล์ CSV"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV dosyalarını okuma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читання файлів CSV"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV فائلیں پڑھنا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc tệp CSV"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CSV 文件解析"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析 CSV 檔案"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析 CSV 檔案"
+          }
+        }
+      }
+    },
     "Current" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30317,40 +30987,6 @@
         }
       }
     },
-    "For image loading. The preview doesn’t download remote images." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For image loading. The preview doesn’t download remote images."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于加载图片，预览版不下载远程图片。"
-          }
-        }
-      }
-    },
-    "For local CSV parsing. Import is unavailable in the preview." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For local CSV parsing. Import is unavailable in the preview."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于本机解析 CSV，预览版未开放导入。"
-          }
-        }
-      }
-    },
     "For now, copy your username and password from the vault and paste them into the matching app or website." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30364,23 +31000,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前请从保险库复制用户名和密码，再粘贴到对应的 App 或网站。"
-          }
-        }
-      }
-    },
-    "For purchases and restores. The preview doesn’t connect to the purchase service." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For purchases and restores. The preview doesn’t connect to the purchase service."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用于购买和恢复权益，预览版未连接购买服务。"
           }
         }
       }
@@ -30721,337 +31340,337 @@
         }
       }
     },
-    "Free includes one vault, unlimited passwords, AutoFill and export." : {
+    "Free includes one vault, unlimited passwords and export." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشمل النسخة المجانية خزنة واحدة وكلمات سر بلا حدود والتعبئة التلقائية والتصدير."
+            "value" : "تشمل النسخة المجانية خزنة واحدة وكلمات سر بلا حدود والتصدير."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ফ্রি সংস্করণে পাবেন একটি ভল্ট, যত খুশি পাসওয়ার্ড রাখার সুবিধা, অটোফিল ও এক্সপোর্ট।"
+            "value" : "ফ্রি সংস্করণে পাবেন একটি ভল্ট, যত খুশি পাসওয়ার্ড রাখার সুবিধা ও এক্সপোর্ট।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versió gratuïta inclou una caixa forta, contrasenyes il·limitades, emplenament automàtic i exportació."
+            "value" : "La versió gratuïta inclou una caixa forta, contrasenyes il·limitades i exportació."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verze zdarma nabízí jeden trezor, neomezený počet hesel, automatické vyplňování a export."
+            "value" : "Verze zdarma nabízí jeden trezor, neomezený počet hesel a export."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratisversionen har én boks, ubegrænset antal adgangskoder, Autoudfyld og eksport."
+            "value" : "Gratisversionen har én boks, ubegrænset antal adgangskoder og eksport."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Gratisversion bietet einen Tresor, unbegrenzt viele Passwörter, automatisches Ausfüllen und Export."
+            "value" : "Die Gratisversion bietet einen Tresor, unbegrenzt viele Passwörter und Export."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η δωρεάν έκδοση περιλαμβάνει ένα θησαυροφυλάκιο, απεριόριστα συνθηματικά, αυτόματη συμπλήρωση και εξαγωγή."
+            "value" : "Η δωρεάν έκδοση περιλαμβάνει ένα θησαυροφυλάκιο, απεριόριστα συνθηματικά και εξαγωγή."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "en-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "en-IN" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free includes one vault, unlimited passwords, AutoFill and export."
+            "value" : "Free includes one vault, unlimited passwords and export."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versión gratuita incluye una caja fuerte, contraseñas ilimitadas, autorrelleno y exportación."
+            "value" : "La versión gratuita incluye una caja fuerte, contraseñas ilimitadas y exportación."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versión gratis incluye una caja fuerte, contraseñas ilimitadas, autorrelleno y exportación."
+            "value" : "La versión gratis incluye una caja fuerte, contraseñas ilimitadas y exportación."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versión gratuita incluye una caja fuerte, contraseñas ilimitadas, autorrelleno y exportación."
+            "value" : "La versión gratuita incluye una caja fuerte, contraseñas ilimitadas y exportación."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versión gratis incluye una caja fuerte, contraseñas ilimitadas, autorrelleno y exportación."
+            "value" : "La versión gratis incluye una caja fuerte, contraseñas ilimitadas y exportación."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ilmaisversioon sisältyy yksi holvi, rajattomasti salasanoja, automaattinen täyttö ja tietojen vienti."
+            "value" : "Ilmaisversioon sisältyy yksi holvi, rajattomasti salasanoja ja tietojen vienti."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La version gratuite inclut un coffre, des mots de passe illimités, le remplissage automatique et l’exportation."
+            "value" : "La version gratuite inclut un coffre, des mots de passe illimités et l’exportation."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La version gratuite comprend un coffre, un nombre illimité de mots de passe, le remplissage automatique et l’exportation."
+            "value" : "La version gratuite comprend un coffre, un nombre illimité de mots de passe et l’exportation."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "મફત આવૃત્તિમાં એક તિજોરી, ગમે તેટલા પાસવર્ડ સાચવવાની સુવિધા, ઑટોફિલ અને એક્સપોર્ટ મળે છે."
+            "value" : "મફત આવૃત્તિમાં એક તિજોરી, ગમે તેટલા પાસવર્ડ સાચવવાની સુવિધા અને એક્સપોર્ટ મળે છે."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הגרסה החינמית כוללת כספת אחת, סיסמאות ללא הגבלה, מילוי אוטומטי וייצוא."
+            "value" : "הגרסה החינמית כוללת כספת אחת, סיסמאות ללא הגבלה וייצוא."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मुफ़्त वर्शन में एक तिजोरी में जितने चाहें पासवर्ड रखें। ऑटोफ़िल और एक्सपोर्ट भी शामिल हैं।"
+            "value" : "मुफ़्त वर्शन में एक तिजोरी में जितने चाहें पासवर्ड रखें। आप उन्हें एक्सपोर्ट भी कर सकते हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Besplatna verzija uključuje jedan sef, neograničen broj lozinki, automatsko ispunjavanje i izvoz."
+            "value" : "Besplatna verzija uključuje jedan sef, neograničen broj lozinki i izvoz."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az ingyenes verzió egy széfet, korlátlan számú jelszót, automatikus kitöltést és exportálást kínál."
+            "value" : "Az ingyenes verzió egy széfet, korlátlan számú jelszót és exportálást kínál."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versi gratis mencakup satu brankas, kata sandi tanpa batas, Isi-Auto, dan ekspor."
+            "value" : "Versi gratis mencakup satu brankas, kata sandi tanpa batas, dan ekspor."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La versione gratuita include una cassaforte, password illimitate, riempimento automatico ed esportazione."
+            "value" : "La versione gratuita include una cassaforte, password illimitate ed esportazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無料版でも保管庫を1つ使え、パスワードの保存数は無制限。自動入力と書き出しにも対応。"
+            "value" : "無料版でも保管庫を1つ使え、パスワードの保存数は無制限。書き出しにも対応。"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಉಚಿತ ಆವೃತ್ತಿಯಲ್ಲಿ ಒಂದು ವಾಲ್ಟ್‌ನಲ್ಲಿ ಎಷ್ಟು ಬೇಕಾದರೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಉಳಿಸಿ. ಆಟೋಫಿಲ್ ಮತ್ತು ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಸಹ ಲಭ್ಯ."
+            "value" : "ಉಚಿತ ಆವೃತ್ತಿಯಲ್ಲಿ ಒಂದು ವಾಲ್ಟ್‌ನಲ್ಲಿ ಎಷ್ಟು ಬೇಕಾದರೂ ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಉಳಿಸಿ. ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಸಹ ಲಭ್ಯ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무료 버전은 금고 1개, 무제한 암호 저장, 자동 완성 및 내보내기를 지원합니다."
+            "value" : "무료 버전은 금고 1개, 무제한 암호 저장 및 내보내기를 지원합니다."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "സൗജന്യ പതിപ്പിൽ ഒരു വോൾട്ടിൽ എത്ര പാസ്‌വേഡുകളും സൂക്ഷിക്കാം. ഓട്ടോഫില്ലും എക്സ്പോർട്ടും ലഭ്യമാണ്."
+            "value" : "സൗജന്യ പതിപ്പിൽ ഒരു വോൾട്ടിൽ എത്ര പാസ്‌വേഡുകളും സൂക്ഷിക്കാം. ഡാറ്റ എക്‌സ്‌പോർട്ട് ചെയ്യാനും കഴിയും."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "मोफत आवृत्तीत एका तिजोरीत हवे तितके पासवर्ड जतन करा. ऑटोफिल आणि एक्सपोर्टही उपलब्ध आहेत."
+            "value" : "मोफत आवृत्तीत एका तिजोरीत हवे तितके पासवर्ड जतन करा. ते एक्सपोर्टही करता येतात."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versi percuma merangkumi satu peti besi, kata laluan tanpa had, Isi Auto dan eksport."
+            "value" : "Versi percuma merangkumi satu peti besi, kata laluan tanpa had dan eksport."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratisversjonen har ett hvelv, ubegrenset antall passord, Autoutfyll og eksport."
+            "value" : "Gratisversjonen har ett hvelv, ubegrenset antall passord og eksport."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis krijg je één kluis voor onbeperkt veel wachtwoorden, automatisch invullen en exporteren."
+            "value" : "Met de gratis versie krijg je één kluis, kun je onbeperkt wachtwoorden opslaan en gegevens exporteren."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ମାଗଣା ସଂସ୍କରଣରେ ଗୋଟିଏ ଭଲ୍ଟରେ ଯେତେ ଚାହିଁବେ ପାସୱାର୍ଡ ରଖନ୍ତୁ। ଅଟୋଫିଲ୍ ଓ ଏକ୍ସପୋର୍ଟ ମଧ୍ୟ ଉପଲବ୍ଧ।"
+            "value" : "ମାଗଣା ସଂସ୍କରଣରେ ଗୋଟିଏ ଭଲ୍ଟରେ ଯେତେ ଚାହିଁବେ ପାସୱାର୍ଡ ରଖନ୍ତୁ। ଏକ୍ସପୋର୍ଟ ମଧ୍ୟ ଉପଲବ୍ଧ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਮੁਫ਼ਤ ਵਰਜਨ ਵਿੱਚ ਇੱਕ ਤਿਜੌਰੀ ਵਿੱਚ ਜਿੰਨੇ ਚਾਹੋ ਪਾਸਵਰਡ ਰੱਖੋ। ਆਟੋਫ਼ਿਲ ਤੇ ਐਕਸਪੋਰਟ ਵੀ ਸ਼ਾਮਲ ਹਨ।"
+            "value" : "ਮੁਫ਼ਤ ਵਰਜਨ ਵਿੱਚ ਇੱਕ ਤਿਜੌਰੀ ਵਿੱਚ ਜਿੰਨੇ ਚਾਹੋ ਪਾਸਵਰਡ ਰੱਖੋ। ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਐਕਸਪੋਰਟ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bezpłatna wersja oferuje jeden sejf, hasła bez limitu, autowypełnianie i eksport."
+            "value" : "Bezpłatna wersja oferuje jeden sejf, hasła bez limitu i eksport."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A versão gratuita inclui um cofre, senhas ilimitadas, preenchimento automático e exportação."
+            "value" : "A versão gratuita inclui um cofre, senhas ilimitadas e exportação."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A versão gratuita inclui um cofre, palavras-passe ilimitadas, preenchimento automático e exportação."
+            "value" : "A versão gratuita inclui um cofre, palavras-passe ilimitadas e exportação."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versiunea gratuită include un seif, parole nelimitate, completare automată și export."
+            "value" : "Versiunea gratuită include un seif, parole nelimitate și export."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В бесплатной версии доступны одно хранилище, пароли без ограничений, автозаполнение и экспорт."
+            "value" : "В бесплатной версии доступны одно хранилище, пароли без ограничений и экспорт."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bezplatná verzia ponúka jeden trezor, neobmedzený počet hesiel, automatické vypĺňanie a export."
+            "value" : "Bezplatná verzia ponúka jeden trezor, neobmedzený počet hesiel a export."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Brezplačna različica vključuje en sef, neomejeno število gesel, samodejno izpolnjevanje in izvoz."
+            "value" : "Brezplačna različica vključuje en sef, neomejeno število gesel in izvoz."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratisversionen har ett valv, obegränsat antal lösenord, Autofyll och export."
+            "value" : "Gratisversionen har ett valv, obegränsat antal lösenord och export."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "இலவசப் பதிப்பில் ஒரு பெட்டகத்தில் எத்தனை கடவுச்சொற்களையும் சேமிக்கலாம். தானியங்கு நிரப்பலும் ஏற்றுமதியும் உண்டு."
+            "value" : "இலவசப் பதிப்பில் ஒரு பெட்டகத்தில் எத்தனை கடவுச்சொற்களையும் சேமிக்கலாம். தரவையும் ஏற்றுமதி செய்யலாம்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఉచిత వెర్షన్‌లో ఒక వాల్ట్‌లో ఎన్ని పాస్‌వర్డ్‌లైనా సేవ్ చేయవచ్చు. ఆటోఫిల్, ఎగుమతి కూడా అందుబాటులో ఉన్నాయి."
+            "value" : "ఉచిత వెర్షన్‌లో ఒక వాల్ట్‌లో ఎన్ని పాస్‌వర్డ్‌లైనా సేవ్ చేయవచ్చు. డేటాను ఎగుమతి కూడా చేయవచ్చు."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เวอร์ชันฟรีมีตู้นิรภัย 1 ตู้ เก็บรหัสผ่านได้ไม่จำกัด พร้อมป้อนอัตโนมัติและส่งออกข้อมูล"
+            "value" : "เวอร์ชันฟรีมีตู้นิรภัย 1 ตู้ เก็บรหัสผ่านได้ไม่จำกัด พร้อมส่งออกข้อมูล"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ücretsiz sürümde bir kasa, sınırsız parola, otomatik doldurma ve dışa aktarma var."
+            "value" : "Ücretsiz sürümde bir kasa, sınırsız parola ve dışa aktarma var."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Безкоштовна версія включає одне сховище, необмежену кількість паролів, автозаповнення й експорт."
+            "value" : "Безкоштовна версія включає одне сховище, необмежену кількість паролів і експорт."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مفت ورژن میں ایک تجوری میں جتنے چاہیں پاس ورڈز محفوظ کریں۔ آٹو فِل اور ایکسپورٹ بھی شامل ہیں۔"
+            "value" : "مفت ورژن میں ایک تجوری میں جتنے چاہیں پاس ورڈ محفوظ کریں۔ آپ انہیں ایکسپورٹ بھی کر سکتے ہیں۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản miễn phí có một két, lưu mật khẩu không giới hạn, hỗ trợ tự động điền và xuất dữ liệu."
+            "value" : "Bản miễn phí có một két, lưu mật khẩu không giới hạn, hỗ trợ xuất dữ liệu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免费版含 1 个保险库，密码不限量，支持自动填充和导出。"
+            "value" : "免费版含 1 个保险库，密码不限量，支持导出。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免費版含 1 個保險庫，密碼數量不限，支援自動填寫和匯出。"
+            "value" : "免費版含 1 個保險庫，密碼數量不限，支援匯出。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "免費版包括 1 個保險庫，密碼數量不限，支援自動填寫和輸出。"
+            "value" : "免費版包括 1 個保險庫，密碼數量不限，支援輸出。"
           }
         }
       }
@@ -34859,6 +35478,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "身份證明文件"
+          }
+        }
+      }
+    },
+    "Image loading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تحميل الصور"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ছবি লোড করা"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Càrrega d’imatges"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítání obrázků"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indlæsning af billeder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bilder laden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Φόρτωση εικόνων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image loading"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga de imágenes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga de imágenes"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga de imágenes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carga de imágenes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kuvien lataus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des images"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des images"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "છબીઓ લોડ કરવી"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "טעינת תמונות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इमेज लोड करना"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Učitavanje slika"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Képek betöltése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemuatan gambar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento immagini"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画像の読み込み"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಚಿತ್ರಗಳನ್ನು ಲೋಡ್ ಮಾಡುವುದು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미지 불러오기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ചിത്രങ്ങൾ ലോഡ് ചെയ്യൽ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रतिमा लोड करणे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemuatan imej"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Innlasting av bilder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afbeeldingen laden"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଛବି ଲୋଡ୍ କରିବା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤਸਵੀਰਾਂ ਲੋਡ ਕਰਨਾ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wczytywanie obrazów"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregamento de imagens"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregamento de imagens"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Încărcarea imaginilor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка изображений"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítanie obrázkov"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nalaganje slik"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inläsning av bilder"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "படங்களை ஏற்றுதல்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "చిత్రాలను లోడ్ చేయడం"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โหลดรูปภาพ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Görsel yükleme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантаження зображень"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصاویر لوڈ کرنا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải hình ảnh"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图片加载"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "載入圖片"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "載入圖片"
           }
         }
       }
@@ -38784,6 +39738,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近修改"
+          }
+        }
+      }
+    },
+    "Legacy data parsing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة بيانات الإصدارات السابقة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পুরোনো সংস্করণের ডেটা পড়া"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de dades de versions anteriors"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čtení dat ze starších verzí"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læsning af ældre data"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten älterer Versionen einlesen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανάγνωση παλαιών δεδομένων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legacy data parsing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de datos de versiones anteriores"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de datos de versiones anteriores"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de datos de versiones anteriores"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectura de datos de versiones anteriores"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhojen tietojen luku"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des anciennes données"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture des anciennes données"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જૂના વર્ઝનનો ડેટા વાંચવો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קריאת נתונים מגרסאות קודמות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुराने संस्करणों का डेटा पढ़ना"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čitanje podataka iz starijih verzija"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régebbi adatok beolvasása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembacaan data versi lama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura dei dati delle versioni precedenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧バージョンのデータ解析"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಳೆಯ ಆವೃತ್ತಿಯ ಡೇಟಾ ಓದುವುದು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 버전 데이터 분석"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പഴയ പതിപ്പിലെ ഡാറ്റ വായിക്കൽ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जुन्या आवृत्तीतील डेटा वाचणे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembacaan data versi lama"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesing av eldre data"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oude gegevens inlezen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୁରୁଣା ସଂସ୍କରଣର ଡାଟା ପଢ଼ିବା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੁਰਾਣੇ ਵਰਜਨ ਦਾ ਡਾਟਾ ਪੜ੍ਹਨਾ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczyt danych ze starszych wersji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitura de dados de versões anteriores"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitura de dados de versões anteriores"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citirea datelor din versiuni anterioare"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение данных прежних версий"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítanie údajov zo starších verzií"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branje podatkov starejših različic"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läsning av äldre data"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பழைய பதிப்பின் தரவைப் படித்தல்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాత వెర్షన్ డేటాను చదవడం"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านข้อมูลจากเวอร์ชันเก่า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski sürüm verilerini okuma"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читання даних попередніх версій"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرانے ورژن کا ڈیٹا پڑھنا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc dữ liệu phiên bản cũ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版数据解析"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析舊版資料"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析舊版資料"
           }
         }
       }
@@ -56106,13 +57395,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "خطة فتح المصدر"
+            "value" : "مفتوح المصدر"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ওপেন সোর্স পরিকল্পনা"
+            "value" : "ওপেন সোর্স"
           }
         },
         "ca" : {
@@ -56214,19 +57503,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouverture du code"
+            "value" : "Code source ouvert"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouverture du code"
+            "value" : "Code source ouvert"
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ઓપન સોર્સ યોજના"
+            "value" : "ઓપન સોર્સ"
           }
         },
         "he" : {
@@ -56238,7 +57527,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ओपन सोर्स की योजना"
+            "value" : "ओपन सोर्स"
           }
         },
         "hr" : {
@@ -56268,31 +57557,31 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "オープンソース化の予定"
+            "value" : "オープンソース"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಓಪನ್ ಸೋರ್ಸ್ ಯೋಜನೆ"
+            "value" : "ಓಪನ್ ಸೋರ್ಸ್"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오픈 소스 공개 계획"
+            "value" : "오픈 소스"
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ഓപ്പൺ സോഴ്‌സ് പദ്ധതി"
+            "value" : "ഓപ്പൺ സോഴ്‌സ്"
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ओपन सोर्स योजना"
+            "value" : "ओपन सोर्स"
           }
         },
         "ms" : {
@@ -56316,13 +57605,13 @@
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ଓପନ୍ ସୋର୍ସ ଯୋଜନା"
+            "value" : "ଓପନ୍ ସୋର୍ସ"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਓਪਨ ਸੋਰਸ ਯੋਜਨਾ"
+            "value" : "ਓਪਨ ਸੋਰਸ"
           }
         },
         "pl" : {
@@ -56346,13 +57635,13 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cod deschis"
+            "value" : "Cod sursă deschis"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открытый код"
+            "value" : "Открытый исходный код"
           }
         },
         "sk" : {
@@ -56376,19 +57665,19 @@
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "திறந்த மூலத் திட்டம்"
+            "value" : "திறந்த மூலக் குறியீடு"
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ఓపెన్ సోర్స్ ప్రణాళిక"
+            "value" : "ఓపెన్ సోర్స్"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แผนเปิดซอร์สโค้ด"
+            "value" : "โอเพนซอร์ส"
           }
         },
         "tr" : {
@@ -56406,7 +57695,7 @@
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اوپن سورس کا منصوبہ"
+            "value" : "اوپن سورس"
           }
         },
         "vi" : {
@@ -56418,19 +57707,19 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开源计划"
+            "value" : "开源代码"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開源計畫"
+            "value" : "開放原始碼"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開源計劃"
+            "value" : "開放原始碼"
           }
         }
       }
@@ -61513,6 +62802,341 @@
         }
       }
     },
+    "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ كلمات السر والملاحظات والصور في ملف ‎.passlock. تختار مكان حفظ الملف ووقت نسخه احتياطيًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাসওয়ার্ড, নোট ও ছবি আপনার .passlock ফাইলে থাকে। ফাইল কোথায় রাখবেন আর কখন ব্যাকআপ নেবেন তা আপনি ঠিক করেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les contrasenyes, les notes i les fotos es desen a l’arxiu .passlock. Tu tries on desar-lo i quan fer-ne una còpia de seguretat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hesla, poznámky a fotky zůstávají v souboru .passlock. Sami určíte, kam ho uložíte a kdy ho zazálohujete."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine adgangskoder, noter og fotos bliver i din .passlock-fil. Du vælger, hvor du gemmer den, og hvornår du sikkerhedskopierer den."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwörter, Notizen und Fotos bleiben in deiner .passlock-Datei. Du bestimmst, wo du sie speicherst und wann du ein Backup erstellst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα συνθηματικά, οι σημειώσεις και οι φωτογραφίες σας παραμένουν στο αρχείο .passlock. Επιλέγετε πού θα το αποθηκεύσετε και πότε θα δημιουργήσετε εφεδρικό αντίγραφο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwords, notes and photos stay in your .passlock file. You choose where to keep it and when to back it up."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus contraseñas, notas y fotos se guardan en el archivo .passlock. Tú eliges dónde guardarlo y cuándo hacer una copia de seguridad."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus contraseñas, notas y fotos se guardan en el archivo .passlock. Tú eliges dónde guardarlo y cuándo respaldarlo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus contraseñas, notas y fotos se guardan en el archivo .passlock. Tú eliges dónde guardarlo y cuándo hacer una copia de seguridad."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus contraseñas, notas y fotos se guardan en el archivo .passlock. Tú eliges dónde guardarlo y cuándo respaldarlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salasanat, muistiinpanot ja kuvat säilyvät .passlock-tiedostossa. Valitset itse sen tallennuspaikan ja varmuuskopioinnin ajankohdan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos mots de passe, notes et photos restent dans votre fichier .passlock. Vous choisissez où le conserver et quand le sauvegarder."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos mots de passe, notes et photos restent dans votre fichier .passlock. Vous décidez où le conserver et quand en faire une copie de sauvegarde."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પાસવર્ડ, નોંધો અને ફોટા તમારી .passlock ફાઇલમાં રહે છે. ફાઇલ ક્યાં રાખવી અને બૅકઅપ ક્યારે લેવો તે તમે નક્કી કરો છો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסיסמאות, הפתקים והתמונות נשמרים בקובץ ‎.passlock. הבחירה היכן לשמור אותו ומתי לגבות אותו בידיך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड, नोट और फ़ोटो आपकी .passlock फ़ाइल में रहते हैं। आप चुनते हैं कि फ़ाइल कहाँ सहेजनी है और बैकअप कब लेना है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lozinke, bilješke i fotografije ostaju u datoteci .passlock. Vi birate gdje ćete je pohraniti i kada izraditi sigurnosnu kopiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A jelszavak, jegyzetek és fotók a .passlock fájlban maradnak. Ön dönti el, hová menti a fájlt, és mikor készít róla biztonsági másolatot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata sandi, catatan, dan foto tersimpan di file .passlock Anda. Anda memilih tempat menyimpan file dan waktu untuk mencadangkannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password, note e foto restano nel file .passlock. Scegli tu dove conservarlo e quando eseguire il backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワード、メモ、写真は .passlock ファイルに保存されます。保存場所もバックアップのタイミングも自分で選べます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಟಿಪ್ಪಣಿಗಳು ಮತ್ತು ಫೋಟೋಗಳು ನಿಮ್ಮ .passlock ಫೈಲ್‌ನಲ್ಲಿರುತ್ತವೆ. ಅದನ್ನು ಎಲ್ಲಿ ಇಡಬೇಕು ಮತ್ತು ಯಾವಾಗ ಬ್ಯಾಕಪ್ ಮಾಡಬೇಕು ಎಂಬುದನ್ನು ನೀವೇ ನಿರ್ಧರಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호, 메모, 사진은 .passlock 파일에 저장됩니다. 파일을 저장할 위치와 백업할 시점은 직접 정할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പാസ്‌വേഡുകളും കുറിപ്പുകളും ഫോട്ടോകളും നിങ്ങളുടെ .passlock ഫയലിൽ സൂക്ഷിക്കുന്നു. ഫയൽ എവിടെ സൂക്ഷിക്കണമെന്നും എപ്പോൾ ബാക്കപ്പ് എടുക്കണമെന്നും നിങ്ങൾക്ക് തീരുമാനിക്കാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड, नोट्स आणि फोटो तुमच्या .passlock फाइलमध्ये असतात. फाइल कुठे ठेवायची आणि बॅकअप कधी घ्यायचा हे तुम्ही ठरवता."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata laluan, nota dan foto disimpan dalam fail .passlock. Anda tentukan lokasi simpanan dan masa untuk membuat sandaran."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passord, notater og bilder lagres i .passlock-filen. Du velger hvor du vil lagre filen, og når du vil sikkerhetskopiere den."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je wachtwoorden, notities en foto’s blijven in je .passlock-bestand. Je kiest zelf waar je het bewaart en wanneer je een reservekopie maakt."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପାସୱାର୍ଡ, ନୋଟ୍ ଓ ଫଟୋ ଆପଣଙ୍କ .passlock ଫାଇଲ୍‌ରେ ରହେ। ଫାଇଲ୍ କେଉଁଠି ରଖିବେ ଓ କେବେ ବ୍ୟାକଅପ୍ ନେବେ ତାହା ଆପଣ ସ୍ଥିର କରନ୍ତି।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਸਵਰਡ, ਨੋਟ ਅਤੇ ਫ਼ੋਟੋਆਂ ਤੁਹਾਡੀ .passlock ਫ਼ਾਈਲ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। ਤੁਸੀਂ ਤੈਅ ਕਰਦੇ ਹੋ ਕਿ ਫ਼ਾਈਲ ਕਿੱਥੇ ਰੱਖਣੀ ਹੈ ਤੇ ਬੈਕਅੱਪ ਕਦੋਂ ਲੈਣਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasła, notatki i zdjęcia są przechowywane w pliku .passlock. Ty decydujesz, gdzie go zapisać i kiedy wykonać kopię zapasową."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senhas, notas e fotos ficam no arquivo .passlock. Você decide onde guardá-lo e quando fazer uma cópia de segurança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As palavras-passe, notas e fotografias ficam no ficheiro .passlock. Escolha onde o guardar e quando fazer uma cópia de segurança."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parolele, notițele și pozele rămân în fișierul .passlock. Alegi unde îl salvezi și când îi faci o copie de siguranță."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароли, заметки и фото хранятся в файле .passlock. Вы решаете, где его хранить и когда создавать резервную копию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslá, poznámky a fotky zostávajú v súbore .passlock. Sami si vyberiete, kam ho uložíte a kedy ho zálohujete."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesla, zapiski in fotografije ostanejo v datoteki .passlock. Sami izberete, kam jo shranite in kdaj jo varnostno kopirate."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lösenord, anteckningar och bilder sparas i din .passlock-fil. Du väljer var den sparas och när den säkerhetskopieras."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடவுச்சொற்கள், குறிப்புகள், படங்கள் உங்கள் .passlock கோப்பில் இருக்கும். அதை எங்கு வைப்பது, எப்போது காப்புப் பிரதி எடுப்பது என்பதை நீங்களே முடிவு செய்யலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాస్‌వర్డ్‌లు, నోట్స్, ఫోటోలు మీ .passlock ఫైల్‌లో ఉంటాయి. దాన్ని ఎక్కడ ఉంచాలో, ఎప్పుడు బ్యాకప్ చేయాలో మీరు నిర్ణయిస్తారు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสผ่าน โน้ต และรูปภาพเก็บอยู่ในไฟล์ .passlock คุณเลือกที่เก็บไฟล์และเวลาสำรองข้อมูลได้เอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parolalarınız, notlarınız ve fotoğraflarınız .passlock dosyasında kalır. Dosyayı nerede saklayacağınıza ve ne zaman yedekleyeceğinize siz karar verirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Паролі, нотатки й фотографії зберігаються у файлі .passlock. Ви вибираєте, де його зберігати та коли створювати резервну копію."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاس ورڈز، نوٹس اور تصاویر آپ کی ‎.passlock فائل میں رہتے ہیں۔ آپ طے کرتے ہیں کہ فائل کہاں محفوظ کرنی ہے اور کب اس کا بیک اپ لینا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật khẩu, ghi chú và ảnh được lưu trong tệp .passlock. Bạn chọn nơi lưu tệp và thời điểm sao lưu."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密码、笔记和图片保存在 .passlock 文件里，存放位置和备份时间由您决定。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼、筆記和照片都保存在 .passlock 檔案中。您可以自行決定儲存位置和備份時間。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "密碼、筆記和相片都儲存在 .passlock 檔案中。儲存位置和備份時間由你決定。"
+          }
+        }
+      }
+    },
     "Personal" : {
       "comment" : "Short suggested vault name. Tapping it fills the filename field.",
       "extractionState" : "manual",
@@ -63872,6 +65496,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "連接埠"
+          }
+        }
+      }
+    },
+    "Possible 256-bit keys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المفاتيح الممكنة بطول 256 بت"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "২৫৬-বিট কীর সম্ভাব্য সমন্বয়"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claus possibles de 256 bits"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možné 256bitové klíče"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulige 256-bitnøgler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mögliche 256-Bit-Schlüssel"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πιθανά κλειδιά 256 bit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible 256-bit keys"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves posibles de 256 bits"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves posibles de 256 bits"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves posibles de 256 bits"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claves posibles de 256 bits"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahdolliset 256-bittiset avaimet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clés de 256 bits possibles"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clés de 256 bits possibles"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "૨૫૬-બિટ કીના સંભવિત સંયોજનો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מפתחות אפשריים באורך 256 סיביות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256-बिट कुंजियों के संभावित संयोजन"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mogući 256-bitni ključevi"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lehetséges 256 bites kulcsok"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kemungkinan kombinasi kunci 256 bit"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possibili chiavi a 256 bit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256 ビット鍵の組み合わせ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256-ಬಿಟ್ ಕೀಗಳ ಸಾಧ್ಯ ಸಂಯೋಜನೆಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가능한 256비트 키 조합"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256-ബിറ്റ് കീകളുടെ സാധ്യമായ സംയോജനങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "२५६-बिट कीची संभाव्य संयोजने"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kombinasi kunci 256 bit yang mungkin"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mulige 256-bitsnøkler"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mogelijke 256-bits sleutels"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256-ବିଟ୍ କୀର ସମ୍ଭାବ୍ୟ ସଂଯୋଜନ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256-ਬਿੱਟ ਕੁੰਜੀਆਂ ਦੇ ਸੰਭਵ ਸੁਮੇਲ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Możliwe klucze 256-bitowe"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaves possíveis de 256 bits"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaves possíveis de 256 bits"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chei posibile pe 256 de biți"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возможные 256-битные ключи"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možné 256-bitové kľúče"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možni 256-bitni ključi"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Möjliga 256-bitarsnycklar"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சாத்தியமான 256 பிட் சாவிகள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సాధ్యమయ్యే 256-బిట్ కీలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จำนวนคีย์ 256 บิตที่เป็นไปได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olası 256 bitlik anahtarlar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можливі 256-бітні ключі"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256 بٹ کلیدوں کے ممکنہ امتزاج"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các tổ hợp khóa 256 bit có thể có"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256 位密钥的可能组合"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256 位元金鑰的可能組合"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "256 位元密鑰的可能組合"
           }
         }
       }
@@ -66678,16 +68637,334 @@
     "Purchases and restores" : {
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمليات الشراء واستعادتها"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কেনাকাটা ও কেনা আইটেম পুনরুদ্ধার"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compres i restauració"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nákupy a jejich obnovení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køb og gendannelse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe und Wiederherstellung"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αγορές και επαναφορά"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Purchases and restores"
           }
         },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases and restores"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases and restores"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases and restores"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases and restores"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases and restores"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras y restauración"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras y restauración"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras y restauración"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras y restauración"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostot ja niiden palautus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achats et restauration"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achats et restauration"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ખરીદી અને ખરીદેલી આઇટમ રિસ્ટોર કરવી"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רכישות ושחזור רכישות"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ख़रीदारी और उनकी बहाली"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kupnje i njihova obnova"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vásárlások és visszaállításuk"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembelian dan pemulihan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acquisti e ripristino"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購入と購入の復元"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಖರೀದಿ ಮತ್ತು ಖರೀದಿಗಳ ಮರುಸ್ಥಾಪನೆ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "구입 및 구입 내역 복원"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വാങ്ങലുകളും അവയുടെ പുനഃസ്ഥാപനവും"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "खरेदी आणि खरेदी केलेल्या बाबी रिस्टोअर करणे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pembelian dan pemulihan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kjøp og gjenoppretting"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aankopen en herstel"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କିଣାକିଣି ଓ କିଣିଥିବା ଆଇଟମ୍ ପୁନଃସ୍ଥାପନ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਖ਼ਰੀਦਦਾਰੀ ਤੇ ਖ਼ਰੀਦੀਆਂ ਚੀਜ਼ਾਂ ਨੂੰ ਰੀਸਟੋਰ ਕਰਨਾ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakupy i ich przywracanie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras e restauração"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras e restauro"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achiziții și restaurarea lor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покупки и их восстановление"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nákupy a ich obnovenie"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nakupi in obnovitev nakupov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Köp och återställning"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "வாங்குதல்களும் அவற்றை மீட்டெடுத்தலும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కొనుగోళ్లు, వాటిని పునరుద్ధరించడం"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ซื้อและกู้คืนรายการซื้อ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın alma ve geri yükleme"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покупки й відновлення покупок"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "خریداریاں اور ان کی بحالی"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mua và khôi phục giao dịch"
+          }
+        },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "购买与恢复"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買與回復購買項目"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買及還原購買項目"
           }
         }
       }
@@ -85379,6 +87656,341 @@
         }
       }
     },
+    "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتضمن التطبيق مفتاحًا مشتركًا. يمكن لأي شخص لديه الملف فتحه في التطبيق على جهاز آخر. يحمي قفل التطبيق هذا الجهاز فقط."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপে সবার জন্য একই এনক্রিপশন কী রয়েছে। ফাইলটি যার কাছে থাকবে, সে অন্য ডিভাইসে এই অ্যাপ দিয়ে এটি খুলতে পারবে। অ্যাপ লক শুধু এই ডিভাইসে সুরক্ষা দেয়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app inclou una clau compartida. Qualsevol persona que tingui l’arxiu el podrà obrir amb l’app en un altre dispositiu. El bloqueig de l’app només protegeix aquest dispositiu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikace obsahuje sdílený klíč. Každý, kdo má tento soubor, ho může v aplikaci otevřít na jiném zařízení. Zámek aplikace chrání jen toto zařízení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen indeholder en fælles nøgle. Alle med adgang til filen kan åbne den i appen på en anden enhed. Applåsen beskytter kun denne enhed."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App nutzt einen gemeinsamen Schlüssel. Wer die Datei hat, kann sie in PassLock öffnen. Die App-Sperre gilt nur auf diesem Gerät."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εφαρμογή περιλαμβάνει ένα κοινό κλειδί. Όποιος έχει το αρχείο μπορεί να το ανοίξει με την εφαρμογή σε άλλη συσκευή. Το κλείδωμα εφαρμογής προστατεύει μόνο αυτή τη συσκευή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app uses a shared key. Anyone with your file can open it in PassLock. App Lock only protects this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app incluye una clave compartida. Cualquiera que tenga el archivo podrá abrirlo en la app desde otro dispositivo. El bloqueo de la app solo protege este dispositivo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app incluye una clave compartida. Quien tenga el archivo podrá abrirlo en la app desde otro dispositivo. El bloqueo de la app solo protege este dispositivo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app incluye una clave compartida. Cualquiera que tenga el archivo podrá abrirlo en la app desde otro dispositivo. El bloqueo de la app solo protege este dispositivo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app incluye una clave compartida. Quien tenga el archivo podrá abrirlo en la app desde otro dispositivo. El bloqueo de la app solo protege este dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appi sisältää jaetun avaimen. Kuka tahansa tiedoston saanut voi avata sen apissa toisella laitteella. Apin lukitus suojaa vain tätä laitetta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app utilise une clé partagée. Toute personne qui a le fichier peut l’ouvrir dans PassLock. Le verrouillage de l’app ne protège que cet appareil."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app utilise une clé partagée. Quiconque a le fichier peut l’ouvrir dans PassLock. Le verrouillage de l’app protège seulement cet appareil."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઍપમાં બધા માટે એક જ એન્ક્રિપ્શન કી છે. જેની પાસે ફાઇલ હોય તે બીજા ડિવાઇસ પર આ ઍપમાં ફાઇલ ખોલી શકે છે. ઍપ લૉક ફક્ત આ ડિવાઇસ પર જ સુરક્ષા આપે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היישום כולל מפתח משותף. כל מי שהקובץ ברשותו יכול לפתוח אותו ביישום במכשיר אחר. נעילת היישום מגינה רק על מכשיר זה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप में सभी के लिए एक ही एन्क्रिप्शन कुंजी है। जिसके पास फ़ाइल है, वह उसे किसी दूसरे डिवाइस पर इस ऐप में खोल सकता है। ऐप लॉक सिर्फ़ इस डिवाइस पर सुरक्षा देता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacija sadrži zajednički ključ. Svatko tko ima datoteku može je otvoriti u aplikaciji na drugom uređaju. Zaključavanje aplikacije štiti samo ovaj uređaj."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az alkalmazás közös kulcsot tartalmaz. Akinél megvan a fájl, egy másik eszközön is megnyithatja az alkalmazással. Az alkalmazászár csak ezt az eszközt védi."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App ini menyertakan kunci bersama. Siapa pun yang memiliki file ini dapat membukanya di app pada perangkat lain. Kunci App hanya melindungi perangkat ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app usa una chiave condivisa. Chiunque abbia il file può aprirlo in PassLock. Il blocco dell’app protegge solo questo dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリは共通の鍵を使用します。ファイルを持つ人は誰でもこのアプリで開けます。アプリのロックはこのデバイスでのみ有効です。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆ್ಯಪ್‌ನಲ್ಲಿ ಎಲ್ಲರಿಗೂ ಒಂದೇ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಕೀ ಇದೆ. ಫೈಲ್ ಹೊಂದಿರುವ ಯಾರಾದರೂ ಅದನ್ನು ಮತ್ತೊಂದು ಸಾಧನದಲ್ಲಿ ಈ ಆ್ಯಪ್ ಬಳಸಿ ತೆರೆಯಬಹುದು. ಆ್ಯಪ್ ಲಾಕ್ ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ರಕ್ಷಣೆ ನೀಡುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱은 공통 암호화 키를 사용합니다. 파일이 있으면 누구나 이 앱에서 열 수 있습니다. 앱 잠금은 이 기기에서만 적용됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ആപ്പിൽ എല്ലാവർക്കും ഒരേ എൻക്രിപ്ഷൻ കീ ആണ് ഉപയോഗിക്കുന്നത്. ഫയൽ കൈവശമുള്ള ആർക്കും മറ്റൊരു ഉപകരണത്തിൽ ഈ ആപ്പ് ഉപയോഗിച്ച് അത് തുറക്കാം. ആപ്പ് ലോക്ക് ഈ ഉപകരണത്തിൽ മാത്രമേ സംരക്ഷണം നൽകൂ."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ॲपमध्ये सर्वांसाठी एकच एन्क्रिप्शन की आहे. फाइल असलेली कोणतीही व्यक्ती ती दुसऱ्या डिव्हाइसवर या ॲपमध्ये उघडू शकते. ॲप लॉक फक्त या डिव्हाइसवर संरक्षण देते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App ini mengandungi kunci yang dikongsi bersama. Sesiapa yang mempunyai fail ini boleh membukanya dalam app pada peranti lain. Kunci App hanya melindungi peranti ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen har en felles nøkkel. Alle som har filen, kan åpne den i appen på en annen enhet. Applåsen beskytter bare denne enheten."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De app bevat een gedeelde sleutel. Iedereen met het bestand kan het op een ander apparaat in de app openen. De appvergrendeling beschermt alleen dit apparaat."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପ୍‌ରେ ସମସ୍ତଙ୍କ ପାଇଁ ଗୋଟିଏ ଏନକ୍ରିପସନ୍ କୀ ଅଛି। ଫାଇଲ୍ ଯାହା ପାଖରେ ଥିବ ସେ ଅନ୍ୟ ଡିଭାଇସ୍‌ରେ ଏହି ଆପ୍ ଦ୍ୱାରା ଏହାକୁ ଖୋଲିପାରିବେ। ଆପ୍ ଲକ୍ କେବଳ ଏହି ଡିଭାଇସ୍‌ରେ ସୁରକ୍ଷା ଦିଏ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਵਿੱਚ ਸਾਰਿਆਂ ਲਈ ਇੱਕੋ ਇਨਕ੍ਰਿਪਸ਼ਨ ਕੁੰਜੀ ਹੈ। ਜਿਸ ਕੋਲ ਵੀ ਫ਼ਾਈਲ ਹੈ, ਉਹ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ ’ਤੇ ਇਸ ਐਪ ਵਿੱਚ ਫ਼ਾਈਲ ਖੋਲ੍ਹ ਸਕਦਾ ਹੈ। ਐਪ ਲੌਕ ਸਿਰਫ਼ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਸੁਰੱਖਿਆ ਦਿੰਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacja zawiera wspólny klucz. Każdy, kto ma ten plik, może otworzyć go w aplikacji na innym urządzeniu. Blokada aplikacji chroni tylko to urządzenie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app inclui uma chave compartilhada. Quem tiver o arquivo poderá abri-lo no app em outro dispositivo. O bloqueio do app protege apenas este dispositivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A aplicação inclui uma chave partilhada. Qualquer pessoa com o ficheiro pode abri-lo na aplicação noutro dispositivo. O bloqueio da aplicação só protege este dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicația include o cheie comună. Oricine are fișierul îl poate deschide în aplicație pe alt dispozitiv. Blocarea aplicației protejează doar acest dispozitiv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В приложение встроен общий ключ. Любой, у кого есть файл, может открыть его в приложении на другом устройстве. Блокировка приложения защищает только это устройство."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apka obsahuje zdieľaný kľúč. Každý, kto má tento súbor, ho môže otvoriť v apke na inom zariadení. Zámok apky chráni len toto zariadenie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikacija vsebuje skupni ključ. Kdor ima datoteko, jo lahko odpre v aplikaciji v drugi napravi. Zaklep aplikacije ščiti le to napravo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appen innehåller en gemensam nyckel. Alla som har filen kan öppna den i appen på en annan enhet. Applåset skyddar bara den här enheten."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செயலியில் அனைவருக்கும் பொதுவான குறியாக்கச் சாவி உள்ளது. கோப்பை வைத்திருக்கும் எவரும் வேறொரு சாதனத்தில் இந்தச் செயலி மூலம் அதைத் திறக்கலாம். செயலிப் பூட்டு இந்தச் சாதனத்தில் மட்டுமே பாதுகாப்பளிக்கும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యాప్‌లో అందరికీ ఒకే ఎన్‌క్రిప్షన్ కీ ఉంది. ఫైల్ ఉన్న ఎవరైనా మరో పరికరంలో ఈ యాప్‌తో దాన్ని తెరవగలరు. యాప్ లాక్ ఈ పరికరంలో మాత్రమే రక్షణ కల్పిస్తుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แอปใช้คีย์เข้ารหัสร่วมกัน ทุกคนที่มีไฟล์นี้สามารถเปิดไฟล์ในแอปได้ การล็อกแอปมีผลเฉพาะบนอุปกรณ์นี้เท่านั้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamada ortak bir anahtar bulunur. Dosyaya sahip olan herkes dosyayı başka bir aygıtta uygulamayla açabilir. Uygulama kilidi yalnızca bu aygıtı korur."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У програму вбудовано спільний ключ. Кожен, хто має цей файл, може відкрити його в програмі на іншому пристрої. Блокування програми захищає лише цей пристрій."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایپ میں سب کے لیے ایک ہی انکرپشن کلید شامل ہے۔ جس کے پاس بھی فائل ہو، وہ اسے کسی اور ڈیوائس پر اس ایپ میں کھول سکتا ہے۔ ایپ لاک صرف اس ڈیوائس پر تحفظ دیتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng có sẵn một khóa dùng chung. Bất kỳ ai có tệp này đều có thể mở tệp bằng ứng dụng trên thiết bị khác. Tính năng khóa ứng dụng chỉ bảo vệ thiết bị này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用使用通用密钥。拿到文件的人可以用密码卫士打开它。应用锁只保护本机。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 App 使用共用金鑰。任何取得檔案的人都能用此 App 開啟檔案。App 鎖定僅適用於這部裝置。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 App 使用共用密鑰。任何取得檔案的人都可用此 App 開啟檔案。App 鎖定只適用於這部裝置。"
+          }
+        }
+      }
+    },
     "The copy includes saved items, attachments and password history. Make a new copy after changes." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -85727,341 +88339,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前的密碼會保留在紀錄中。還原只會更新保險庫內的密碼，網站或 App 的密碼不會隨之更改。"
-          }
-        }
-      }
-    },
-    "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مستودع GitHub خاص حاليًا. نخطط لنشر الشفرة عند إرسال الإصدار 3.0 للمراجعة."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub রিপোজিটরিটি এখন ব্যক্তিগত। সংস্করণ 3.0 পর্যালোচনার জন্য পাঠানোর সময় কোড প্রকাশ করার পরিকল্পনা আছে।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El repositori de GitHub és privat. Tenim previst publicar el codi quan enviem la versió 3.0 a revisió."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repozitář na GitHubu je zatím soukromý. Kód plánujeme zveřejnit, až verzi 3.0 odešleme ke schválení."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kodelageret på GitHub er privat. Vi planlægger at offentliggøre koden, når vi sender version 3.0 til godkendelse."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das GitHub-Repository ist derzeit privat. Wir planen, den Code zu veröffentlichen, wenn wir Version 3.0 zur Prüfung einreichen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Το αποθετήριο στο GitHub είναι προς το παρόν ιδιωτικό. Σκοπεύουμε να δημοσιεύσουμε τον κώδικα όταν υποβάλουμε την έκδοση 3.0 για έλεγχο."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The GitHub repository is private. We plan to publish the code when we submit version 3.0 for review."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El repositorio de GitHub es privado por ahora. Tenemos previsto publicar el código cuando enviemos la versión 3.0 a revisión."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por ahora, el repositorio de GitHub es privado. Planeamos publicar el código cuando enviemos la versión 3.0 a revisión."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El repositorio de GitHub es privado por ahora. Tenemos previsto publicar el código cuando enviemos la versión 3.0 a revisión."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Por ahora, el repositorio de GitHub es privado. Planeamos publicar el código cuando enviemos la versión 3.0 a revisión."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub-tietovarasto on toistaiseksi yksityinen. Aiomme julkaista koodin, kun lähetämme version 3.0 tarkistettavaksi."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le dépôt GitHub est privé pour le moment. Nous prévoyons de publier le code lorsque nous soumettrons la version 3.0 pour validation."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le dépôt GitHub est privé pour l’instant. Nous prévoyons de publier le code lorsque nous soumettrons la version 3.0 pour évaluation."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub રિપોઝિટરી હાલ ખાનગી છે. વર્ઝન 3.0 સમીક્ષા માટે મોકલીએ ત્યારે કોડ જાહેર કરવાની અમારી યોજના છે."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "המאגר ב-GitHub פרטי כרגע. בכוונתנו לפרסם את הקוד כשנשלח את גרסה 3.0 לבדיקה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub रिपॉज़िटरी फ़िलहाल निजी है। वर्शन 3.0 को समीक्षा के लिए भेजते समय हम कोड सार्वजनिक करने की योजना बना रहे हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repozitorij na GitHubu trenutačno je privatan. Planiramo objaviti kod kad pošaljemo verziju 3.0 na pregled."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A GitHub-tároló egyelőre privát. Terveink szerint a 3.0-s verzió ellenőrzésre való beküldésekor tesszük közzé a kódot."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repositori GitHub saat ini bersifat privat. Kami berencana membuka kode sumber saat mengajukan versi 3.0 untuk ditinjau."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il repository GitHub è attualmente privato. Prevediamo di pubblicare il codice quando invieremo la versione 3.0 per la revisione."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub リポジトリは現在非公開です。バージョン 3.0 を審査に提出する際に、ソースコードを公開する予定です。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub ರೆಪೊಸಿಟರಿ ಸದ್ಯಕ್ಕೆ ಖಾಸಗಿಯಾಗಿದೆ. ಆವೃತ್ತಿ 3.0 ಅನ್ನು ಪರಿಶೀಲನೆಗೆ ಸಲ್ಲಿಸುವಾಗ ಕೋಡ್ ಪ್ರಕಟಿಸಲು ಯೋಜಿಸಿದ್ದೇವೆ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub 저장소는 현재 비공개입니다. 3.0 버전을 심사에 제출할 때 소스 코드를 공개할 예정입니다."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub റെപ്പോസിറ്ററി ഇപ്പോൾ സ്വകാര്യമാണ്. പതിപ്പ് 3.0 അവലോകനത്തിനായി സമർപ്പിക്കുമ്പോൾ കോഡ് പ്രസിദ്ധീകരിക്കാൻ ഞങ്ങൾ പദ്ധതിയിടുന്നു."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub रिपॉझिटरी सध्या खाजगी आहे. आवृत्ती 3.0 पुनरावलोकनासाठी पाठवताना कोड सार्वजनिक करण्याची आमची योजना आहे."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repositori GitHub ini masih peribadi. Kami merancang untuk menerbitkan kod apabila versi 3.0 dihantar untuk semakan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kodelageret på GitHub er foreløpig privat. Vi planlegger å offentliggjøre koden når vi sender inn versjon 3.0 til vurdering."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De GitHub-repository is voorlopig privé. We zijn van plan de code te publiceren wanneer we versie 3.0 ter beoordeling indienen."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub ରିପୋଜିଟୋରୀ ଏବେ ବ୍ୟକ୍ତିଗତ ଅଛି। ସଂସ୍କରଣ 3.0 ସମୀକ୍ଷା ପାଇଁ ପଠାଇବା ବେଳେ କୋଡ୍ ସାର୍ବଜନୀନ କରିବାକୁ ଆମେ ଯୋଜନା କରିଛୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub ਰਿਪੋਜ਼ਿਟਰੀ ਹਾਲੇ ਨਿੱਜੀ ਹੈ। ਵਰਜਨ 3.0 ਨੂੰ ਸਮੀਖਿਆ ਲਈ ਭੇਜਣ ਵੇਲੇ ਕੋਡ ਜਨਤਕ ਕਰਨ ਦੀ ਸਾਡੀ ਯੋਜਨਾ ਹੈ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repozytorium na GitHubie jest obecnie prywatne. Planujemy opublikować kod, gdy prześlemy wersję 3.0 do weryfikacji."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O repositório no GitHub é privado por enquanto. Planejamos publicar o código quando enviarmos a versão 3.0 para análise."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O repositório no GitHub é privado de momento. Prevemos publicar o código quando enviarmos a versão 3.0 para avaliação."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Depozitul GitHub este momentan privat. Intenționăm să publicăm codul când trimitem versiunea 3.0 spre verificare."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Репозиторий на GitHub пока закрыт. Мы планируем опубликовать код, когда отправим версию 3.0 на проверку."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repozitár na GitHube je zatiaľ súkromný. Kód plánujeme zverejniť, keď verziu 3.0 odošleme na kontrolu."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Repozitorij na GitHubu je za zdaj zaseben. Kodo nameravamo objaviti, ko bomo različico 3.0 poslali v pregled."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kodarkivet på GitHub är privat tills vidare. Vi planerar att publicera koden när vi skickar in version 3.0 för granskning."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub களஞ்சியம் தற்போது தனிப்பட்டதாக உள்ளது. பதிப்பு 3.0 ஐ மதிப்பாய்வுக்கு அனுப்பும்போது குறியீட்டை வெளியிடத் திட்டமிட்டுள்ளோம்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub రిపోజిటరీ ప్రస్తుతం ప్రైవేట్‌గా ఉంది. వెర్షన్ 3.0ని సమీక్షకు పంపినప్పుడు కోడ్‌ను ప్రచురించాలని మేము భావిస్తున్నాం."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ขณะนี้คลังโค้ดบน GitHub ยังเป็นส่วนตัว เราวางแผนจะเผยแพร่โค้ดเมื่อส่งเวอร์ชัน 3.0 ให้ตรวจสอบ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub deposu şu anda gizli. 3.0 sürümünü incelemeye gönderdiğimizde kodu yayımlamayı planlıyoruz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Репозиторій на GitHub поки що закритий. Ми плануємо опублікувати код, коли надішлемо версію 3.0 на перевірку."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub ریپوزٹری فی الحال نجی ہے۔ ہمارا ارادہ ہے کہ ورژن 3.0 جائزے کے لیے بھیجتے وقت کوڈ شائع کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kho mã trên GitHub hiện ở chế độ riêng tư. Chúng tôi dự định công khai mã nguồn khi gửi phiên bản 3.0 để xét duyệt."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub 仓库目前为私有，计划在 3.0 提交审核时公开源码。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub 儲存庫目前不公開，預計在 3.0 版送審時公開原始碼。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GitHub 儲存庫暫未公開，計劃在提交 3.0 版本審核時公開原始碼。"
           }
         }
       }
@@ -99098,6 +101375,341 @@
         }
       }
     },
+    "View the source on GitHub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عرض الشفرة المصدرية على GitHub"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub-এ সোর্স কোড দেখুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra el codi font al GitHub"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit zdrojový kód na GitHubu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se kildekoden på GitHub"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode auf GitHub ansehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προβολή πηγαίου κώδικα στο GitHub"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View the source on GitHub"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el código fuente en GitHub"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el código fuente en GitHub"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el código fuente en GitHub"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver el código fuente en GitHub"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katso lähdekoodi GitHubissa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le code source sur GitHub"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir le code source sur GitHub"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub પર સોર્સ કોડ જુઓ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצגת קוד המקור ב‑GitHub"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub पर सोर्स कोड देखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pogledajte izvorni kod na GitHubu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forráskód megtekintése a GitHubon"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat kode sumber di GitHub"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi il codice su GitHub"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub でソースコードを見る"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub ನಲ್ಲಿ ಮೂಲ ಕೋಡ್ ನೋಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub에서 소스 코드 보기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub-ൽ സോഴ്‌സ് കോഡ് കാണുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub वर सोर्स कोड पाहा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat kod sumber di GitHub"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se kildekoden på GitHub"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk de broncode op GitHub"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubରେ ସୋର୍ସ କୋଡ୍ ଦେଖନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub ’ਤੇ ਸੋਰਸ ਕੋਡ ਦੇਖੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobacz kod źródłowy w GitHubie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o código-fonte no GitHub"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver o código-fonte no GitHub"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vezi codul sursă pe GitHub"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Посмотреть код на GitHub"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť zdrojový kód na GitHube"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogled izvorne kode na GitHubu"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa källkoden på GitHub"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub இல் மூலக் குறியீட்டைப் பார்க்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHubలో సోర్స్ కోడ్ చూడండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูซอร์สโค้ดบน GitHub"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak kodunu GitHub’da görüntüle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянути код на GitHub"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub پر سورس کوڈ دیکھیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem mã nguồn trên GitHub"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GitHub 查看源码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GitHub 查看原始碼"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GitHub 查看原始碼"
+          }
+        }
+      }
+    },
     "View third-party licenses" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -101475,6 +104087,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保护范围"
+          }
+        }
+      }
+    },
+    "What’s included" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مزايا العضوية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সদস্যপদের সুবিধা"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Què inclou"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co získáte"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det får du"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthaltene Vorteile"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τι περιλαμβάνεται"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What’s included"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué incluye"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué incluye"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué incluye"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué incluye"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jäsenedut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos avantages"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos avantages"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સભ્યપદના લાભ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מה כלול"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सदस्यता के फ़ायदे"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Što dobivate"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tagsági előnyök"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manfaat keanggotaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa include"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会員特典"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸದಸ್ಯತ್ವದ ಪ್ರಯೋಜನಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "회원 혜택"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "അംഗത്വ ആനുകൂല്യങ്ങൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सदस्यत्वाचे फायदे"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faedah keahlian"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dette får du"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat je krijgt"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସଦସ୍ୟତାର ସୁବିଧା"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੈਂਬਰਸ਼ਿਪ ਦੇ ਫ਼ਾਇਦੇ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co zyskujesz"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que está incluído"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O que está incluído"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beneficii incluse"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что входит"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čo získate"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaj prejmete"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det här ingår"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உறுப்பினர் பலன்கள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సభ్యత్వ ప్రయోజనాలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สิทธิประโยชน์สำหรับสมาชิก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üyelik avantajları"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Що входить"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رکنیت کے فوائد"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền lợi thành viên"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会员权益"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會員權益"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會員權益"
           }
         }
       }

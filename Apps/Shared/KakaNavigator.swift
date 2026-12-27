@@ -32,9 +32,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
     case introBackup
     case introOffer
     case transparency
-    case sourceCode
-    case thirdParty
-    case encryption
     case dataPrivacy
     case terms
     case backup
@@ -73,9 +70,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
         case .introBackup: return KakaL("备份与换机", "Backups & New Devices")
         case .introOffer: return KakaPage.premium.title
         case .transparency: return KakaL("透明度", "Transparency")
-        case .sourceCode: return KakaL("源代码", "Source Code")
-        case .thirdParty: return KakaL("第三方组件", "Third-Party Components")
-        case .encryption: return KakaL("加密与密钥", "Encryption & Keys")
         case .dataPrivacy: return KakaL("隐私说明", "Privacy Notice")
         case .terms: return KakaL("使用条款", "Terms of Use")
         case .backup: return KakaL("备份与恢复", "Backup & Restore")

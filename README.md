@@ -2,19 +2,19 @@
 
 PassLock is an offline password manager. Keep logins, notes, password history and photos together in a local `.passlock` file. You choose where to store each vault and when to move a copy to another device. No PassLock account is required.
 
-**Version 3.0.0 is in development.** The [GitHub repository](https://github.com/MeloDreek/PassLock_Apple) is private. We plan to publish the source when we submit 3.0 for review. The project license is still under consideration.
+**Version 3.0.0 is in development.** Browse the [source on GitHub](https://github.com/MeloDreek/PassLock_Apple). The project license is still under consideration.
 
 > [!IMPORTANT]
 > Use fictional data while testing. Both apps bundle the same legacy encryption key. Anyone with a copy of your vault can open it in a compatible build on another device. App Lock protects the interface on your device. It does not add a password to the file. Keep vaults, exports and backups private.
 
-![PassLock on iPhone showing a sample vault, item details, security checks and the source publication plan](Docs/PassLock-Preview.jpg)
+![Earlier iPhone preview of the vault, item details, security checks and Transparency](Docs/PassLock-Preview.jpg)
 
 ## What works today
 
 - Create and open local vaults, choose from [13 templates](Apps/Shared/KakaDetailPages.swift), edit older Standalone Password items, add photos, and restore previous passwords.
 - Search by title, type, list subtitle or any associated website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
 - Export an entire vault and [preview an import](Apps/Shared/KakaImportPreview.swift) before opening it separately or merging selected records.
-- Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** shows the source publication plan, the GitHub address, privacy details, encryption limits and third-party licenses.
+- Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** links to the source on GitHub and explains local storage, encryption and the shared key. The same page lists the third-party components and their license.
 
 The authenticator, credential provider extensions, purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently generate TOTP codes, supply credentials to other apps, charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
 
@@ -127,6 +127,6 @@ The last onboarding page and the standalone [Pro page](Apps/Shared/KakaPaywall.s
 
 [Architecture](Docs/Architecture.md) · [Technical specification](Docs/Technical-Specification.md) · [Refactoring plan](Docs/Refactoring-Plan.md) · [Migration guide](Docs/Data-Migration.md)
 
-Keep `LocalOnly/`, build products, keys, certificates and personal data out of Git. Before publishing, review the [open-source scope](Docs/Technical-Specification.md#open-source-scope). Once the repository is publicly accessible, set `KakaBrand.sourcePublished` in [KakaBrand.swift](Apps/Shared/KakaBrand.swift) to `true` and update this README.
+Keep `LocalOnly/`, build products, keys, certificates and personal data out of Git. Before publishing, review the [open-source scope](Docs/Technical-Specification.md#open-source-scope). Check the link in Transparency while signed out of GitHub before submitting the app. The page uses the release copy in every build.
 
 Contact [support@kakainc.com](mailto:support@kakainc.com). Please omit passwords, personal photos and vault files.
