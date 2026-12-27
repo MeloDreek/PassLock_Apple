@@ -123,11 +123,13 @@ private struct KakaWindow: View {
             .onChange(of: session.screen) { screen in
                 if screen == .open {
                     nav.refreshVaults()
+                    KakaFillPublisher.shared.resume()
                 }
             }
             .onChange(of: phase) { phase in
                 guard phase == .active, session.screen == .open else { return }
                 nav.refreshVaults()
+                KakaFillPublisher.shared.refresh()
             }
     }
 }

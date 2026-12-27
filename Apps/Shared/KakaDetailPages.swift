@@ -541,7 +541,7 @@ private struct KakaWebsiteEditor: View {
                 if index > 0 { KakaDivider() }
                 HStack(spacing: 10) {
                     Image(systemName: "globe").foregroundColor(KakaTheme.muted).accessibilityHidden(true)
-                    TextField("https://", text: address(id))
+                    TextField("", text: address(id), prompt: Text(verbatim: "example.com"))
                         .textFieldStyle(.plain)
                         .disableAutocorrection(true)
                         #if os(iOS)

@@ -2,12 +2,23 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>KakaAutoFillAccessGroup</key>
+    <string>$(DEVELOPMENT_TEAM).group.sharepassword.PassLock</string>
+    <key>NSFaceIDUsageDescription</key>
+    <string>Verify your identity to fill passwords.</string>
     <key>NSExtension</key>
     <dict>
         <key>NSExtensionAttributes</key>
         <dict>
             <key>ASCredentialProviderExtensionShowsConfigurationUI</key>
-            <false/>
+            <true/>
+            <key>ASCredentialProviderExtensionCapabilities</key>
+            <dict>
+                <key>ProvidesPasswords</key>
+                <true/>
+                <key>ShowsConfigurationUI</key>
+                <true/>
+            </dict>
         </dict>
         <key>NSExtensionPointIdentifier</key>
         <string>com.apple.authentication-services-credential-provider-ui</string>

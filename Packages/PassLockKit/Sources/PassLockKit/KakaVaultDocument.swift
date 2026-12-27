@@ -1,4 +1,5 @@
 import Foundation
+import KakaAutoFillKit
 
 /// Stable wire identifiers. Labels, symbols and localized suggestions live in the app.
 public enum KakaKind: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -155,31 +156,7 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
     /// Exact hosts only, in display order. Never infer a parent or sibling domain.
     public var websiteHosts: [String] {
         var seen = Set<String>()
-        return websites.compactMap { Self.websiteHost($0.url) }.filter { seen.insert($0).inserted }
-    }
-
-    private static func websiteHost(_ address: String) -> String? {
-        let value = address.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !value.isEmpty, !value.contains("\\"), !value.contains(where: \.isWhitespace) else { return nil }
-        // A scheme inside a redirect parameter is not the scheme of this address.
-        let prefix = value.prefix { $0 != "/" && $0 != "?" && $0 != "#" }
-        let absolute = prefix.hasSuffix(":") ? value : "https://" + value
-        guard let parts = URLComponents(string: absolute),
-              let scheme = parts.scheme?.lowercased(), scheme == "https" || scheme == "http",
-              parts.user == nil, parts.password == nil, (1...65535).contains(parts.port ?? 443),
-              var host = parts.url?.host?.lowercased(), !host.isEmpty else { return nil }
-        if parts.host?.hasPrefix("[") == true {
-            if host.hasPrefix("["), host.hasSuffix("]") { host = String(host.dropFirst().dropLast()) }
-            var bytes = in6_addr()
-            return inet_pton(AF_INET6, host, &bytes) == 1 ? host : nil
-        }
-        if host.hasSuffix(".") { host.removeLast() }
-        guard (1...253).contains(host.utf8.count),
-              host.split(separator: ".", omittingEmptySubsequences: false).allSatisfy({ label in
-                  (1...63).contains(label.utf8.count) && label.first != "-" && label.last != "-" &&
-                      label.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }
-              }) else { return nil }
-        return host
+        return websites.compactMap { KakaFillHost.normalize($0.url) }.filter { seen.insert($0).inserted }
     }
 
     fileprivate static func cleanedWebsites(_ websites: [KakaWebsite]) -> [KakaWebsite] {
@@ -256,6 +233,19 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
         try fields.encode(Self.schema, forKey: .schema)
         try fields.encode(id, forKey: .id)
         try fields.encode(items, forKey: .items)
+    }
+
+    /// The provider can only access the current, website-scoped credentials in this projection.
+    public var autoFillEntries: [KakaFillEntry] {
+        items.compactMap { item in
+            guard item.kind == .login || item.kind == .email,
+                  !item.account.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let current = item.currentPassword, !current.password.isEmpty else { return nil }
+            let hosts = item.websiteHosts
+            guard !hosts.isEmpty else { return nil }
+            return KakaFillEntry(id: item.id, title: item.title, username: item.account,
+                                 password: current.password, hosts: hosts)
+        }
     }
 
     /// History always comes from the committed record. UI drafts cannot rewrite it.

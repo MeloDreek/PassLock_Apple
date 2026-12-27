@@ -109,8 +109,7 @@ struct KakaSecurityPages: View {
                 KakaRow(KakaPage.privacy.title, icon: "lock.shield",
                         color: nav.theme.accent) { nav.go(.privacy) }
                 KakaDivider()
-                KakaRow(KakaPage.autofill.title, icon: "key",
-                        color: nav.theme.accent) { nav.go(.autofill) }
+                KakaAutoFillRow()
                 KakaDivider()
                 KakaMenuRow(identifier: "settings.appearance",
                             title: KakaL("外观", "Appearance"), icon: "circle.lefthalf.filled",
@@ -158,7 +157,7 @@ struct KakaSecurityPages: View {
                                          "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."))
             }
             KakaPanel {
-                KakaRow(KakaPage.autofill.title, icon: "key", color: nav.theme.accent) { nav.go(.autofill) }
+                KakaAutoFillRow()
                 KakaDivider()
                 contact
             }

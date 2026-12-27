@@ -15,8 +15,21 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 - Search by title, type, list subtitle or any associated website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
 - Export an entire vault and [preview an import](Apps/Shared/KakaImportPreview.swift) before opening it separately or merging selected records.
 - Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** links to the source on GitHub and explains local storage, encryption and the shared key. The same page lists the third-party components and their license.
+- Use [Password AutoFill](#password-autofill) with a verified account from the most recently opened vault.
 
-The authenticator, credential provider extensions, purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently generate TOTP codes, supply credentials to other apps, charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+The authenticator, purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently generate TOTP codes, charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+
+## Password AutoFill
+
+1. Open a vault. Save a **Login** or **Email Account** with a username, a current password and at least one website. Enter `example.com` or paste an HTTP or HTTPS URL. Add each additional hostname, including subdomains, to the same item.
+2. In **Settings → Password AutoFill**, enable PassLock in your device’s AutoFill settings. Tap **Done** on the confirmation screen and return to PassLock. The app checks the system status and shows the selected vault and eligible accounts.
+3. Choose a system suggestion or open PassLock from the password picker. Verify your identity on the device. A manual selection for a different or unknown site requires confirmation.
+
+Some devices allow manual selection while the system suggestion store is unavailable. If needed, turn on **Keep a copy for manual selection** in PassLock. This opt-in keeps the encrypted local copy even when suggestions are off. To remove it, turn off the option and disable the system provider, then return to PassLock.
+
+The host gives the system domains, usernames and opaque record identifiers for suggestions. The [provider](Apps/AutoFill/KakaCredentialProviderViewController.swift) can work offline after the host closes. Each request requires device authentication. **Lock Now** pauses filling until you unlock PassLock. An automatic background lock expires any open picker and permits a fresh authenticated request.
+
+The [shared module](Packages/PassLockKit/Sources/KakaAutoFillKit) stores a minimal encrypted copy under `group.sharepassword.PassLock` using a separate device-only key in the data protection Keychain. The two host apps and both extensions need matching AutoFill, App Group and Keychain Sharing entitlements. The extensions do not bundle the vault key or read the UIKit cache. See [the specification](Docs/Technical-Specification.md#6-password-autofill) for limits and device testing.
 
 ## Build and run
 
@@ -29,7 +42,7 @@ Open [PassLock.xcworkspace](PassLock.xcworkspace/contents.xcworkspacedata) in Xc
 
 Both host apps require a local **32-byte binary key** at `LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key` in Debug and Release. The file is intentionally excluded from Git. For an isolated development build, use a separate test key at that path. Keep it stable while testing. Never overwrite an existing key. A build with a different key cannot open the original app’s vaults. The extensions do not bundle this resource.
 
-Both build configurations use `com.SecretVault.www` and append `.PasswordAutoFillExtension` for the extension. Installing a debug build with those identifiers can replace the existing app. Use a dedicated simulator or override `PRODUCT_BASE_IDENTIFIER` for isolated UI tests. Earlier `.development` builds have separate containers. Distribution signing, access to legacy containers and upgrades with real accounts still require validation.
+Both build configurations use `com.SecretVault.www` and append `.PasswordAutoFillExtension` for the extension. Installing a debug build with those identifiers can replace the existing app. Use a dedicated simulator or override `PRODUCT_BASE_IDENTIFIER` and use separate App Group and Keychain identifiers for isolated UI tests. Earlier `.development` builds have separate containers. Distribution signing, access to legacy containers and upgrades with real accounts still require validation.
 
 ### Run the tests
 
@@ -39,7 +52,7 @@ The [Swift package](Packages/PassLockKit/Package.swift) tests run independently 
 swift test --package-path Packages/PassLockKit
 ```
 
-The self-contained tests use synthetic data and temporary keys. They cover [password checks](Packages/PassLockKit/Tests/PassLockKitTests/KakaPasswordCheckTests.swift), [import decisions and rollback](Packages/PassLockKit/Tests/PassLockKitTests/KakaImportPlanTests.swift), file handling, history and App Lock. Tests requiring private migration fixtures skip automatically when the environment variable is absent. If you have those synthetic fixtures locally, run
+The self-contained tests use synthetic data and temporary keys. They cover [AutoFill matching and revocation](Packages/PassLockKit/Tests/PassLockKitTests/KakaAutoFillTests.swift), [password checks](Packages/PassLockKit/Tests/PassLockKitTests/KakaPasswordCheckTests.swift), [import decisions and rollback](Packages/PassLockKit/Tests/PassLockKitTests/KakaImportPlanTests.swift), file handling, history and App Lock. Tests requiring private migration fixtures skip automatically when the environment variable is absent. If you have those synthetic fixtures locally, run
 
 ```sh
 PASSLOCK_FIXTURES="$PWD/LocalOnly/Legacy-2.7.0" swift test --package-path Packages/PassLockKit

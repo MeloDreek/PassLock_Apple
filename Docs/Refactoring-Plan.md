@@ -33,7 +33,7 @@ The [technical specification](Technical-Specification.md) defines constraints, t
 | Legacy decryption | Use the original key for both the compatibility reader and new vaults. Use a separate key and synthetic data for public tests. | Verify the entire legacy workflow in Step 3. |
 | Pricing and prior entitlements | Offer annual subscriptions and individual lifetime purchases. Preserve access for paying customers first. Final prices, quotas and product IDs remain open. | Check old entitlements in Step 0. Finalize new rules before Step 7. |
 
-**Implementation status.** Both platforms support local encrypted files, 13 templates, existing Standalone Password records, photo attachments, password history, whole-vault export and per-item import previews. Local synthetic fixtures exist for the old UIKit app. Legacy migration, signed upgrades, system AutoFill, Authenticator and real purchases remain incomplete. See [project setup](../README.md) for build instructions.
+**Implementation status.** Both platforms support local encrypted files, 13 templates, existing Standalone Password records, photo attachments, password history, whole-vault export and per-item import previews. Local synthetic fixtures exist for the old UIKit app. Password AutoFill is implemented on both platforms. A signed iPhone test covered account selection and updates with synthetic logins. Safari on Mac, legacy migration, signed upgrades, Authenticator and real purchases still need work. See [project setup](../README.md) for build instructions.
 
 **Protection boundary.** Anyone who obtains a file and the host app’s shared key can decrypt the whole vault offline without the local app passcode. Stolen backups remain a risk. Release security requirements still need review. Run round-trip tests in a controlled environment with fictional data.
 
@@ -98,7 +98,7 @@ swift KakaVerify.swift
 
 ## Step 4. System AutoFill
 
-- [ ] Implement enablement, matching, authentication, selection, return and cancellation in both credential providers. The host maintains a minimal encrypted credential snapshot and a system identity index. Keep the vault key, password history, photos and notes inaccessible to the extensions.
+- [x] Implement enablement, matching, authentication, selection, return and cancellation in both credential providers. The host maintains a minimal encrypted credential snapshot and a system identity index. Keep the vault key, password history, photos and notes inaccessible to the extensions.
 - [ ] In Safari and apps supporting system AutoFill, test lookalike domains, multiple accounts per site, vault switches, locking, password changes, deletion and import. Require interactive confirmation whenever safe selection is uncertain.
 
 **First demo.** After an in-place upgrade, locate an old family vault login, view its two photos, change the password and close the host app. Fill only the new password, then restore from a file on another device. Test both directions between iOS and Mac.

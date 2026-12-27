@@ -221,7 +221,7 @@ final class KakaNavigator: ObservableObject {
     var showingOffer: Bool { page == .premium || (page == .welcome && introductionPage == .introOffer) }
     var windowAppearance: KakaAppearance? { showingWelcome || showingOffer ? .dark : nil }
 
-    init(start: KakaPage? = nil, endModal: (() -> Void)? = nil) {
+    @MainActor init(start: KakaPage? = nil, endModal: (() -> Void)? = nil) {
         self.endModal = endModal
         if let start = start {
             if start.isIntroduction { introductionPage = start; path = [.welcome] }
@@ -258,7 +258,7 @@ final class KakaNavigator: ObservableObject {
         else { go(.createVault) }
     }
 
-    func refreshVaults() {
+    @MainActor func refreshVaults() {
         library.refresh()
         guard library.loadError == nil else {
             fileError = KakaVaultLibrary.explanation(KakaVaultError.unavailable)
@@ -330,7 +330,7 @@ final class KakaNavigator: ObservableObject {
         documents.append(file)
     }
 
-    func present(_ file: KakaPendingDocument) {
+    @MainActor func present(_ file: KakaPendingDocument) {
         guard nextDocument === file else { return }
         documents.removeFirst()
         guard canReplaceDraft() else { return }
@@ -358,7 +358,7 @@ final class KakaNavigator: ObservableObject {
         reviewing = nil
     }
 
-    func openVault(_ name: String) {
+    @MainActor func openVault(_ name: String) {
         guard canReplaceDraft() else { return }
         do { try activateVault(name) }
         catch {
@@ -367,17 +367,18 @@ final class KakaNavigator: ObservableObject {
         }
     }
 
-    private func activateVault(_ name: String) throws {
+    @MainActor private func activateVault(_ name: String) throws {
         guard !saving else { throw KakaVaultError.conflict }
         let snapshot = try KakaVaultSnapshot(name: name, bytes: library.exportData(for: name))
         try displayVault(name, archive: snapshot.archive, original: snapshot.bytes)
     }
 
-    private func displayVault(_ name: String, archive opened: KakaVaultArchive, original: Data) throws {
+    @MainActor private func displayVault(_ name: String, archive opened: KakaVaultArchive, original: Data) throws {
         try library.recordOpen(name)
         resetVault()
         vaultName = name
         archive = opened
+        KakaFillPublisher.shared.select(name, bytes: original)
         originalMarker = KakaVaultArchive.emptyID(in: original) == nil ? nil : original
         selectedID = items.max { $0.updatedAt < $1.updatedAt }?.id
         creatingFromWelcome = false
@@ -511,7 +512,7 @@ final class KakaNavigator: ObservableObject {
 
     /// Publish only a successfully committed snapshot. Keep the draft intact on failure.
     private func commit(_ change: (inout KakaVaultDocument) throws -> Void,
-                        then completion: @escaping () -> Void = {}) {
+                        then completion: @MainActor @escaping () -> Void = {}) {
         guard !saving, let source = archive else { return }
         var document = source.document
         do { try change(&document) }
@@ -602,7 +603,7 @@ final class KakaNavigator: ObservableObject {
         firstRun = false
     }
 
-    func home() {
+    @MainActor func home() {
         if let endModal = endModal { endModal(); return }
         completeIntro()
         #if os(macOS)
@@ -621,7 +622,7 @@ final class KakaNavigator: ObservableObject {
     }
     #endif
 
-    func back() {
+    @MainActor func back() {
         message = nil
         if showingAdd {
             guard !saving else { return }

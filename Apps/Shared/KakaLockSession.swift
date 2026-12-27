@@ -86,7 +86,7 @@ final class KakaLockSession: ObservableObject {
     func request(_ action: Operation) {
         guard screen == .open else { return }
         guard enabled else { beginSetup(); return }
-        if action == .unlock { lock() }
+        if action == .unlock { lock(manual: true) }
         else { show(.verify(action)) }
     }
 
@@ -231,7 +231,8 @@ final class KakaLockSession: ObservableObject {
         }
     }
 
-    private func lock() {
+    private func lock(manual: Bool = false) {
+        KakaFillPublisher.shared.lock(manual: manual)
         generation += 1
         operation?.cancel()
         operation = nil

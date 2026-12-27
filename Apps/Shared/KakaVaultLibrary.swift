@@ -116,10 +116,12 @@ final class KakaVaultLibrary {
         return try external.trashTarget(for: name, legacyDirectory: directory)
     }
 
-    func moveToTrash(_ target: KakaMacVaultFiles.TrashTarget) throws {
+    @MainActor func moveToTrash(_ target: KakaMacVaultFiles.TrashTarget) throws {
         let name = target.name
         try checkRecent(name)
+        KakaFillPublisher.shared.willChange(name)
         try external.moveToTrash(target)
+        KakaFillPublisher.shared.removed(name)
         names.removeAll { $0 == name }
         recent.removeAll { $0 == name }
         preferences.set(recent, forKey: recentKey)
@@ -189,6 +191,7 @@ final class KakaVaultLibrary {
         preferences.set(pinned, forKey: pinKey)
         recent = recent.map { $0 == old ? name : $0 }
         preferences.set(recent, forKey: recentKey)
+        KakaFillPublisher.shared.renamed(old, to: name)
         changes.send(.rename(old, name))
     }
 
@@ -217,16 +220,20 @@ final class KakaVaultLibrary {
         return try localStore().exportData(for: name)
     }
 
-    func save(_ archive: KakaVaultArchive, for name: String, replacing expected: Data) throws {
+    @MainActor func save(_ archive: KakaVaultArchive, for name: String, replacing expected: Data) throws {
         try checkStorage()
         guard names.contains(name) else { throw KakaVaultError.unavailable }
+        KakaFillPublisher.shared.willChange(name)
         #if os(macOS)
         if external.contains(name) {
             try external.save(archive, for: name, replacing: expected)
-            return
+        } else {
+            try localStore().save(archive, for: name, replacing: expected)
         }
-        #endif
+        #else
         try localStore().save(archive, for: name, replacing: expected)
+        #endif
+        KakaFillPublisher.shared.didSave(name, bytes: archive.bytes)
     }
 
     func openFile(_ url: URL, matching reviewed: Data) throws -> String {
