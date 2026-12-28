@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require 'fileutils'
+require 'json'
 require 'open3'
 require 'tmpdir'
 require 'xcodeproj'
@@ -11,6 +12,12 @@ require 'xcodeproj'
 def make_host
   FileUtils.cp(File.expand_path('../../Apps/Shared/KakaStore.swift', __dir__), '.')
   FileUtils.cp(%w[PassLock.storekit KakaStoreTests.swift].map { |file| File.join(__dir__, file) }, '.')
+  # Remove both StoreKit representations of the offer in a disposable copy.
+  catalog = JSON.parse(File.read('PassLock.storekit'))
+  annual = catalog.fetch('subscriptionGroups').first.fetch('subscriptions').first
+  annual.delete('introductoryOffer')
+  annual['introductoryOffers'] = []
+  File.write('PassLockNoTrial.storekit', JSON.pretty_generate(catalog))
   File.write('Host.swift', <<~SWIFT)
     import SwiftUI
     @main struct Host: App {
@@ -41,7 +48,9 @@ def make_host
   tests.add_dependency(app)
   tests.add_file_references([project.new_file('KakaStoreTests.swift')])
   app.add_file_references(%w[Host.swift KakaStore.swift].map { |file| project.new_file(file) })
-  app.resources_build_phase.add_file_reference(project.new_file('PassLock.storekit'))
+  %w[PassLock.storekit PassLockNoTrial.storekit].each do |file|
+    app.resources_build_phase.add_file_reference(project.new_file(file))
+  end
   scheme = Xcodeproj::XCScheme.new
   scheme.add_build_target(app)
   scheme.add_test_target(tests)
@@ -59,10 +68,15 @@ Dir.mktmpdir('PassLockStoreTests') do |dir|
     abort 'Unable to create an isolated iPhone simulator.' unless status.success? && id.match?(/\A[0-9A-Fa-f-]{36}\z/)
 
     begin
-      system('xcodebuild', '-quiet', '-project', 'StoreTests.xcodeproj', '-scheme', 'StoreTests',
-             '-configuration', 'Debug', '-destination', "platform=iOS Simulator,id=#{id}",
-             '-derivedDataPath', File.join(dir, 'Build'), '-parallel-testing-enabled', 'NO',
-             'test', exception: true)
+      # Start a fresh test host for each catalog. Resetting a StoreKit session
+      # cannot reset the app's in-memory products and transaction observers.
+      %w[testCatalogAndEntitlementLifecycle testAnnualWithoutIntroductoryOffer].each do |test|
+        puts "Running #{test}"
+        system('xcodebuild', '-quiet', '-project', 'StoreTests.xcodeproj', '-scheme', 'StoreTests',
+               '-configuration', 'Debug', '-destination', "platform=iOS Simulator,id=#{id}",
+               '-derivedDataPath', File.join(dir, 'Build'), '-parallel-testing-enabled', 'NO',
+               "-only-testing:StoreTests/KakaStoreTests/#{test}", 'test', exception: true)
+      end
       puts 'PassLock StoreKit tests passed.'
     ensure
       system('xcrun', 'simctl', 'shutdown', id)

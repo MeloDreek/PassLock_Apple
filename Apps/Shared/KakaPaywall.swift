@@ -102,14 +102,10 @@ struct KakaPaywall: View {
     }
 
     private var trial: some View {
-        KakaTrialOffer(store: store, showPlans: { showingPlans = true }) {
+        KakaTrialOffer(store: store, showPlans: { showingPlans = true }, dismiss: dismiss) {
             primaryAction.buttonStyle(KakaIntroButtonStyle())
         } footer: {
-            links.foregroundColor(KakaOfferBackground.muted)
-        }
-        .overlay(alignment: .topTrailing) {
-            closeButton.foregroundColor(KakaOfferBackground.muted.opacity(0.76))
-                .padding(.trailing, 12).padding(.top, 6)
+            links.foregroundColor(KakaTheme.secondary)
         }
         #if os(iOS)
         .fullScreenCover(isPresented: $showingPlans, onDismiss: afterPlans) {
@@ -178,13 +174,13 @@ struct KakaPaywall: View {
 
     private var closeButton: some View {
         Button(action: dismiss) {
-            Image(systemName: "xmark").font(.system(size: onboarding ? 19 : 21, weight: .regular))
+            Image(systemName: "xmark").font(.system(size: 21, weight: .regular))
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(operation != nil)
-        .accessibilityLabel(onboarding ? KakaL("继续免费使用", "Continue for free") : KakaL("关闭", "Close"))
-        .accessibilityIdentifier(onboarding ? "offer.free" : "offer.close")
+        .accessibilityLabel(KakaL("关闭", "Close"))
+        .accessibilityIdentifier("offer.close")
     }
 
     private var productList: some View {

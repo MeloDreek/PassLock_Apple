@@ -148,7 +148,7 @@ The Mac menu bar acts on the current window. The File menu also offers Show in F
 
 The free plan includes one vault, unlimited passwords and one photo per item. Pro adds multiple vaults, more photos and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
 
-The final onboarding page shows an annual offer. Eligible users see a timeline with the trial length and renewal price. Close it to continue for free. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the one-time purchase selected. You can also open it from **Settings → Explore Pro** to compare plans and expand each benefit.
+The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and a Subscribe button. You can continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the one-time purchase selected. You can also open it from **Settings → Explore Pro** to compare plans and expand each benefit.
 
 Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift). See the [release checklist](Docs/Refactoring-Plan.md#step-7-purchases-offline-access-and-returning-users) for outstanding checks on older purchases.
 

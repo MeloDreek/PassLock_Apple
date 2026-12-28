@@ -4,7 +4,7 @@ import StoreKitTest
 import XCTest
 @testable import PassLock
 
-/// Uses the isolated PassLock.storekit catalog. No App Store account is required.
+/// Uses local StoreKit catalogs. No App Store account is required.
 @available(iOS 17, *)
 final class KakaStoreTests: XCTestCase {
     @MainActor
@@ -25,6 +25,7 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertFalse(store.hasProAccess)
         XCTAssertEqual(store.trialDays, 3)
         let annual = try XCTUnwrap(store.product(.annual))
+        XCTAssertEqual(annual.subscription?.introductoryOffer?.paymentMode, .freeTrial)
         XCTAssertEqual(annual.displayName, "Annual Pro")
         XCTAssertEqual(annual.displayPrice, "$8.49")
         XCTAssertEqual(store.title(.annual), annual.displayName)
@@ -64,6 +65,8 @@ final class KakaStoreTests: XCTestCase {
         try session.expireSubscription(productIdentifier: annual.id)
         try await waitFor { !store.hasProAccess }
         await store.load(force: true)
+        XCTAssertNotNil(store.product(.annual)?.subscription?.introductoryOffer)
+        XCTAssertNil(store.trialPeriod)
         XCTAssertNil(store.trialDays)
 
         try await session.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
@@ -96,6 +99,41 @@ final class KakaStoreTests: XCTestCase {
         try await waitFor { store.hasProAccess }
         let legacyRestore = await store.restore()
         XCTAssertEqual(legacyRestore, .success)
+    }
+
+    @MainActor
+    func testAnnualWithoutIntroductoryOffer() async throws {
+        let session = try SKTestSession(configurationFileNamed: "PassLockNoTrial")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        defer {
+            session.clearTransactions()
+            session.resetToDefaultState()
+        }
+
+        let store = KakaStore.shared
+        await store.load()
+        try await waitFor { store.entitlementsReady && !store.isLoading }
+        XCTAssertFalse(store.hasProAccess)
+        let annual = try XCTUnwrap(store.product(.annual))
+        let subscription = try XCTUnwrap(annual.subscription)
+        XCTAssertNil(subscription.introductoryOffer)
+        XCTAssertEqual(store.title(.annual), "Annual Pro")
+        XCTAssertEqual(store.price(.annual), "$8.49")
+        XCTAssertNil(store.trialPeriod)
+        XCTAssertNil(store.trialDays)
+        XCTAssertTrue(store.canPurchase(.annual))
+
+        let result = await store.purchase(.annual)
+        XCTAssertEqual(result, .success)
+        XCTAssertTrue(store.hasSubscription)
+        XCTAssertTrue(store.hasProAccess)
+        guard case .verified(let transaction) = await Transaction.latest(for: annual.id) else {
+            return XCTFail("Expected a verified annual purchase")
+        }
+        XCTAssertEqual(transaction.environment, .xcode)
+        if #available(iOS 17.2, *) { XCTAssertNil(transaction.offer) }
     }
 
     @MainActor

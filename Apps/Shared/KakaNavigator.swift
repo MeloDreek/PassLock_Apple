@@ -96,7 +96,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
 final class KakaNavigator: ObservableObject {
     private static let introPreference = "PassLock.preview.v3.completedIntroduction"
     private let endModal: (() -> Void)?
-    var isPresentedFlow: Bool { endModal != nil }
     private var firstRun = false
     @Published var importSource: KakaImportSource = .google
     // Onboarding pages share one root. Help and legal details push above it.
@@ -226,8 +225,8 @@ final class KakaNavigator: ObservableObject {
     var weakItems: [KakaItem] { items.filter { passwordCheck[.weak].contains($0.id) } }
     var reusedItems: [KakaItem] { items.filter { passwordCheck[.reused].contains($0.id) } }
     var windowAppearance: KakaAppearance? {
-        if showingWelcome || page == .premium { return .dark }
-        return page == .welcome ? .light : nil
+        let annualOffer = page == .welcome && introductionPage == .introOffer
+        return showingWelcome || page == .premium || annualOffer ? .dark : nil
     }
 
     @MainActor init(start: KakaPage? = nil, endModal: (() -> Void)? = nil) {

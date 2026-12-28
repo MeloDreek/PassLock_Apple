@@ -5,15 +5,15 @@ import AppKit
 
 struct KakaIntroductionPager: View {
     @EnvironmentObject private var nav: KakaNavigator
+    @ObservedObject private var store = KakaStore.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         pager
-            .background(KakaOfferBackground())
-            .task { await KakaStore.shared.load() }
+            .background(KakaBackdrop())
             #if os(iOS)
             .navigationTitle("")
-            .navigationBarHidden(true)
+            .navigationBarTitleDisplayMode(.inline)
             #else
             .navigationTitle(KakaPage.welcome.title)
             .onMoveCommand { direction in
@@ -21,6 +21,19 @@ struct KakaIntroductionPager: View {
                 if direction == .right { move(1) }
             }
             #endif
+            .task { await store.load() }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    if nav.page == .welcome && nav.introductionPage == .introOffer {
+                        Button(action: nav.home) {
+                            Image(systemName: "xmark").frame(minWidth: 28, minHeight: 30)
+                        }
+                        .accessibilityLabel(KakaL("关闭", "Close"))
+                        .accessibilityIdentifier("offer.close")
+                        .disabled(store.busy)
+                    }
+                }
+            }
     }
 
     private var pager: some View {
@@ -112,7 +125,7 @@ private struct KakaMacIntroductionPager: NSViewControllerRepresentable {
         func pageController(_ pageController: NSPageController, viewControllerForIdentifier identifier: NSPageController.ObjectIdentifier) -> NSViewController {
             let page = KakaPage(rawValue: identifier) ?? .welcome
             let root = KakaIntroductionSlide(page: page)
-                .environmentObject(nav).environment(\.colorScheme, .light).tint(KakaOfferBackground.blue)
+                .environmentObject(nav).tint(nav.theme.accent)
             let host = NSHostingController(rootView: root)
             host.view.frame = pageController.view.bounds
             host.view.autoresizingMask = [.width, .height]

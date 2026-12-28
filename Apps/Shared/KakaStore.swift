@@ -162,6 +162,9 @@ final class KakaStore: ObservableObject {
         }
         if !force && locale == Self.currentLocale && nextRefresh > Date() { return }
 
+        // A refreshed catalog may no longer include the old introductory offer.
+        // Never carry trial messaging over to a replacement Product.
+        trialPeriod = nil
         isLoading = true
         let request = Task {
             let id = await Storefront.current?.id

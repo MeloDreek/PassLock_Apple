@@ -10,7 +10,7 @@ struct KakaIntroductionProgress: View {
         let index = steps.firstIndex(of: page) ?? 0
         HStack(spacing: 0) {
             ForEach(steps.indices, id: \.self) { i in
-                let dot = Capsule().fill(i <= index ? KakaOfferBackground.blue : KakaOfferBackground.blue.opacity(0.2))
+                let dot = Capsule().fill(i <= index ? nav.theme.accent : Color.secondary.opacity(0.4))
                     .frame(width: index == i ? 24 : 7, height: 7)
                 #if os(macOS)
                 Button {
@@ -68,22 +68,19 @@ struct KakaIntroduction: View {
                 .onDisappear { revealed = false }
             Spacer(minLength: compact ? 12 : 26)
             VStack(spacing: compact ? 9 : 15) {
-                Text(title).foregroundColor(KakaOfferBackground.ink)
+                Text(title)
                     .font((compact ? Font.title : .largeTitle).bold())
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(detail).foregroundColor(KakaOfferBackground.muted).lineSpacing(4)
+                Text(detail).foregroundColor(KakaTheme.secondary).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 370)
             }.multilineTextAlignment(.center).padding(.horizontal, 6)
             Spacer(minLength: compact ? 6 : 22)
             KakaIntroductionProgress(page: page)
             VStack(spacing: compact ? 2 : 7) {
-                Button(action: advance) {
-                    Text(KakaL("继续", "Continue"))
-                }
-                .buttonStyle(KakaIntroButtonStyle())
-                .accessibilityIdentifier("intro.continue")
+                KakaAction(KakaL("继续", "Continue"), icon: "", action: advance)
+                    .accessibilityIdentifier("intro.continue")
                 secondary
             }.frame(maxWidth: 410)
         }
@@ -128,14 +125,14 @@ struct KakaIntroduction: View {
                             .contentShape(Rectangle())
                     }
                 }
-            }.font(.subheadline.weight(.medium)).foregroundColor(KakaOfferBackground.blue)
+            }.font(.subheadline.weight(.medium)).foregroundColor(theme.accent)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         case .introFill:
             Button(KakaL("查看开启方式", "How to enable AutoFill")) { nav.go(.autofill) }
-                .font(.subheadline.weight(.medium)).foregroundColor(KakaOfferBackground.blue).frame(minHeight: 46)
+                .font(.subheadline.weight(.medium)).foregroundColor(theme.accent).frame(minHeight: 46)
         default:
             Button(KakaL("了解本地存储与隐私", "About local storage and privacy")) { nav.go(.dataPrivacy) }
-                .font(.subheadline.weight(.medium)).foregroundColor(KakaOfferBackground.blue).frame(minHeight: 46)
+                .font(.subheadline.weight(.medium)).foregroundColor(theme.accent).frame(minHeight: 46)
         }
     }
 
@@ -255,7 +252,7 @@ struct KakaIntroduction: View {
             .padding(.top, 12)
             .overlay(Rectangle().fill(KakaTheme.line).frame(height: 1), alignment: .top)
         }
-        .foregroundColor(KakaOfferBackground.blue)
+        .foregroundColor(theme.accent)
         .accessibilityHidden(true)
     }
 }

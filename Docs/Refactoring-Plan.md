@@ -137,7 +137,7 @@ swift KakaVerify.swift
 
 ## Step 7. Purchases, offline access and returning users
 
-- [x] Use a light onboarding flow for local storage, AutoFill, backups and an annual offer. Show the trial timeline only after StoreKit confirms eligibility. Allow closing to continue free or opening the full Pro sheet with lifetime selected. Include an appearance switch, expandable benefits and persistent checkout.
+- [x] Keep the local storage, AutoFill and backup pages in the selected appearance. End with the annual offer. Show the free period only after checking both the offer and account eligibility. Allow closing to continue free or opening the full Pro sheet with lifetime selected. Include an appearance switch, expandable benefits and persistent checkout.
 - [x] Share [StoreKit 2](../Apps/Shared/KakaStore.swift) across windows on each platform. Use verified entitlements, transaction updates and user-initiated restoration. Reuse live products for one hour and localized display labels for up to 24 hours within the same storefront and locale.
 - [x] Apply the [free and Pro limits](Technical-Specification.md#storekit-and-entitlements) to new vaults, added photos and automatic history. Preserve existing data and drafts. Cover password changes, retained photos and history recovery in [package tests](../Packages/PassLockKit/Tests/PassLockKitTests/KakaVaultArchiveTests.swift).
 - [ ] Test upgrades, subscription expiry and refunds on both platforms with multiple vaults, photos and prior revisions. Confirm users can edit, change passwords, recover history and export offline.
