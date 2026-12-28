@@ -17,10 +17,11 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 - Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** links to the source on GitHub and explains local storage, encryption and the shared key. The same page lists the third-party components and their license.
 - Generate [verification codes](#authenticator) offline on iPhone, iPad and Mac.
 - Use [Password AutoFill](#password-autofill) with a verified account from the most recently opened vault.
+- Buy an annual subscription or lifetime access through the App Store, or [restore a Pro purchase](#passlock-pro).
 
 **Upgrading from PassLock 2.** Choose **Import from PassLock 2** in Vault or Settings. On an upgrade with local traces and no current vaults, the first launch opens the source chooser. Preview local data offline, or confirm access to the current iCloud account. Select whole vaults or individual items. Each selection is saved in new local files. The originals stay in place. Rerun the import to recover more items. See the [migration guide](Docs/Data-Migration.md) for coverage and outstanding device checks.
 
-Purchases and third-party CSV import are unfinished. The apps do not currently charge customers. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+Third-party CSV import is unfinished. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
 
 ## Authenticator
 
@@ -74,6 +75,8 @@ The self-contained tests use synthetic data and temporary keys. They cover [Auto
 PASSLOCK_FIXTURES="$PWD/LocalOnly/Legacy-2.7.0" swift test --package-path Packages/PassLockKit
 ```
 
+The [StoreKit tests](Tests/StoreKit/KakaStoreTests.swift) use an isolated iPhone simulator and a local catalog. With Xcode, an iOS 17 or later simulator runtime and the Ruby `xcodeproj` gem installed, run `ruby Tests/StoreKit/run.rb`. Set `DEVICE_TYPE` to an installed simulator device type identifier if the default iPhone 17 Pro is unavailable. No App Store account is needed.
+
 ## Using PassLock
 
 ### Create a vault
@@ -85,13 +88,13 @@ After onboarding, name your first vault or open an existing one. The app adds th
 
 ### Save and edit items
 
-Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes and up to 12 photos. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
+Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes and one photo for free, or up to 12 photos with Pro. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
 
 Choose **Add website** to keep several addresses with one item. Save at the top right on Mac (⌘S) or above the keyboard on iPhone and iPad. Each address can be copied separately. Editing an address preserves its original creation date.
 
 **Compatibility.** Opening a vault from an earlier 3.0 test build leaves the file unchanged. The next successful save upgrades it to [schema 3](Docs/Technical-Specification.md). Update both devices before editing a shared file. Older builds cannot reopen upgraded files. Keep a copy if you need to return to an earlier build.
 
-Open an item and select **Edit** to update its fields or add images. Tap a thumbnail to preview it. Press and hold, then drag it onto another thumbnail to change its position. Use the small × in the upper-right corner to remove an image from the draft. Save to keep the changes. Logins, standalone passwords, Wi-Fi networks, email accounts and servers support [password history](Apps/Shared/KakaDetailPages.swift). Each password version records when it first became active and, once replaced or cleared, when it stopped being active. Older files may only have the replacement date. Editing metadata or photos leaves history untouched. Restoring a revision saves the current password if it differs and is nonempty. It changes the local record only. Change the password with the service separately.
+Open an item and select **Edit** to update its fields or add images. Tap a thumbnail to preview it. Press and hold, then drag it onto another thumbnail to change its position. Use the small × in the upper-right corner to remove an image from the draft. Save to keep the changes. Pro automatically records [password history](Apps/Shared/KakaDetailPages.swift) for logins, standalone passwords, Wi-Fi networks, email accounts and servers. Each password version records when it first became active and, once replaced or cleared, when it stopped being active. Older files may only have the replacement date. Editing metadata or photos leaves history untouched. Restoring a revision saves the current password if it differs and is nonempty. It changes the local record only. Change the password with the service separately.
 
 Deleting an item removes its history and photos from the current file. Older backups retain their original contents.
 
@@ -139,16 +142,22 @@ The Mac menu bar acts on the current window. The File menu also offers Show in F
 | Vault / Authenticator / Password Generator / Security Check | ⌘1 / ⌘2 / ⌘3 / ⌘4 |
 | Lock now or set up App Lock | ⌘L |
 
-[Appearance](Docs/Technical-Specification.md#purple-theme) starts in dark mode. Select Light mode or System default in Settings to change it across all windows on this device. The Mac sidebar, vault, details and toolbar follow the selected appearance. App Lock, Pro and the Mac welcome window stay dark.
+[Appearance](Docs/Technical-Specification.md#purple-theme) starts in dark mode. Select Light mode or System default in Settings to change it across all windows on this device. The Mac sidebar, vault, details and toolbar follow the selected appearance. App Lock and the Mac welcome window stay dark. Onboarding uses a light gradient. The Pro sheet starts dark and has its own light and dark switch.
 
-The last onboarding page and the standalone [Pro page](Apps/Shared/KakaPaywall.swift) preview an annual subscription with a three-day trial for eligible users and a one-time lifetime purchase. The annual option renews until canceled. Prices are examples. Purchase, trial and restore actions show previews. The [proposed limits](Docs/Technical-Specification.md#proposed-entitlements) are not enforced.
+### PassLock Pro
+
+The free plan includes one vault, unlimited passwords and one photo per item. Pro adds multiple vaults, more photos and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
+
+The final onboarding page shows an annual offer. Eligible users see a timeline with the trial length and renewal price. Close it to continue for free. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the one-time purchase selected. You can also open it from **Settings → Explore Pro** to compare plans and expand each benefit.
+
+Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift). See the [release checklist](Docs/Refactoring-Plan.md#step-7-purchases-offline-access-and-returning-users) for outstanding checks on older purchases.
 
 ## Project layout and compatibility
 
 - [Shared UI](Apps/Shared/KakaPassLockApp.swift) contains the app entry point. Project-owned Swift types and source files use the `Kaka` prefix. The Swift package manifest keeps its required name, `Package.swift`.
 - [PassLockKit](Packages/PassLockKit/Sources/PassLockKit) contains the [file store](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift), [AES-256-GCM archive](Packages/PassLockKit/Sources/PassLockKit/KakaVaultArchive.swift), import logic and legacy reader. The filename, format version, vault identifier and length remain visible. Saving the first item upgrades an older 3.0 empty vault while preserving its UUID.
 - [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The [host adapters and preview](Apps/Shared/LegacyMigration) call the [isolated migration code](Packages/PassLockKit/Sources/PassLockKit/LegacyMigration). The credential provider has no cloud entitlement. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
-- The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Launch does not initialize purchasing, download images or import CSV files.
+- The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Each host starts a StoreKit transaction listener at launch. RevenueCat remains uninitialized.
 - The apps and AutoFill extensions share a [string catalog](Apps/Shared/Localizable.xcstrings) covering 55 language and region variants. The [localized app name](Apps/Shared/InfoPlist.xcstrings) is 密码卫士 in Simplified Chinese and PassLock elsewhere. Store metadata is maintained separately.
 - The [original gallery](Design/PassLock-3/Pages/index.html), [design concepts](Design/PassLock-3/index.html) and [Mac navigation recording](Design/PassLock-3/Pages/Mac-Push.mp4) document earlier prototypes with sample data and previous colors.
 

@@ -37,6 +37,7 @@ struct KakaWorkspace: View {
                     .sheet(isPresented: $nav.creatingFromWelcome) {
                         KakaStack(root: .createVault, path: .constant([]))
                             .frame(minWidth: 478, idealWidth: 510, minHeight: 540, idealHeight: 635)
+                            .modifier(KakaOfferPresenter(active: nav.creatingFromWelcome))
                             .kakaAppearance()
                     }
                 #endif
@@ -72,17 +73,7 @@ struct KakaWorkspace: View {
                 KakaImportPreview(file: file)
             }
         }
-        #if os(iOS)
-        .fullScreenCover(item: $nav.presentedFlow) { start in
-            KakaPresentedFlow(start: start, owner: nav)
-                .overlay { KakaPrivacyCover() }
-        }
-        #else
-        .sheet(item: $nav.presentedFlow) { start in
-            KakaPresentedFlow(start: start, owner: nav)
-                .frame(minWidth: 480, idealWidth: 520, minHeight: 530, idealHeight: 735)
-        }
-        #endif
+        .modifier(KakaOfferPresenter(active: !nav.showingAdd && !nav.creatingFromWelcome))
         .modifier(KakaVaultPrompts(inAddSheet: false))
         .tint(nav.theme.accent)
         .overlay(alignment: .bottom) {
@@ -168,6 +159,7 @@ private struct KakaAddItemSheet: View {
         .disabled(nav.saving)
         .overlay { if nav.saving { ProgressView().padding(18).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)) } }
         .interactiveDismissDisabled(nav.saving || nav.addPath.contains(.newItem))
+        .modifier(KakaOfferPresenter(active: nav.showingAdd))
         .modifier(KakaVaultPrompts(inAddSheet: true))
         #if os(iOS)
         .overlay { KakaPrivacyCover() }
@@ -213,6 +205,28 @@ private struct KakaAddItemSheet: View {
         .frame(minHeight: 56)
     }
     #endif
+}
+
+/// Present from the topmost sheet so trying Pro never closes an unsaved draft.
+private struct KakaOfferPresenter: ViewModifier {
+    @EnvironmentObject private var nav: KakaNavigator
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        let flow = Binding(get: { active ? nav.presentedFlow : nil },
+                           set: { if active { nav.presentedFlow = $0 } })
+        #if os(iOS)
+        content.fullScreenCover(item: flow) { start in
+            KakaPresentedFlow(start: start, owner: nav)
+                .overlay { KakaPrivacyCover() }
+        }
+        #else
+        content.sheet(item: flow) { start in
+            KakaPresentedFlow(start: start, owner: nav)
+                .frame(minWidth: 480, idealWidth: 520, minHeight: 530, idealHeight: 735)
+        }
+        #endif
+    }
 }
 
 /// A separate stack preserves the caller's list position and tab history.
@@ -508,7 +522,10 @@ struct KakaScreen: View {
         } else if route.isIntroduction {
             KakaIntroductionPager()
         } else if route == .premium {
-            page.modifier(KakaOfferToolbar())
+            pageBody
+                #if os(iOS)
+                .navigationBarHidden(true)
+                #endif
         } else if route == .transparency {
             page.toolbar {
                 ToolbarItem(placement: .primaryAction) { KakaTransparencyHelp() }

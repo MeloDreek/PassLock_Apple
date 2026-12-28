@@ -191,14 +191,19 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
         }
     }
 
-    fileprivate mutating func commitCredentials(previous: Self?, at now: Date) {
+    fileprivate mutating func commitCredentials(previous: Self?, at now: Date, recordPasswordChange: Bool) {
         let oldSites = Dictionary(uniqueKeysWithValues: (previous?.websites ?? []).map { ($0.id, $0) })
         websites = Self.cleanedWebsites(websites).map { $0.committed(previous: oldSites[$0.id], at: now) }
 
         let proposed = currentPassword
         passwords = previous?.passwords ?? []
         guard !password.utf8.elementsEqual((proposed?.password ?? "").utf8) else { return }
-        if currentPassword != nil { passwords[0].replacedAt = now }
+        if currentPassword != nil {
+            // Disabling automatic history affects only the password being replaced.
+            // Keep every saved revision, including those imported from an older vault.
+            if recordPasswordChange { passwords[0].replacedAt = now }
+            else { passwords.removeFirst() }
+        }
         if let proposed {
             let id = passwords.contains { $0.id == proposed.id } ? UUID() : proposed.id
             passwords.insert(KakaPassword(id: id, password: proposed.password, createdAt: now), at: 0)
@@ -271,7 +276,7 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
     }
 
     /// History always comes from the committed record. UI drafts cannot rewrite it.
-    public mutating func save(_ draft: KakaItem, at now: Date = Date()) throws {
+    public mutating func save(_ draft: KakaItem, at now: Date = Date(), recordPasswordChange: Bool = true) throws {
         var item = draft
         item.title = draft.title.trimmingCharacters(in: .whitespacesAndNewlines)
         item.updatedAt = now
@@ -283,14 +288,14 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
             }
             item.createdAt = previous.createdAt
             item.revision = UUID()
-            item.commitCredentials(previous: previous, at: now)
+            item.commitCredentials(previous: previous, at: now, recordPasswordChange: recordPasswordChange)
             try item.validate()
             items[index] = item
         } else {
             guard draft.revision == nil else { throw KakaVaultError.conflict }
             item.createdAt = now
             item.revision = UUID()
-            item.commitCredentials(previous: nil, at: now)
+            item.commitCredentials(previous: nil, at: now, recordPasswordChange: recordPasswordChange)
             try item.validate()
             items.append(item)
         }

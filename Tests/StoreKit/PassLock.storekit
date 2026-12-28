@@ -1,0 +1,135 @@
+{
+  "identifier": "BEE7ED31",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "16.49",
+      "familyShareable": false,
+      "internalID": "DDD3C9E9",
+      "localizations": [
+        {
+          "description": "Unlock Pro with a single purchase.",
+          "displayName": "Lifetime Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "一次购买，长期使用。",
+          "displayName": "终身高级版",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.SecretVault.www.lifetimePremium",
+      "referenceName": "Lifetime Pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.49",
+      "familyShareable": false,
+      "internalID": "46D692D3",
+      "localizations": [
+        {
+          "description": "Unlock Pro with a single purchase.",
+          "displayName": "Legacy Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "一次购买，长期使用。",
+          "displayName": "旧版终身会员",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.SecretVault.www.lifetimeOffer",
+      "referenceName": "Legacy lifetime offer",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_askToBuyEnabled": false,
+    "_billingGracePeriodEnabled": false,
+    "_billingIssuesEnabled": false,
+    "_disableDialogs": false,
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_renewalBillingIssuesEnabled": false,
+    "_storefront": "USA",
+    "_storeKitErrors": [],
+    "_timeRate": 0
+  },
+  "subscriptionBundleGroups": [],
+  "subscriptionGroups": [
+    {
+      "id": "463F616C",
+      "localizations": [
+        {
+          "description": "",
+          "displayName": "PassLock Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "",
+          "displayName": "密码卫士高级版",
+          "locale": "zh_Hans"
+        }
+      ],
+      "name": "PassLock Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "billingPlans": [
+            {
+              "billingPlanType": "BILLED_UPFRONT",
+              "commitmentDisplayPrice": "8.49",
+              "displayPrice": "8.49",
+              "internalID": "8AE34931",
+              "isEnabled": true
+            }
+          ],
+          "codeOffers": [],
+          "displayPrice": "8.49",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "B2B99405",
+          "introductoryOffer": {
+            "billingPlanType": "BILLED_UPFRONT",
+            "internalID": "3B8972E8",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "introductoryOffers": [
+            {
+              "billingPlanType": "BILLED_UPFRONT",
+              "internalID": "3B8972E8",
+              "numberOfPeriods": 1,
+              "paymentMode": "free",
+              "subscriptionPeriod": "P3D"
+            }
+          ],
+          "localizations": [
+            {
+              "description": "Pro access with annual renewal.",
+              "displayName": "Annual Pro",
+              "locale": "en_US"
+            },
+            {
+              "description": "按年自动续订，使用全部高级功能。",
+              "displayName": "年度会员",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.SecretVault.www.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Annual Pro",
+          "subscriptionGroupID": "463F616C",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "subscriptionSuiteGroups": [],
+  "version": {
+    "major": 6,
+    "minor": 3
+  }
+}

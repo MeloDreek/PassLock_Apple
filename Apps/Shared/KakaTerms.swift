@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Product copy for the preview. Store terms and entitlement rules are still pending.
 struct KakaTerms: View {
     @EnvironmentObject private var nav: KakaNavigator
+
+    @ObservedObject private var store = KakaStore.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -12,16 +13,13 @@ struct KakaTerms: View {
                                       "App Lock only controls access on this device. Vault files use a shared key included in the app. Share files only with people you trust."))
             }
             KakaSection(KakaL("专业版方案", "Pro plans")) {
-                KakaRow(KakaProPlan.annual.title, icon: "calendar", color: nav.theme.accent,
-                        detail: KakaProPlan.annual.details)
-                KakaDivider()
-                KakaRow(KakaProPlan.lifetime.title, icon: "bag.fill", color: KakaTheme.primary,
-                        detail: KakaProPlan.lifetime.details)
-                KakaDivider()
-                KakaRow(KakaL("价格与试用资格", "Prices and trial eligibility"), icon: "tag.fill", color: KakaTheme.primary,
-                        detail: KakaL("当前价格和权益仅供预览。实际价格、试用资格及付款时间以 App Store 确认页为准。",
-                                      "Prices and benefits shown here are examples. Check the App Store confirmation for final pricing, trial eligibility and billing dates."))
-                KakaDivider()
+                ForEach(KakaProPlan.allCases) { plan in
+                    if let title = store.title(plan), let price = store.price(plan) {
+                        KakaRow(title, icon: plan == .annual ? "calendar" : "bag.fill", color: nav.theme.accent,
+                                detail: plan == .annual ? store.billing(plan) : price + " · " + store.billing(plan))
+                        KakaDivider()
+                    }
+                }
                 KakaRow(KakaL("恢复购买", "Restore purchases"), icon: "arrow.clockwise", color: KakaTheme.primary,
                         detail: KakaL("使用原购买所用的 Apple 账户核对权益。恢复购买不会恢复保险库资料。",
                                       "Use the original Apple Account to check your purchases. Restoring purchases doesn’t recover vault data."))
@@ -35,6 +33,6 @@ struct KakaTerms: View {
             }
             KakaHint(String(format: KakaL("购买问题请联系 %@", "Purchase questions? Contact %@"),
                             KakaBrand.supportEmail))
-        }
+        }.task { await store.load() }
     }
 }

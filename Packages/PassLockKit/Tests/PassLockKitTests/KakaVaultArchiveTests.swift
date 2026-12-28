@@ -61,6 +61,41 @@ final class KakaVaultArchiveTests: XCTestCase {
         }
     }
 
+    func testDisablingAutomaticHistoryPreservesPriorRevisionsPhotosAndRecovery() throws {
+        let initial = try KakaVaultArchive.create(keyData: keyData)
+        var document = initial.document
+        var login = KakaItem(kind: .login)
+        login.title = "Example"
+        login.password = "first"
+        login.attachments = [KakaAttachment(name: "1.png", data: Data([1])),
+                             KakaAttachment(name: "2.png", data: Data([2]))]
+        try document.save(login, at: start)
+        login = try XCTUnwrap(document.items.first)
+        login.password = "second"
+        try document.save(login, at: start.addingTimeInterval(1))
+        let previous = try XCTUnwrap(document.items.first)
+        let original = try XCTUnwrap(previous.history.first)
+
+        for value in ["second", "third", "", "fourth"] {
+            login = try XCTUnwrap(document.items.first)
+            let current = login.currentPassword
+            login.password = value
+            login.note += "A"
+            try document.save(login, recordPasswordChange: false)
+            let saved = try XCTUnwrap(document.items.first)
+            XCTAssertEqual(saved.password, value)
+            if value == "second" { XCTAssertEqual(saved.currentPassword, current) }
+            XCTAssertEqual(saved.history, [original])
+            XCTAssertEqual(saved.attachments, previous.attachments)
+        }
+        let bytes = try initial.updating(document).bytes
+        var reopened = try KakaVaultArchive.open(bytes, keyData: keyData).document
+        XCTAssertEqual(reopened, document)
+        try reopened.restore(original.id, for: login.id)
+        XCTAssertEqual(reopened.items.first?.password, original.password)
+        XCTAssertEqual(reopened.items.first?.history.last, original)
+    }
+
     func testPasswordHistorySurvivesEditsClearingRestorationAndReopening() throws {
         let initial = try KakaVaultArchive.create(keyData: keyData)
         var document = initial.document

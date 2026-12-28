@@ -103,6 +103,7 @@ final class KakaNavigator: ObservableObject {
     @Published var introductionPage: KakaPage = .welcome
     @Published var presentedFlow: KakaPage?
     @Published private(set) var hasProAccess = false
+    @Published private(set) var hasResolvedEntitlements = false
     var inFlow: Bool { section == .welcome || section == .premium || section == .createVault }
     @Published var pickingVault = false
     @Published var showingAdd = false
@@ -224,11 +225,15 @@ final class KakaNavigator: ObservableObject {
     var selected: KakaItem? { items.first { $0.id == selectedID } }
     var weakItems: [KakaItem] { items.filter { passwordCheck[.weak].contains($0.id) } }
     var reusedItems: [KakaItem] { items.filter { passwordCheck[.reused].contains($0.id) } }
-    var showingOffer: Bool { page == .premium || (page == .welcome && introductionPage == .introOffer) }
-    var windowAppearance: KakaAppearance? { showingWelcome || showingOffer ? .dark : nil }
+    var windowAppearance: KakaAppearance? {
+        if showingWelcome || page == .premium { return .dark }
+        return page == .welcome ? .light : nil
+    }
 
     @MainActor init(start: KakaPage? = nil, endModal: (() -> Void)? = nil) {
         self.endModal = endModal
+        KakaStore.shared.$hasProAccess.removeDuplicates().assign(to: &$hasProAccess)
+        KakaStore.shared.$entitlementsReady.removeDuplicates().assign(to: &$hasResolvedEntitlements)
         if let start = start {
             if start.isIntroduction { introductionPage = start; path = [.welcome] }
             else { path = [start] }
@@ -263,7 +268,18 @@ final class KakaNavigator: ObservableObject {
         #endif
     }
 
+    // Only new additions are metered. Never restrict imported vaults or trim
+    // existing data while StoreKit resolves a purchase or after a subscription ends.
+    private var onFreePlan: Bool { hasResolvedEntitlements && !hasProAccess }
+    private var requiresProForNewVault: Bool { onFreePlan && !vaultNames.isEmpty }
+    var draftPhotoLimit: Int {
+        guard onFreePlan else { return KakaAttachment.maxCount }
+        let previous = selected.flatMap { $0.id == draft.id ? $0.attachments.count : nil }
+        return max(1, previous ?? 0)
+    }
+
     func beginVaultCreation() {
+        guard !requiresProForNewVault else { presentedFlow = .premium; return }
         if showingWelcome { creatingFromWelcome = true }
         else { go(.createVault) }
     }
@@ -403,6 +419,8 @@ final class KakaNavigator: ObservableObject {
             try library.rename(editingVault, to: raw, pin: pinned)
             back()
         } else {
+            // Another window may have created the first vault with this form open.
+            guard !requiresProForNewVault else { presentedFlow = .premium; return }
             let initial = try KakaVaultArchive.create(keyData: KakaVaultKey.load())
             let name = try library.create(raw, archive: initial)
             try activateVault(name)
@@ -560,7 +578,9 @@ final class KakaNavigator: ObservableObject {
         let item = draft
         let editing = page == .editItem
         guard !editing || selected?.id == item.id else { return }
-        commit({ try $0.save(item) }) { [weak self] in
+        guard item.attachments.count <= draftPhotoLimit else { presentedFlow = .premium; return }
+        let recordPasswordChange = !onFreePlan
+        commit({ try $0.save(item, recordPasswordChange: recordPasswordChange) }) { [weak self] in
             guard let self = self else { return }
             if editing {
                 self.clearDraft()

@@ -6,6 +6,7 @@ enum KakaBrand {
     static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
     static let supportEmail = "support@kakainc.com"
     static let supportURL = URL(string: "mailto:\(supportEmail)")
+    static let subscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let iOSStoreID = 1669178334
     static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)")!
 

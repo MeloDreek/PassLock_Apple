@@ -9,10 +9,11 @@ struct KakaIntroductionPager: View {
 
     var body: some View {
         pager
-            .background(KakaBackdrop())
+            .background(KakaOfferBackground())
+            .task { await KakaStore.shared.load() }
             #if os(iOS)
             .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarHidden(true)
             #else
             .navigationTitle(KakaPage.welcome.title)
             .onMoveCommand { direction in
@@ -20,7 +21,6 @@ struct KakaIntroductionPager: View {
                 if direction == .right { move(1) }
             }
             #endif
-            .modifier(KakaOfferToolbar())
     }
 
     private var pager: some View {
@@ -112,7 +112,7 @@ private struct KakaMacIntroductionPager: NSViewControllerRepresentable {
         func pageController(_ pageController: NSPageController, viewControllerForIdentifier identifier: NSPageController.ObjectIdentifier) -> NSViewController {
             let page = KakaPage(rawValue: identifier) ?? .welcome
             let root = KakaIntroductionSlide(page: page)
-                .environmentObject(nav).tint(nav.theme.accent)
+                .environmentObject(nav).environment(\.colorScheme, .light).tint(KakaOfferBackground.blue)
             let host = NSHostingController(rootView: root)
             host.view.frame = pageController.view.bounds
             host.view.autoresizingMask = [.width, .height]

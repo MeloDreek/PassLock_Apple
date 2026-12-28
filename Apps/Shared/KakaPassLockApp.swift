@@ -111,6 +111,7 @@ private struct KakaWindow: View {
             .kakaAppearance(session.screen == .open ? nav.windowAppearance : .dark)
             .tint(nav.theme.accent)
             .onAppear {
+                KakaStore.shared.start()
                 session.start()
             }
             .onOpenURL { url in
@@ -127,7 +128,9 @@ private struct KakaWindow: View {
                 }
             }
             .onChange(of: phase) { phase in
-                guard phase == .active, session.screen == .open else { return }
+                guard phase == .active else { return }
+                KakaStore.shared.resume()
+                guard session.screen == .open else { return }
                 nav.refreshVaults()
                 KakaFillPublisher.shared.refresh()
             }

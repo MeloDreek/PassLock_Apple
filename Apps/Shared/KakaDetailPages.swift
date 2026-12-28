@@ -366,9 +366,12 @@ struct KakaDetailPages: View {
             }
         }
         let previous = item.history
-        if previous.isEmpty {
+        if nav.hasResolvedEntitlements && !nav.hasProAccess {
+            KakaPanel { historyUpgrade }
+        }
+        if previous.isEmpty && nav.hasProAccess {
             KakaHint(KakaL("更改密码并保存后，旧密码会出现在这里。", "When you save a new password, your previous password will appear here."))
-        } else {
+        } else if !previous.isEmpty {
             KakaSection(KakaL("之前使用的密码", "Previous passwords")) {
                 ForEach(previous) { revision in
                     if revision.id != previous.first?.id { KakaDivider() }
@@ -406,6 +409,15 @@ struct KakaDetailPages: View {
         nav.generated = ""
     }
 
+    private var historyUpgrade: some View {
+        KakaRow(KakaL("查看专业版", "Explore Pro"), icon: "crown.fill", color: nav.theme.accent,
+                detail: KakaL("更改密码时，只有专业版会自动保留旧密码。",
+                              "Only Pro keeps your previous password when you save a new one.")) {
+            nav.presentedFlow = .premium
+        }
+        .accessibilityIdentifier("item.history.upgrade")
+    }
+
     private var editorHeader: some View {
         let kind = nav.draft.kind
         let tile = RoundedRectangle(cornerRadius: 21, style: .continuous)
@@ -441,6 +453,11 @@ struct KakaDetailPages: View {
                 KakaDivider()
                 entry(label(field, in: kind),
                       text: Binding(get: { nav.draft[field] }, set: { nav.draft[field] = $0 }), field: field)
+                if field == .password, page == .editItem, nav.hasResolvedEntitlements, !nav.hasProAccess,
+                   let original = nav.selected?.currentPassword,
+                   !nav.draft.password.utf8.elementsEqual(original.password.utf8) {
+                    historyUpgrade
+                }
             }
         }
         if kind.fields.contains(.website) {
@@ -699,11 +716,19 @@ private struct KakaPhotosPanel: View {
         editable && !importing && !nav.saving && nav.page.isEditor && nav.draft.id == owner
     }
 
-    private var remaining: Int { KakaAttachment.maxCount - attachments.count }
+    private var limit: Int { editable ? nav.draftPhotoLimit : KakaAttachment.maxCount }
+    private var remaining: Int { limit - attachments.count }
+    private var offerMorePhotos: Bool { remaining <= 0 && limit < KakaAttachment.maxCount }
 
     var body: some View {
         KakaPanel {
-            if editable {
+            if offerMorePhotos && !importing {
+                Button { nav.presentedFlow = .premium } label: { heading }
+                    .buttonStyle(.plain)
+                    .disabled(!canEdit)
+                    .accessibilityHint(Text(KakaL("查看专业版", "Explore Pro")))
+                    .accessibilityIdentifier("item.attachments.upgrade")
+            } else if editable {
                 addMenu
             } else {
                 heading
@@ -752,11 +777,11 @@ private struct KakaPhotosPanel: View {
             Spacer(minLength: 0)
             if importing { ProgressView().controlSize(.small) }
             let count = attachments.count.formatted()
-            Text(verbatim: editable ? count + " / " + KakaAttachment.maxCount.formatted() : count)
+            Text(verbatim: editable ? count + " / " + limit.formatted() : count)
                 .font(.subheadline.monospacedDigit()).foregroundColor(KakaTheme.secondary)
                 .fixedSize()
-            if editable && remaining > 0 {
-                Image(systemName: "plus.circle.fill").font(.title3)
+            if editable && (remaining > 0 || offerMorePhotos) {
+                Image(systemName: offerMorePhotos ? "crown.fill" : "plus.circle.fill").font(.title3)
                     .foregroundColor(nav.theme.accent)
             }
         }
@@ -897,14 +922,20 @@ private struct KakaPhotosPanel: View {
     }
 
     private var limitHint: String {
-        KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")
+        if offerMorePhotos {
+            return "Pro · " + KakaL("每条记录可附多张图片", "Attach multiple photos per item")
+        }
+        if limit < KakaAttachment.maxCount {
+            return "≤ " + ByteCountFormatter.string(fromByteCount: Int64(KakaAttachment.maxBytes), countStyle: .binary)
+        }
+        return KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")
     }
 
     @ViewBuilder private var pickerMenu: some View {
         #if os(macOS)
         // A native menu label would collapse the entire attachment row to one line.
         heading.accessibilityHidden(true).overlay {
-            KakaAttachmentMenu(count: attachments.count, limit: limitHint,
+            KakaAttachmentMenu(count: attachments.count, maximum: limit, limit: limitHint,
                                photos: { pickingPhotos = true }, files: { pickingFiles = true })
         }
         #else
@@ -929,7 +960,7 @@ private struct KakaPhotosPanel: View {
         pickerMenu
         .disabled(importing || remaining <= 0)
         .accessibilityHint(Text(limitHint))
-        .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.image], allowsMultipleSelection: remaining > 1) { result in
             switch result {
             case .success(let urls):
                 load(count: urls.count) { index in
@@ -974,7 +1005,8 @@ private struct KakaPhotosPanel: View {
 
     private func load(count: Int, imageAt: @escaping (Int) async throws -> KakaAttachment) {
         guard count <= remaining else {
-            error = KakaL("每个项目最多可添加 12 张图片。", "Each item can have up to 12 photos.")
+            if limit < KakaAttachment.maxCount { nav.presentedFlow = .premium }
+            else { error = KakaL("每个项目最多可添加 12 张图片。", "Each item can have up to 12 photos.") }
             return
         }
         error = nil
@@ -1048,6 +1080,7 @@ struct KakaPhotoPicker: UIViewControllerRepresentable {
 /// Match the SwiftUI header's bounds while keeping native menu tracking and keyboard access.
 private struct KakaAttachmentMenu: NSViewRepresentable {
     let count: Int
+    let maximum: Int
     let limit: String
     let photos: () -> Void
     let files: () -> Void
@@ -1068,7 +1101,6 @@ private struct KakaAttachmentMenu: NSViewRepresentable {
         button.isTransparent = true
         button.setAccessibilityIdentifier("item.attachments.menu")
         button.setAccessibilityLabel(KakaL("图片附件", "Photos"))
-        button.setAccessibilityHelp(limit)
         button.addItem(withTitle: "")
         func add(_ title: String, _ symbol: String, _ id: String, _ action: Selector) {
             let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
@@ -1090,7 +1122,8 @@ private struct KakaAttachmentMenu: NSViewRepresentable {
         button.photos = photos
         button.files = files
         button.isEnabled = context.environment.isEnabled
-        button.setAccessibilityValue(count.formatted() + " / " + KakaAttachment.maxCount.formatted())
+        button.setAccessibilityHelp(limit)
+        button.setAccessibilityValue(count.formatted() + " / " + maximum.formatted())
     }
 }
 

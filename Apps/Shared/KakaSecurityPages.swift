@@ -3,6 +3,7 @@ import PassLockKit
 
 struct KakaSecurityPages: View {
     let page: KakaPage
+    @ObservedObject private var store = KakaStore.shared
     @AppStorage(KakaAppearance.key) private var mode: KakaAppearance = .defaultMode
     @EnvironmentObject private var nav: KakaNavigator
 
@@ -96,7 +97,19 @@ struct KakaSecurityPages: View {
 
     private var settings: some View {
         VStack(spacing: 16) {
-            if !nav.hasProAccess {
+            if nav.hasProAccess {
+                KakaPanel {
+                    KakaIntro(icon: "crown.fill", title: KakaL("已开通专业版", "PassLock Pro is active"),
+                              detail: KakaPaywall.summary)
+                    if store.hasSubscription {
+                        KakaDivider()
+                        Link(destination: KakaBrand.subscriptionsURL) {
+                            KakaRow(KakaL("管理订阅", "Manage subscriptions"), icon: "calendar",
+                                    color: nav.theme.accent, indicator: "arrow.up.right")
+                        }.buttonStyle(.plain)
+                    }
+                }
+            } else {
                 KakaPanel {
                     KakaIntro(icon: "crown.fill", title: KakaBrand.name + " Pro",
                               detail: KakaPaywall.summary)
