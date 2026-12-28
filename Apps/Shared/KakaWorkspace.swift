@@ -126,7 +126,8 @@ private struct KakaVaultPrompts: ViewModifier {
         let failed = Binding(get: { active && nav.fileError != nil }, set: { if active && !$0 { nav.fileError = nil } })
         content
             .fileImporter(isPresented: picking,
-                          allowedContentTypes: [UTType(filenameExtension: "passlock") ?? .data],
+                          allowedContentTypes: nav.pickerCSVFormat == nil
+                              ? [UTType(filenameExtension: "passlock") ?? .data] : [.commaSeparatedText, .plainText],
                           onCompletion: nav.handleFile)
             .alert(KakaL("保险库操作失败", "Vault operation failed"), isPresented: failed) {
                 Button(KakaL("知道了", "OK")) { nav.fileError = nil }
@@ -503,14 +504,11 @@ struct KakaScreen: View {
     let route: KakaPage
     let root: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    var slideOnly = false
     var column = false
     var hostedDetail = false
 
     var body: some View {
-        if slideOnly {
-            scrollBody
-        } else if hostedDetail {
+        if hostedDetail {
             // The split view owns this toolbar, including while a parent is cached.
             pageBody
         } else if route == .createVault && nav.creatingFromWelcome {
@@ -548,11 +546,11 @@ struct KakaScreen: View {
 
     private var scrollBody: some View {
         content(route, column: column)
-            .frame(maxWidth: route.isIntroduction ? 490 : .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, column ? 14 : 18)
             .padding(.top, column ? 5 : (route.isEditor ? 8 : 13))
             #if os(macOS)
-            .padding(.bottom, slideOnly ? 8 : 28)
+            .padding(.bottom, 28)
             #else
             .padding(.bottom, route.isEditor ? 6 : 28)
             #endif
@@ -663,16 +661,9 @@ struct KakaScreen: View {
             EmptyView()
         case .passwordImport:
             KakaPasswordImport()
-        case .premium,.introOffer,.generator,.add,.authenticator:
+        case .premium,.welcome,.introFill,.introBackup,.introOffer,.generator,.add,.authenticator:
             // These pages own their scrolling and measure the available viewport.
             EmptyView()
-        case .welcome,.introFill,.introBackup:
-            KakaIntroduction(page: route) {
-                guard route == nav.introductionPage else { return }
-                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) {
-                    nav.moveIntroduction(by: 1)
-                }
-            }
         case .terms:
             KakaTerms()
         case .transparency:

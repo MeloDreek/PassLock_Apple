@@ -66,6 +66,14 @@ enum KakaImportSource: String, CaseIterable, Identifiable {
     case google, microsoft, apple, onePassword, csv
     var id: Self { self }
 
+    var csvFormat: KakaCSVImport.Source? {
+        switch self {
+        case .google: return .chrome
+        case .apple: return .apple
+        case .microsoft, .onePassword, .csv: return nil
+        }
+    }
+
     var title: String {
         switch self {
         case .google: return KakaL("Google 密码管理工具", "Google Password Manager")
@@ -126,7 +134,6 @@ struct KakaVaultActions: View {
     }
 }
 
-/// Source-specific instructions only. No credential rows are simulated or imported.
 struct KakaPasswordImport: View {
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -150,9 +157,16 @@ struct KakaPasswordImport: View {
                 KakaRow(KakaL("导入到", "Destination"), icon: "lock.shield.fill",
                         color: accent, value: nav.vaultName)
             }
-            KakaHint(KakaL("暂不支持批量导入。你可以先手动添加登录项。",
-                           "Bulk import isn’t available yet. You can add logins manually."))
-            KakaAction(KakaL("手动添加登录项", "Add a Login Manually"), icon: "plus") { nav.beginNew(.login) }
+            if let format = source.csvFormat {
+                KakaAction(KakaL("选择 CSV 文件", "Choose CSV file"), icon: "doc.badge.plus") {
+                    nav.chooseCSVFile(format)
+                }
+                .accessibilityIdentifier("import.csv.choose")
+            } else {
+                KakaHint(KakaL("暂不支持批量导入。你可以先手动添加登录项。",
+                               "Bulk import isn’t available yet. You can add logins manually."))
+                KakaAction(KakaL("手动添加登录项", "Add a Login Manually"), icon: "plus") { nav.beginNew(.login) }
+            }
             KakaSection(KakaL("CSV 导出说明", "CSV export instructions")) {
                 KakaRow(source.title, icon: "square.and.arrow.up", color: accent,
                         detail: source.instructions)

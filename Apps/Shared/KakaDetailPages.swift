@@ -95,41 +95,55 @@ struct KakaAddItemList: View {
     @EnvironmentObject private var nav: KakaNavigator
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 16) {
-                KakaPanel {
-                    KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"),
-                            icon: "square.and.arrow.down.fill", color: nav.theme.accent,
-                            action: nav.chooseVaultFile)
-                        .accessibilityIdentifier("item.import.passlock")
-                }
-                // Older password-only items remain editable. New logins can omit the username.
-                templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
-                templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
-                templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
-                KakaSection(KakaPage.passwordImport.title) {
-                    ForEach(KakaImportSource.allCases) { source in
-                        if source != KakaImportSource.allCases.first { KakaDivider() }
-                        KakaRow(source.title, icon: source.symbol, color: sourceTint(source)) {
-                            source.open(in: nav)
-                        }
-                        .accessibilityIdentifier("item.import." + source.rawValue)
+        List {
+            Section {
+                Button(action: nav.chooseVaultFile) {
+                    Label {
+                        Text(KakaL("从 .passlock 导入", "Import from .passlock"))
+                    } icon: {
+                        Image(systemName: "square.and.arrow.down.fill").foregroundColor(nav.theme.accent)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("item.import.passlock")
+            }
+            // Older password-only items remain editable. New logins can omit the username.
+            templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
+            templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
+            templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
+            Section(KakaPage.passwordImport.title) {
+                ForEach(KakaImportSource.allCases) { source in
+                    Button { source.open(in: nav) } label: {
+                        Label {
+                            Text(source.title)
+                        } icon: {
+                            Image(systemName: source.symbol).foregroundColor(sourceTint(source))
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("item.import." + source.rawValue)
                 }
             }
-            .padding(.horizontal, 18)
-            .padding(.top, 13)
-            .padding(.bottom, 28)
-            .foregroundColor(KakaTheme.primary)
         }
+        .buttonStyle(.plain)
     }
 
     private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
-        KakaSection(title) {
+        Section(title) {
             ForEach(kinds) { kind in
-                if kind != kinds.first { KakaDivider() }
-                KakaRow(kind.title, icon: kind.symbol, color: kind.tint, detail: kind.summary) {
-                    nav.beginNew(kind)
+                Button { nav.beginNew(kind) } label: {
+                    Label {
+                        VStack(alignment: .leading) {
+                            Text(kind.title)
+                            Text(kind.summary).font(.subheadline).foregroundColor(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: kind.symbol).foregroundColor(kind.tint)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("item.new." + kind.rawValue)
             }

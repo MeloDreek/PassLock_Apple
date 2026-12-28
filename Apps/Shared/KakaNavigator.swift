@@ -118,6 +118,7 @@ final class KakaNavigator: ObservableObject {
     @Published private var documents: [KakaPendingDocument] = []
     @Published private var presentingReview = false
     private var pickerDestination = ""
+    private(set) var pickerCSVFormat: KakaCSVImport.Source?
     private var offerLockAfterReview = false
     @Published var fileError: String?
     @Published var showingWelcome = false
@@ -306,10 +307,20 @@ final class KakaNavigator: ObservableObject {
     }
 
     func chooseVaultFile() {
+        chooseFile(csvFormat: nil)
+    }
+
+    func chooseCSVFile(_ format: KakaCSVImport.Source) {
+        guard showingAdd, page == .passwordImport, !vaultName.isEmpty else { return }
+        chooseFile(csvFormat: format)
+    }
+
+    private func chooseFile(csvFormat: KakaCSVImport.Source?) {
         guard canReplaceDraft() else { return }
         // Only the explicit import command proposes writing to the active vault.
         // Finder, Files and Open should also work when opening the active file.
         pickerDestination = showingAdd ? vaultName : ""
+        pickerCSVFormat = csvFormat
         pickingVault = true
     }
 
@@ -336,7 +347,7 @@ final class KakaNavigator: ObservableObject {
 
     func handleFile(_ result: Result<URL, Error>) {
         do {
-            enqueue(KakaPendingDocument(try result.get(), destination: pickerDestination))
+            enqueue(KakaPendingDocument(try result.get(), destination: pickerDestination, csvFormat: pickerCSVFormat))
             if showingAdd { showingAdd = false }
         } catch where (error as NSError).code == NSUserCancelledError {
             return
@@ -375,9 +386,10 @@ final class KakaNavigator: ObservableObject {
             try displayVault(destination.name, archive: next, original: next.bytes)
             toast(KakaL("已导入所选项目", "Selected items imported"))
         } else {
+            guard case .vault(let source) = review.source else { throw KakaVaultError.unavailable }
             let knownVaults = vaultNames
-            let name = try library.openFile(review.file.url, matching: review.source.bytes)
-            try displayVault(name, archive: review.source.archive, original: review.source.bytes)
+            let name = try library.openFile(review.file.url, matching: source.bytes)
+            try displayVault(name, archive: source.archive, original: source.bytes)
             offerLockAfterReview = !knownVaults.contains(name)
         }
         reviewing = nil

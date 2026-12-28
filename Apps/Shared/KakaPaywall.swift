@@ -60,7 +60,6 @@ struct KakaPaywall: View {
     @ObservedObject private var store = KakaStore.shared
     @State private var selected = KakaProPlan.lifetime
     @State private var light = false
-    @State private var showingPlans = false
     @State private var notice: String?
     @State private var operation: Task<Void, Never>?
     @State private var expanded: String?
@@ -71,8 +70,7 @@ struct KakaPaywall: View {
         KakaL("多保险库、多图附件和历史密码。", "Multiple vaults, more photos and password history.")
     }
 
-    private var accent: Color { KakaTheme.rgb(light ? 0x0067D6 : 0x0A84FF) }
-    private var surface: Color { KakaTheme.rgb(light ? 0xFFFFFF : 0x1C1C1E) }
+    private var accent: Color { KakaTheme.tint }
     private var scheme: ColorScheme { light ? .light : .dark }
     private var plan: KakaProPlan { onboarding ? .annual : selected }
     private var ready: Bool { store.product(plan) != nil }
@@ -88,7 +86,7 @@ struct KakaPaywall: View {
                     .preferredColorScheme(scheme)
             }
         }
-        .task { await store.load() }
+        .task { if !onboarding { await store.load() } }
         .interactiveDismissDisabled(operation != nil)
         .onDisappear {
             operation?.cancel()
@@ -102,45 +100,30 @@ struct KakaPaywall: View {
     }
 
     private var trial: some View {
-        KakaTrialOffer(store: store, showPlans: { showingPlans = true }, dismiss: dismiss) {
+        VStack(spacing: 0) {
             primaryAction.buttonStyle(KakaIntroButtonStyle())
-        } footer: {
-            links.foregroundColor(KakaTheme.secondary)
+            restoreButton.foregroundColor(KakaTheme.secondary)
         }
-        #if os(iOS)
-        .fullScreenCover(isPresented: $showingPlans, onDismiss: afterPlans) {
-            KakaPaywall(onboarding: false) { showingPlans = false }
-                .overlay { KakaPrivacyCover() }
-        }
-        #else
-        .sheet(isPresented: $showingPlans, onDismiss: afterPlans) {
-            KakaPaywall(onboarding: false) { showingPlans = false }
-                .frame(minWidth: 480, idealWidth: 520, minHeight: 530, idealHeight: 735)
-        }
-        #endif
-    }
-
-    private func afterPlans() {
-        if store.hasProAccess { dismiss() }
+        .buttonStyle(.plain)
+        .multilineTextAlignment(.center)
     }
 
     private var plans: some View {
         GeometryReader { area in
             let compact = area.size.height < 715
             ScrollView {
-                VStack(spacing: compact ? 22 : 32) {
+                VStack(spacing: compact ? 20 : 26) {
                     VStack(spacing: 9) {
-                        Image("ProCrown").resizable().interpolation(.high).scaledToFit()
-                            .frame(width: compact ? 113 : 149, height: compact ? 94 : 125)
-                            .padding(.bottom, compact ? 4 : 8).accessibilityHidden(true)
+                        KakaProIllustration(height: compact ? 112 : 148)
+                            .padding(.bottom, compact ? 4 : 8)
                         Text(store.hasProAccess ? KakaL("已开通专业版", "PassLock Pro is active") : KakaPage.premium.title)
-                            .font(.title3.bold()).accessibilityAddTraits(.isHeader)
-                        Text(Self.summary).font(.subheadline)
-                    }.multilineTextAlignment(.center).padding(.top, compact ? 60 : 92)
+                            .font(.title.bold()).accessibilityAddTraits(.isHeader)
+                        Text(Self.summary).font(.subheadline).foregroundColor(KakaTheme.secondary)
+                    }.multilineTextAlignment(.center).padding(.top, compact ? 44 : 54)
                     if !store.hasProAccess { productList }
                     benefits
                     information
-                    links.foregroundColor(.secondary)
+                    links.foregroundColor(KakaTheme.secondary)
                 }
                 .frame(maxWidth: 560).padding(.horizontal, 16).padding(.bottom, 10)
                 .frame(maxWidth: .infinity)
@@ -148,8 +131,8 @@ struct KakaPaywall: View {
             .overlay(alignment: .top) { tools }
             .safeAreaInset(edge: .bottom, spacing: 0) { checkout }
         }
-        .background((light ? KakaTheme.rgb(0xF2F2F7) : Color.black).ignoresSafeArea())
-        .foregroundColor(.primary)
+        .background(KakaBackdrop())
+        .foregroundColor(KakaTheme.primary)
         .buttonStyle(.plain)
         .tint(accent)
     }
@@ -167,7 +150,7 @@ struct KakaPaywall: View {
             .accessibilityIdentifier("offer.appearance")
         }.padding(.horizontal, 16).padding(.vertical, 6)
             .background {
-                LinearGradient(colors: [(light ? KakaTheme.rgb(0xF2F2F7) : Color.black).opacity(0.98), .clear],
+                LinearGradient(colors: [KakaTheme.base.opacity(0.7), .clear],
                                startPoint: .top, endPoint: .bottom).ignoresSafeArea(edges: .top)
             }
     }
@@ -200,10 +183,10 @@ struct KakaPaywall: View {
                             }
                             if option == .lifetime {
                                 Text(KakaL("推荐", "Recommended")).font(.caption2.bold())
-                                    .foregroundColor(.white).padding(.horizontal, 7).padding(.vertical, 3)
-                                    .background(KakaTheme.rgb(0xE32F40), in: RoundedRectangle(cornerRadius: 5))
+                                    .foregroundColor(accent).padding(.horizontal, 7).padding(.vertical, 3)
+                                    .background(accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 5))
                             } else if let title = store.trialTitle {
-                                Text(title).font(.footnote).foregroundColor(.secondary)
+                                Text(title).font(.footnote).foregroundColor(KakaTheme.secondary)
                             }
                             if !compactText { price(option) }
                         }
@@ -213,13 +196,15 @@ struct KakaPaywall: View {
                     }
                     .padding(.horizontal, 17).padding(.vertical, 12)
                     .frame(minHeight: 70).contentShape(Rectangle())
+                    .background(selected == option ? accent.opacity(0.10) : Color.clear)
                 }
                 .disabled(store.busy)
                 .accessibilityAddTraits(selected == option ? .isSelected : [])
                 .accessibilityIdentifier("offer." + option.rawValue)
             }
         }
-        .background(surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 19, style: .continuous))
+        .kakaSurface(19)
     }
 
     @ViewBuilder private func price(_ option: KakaProPlan) -> some View {
@@ -228,7 +213,7 @@ struct KakaPaywall: View {
         } else if store.isLoading {
             ProgressView().controlSize(.small)
         } else {
-            Text("—").foregroundColor(.secondary)
+            Text("—").foregroundColor(KakaTheme.secondary)
         }
     }
 
@@ -237,33 +222,33 @@ struct KakaPaywall: View {
             sectionHeading(KakaL("会员权益", "What’s included"))
             VStack(spacing: 0) {
                 ForEach(KakaProBenefit.items) { item in
-                    if item.id != KakaProBenefit.items.first?.id { Divider().padding(.leading, 59).padding(.trailing, 18) }
+                    if item.id != KakaProBenefit.items.first?.id { Divider().padding(.leading, 65).padding(.trailing, 18) }
                     Button {
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
                             expanded = expanded == item.id ? nil : item.id
                         }
                     } label: {
                         HStack(spacing: 13) {
-                            Image(systemName: item.symbol).font(.title2).frame(width: 29).accessibilityHidden(true)
+                            KakaGlyph(item.symbol, color: accent, size: 35).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(item.title).font(.body.weight(.medium))
-                                Text(item.detail).foregroundColor(.secondary)
-                                if expanded == item.id { Text(item.more).foregroundColor(.secondary) }
+                                Text(item.detail).foregroundColor(KakaTheme.secondary)
+                                if expanded == item.id { Text(item.more).foregroundColor(KakaTheme.secondary) }
                             }.font(.subheadline).fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)
                             Image(systemName: expanded == item.id ? "chevron.down" : "chevron.forward")
-                                .foregroundColor(.secondary).font(.caption.bold())
+                                .foregroundColor(KakaTheme.secondary).font(.caption.bold())
                         }
                         .multilineTextAlignment(.leading).padding(17).contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("offer.benefit." + item.id)
                 }
-            }.background(surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            }.kakaSurface(19)
         }
     }
 
     private func sectionHeading(_ title: String) -> some View {
-        Text(title).font(.headline).foregroundColor(.secondary)
+        Text(title).font(.headline).foregroundColor(KakaTheme.secondary)
             .padding(.horizontal, 19).accessibilityAddTraits(.isHeader)
     }
 
@@ -279,9 +264,9 @@ struct KakaPaywall: View {
                 Link(KakaL("管理订阅", "Manage subscriptions"), destination: KakaBrand.subscriptionsURL)
                     .foregroundColor(accent)
             }
-            .font(.subheadline).foregroundColor(.secondary).lineSpacing(3)
+            .font(.subheadline).foregroundColor(KakaTheme.secondary).lineSpacing(3)
             .padding(20).frame(maxWidth: .infinity, alignment: .leading)
-            .background(surface, in: RoundedRectangle(cornerRadius: 25, style: .continuous))
+            .kakaSurface(19)
         }
     }
 
@@ -290,20 +275,21 @@ struct KakaPaywall: View {
             Divider()
             VStack(spacing: 8) {
                 primaryAction
-                    .buttonStyle(KakaCheckoutStyle())
+                    .buttonStyle(KakaIntroButtonStyle())
                 if ready && !store.hasProAccess {
                     Text(store.billing(plan))
-                        .font(.caption).foregroundColor(.secondary)
+                        .font(.caption).foregroundColor(KakaTheme.secondary)
                         .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 }
             }
             .frame(maxWidth: 560).padding(.horizontal, 20).padding(.vertical, 12)
         }
-        .background(surface.ignoresSafeArea(edges: .bottom))
+        .background(KakaTheme.base.ignoresSafeArea(edges: .bottom))
     }
 
     private var actionTitle: String {
         if store.hasProAccess { return KakaL("继续", "Continue") }
+        if onboarding { return store.trialTitle ?? KakaL("开始使用", "Get started") }
         if plan == .lifetime { return KakaL("一次买断", "Get lifetime access") }
         return store.trialTitle == nil ? KakaL("订阅", "Subscribe") : KakaL("开始免费试用", "Start free trial")
     }
@@ -333,6 +319,16 @@ struct KakaPaywall: View {
         }
     }
 
+    private var restoreButton: some View {
+        Button { run(nil) } label: {
+            Text(KakaL("恢复购买", "Restore purchases"))
+                .font(onboarding ? .subheadline.weight(.medium) : .footnote)
+                .frame(minHeight: 46).contentShape(Rectangle())
+        }
+        .disabled(store.busy)
+        .accessibilityIdentifier("offer.restore")
+    }
+
     private var links: some View {
         HStack(spacing: 8) {
             if let url = KakaBrand.legalLinks.privacy {
@@ -340,13 +336,7 @@ struct KakaPaywall: View {
                     .accessibilityIdentifier("offer.privacy")
             }
             Spacer(minLength: 0)
-            Button { run(nil) } label: {
-                Text(KakaL("恢复购买", "Restore purchases"))
-                    .font(onboarding ? .subheadline.weight(.medium) : .footnote)
-                    .frame(minHeight: 44).contentShape(Rectangle())
-            }
-            .disabled(store.busy)
-            .accessibilityIdentifier("offer.restore")
+            restoreButton
             Spacer(minLength: 0)
             if let url = KakaBrand.legalLinks.terms {
                 Link(KakaL("服务条款", "Terms of Service"), destination: url)
@@ -384,17 +374,5 @@ struct KakaPaywall: View {
         case .unavailable, .failed:
             notice = KakaL("操作未完成，请重试。", "Couldn’t complete your request. Please try again.")
         }
-    }
-}
-
-private struct KakaCheckoutStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var enabled
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.headline).foregroundColor(.white)
-            .multilineTextAlignment(.center).padding(.horizontal, 12).padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 46)
-            .background(KakaTheme.rgb(0x007AF5), in: RoundedRectangle(cornerRadius: 7))
-            .opacity(enabled ? (configuration.isPressed ? 0.72 : 1) : 0.55)
-            .contentShape(Rectangle())
     }
 }

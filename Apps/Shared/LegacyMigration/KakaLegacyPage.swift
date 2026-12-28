@@ -2,6 +2,18 @@ import SwiftUI
 import CloudKit
 import PassLockKit
 
+private enum KakaLegacyStep: Hashable {
+    case sources, local, cloud
+
+    var title: String {
+        switch self {
+        case .sources: return KakaLegacyPage.title
+        case .local: return KakaL("预览本机数据", "Preview on this device")
+        case .cloud: return KakaL("预览 iCloud 数据", "Preview in iCloud")
+        }
+    }
+}
+
 struct KakaLegacyPage: View {
     static var title: String { KakaL("迁移旧版数据", "Import from PassLock 2") }
     static var symbol: String { "tray.and.arrow.down" }
@@ -13,10 +25,9 @@ struct KakaLegacyPage: View {
     @State private var output: [String] = []
     @State private var message: String?
     @State private var pin = ""
-    @State private var confirming = false
+    @State private var step = KakaLegacyStep.sources
     @State private var operation: Task<Void, Never>?
     @State private var writing = false
-    @State private var readingCloud = false
 
     private var unavailable: String {
         KakaL("部分项目无法验证。请核对账号和原文件后重试。", "Some items couldn’t be verified. Check the account and original files, then try again.")
@@ -24,39 +35,111 @@ struct KakaLegacyPage: View {
     private var cloudError: String {
         KakaL("无法读取 iCloud。请检查网络和 iCloud 账号后重试。", "Couldn’t read iCloud. Check your connection and iCloud account, then try again.")
     }
-    private var cloudButton: String { KakaL("预览 iCloud 数据", "Preview in iCloud") }
     private var accent: Color { nav.theme.accent }
 
     var body: some View {
+        navigation
+            .tint(accent)
+            .foregroundColor(KakaTheme.primary)
+            .interactiveDismissDisabled(writing || (!output.isEmpty && nav.requiresName))
+            .onDisappear { clear() }
+            .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged)) { _ in
+                guard step == .cloud, output.isEmpty, operation != nil || review != nil else { return }
+                clear()
+                message = cloudError
+            }
+            .onChange(of: session.screen) { if $0 != .open { clear() } }
+            #if os(iOS)
+            .overlay { KakaPrivacyCover() }
+            #else
+            .frame(minWidth: 450, idealWidth: 540, maxWidth: 620, minHeight: 450, idealHeight: 620)
+            #endif
+            .kakaAppearance()
+    }
+
+    // Navigation belongs to this sheet. Back cancels the current read without
+    // dismissing the chooser or changing the caller's navigation stack.
+    @ViewBuilder private var navigation: some View {
+        #if os(iOS)
+        let presented = Binding(get: { step != .sources }, set: { if !$0 { back() } })
+        if #available(iOS 16, *) {
+            NavigationStack {
+                screen(.sources)
+                    .navigationDestination(isPresented: presented) { screen(step) }
+            }
+        } else {
+            NavigationView {
+                screen(.sources)
+                    .background {
+                        NavigationLink(isActive: presented) {
+                            screen(step)
+                        } label: { EmptyView() }
+                        .isDetailLink(false)
+                        .accessibilityHidden(true)
+                    }
+            }.navigationViewStyle(.stack)
+        }
+        #else
         VStack(spacing: 0) {
             HStack {
-                Button { close() } label: {
-                    Image(systemName: "xmark").font(.body.weight(.semibold)).frame(width: 32, height: 32)
-                        .background(KakaTheme.tint.opacity(0.12), in: Circle())
+                if step != .sources && output.isEmpty {
+                    Button(action: back) {
+                        Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
+                    }
+                    .disabled(writing)
+                    .keyboardShortcut("[", modifiers: .command)
+                    .accessibilityIdentifier("legacy.back")
+                } else {
+                    closeButton
                 }
-                .buttonStyle(.plain)
-                .keyboardShortcut(.cancelAction)
-                .accessibilityLabel(KakaL("关闭", "Close"))
-                .accessibilityIdentifier("legacy.close")
-                .disabled(writing)
-                Spacer()
-            }
-            .overlay {
-                Text(Self.title).font(.headline).multilineTextAlignment(.center)
-                    .padding(.horizontal, 42).accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                Text(step.title).font(.headline).multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                if step != .sources && output.isEmpty { closeButton }
+                else { Color.clear.frame(width: 32, height: 32) }
             }
             .padding(.horizontal, 16).padding(.vertical, 10)
             Divider()
+            KakaLegacySlide(step: step, content: AnyView(screen(step).environmentObject(nav)
+                .environmentObject(session).tint(accent)))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(KakaBackdrop())
+        #endif
+    }
+
+    private var closeButton: some View {
+        Button(action: close) {
+            Image(systemName: "xmark")
+                #if os(macOS)
+                .font(.body.weight(.semibold)).frame(width: 32, height: 32)
+                .background(KakaTheme.tint.opacity(0.12), in: Circle())
+                #endif
+        }
+        #if os(macOS)
+        .buttonStyle(.plain)
+        .keyboardShortcut(.cancelAction)
+        #endif
+        .accessibilityLabel(KakaL("关闭", "Close"))
+        .accessibilityIdentifier("legacy.close")
+        .disabled(writing)
+    }
+
+    private func screen(_ route: KakaLegacyStep) -> some View {
+        VStack(spacing: 0) {
             ScrollView {
                 LazyVStack(spacing: 16) {
-                    if !output.isEmpty {
+                    if route == .sources {
+                        sources
+                    } else if !output.isEmpty {
                         results
                     } else if let review {
                         preview(review)
-                    } else {
-                        sources
+                    } else if operation == nil {
+                        access(route)
                     }
-                    if let message {
+                    if route != .sources, let message {
                         Text(message).font(.callout).foregroundColor(KakaTheme.secondary)
                             .multilineTextAlignment(.center).accessibilityIdentifier("legacy.message")
                     }
@@ -64,85 +147,85 @@ struct KakaLegacyPage: View {
             }
             .disabled(operation != nil)
             .overlay {
-                if operation != nil {
+                if route != .sources && operation != nil {
                     ProgressView().padding(20).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 }
             }
-            if review != nil && !writing {
-                HStack {
-                    Button { clear() } label: {
-                        Label(KakaL("返回", "Back"), systemImage: "chevron.backward").frame(minHeight: 44)
-                    }
-                    .buttonStyle(.plain).foregroundColor(accent).accessibilityIdentifier("legacy.back")
-                    KakaAction(KakaL("导入所选项目", "Import selected items") + " · " + selected.count.formatted(),
-                               icon: "tray.and.arrow.down.fill") { commit() }
-                        .disabled(selected.isEmpty).accessibilityIdentifier("legacy.commit")
-                }.padding(16)
+            if route != .sources, let review, review.preview.groups.contains(where: { !$0.rows.isEmpty }) {
+                KakaAction(KakaL("导入所选项目", "Import selected items") + " · " + selected.count.formatted(),
+                           icon: "tray.and.arrow.down.fill") { commit() }
+                    .disabled(selected.isEmpty || operation != nil)
+                    .accessibilityIdentifier("legacy.commit")
+                    .padding(16)
             }
         }
-        .background(KakaBackdrop())
-        .foregroundColor(KakaTheme.primary)
-        .interactiveDismissDisabled(writing || (!output.isEmpty && nav.requiresName))
-        .alert(cloudButton, isPresented: $confirming) {
-            Button(KakaL("继续", "Continue")) { load(cloud: true) }
-            Button(KakaL("取消", "Cancel"), role: .cancel) { }
-        } message: {
-            Text(KakaL("读取当前 iCloud 账号中的旧版保险库？不会上传或删除任何数据。", "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."))
-        }
-        .onAppear { prepare() }
-        .onDisappear { clear() }
-        .onReceive(NotificationCenter.default.publisher(for: .CKAccountChanged)) { _ in
-            if readingCloud && output.isEmpty { clear(); message = cloudError }
-        }
-        .onChange(of: session.screen) { if $0 != .open { clear() } }
         #if os(iOS)
-        .overlay { KakaPrivacyCover() }
-        #else
-        .frame(minWidth: 450, idealWidth: 540, maxWidth: 620, minHeight: 450, idealHeight: 620)
+        .background(KakaBackdrop())
+        .navigationTitle(route.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(writing || !output.isEmpty)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) { closeButton }
+        }
         #endif
-        .kakaAppearance()
+    }
+
+    private func badge(_ icon: String) -> some View {
+        ZStack {
+            Circle().fill(KakaTheme.brandGradient).frame(width: 84, height: 84)
+                .shadow(color: accent.opacity(0.24), radius: 14, y: 7)
+            Image(systemName: icon).foregroundColor(.white).font(.system(size: 36))
+        }
+        .accessibilityHidden(true).padding(.top, 16)
     }
 
     private var sources: some View {
         VStack(spacing: 20) {
-            ZStack {
-                Circle().fill(KakaTheme.brandGradient).frame(width: 84, height: 84)
-                    .shadow(color: accent.opacity(0.24), radius: 14, y: 7)
-                Image(systemName: "tray.and.arrow.down.fill").foregroundColor(.white).font(.system(size: 36))
-            }
-            .accessibilityHidden(true).padding(.top, 16)
+            badge("tray.and.arrow.down.fill")
             Text(KakaL("先预览，再将所选项目存入本机的新保险库。旧版数据会保留。", "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."))
                 .foregroundColor(KakaTheme.secondary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            if let source {
-                if source.requiresPIN && !session.enabled {
-                    Text(KakaL("请先在新版设置应用锁，继续保护旧版保险库。", "To protect your old vaults, set up App Lock in this version first."))
-                    KakaAction(KakaL("设置应用锁", "Set up App Lock"), icon: "lock.shield") {
-                        session.beginSetup()
-                    }
-                } else {
-                    if source.requiresPIN {
-                        SecureField(KakaL("旧版应用密码", "PassLock 2 passcode"), text: $pin)
-                            .textFieldStyle(.plain).padding(16).kakaSurface(14)
-                            .accessibilityIdentifier("legacy.pin")
-                            #if os(iOS)
-                            .keyboardType(.numberPad)
-                            #endif
-                    }
-                    KakaPanel {
-                        KakaRow(KakaL("预览本机数据", "Preview on this device"), icon: "internaldrive", color: accent) {
-                            load(cloud: false)
-                        }.accessibilityIdentifier("legacy.local")
-                        KakaDivider()
-                        KakaRow(cloudButton, icon: "icloud.and.arrow.down", color: accent) {
-                            confirming = true
-                        }.accessibilityIdentifier("legacy.cloud")
-                    }
-                    .disabled(source.requiresPIN && ![4, 6].contains(pin.count))
+            KakaPanel {
+                KakaRow(KakaLegacyStep.local.title, icon: "internaldrive", color: accent) {
+                    open(.local)
+                }.accessibilityIdentifier("legacy.local")
+                KakaDivider()
+                KakaRow(KakaLegacyStep.cloud.title, icon: "icloud.and.arrow.down", color: accent) {
+                    open(.cloud)
+                }.accessibilityIdentifier("legacy.cloud")
+            }
+        }
+    }
+
+    @ViewBuilder private func access(_ route: KakaLegacyStep) -> some View {
+        badge(route == .cloud ? "icloud.and.arrow.down" : "internaldrive")
+        if let source {
+            if source.requiresPIN && !session.enabled {
+                Text(KakaL("请先在新版设置应用锁，继续保护旧版保险库。", "To protect your old vaults, set up App Lock in this version first."))
+                KakaAction(KakaL("设置应用锁", "Set up App Lock"), icon: "lock.shield") {
+                    session.beginSetup()
                 }
             } else {
-                Button(KakaL("重试", "Try again")) { prepare() }
+                if route == .cloud {
+                    Text(KakaL("读取当前 iCloud 账号中的旧版保险库？不会上传或删除任何数据。", "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."))
+                        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                }
+                if source.requiresPIN {
+                    SecureField(KakaL("旧版应用密码", "PassLock 2 passcode"), text: $pin)
+                        .textFieldStyle(.plain).padding(16).kakaSurface(14)
+                        .accessibilityIdentifier("legacy.pin")
+                        #if os(iOS)
+                        .keyboardType(.numberPad)
+                        #endif
+                }
+                KakaAction(KakaL("继续", "Continue"), icon: "arrow.forward") {
+                    load(route)
+                }
+                .disabled(source.requiresPIN && ![4, 6].contains(pin.count))
+                .accessibilityIdentifier("legacy.continue")
             }
+        } else {
+            Button(KakaL("重试", "Try again")) { prepare(route) }
         }
     }
 
@@ -241,17 +324,28 @@ struct KakaLegacyPage: View {
         }
     }
 
-    private func prepare() {
+    private func open(_ route: KakaLegacyStep) {
+        guard step == .sources, session.screen == .open else { return }
+        step = route
+        prepare(route)
+    }
+
+    private func prepare(_ route: KakaLegacyStep) {
+        guard step == route, operation == nil else { return }
         message = nil
-        do { source = try KakaLegacyImport() }
-        catch { message = unavailable }
+        do {
+            let candidate = try KakaLegacyImport()
+            source = candidate
+            // The cloud route always waits for an explicit Continue action.
+            if route == .local && !candidate.requiresPIN { load(route) }
+        } catch { message = unavailable }
     }
 
     private func clear() {
         operation?.cancel()
         operation = nil
         writing = false
-        readingCloud = false
+        source = nil
         review = nil
         selected = []
         output = []
@@ -259,7 +353,14 @@ struct KakaLegacyPage: View {
         message = nil
     }
 
+    private func back() {
+        guard !writing, output.isEmpty, step != .sources else { return }
+        clear()
+        step = .sources
+    }
+
     private func close() {
+        guard !writing else { return }
         if nav.requiresName, nav.vaultName.isEmpty, let first = output.first {
             nav.openVault(first)
         }
@@ -267,8 +368,9 @@ struct KakaLegacyPage: View {
         nav.showingLegacy = false
     }
 
-    private func load(cloud: Bool) {
-        guard let source, operation == nil else { return }
+    private func load(_ route: KakaLegacyStep) {
+        guard route == step, route != .sources, let source, operation == nil, session.screen == .open else { return }
+        let cloud = route == .cloud
         message = nil
         defer { pin = "" }
         let authorized: KakaLegacyImport.Authorization
@@ -280,13 +382,12 @@ struct KakaLegacyPage: View {
             message = String(format: KakaL("尝试次数过多，请在 %lld 秒后重试。", "Too many attempts. Try again in %lld seconds."), Int64(delay))
             return
         } catch { message = unavailable; return }
-        readingCloud = cloud
         operation = Task { @MainActor in
             defer { if !Task.isCancelled { operation = nil } }
             do {
                 let view = try await authorized.review(cloud: cloud)
                 try Task.checkCancellation()
-                guard session.screen == .open else { return }
+                guard session.screen == .open, step == route else { return }
                 selected = Set(view.preview.groups.filter { !$0.auxiliary }.flatMap(\.rows).filter { !$0.conflict }.map(\.id))
                 review = view
             } catch {
@@ -312,7 +413,6 @@ struct KakaLegacyPage: View {
                 output = names
                 self.review = nil
                 selected = []
-                readingCloud = false
             } catch {
                 guard !Task.isCancelled else { return }
                 self.review = nil
@@ -323,6 +423,25 @@ struct KakaLegacyPage: View {
         }
     }
 }
+
+#if os(macOS)
+/// Use the same AppKit push and pop transitions as the main detail column.
+private struct KakaLegacySlide: NSViewControllerRepresentable {
+    let step: KakaLegacyStep
+    let content: AnyView
+
+    func makeNSViewController(context: Context) -> KakaMacDetailController<KakaLegacyStep> {
+        KakaMacDetailController()
+    }
+
+    func updateNSViewController(_ controller: KakaMacDetailController<KakaLegacyStep>, context: Context) {
+        let routes: [KakaLegacyStep] = step == .sources ? [.sources] : [.sources, step]
+        let screen = content.environment(\.colorScheme, context.environment.kakaWindowScheme)
+            .foregroundColor(KakaTheme.primary)
+        controller.show(routes, content: AnyView(screen), reduceMotion: context.environment.accessibilityReduceMotion)
+    }
+}
+#endif
 
 struct KakaLegacyLink: View {
     @EnvironmentObject private var nav: KakaNavigator

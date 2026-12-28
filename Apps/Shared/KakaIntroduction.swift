@@ -43,7 +43,6 @@ struct KakaIntroductionProgress: View {
 
 struct KakaIntroduction: View {
     let page: KakaPage
-    let advance: () -> Void
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var filled = false
@@ -77,12 +76,6 @@ struct KakaIntroduction: View {
                     .frame(maxWidth: 370)
             }.multilineTextAlignment(.center).padding(.horizontal, 6)
             Spacer(minLength: compact ? 6 : 22)
-            KakaIntroductionProgress(page: page)
-            VStack(spacing: compact ? 2 : 7) {
-                KakaAction(KakaL("继续", "Continue"), icon: "", action: advance)
-                    .accessibilityIdentifier("intro.continue")
-                secondary
-            }.frame(maxWidth: 410)
         }
     }
 
@@ -105,34 +98,6 @@ struct KakaIntroduction: View {
         default:
             return KakaL("新资料不会自动同步到 iCloud。换机或卸载前，请导出 .passlock 文件，另存到设备之外。",
                          "New items won’t sync to iCloud automatically. Before switching devices or uninstalling, export a .passlock file and save it outside this device.")
-        }
-    }
-
-    @ViewBuilder private var secondary: some View {
-        switch page {
-        case .welcome:
-            HStack(spacing: 10) {
-                if let privacy = KakaBrand.legalLinks.privacy {
-                    Link(destination: privacy) {
-                        Text(KakaL("隐私政策", "Privacy Policy")).frame(minHeight: 46).padding(.horizontal, 6)
-                            .contentShape(Rectangle())
-                    }
-                }
-                Rectangle().fill(KakaTheme.line).frame(width: 1, height: 14).accessibilityHidden(true)
-                if let terms = KakaBrand.legalLinks.terms {
-                    Link(destination: terms) {
-                        Text(KakaL("服务条款", "Terms of Service")).frame(minHeight: 46).padding(.horizontal, 6)
-                            .contentShape(Rectangle())
-                    }
-                }
-            }.font(.subheadline.weight(.medium)).foregroundColor(theme.accent)
-                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-        case .introFill:
-            Button(KakaL("查看开启方式", "How to enable AutoFill")) { nav.go(.autofill) }
-                .font(.subheadline.weight(.medium)).foregroundColor(theme.accent).frame(minHeight: 46)
-        default:
-            Button(KakaL("了解本地存储与隐私", "About local storage and privacy")) { nav.go(.dataPrivacy) }
-                .font(.subheadline.weight(.medium)).foregroundColor(theme.accent).frame(minHeight: 46)
         }
     }
 

@@ -1,4 +1,5 @@
 import SwiftUI
+import PassLockKit
 #if os(macOS)
 import AppKit
 #endif
@@ -78,10 +79,12 @@ final class KakaPendingDocument: Identifiable, Equatable {
     static func == (lhs: KakaPendingDocument, rhs: KakaPendingDocument) -> Bool { lhs === rhs }
     let url: URL
     let destination: String
+    let csvFormat: KakaCSVImport.Source?
     private let scoped: Bool
-    init(_ url: URL, destination: String = "") {
+    init(_ url: URL, destination: String = "", csvFormat: KakaCSVImport.Source? = nil) {
         self.url = url
         self.destination = destination
+        self.csvFormat = csvFormat
         scoped = url.startAccessingSecurityScopedResource()
     }
     deinit { if scoped { url.stopAccessingSecurityScopedResource() } }

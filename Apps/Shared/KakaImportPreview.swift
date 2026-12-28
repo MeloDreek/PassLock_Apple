@@ -22,13 +22,36 @@ struct KakaVaultSnapshot: Sendable {
 /// Retains the security scope while the user reviews the file. Neither a bookmark
 /// nor a document is created just by reading it.
 struct KakaVaultReview {
+    enum Source: Sendable {
+        case vault(KakaVaultSnapshot)
+        case csv(KakaCSVImport)
+
+        var document: KakaVaultDocument {
+            switch self {
+            case .vault(let snapshot): return snapshot.archive.document
+            case .csv(let preview): return preview.document
+            }
+        }
+
+        func checkFile(at url: URL) throws {
+            switch self {
+            case .vault(let snapshot):
+                guard try KakaVaultStore.readCandidate(at: url) == snapshot.bytes else { throw KakaVaultError.conflict }
+            case .csv(let preview):
+                guard try preview.matchesFile(at: url) else { throw KakaCSVError.invalidFormat }
+            }
+        }
+    }
+
     let file: KakaPendingDocument
-    let source: KakaVaultSnapshot
+    let source: Source
     let destination: KakaVaultSnapshot?
     let plan: KakaImportPlan?
 
     @MainActor static func prepare(file: KakaPendingDocument, target: String,
                                   nav: KakaNavigator) async throws -> Self {
+        let format = file.csvFormat
+        guard format == nil || !target.isEmpty else { throw KakaVaultError.unavailable }
         let existing: Data?
         if target.isEmpty { existing = nil }
         else if target == nav.vaultName { existing = try nav.exportCurrentVault() }
@@ -36,11 +59,16 @@ struct KakaVaultReview {
 
         let url = file.url
         let (source, destination, plan) = try await Task.detached(priority: .userInitiated) {
-            let source = try KakaVaultSnapshot(name: url.lastPathComponent,
-                                               bytes: KakaVaultStore.readCandidate(at: url))
+            let source: Source
+            if let format {
+                source = .csv(try KakaCSVImport.preview(at: url, source: format))
+            } else {
+                source = .vault(try KakaVaultSnapshot(name: url.lastPathComponent,
+                                                      bytes: KakaVaultStore.readCandidate(at: url)))
+            }
             let destination = try existing.map { try KakaVaultSnapshot(name: target, bytes: $0) }
             let plan = destination.map {
-                KakaImportPlan(source: source.archive.document, destination: $0.archive.document)
+                KakaImportPlan(source: source.document, destination: $0.archive.document)
             }
             return (source, destination, plan)
         }.value
@@ -50,9 +78,8 @@ struct KakaVaultReview {
     func merging(_ decisions: [UUID: KakaImportAction], into target: KakaVaultSnapshot,
                  plan: KakaImportPlan) async throws -> KakaVaultArchive {
         let url = file.url
-        let expected = source.bytes
-        return try await Task.detached(priority: .userInitiated) {
-            guard try KakaVaultStore.readCandidate(at: url) == expected else { throw KakaVaultError.conflict }
+        return try await Task.detached(priority: .userInitiated) { [source] in
+            try source.checkFile(at: url)
             var document = target.archive.document
             try document.apply(plan, decisions: decisions)
             return try target.archive.updating(document)
@@ -164,12 +191,12 @@ struct KakaImportPreview: View {
                                 Divider()
                             }
                         } else {
-                            ForEach(review.source.archive.document.items) { item in
+                            ForEach(review.source.document.items) { item in
                                 previewRow(item, row: nil)
                                 Divider()
                             }
                         }
-                        if review.source.archive.document.items.isEmpty {
+                        if review.source.document.items.isEmpty {
                             KakaHint(KakaL("还没有项目", "No items yet")).padding(.top, 35)
                         }
                     }.padding(.horizontal, 18)
@@ -205,8 +232,18 @@ struct KakaImportPreview: View {
                     Text(verbatim: file.url.lastPathComponent).font(.headline)
                         .lineLimit(1).truncationMode(.middle)
                     if let review = review {
-                        Text(KakaL("全部项目", "All Items") + " · " + review.source.archive.document.items.count.formatted())
+                        Text(KakaL("全部项目", "All Items") + " · " + review.source.document.items.count.formatted())
                             .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                        if case .csv(let csv) = review.source {
+                            if csv.skippedCount > 0 {
+                                Text(KakaL("已跳过的记录", "Skipped rows") + " · " + csv.skippedCount.formatted())
+                                    .font(.footnote).foregroundColor(KakaTheme.secondary)
+                            }
+                            if csv.otpCount > 0 {
+                                Text(KakaL("未导入的验证码", "Verification codes not imported") + " · " + csv.otpCount.formatted())
+                                    .font(.footnote).foregroundColor(KakaTheme.secondary)
+                            }
+                        }
                     }
                 }
                 Spacer()
@@ -214,7 +251,7 @@ struct KakaImportPreview: View {
             if !nav.vaultNames.isEmpty {
                 KakaMenuRow(identifier: "review.destination",
                             title: KakaL("导入到", "Destination"), icon: "lock.shield.fill",
-                            selection: $target, options: [""] + nav.vaultNames,
+                            selection: $target, options: file.csvFormat == nil ? [""] + nav.vaultNames : nav.vaultNames,
                             label: { $0.isEmpty ? separate : $0 + KakaVaultStore.suffix })
                     .padding(.horizontal, -16)
             }
@@ -342,7 +379,18 @@ struct KakaImportPreview: View {
             guard !Task.isCancelled else { return }
             review = result
         } catch {
-            if !Task.isCancelled { self.error = KakaVaultLibrary.explanation(error) }
+            if !Task.isCancelled { self.error = explanation(error) }
+        }
+    }
+
+    private func explanation(_ error: Error) -> String {
+        guard let csv = error as? KakaCSVError else { return KakaVaultLibrary.explanation(error) }
+        switch csv {
+        case .invalidFormat:
+            return KakaL("请确认 CSV 文件是从所选密码管理器导出的。",
+                         "Check that the CSV was exported from the selected password manager.")
+        case .tooLarge: return KakaL("请分批导出密码，再重新导入。", "Export a smaller CSV file and try again.")
+        case .empty: return KakaL("没有需要处理的项目", "No items to review")
         }
     }
 
@@ -352,7 +400,7 @@ struct KakaImportPreview: View {
         error = nil
         Task { @MainActor in
             do { try await nav.accept(review, decisions: choices) }
-            catch { self.error = KakaVaultLibrary.explanation(error) }
+            catch { self.error = explanation(error) }
         }
     }
 }

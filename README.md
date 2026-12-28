@@ -21,7 +21,13 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 
 **Upgrading from PassLock 2.** Choose **Import from PassLock 2** in Vault or Settings. On an upgrade with local traces and no current vaults, the first launch opens the source chooser. Preview local data offline, or confirm access to the current iCloud account. Select whole vaults or individual items. Each selection is saved in new local files. The originals stay in place. Rerun the import to recover more items. See the [migration guide](Docs/Data-Migration.md) for coverage and outstanding device checks.
 
-Third-party CSV import is unfinished. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+### Import passwords from Chrome or Apple Passwords
+
+1. Open a vault and choose **Add Item → Import Passwords**. Pick **Google Password Manager** or **Apple Passwords** and choose the CSV exported by that app.
+2. Review the destination and the proposed logins. PassLock selects new logins and skips duplicates and conflicts by default. Choose **Keep both** or, for a unique match, **Merge**. Merging saves the previous password in history.
+3. Choose **Import selected items**, check the saved logins, then delete the plaintext CSV when you no longer need it.
+
+The importer reads names, websites, usernames, passwords and notes locally. It reports skipped rows and omitted verification codes. Keep your existing authenticator until you finish transferring those accounts separately. Microsoft Edge, 1Password and other CSV sources still offer export guides and manual entry.
 
 ## Authenticator
 
@@ -142,13 +148,13 @@ The Mac menu bar acts on the current window. The File menu also offers Show in F
 | Vault / Authenticator / Password Generator / Security Check | ⌘1 / ⌘2 / ⌘3 / ⌘4 |
 | Lock now or set up App Lock | ⌘L |
 
-[Appearance](Docs/Technical-Specification.md#purple-theme) starts in dark mode. Select Light mode or System default in Settings to change it across all windows on this device. The Mac sidebar, vault, details and toolbar follow the selected appearance. App Lock and the Mac welcome window stay dark. Onboarding uses a light gradient. The Pro sheet starts dark and has its own light and dark switch.
+[Appearance](Docs/Technical-Specification.md#purple-theme) starts in dark mode. Select Light mode or System default in Settings to change it across all windows on this device. The Mac sidebar, vault, details and toolbar follow the selected appearance. App Lock and the Mac welcome window stay dark. Onboarding uses the PassLock gradient. The Pro sheet starts dark and has its own light and dark switch.
 
 ### PassLock Pro
 
 The free plan includes one vault, unlimited passwords and one photo per item. Pro adds multiple vaults, more photos and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
 
-The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and a Subscribe button. You can continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the one-time purchase selected. You can also open it from **Settings → Explore Pro** to compare plans and expand each benefit.
+The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and **Get started** to open the App Store purchase flow. Close the offer with **×** to continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the one-time purchase selected. You can also open it from **Settings → Explore Pro** to compare plans and expand each benefit.
 
 Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift). See the [release checklist](Docs/Refactoring-Plan.md#step-7-purchases-offline-access-and-returning-users) for outstanding checks on older purchases.
 

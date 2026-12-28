@@ -100,11 +100,11 @@ struct KakaMacDetail: NSViewControllerRepresentable {
     @EnvironmentObject private var nav: KakaNavigator
     let routes: [KakaPage]
 
-    func makeNSViewController(context: Context) -> KakaMacDetailController {
+    func makeNSViewController(context: Context) -> KakaMacDetailController<KakaPage> {
         KakaMacDetailController()
     }
 
-    func updateNSViewController(_ controller: KakaMacDetailController, context: Context) {
+    func updateNSViewController(_ controller: KakaMacDetailController<KakaPage>, context: Context) {
         guard let page = routes.last else { return }
         let scheme = context.environment.kakaWindowScheme
         let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
@@ -121,9 +121,9 @@ struct KakaMacDetail: NSViewControllerRepresentable {
     }
 }
 
-final class KakaMacDetailController: NSViewController {
-    private var current: [KakaPage] = []
-    private var screens: [[KakaPage]: NSHostingController<AnyView>] = [:]
+final class KakaMacDetailController<Route: Hashable>: NSViewController {
+    private var current: [Route] = []
+    private var screens: [[Route]: NSHostingController<AnyView>] = [:]
     private var transitioning = false
     private var pending: (() -> Void)?
 
@@ -133,7 +133,7 @@ final class KakaMacDetailController: NSViewController {
         view.layer?.masksToBounds = true
     }
 
-    func show(_ routes: [KakaPage], content: AnyView, reduceMotion: Bool) {
+    func show(_ routes: [Route], content: AnyView, reduceMotion: Bool) {
         if transitioning {
             // A sidebar change during a slide supersedes earlier requests.
             pending = { [weak self] in self?.show(routes, content: content, reduceMotion: reduceMotion) }
