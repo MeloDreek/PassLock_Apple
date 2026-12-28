@@ -2,11 +2,23 @@
 
 The [technical specification](Technical-Specification.md) takes precedence. See also the [architecture overview](Architecture.md) and the [refactoring plan](Refactoring-Plan.md) for the implementation order.
 
-**Migration writes only to the local device.** On upgrade, the app should detect existing local data and guide the user through the import. Users can import local data independently. Reading legacy iCloud data requires explicit confirmation and the matching iCloud account. Save the results in encrypted `.passlock` files and keep all originals. Version 3.0.0 does not sync automatically. Migration requires neither a purchase nor an App Store sign-in.
+**Migration writes only to the local device.** On upgrade, the app checks for legacy directories and preferences and offers an import before new-user onboarding. Users can import local data independently. Reading legacy iCloud data requires explicit confirmation and the matching iCloud account. Save the results in encrypted `.passlock` files and keep all originals. Version 3.0.0 does not sync automatically. Migration requires neither a purchase nor an App Store sign-in.
 
 This report covers commit `9bd46e1` of the legacy repository, marked as version 2.7.0 (24). The UIKit project has since received fixes for package references and Xcode 27 deployment targets. Source locations refer to the original snapshot.
 
-**Verification scope.** Tests covered the encryption format in the reviewed source, a simulator launch and synthetic data. They did not cover shipped binaries, user devices or production CloudKit. No user vault was read and no live migration was performed. The procedures and release criteria below describe the intended migration.
+## Using the importer
+
+Open **Import from PassLock 2** in Vault or Settings. The first vault screen and Mac welcome window also provide access. Choose the local preview to work offline. The iCloud preview requests confirmation before any cloud operation. A protected legacy installation requires App Lock in version 3 and verification of the old PIN. The importer never copies the old PIN into the new lock.
+
+Review each group and select individual records or whole groups. The preview shows titles, item types and attachment and revision counts. Passwords stay hidden. Conflicts, saved website bookmarks, copied passwords and locally recovered records tied to a previously missing profile require explicit selection. Select a conflicting record to keep a separate copy. Open a resulting vault to use it with AutoFill.
+
+**What changes on disk.** The [host](../Apps/Shared/LegacyMigration) owns consent, access to the App Group, preferences and private CloudKit database. The [package](../Packages/PassLockKit/Sources/PassLockKit/LegacyMigration) validates the encrypted source, converts entries, detects repeats and creates local vaults without overwriting existing files. Each output has its own identity. An encrypted write-ahead journal in Application Support tracks verified outputs across retries, edits and renames. Moving an output outside the local library or deleting it makes the source eligible for import again. No active sync runs after migration.
+
+**Limits.** Each source can hold up to 128 MiB of encrypted record text and 2 GiB of encrypted images. The image buffer keeps at most 16 MiB of ciphertext in memory and spills the rest to an anonymous temporary file. Large groups split into separate archives. An item must fit one 64 MiB archive with at most 12 photos of 8 MiB each. Unreadable items and items with missing or unsupported attachments stay in the original source and trigger a preview warning. Old theme colors, sync flags, profile settings and website icon caches remain in the originals.
+
+**Verification scope.** An isolated iOS simulator installed the new host over a test host using UIKit 2.7.0 storage code and the original bundle identifier. An independent reader compared 4 output vaults, 48 items, 16 login URLs, 32 prior passwords, 12 favorites and 48 ordered images. All 96 source files and the vault metadata remained identical. A second import skipped all 48 items. A separate upgrade with a synthetic four-digit lock required a new App Lock and rejected an incorrect old passcode before showing any item titles. To run the corresponding optional package test, set `PASSLOCK_FIXTURES` to the private synthetic compatibility fixture root and `PASSLOCK_UPGRADE_FIXTURE` to the generated 48-item directory containing `Local` and `GroupDefaults`. Keep both outside Git.
+
+Synthetic CloudKit records covered account mismatches, field validation, server dates, missing files and attachment reads. Production CloudKit, shipped binaries, physical upgrades and the Catalyst-to-native container transition still require isolated release tests. No user vault or live iCloud account was used. The remaining sections describe the original format and release targets.
 
 ## 1. Verified encryption paths
 

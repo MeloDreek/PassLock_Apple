@@ -3,7 +3,7 @@ import Foundation
 import SmartCodable
 
 /// Version 2.7.0 stores encrypted JSON as Base64 text and images as raw AES.GCM combined bytes.
-public struct KakaLegacyReader {
+public struct KakaLegacyReader: Sendable {
     public enum KakaFailure: Error {
         case missingKey, invalidKeySize, invalidBase64, invalidRecord
     }

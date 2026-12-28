@@ -33,7 +33,7 @@ The [technical specification](Technical-Specification.md) defines constraints, t
 | Legacy decryption | Use the original key for both the compatibility reader and new vaults. Use a separate key and synthetic data for public tests. | Verify the entire legacy workflow in Step 3. |
 | Pricing and prior entitlements | Offer annual subscriptions and individual lifetime purchases. Preserve access for paying customers first. Final prices, quotas and product IDs remain open. | Check old entitlements in Step 0. Finalize new rules before Step 7. |
 
-**Implementation status.** Both platforms support local encrypted files, 13 templates, existing Standalone Password records, photo attachments, password history, whole-vault export and per-item import previews. Local synthetic fixtures exist for the old UIKit app. Password AutoFill is implemented on both platforms. A signed iPhone test covered account selection and updates with synthetic logins. Safari on Mac, legacy migration, signed upgrades and real purchases still need work. See [project setup](../README.md) for build instructions.
+**Implementation status.** Both platforms support local encrypted files, 13 templates, existing Standalone Password records, photo attachments, password history, whole-vault export and per-item import previews. Local synthetic fixtures exist for the old UIKit app. Password AutoFill is implemented on both platforms. A signed iPhone test covered account selection and updates with synthetic logins. The UIKit import passed an isolated simulator upgrade. Safari on Mac, production CloudKit, signed device upgrades and real purchases still need verification. See [project setup](../README.md) for build instructions.
 
 **Protection boundary.** Anyone who obtains a file and the host app’s shared key can decrypt the whole vault offline without the local app passcode. Stolen backups remain a risk. Release security requirements still need review. Run round-trip tests in a controlled environment with fictional data.
 
@@ -64,7 +64,7 @@ swift KakaVerify.swift
 - [x] Support immediate swiping, Continue and the legacy legal links on the first onboarding page. On the iPhone simulator, verify the AutoFill demo, swiping back, returning from setup instructions, and reaching vault creation and the home screen.
 - [x] Keep the icon and brand static above the Mac sidebar. Tools contains Vault, Authenticator, Password Generator and Transparency. Other contains Download for iOS and Settings. The download page loads the live Apple listing, including iPhone and iPad screenshots, and generates the App Store QR code locally. The toolbar filename opens Switch Vault, with file management and export actions. Only free users see Upgrade to Pro below the sidebar. Store transactions remain disabled.
 - [ ] Retest transitions on minimum OS versions and physical devices. Check Split View, narrow windows, accessibility and keyboard use.
-- [ ] Keep legacy cloud import capabilities in host apps. Give extensions no cloud entitlements.
+- [x] Keep legacy cloud import capabilities in host apps. Give extensions no cloud entitlements.
 - [x] Configure all four targets with [ASC locales](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) and string catalogs from the first screen. Track the 50 entries in the specification and document each string’s screen and action.
 - [ ] Use a diagnostic view showing counts only for in-place iOS and Catalyst-to-native Mac upgrades. Check the App Group container, Documents fallback, preferences, lock state and extension status. If native Mac cannot read old files, first verify a compatibility build retaining old permissions or an encrypted export from the old app. Cover users who skip intermediate versions.
 
@@ -90,8 +90,10 @@ swift KakaVerify.swift
 
 ## Step 3. Legacy upgrade and read-only import
 
+- [x] Preview each source, choose groups or individual records, and create separate local vaults with encrypted retry receipts. Check a simulated in-place upgrade and independently compare the four output files with the 48 fictional UIKit items.
+
 - [ ] Verify the [legacy reader entry point](../Apps/Shared/KakaVaultKey.swift) in a signed build against old directories, past passwords and attachments. Legacy data needs the original key. Neither the screen PIN nor a public test key can recover it. Test direct upgrades, reinstallations and legacy cloud-only users separately. Avoid promising automatic migration before verification.
-- [ ] Detect legacy traces at launch. Verify the old lock and ownership first. Support offline local migration and a separate choice to import legacy iCloud data read-only. Make no cloud requests before confirmation. Offer manual access on a new device.
+- [x] Detect legacy traces at launch. Verify the old lock and ownership first. Support offline local migration and a separate choice to import legacy iCloud data read-only. Make no cloud requests before confirmation. Offer manual access on a new device.
 - [ ] Reconcile all four vaults and three legacy object types, attachments, history, favorites and settings as described in the migration guide. Retain originals, allow missing images to be retried and avoid duplicates on rerun. Show counts for imported, duplicate, pending review and failed items. Stop cloud tasks on completion.
 
 **Acceptance.** An offline upgrade recovers old passwords and original images. Declining cloud import causes zero reads. Accepting causes zero writes. Canceled imports can resume. Use isolated accounts to test signed builds, real cloud pagination and CKAsset downloads. Record synthetic tests and live service results separately.

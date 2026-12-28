@@ -120,6 +120,10 @@ struct KakaSecurityPages: View {
                 KakaRow(KakaPage.manageVaults.title, icon: "folder",
                         color: nav.theme.accent) { nav.go(.manageVaults) }
                 KakaDivider()
+                KakaRow(KakaLegacyPage.title, icon: KakaLegacyPage.symbol, color: nav.theme.accent,
+                        action: nav.showLegacy)
+                    .accessibilityIdentifier("legacy.open")
+                KakaDivider()
                 let affected = nav.passwordCheck.flagged.count
                 KakaRow(KakaPage.health.title, icon: "checkmark.shield", color: nav.theme.accent,
                         value: affected > 0 ? affected.formatted() : "") { nav.go(.health) }

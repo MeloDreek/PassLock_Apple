@@ -47,6 +47,7 @@ struct KakaVaultPages: View {
                         KakaSecurityFilters()
                     }
                     itemList(scope, filter: nav.passwordFilter)
+                    KakaLegacyLink()
                 }
             case .search:
                 searchBox.onAppear { searching = true }
@@ -330,6 +331,7 @@ struct KakaVaultPages: View {
             .buttonStyle(KakaPressStyle())
             .accessibilityIdentifier("vault.open")
             .padding(.top, 10)
+            KakaLegacyLink()
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, 20)

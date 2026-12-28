@@ -106,6 +106,12 @@ final class KakaNavigator: ObservableObject {
     var inFlow: Bool { section == .welcome || section == .premium || section == .createVault }
     @Published var pickingVault = false
     @Published var showingAdd = false
+    @Published var showingLegacy = false
+
+    func showLegacy() {
+        guard canReplaceDraft(), !showingAdd, reviewing == nil else { return }
+        showingLegacy = true
+    }
     // Include the root until onDismiss so a closing sheet cannot race another presentation.
     @Published private(set) var addPath: [KakaPage] = []
     @Published var reviewing: KakaPendingDocument?
@@ -245,6 +251,10 @@ final class KakaNavigator: ObservableObject {
             self.objectWillChange.send()
         }
         firstRun = !UserDefaults.standard.bool(forKey: Self.introPreference)
+        if firstRun && recentVaults.isEmpty && KakaLegacyImport.hasLocalHistory {
+            completeIntro()
+            showingLegacy = true
+        }
         if firstRun { path = [.welcome]; return }
         #if os(macOS)
         showingWelcome = true
@@ -321,7 +331,7 @@ final class KakaNavigator: ObservableObject {
     // Keep grants alive until the window is unlocked and the previous sheet
     // has finished closing. A second Open event must not replace a live review.
     var nextDocument: KakaPendingDocument? {
-        guard !saving, !presentingReview, !pickingVault, !showingAdd, addPath.isEmpty,
+        guard !saving, !presentingReview, !pickingVault, !showingAdd, !showingLegacy, addPath.isEmpty,
               !creatingFromWelcome, presentedFlow == nil, fileError == nil else { return nil }
         return documents.first
     }

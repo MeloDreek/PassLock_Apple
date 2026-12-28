@@ -11403,6 +11403,341 @@
         }
       }
     },
+    "Already imported" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سبق استيرادها"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আগেই আমদানি করা হয়েছে"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja importats"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Již importováno"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allerede importeret"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits importiert"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έχει ήδη εισαχθεί"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already imported"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya importados"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya importados"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya importados"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya importados"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuotu jo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà importés"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà importés"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પહેલેથી આયાત કરેલ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כבר יובאו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले ही इंपोर्ट हो चुका है"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Već uvezeno"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Már importálva"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah diimpor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Già importati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み済み"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಈಗಾಗಲೇ ಆಮದು ಮಾಡಲಾಗಿದೆ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 가져온 항목"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നേരത്തേ ഇംപോർട്ട് ചെയ്തവ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आधीच इंपोर्ट केलेले"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sudah diimport"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allerede importert"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al geïmporteerd"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆଗରୁ ଆମଦାନି ହୋଇଛି"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਹਿਲਾਂ ਹੀ ਇੰਪੋਰਟ ਕੀਤੀਆਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Już zaimportowano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já importados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Já importados"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja importate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже импортировано"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Už importované"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Že uvoženo"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redan importerat"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஏற்கெனவே இறக்குமதி செய்தவை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఇప్పటికే దిగుమతి చేసినవి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำเข้าแล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaten içe aktarıldı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже імпортовано"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پہلے ہی امپورٹ ہو چکے ہیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã nhập"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已迁移"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已移轉"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已轉移"
+          }
+        }
+      }
+    },
     "Annual" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -28162,6 +28497,341 @@
         }
       }
     },
+    "Conflicting versions are skipped by default. Select one to save a separate copy." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند تعارض الإصدارات، يتم تخطّيها تلقائيًا. اختر إصدارًا لحفظه كنسخة منفصلة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "একই আইটেমের ভিন্ন সংস্করণ থাকলে সেগুলো বাদ দেওয়া হয়। আলাদা কপি সেভ করতে একটি সংস্করণ বেছে নিন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per omissió, s’ometen les versions en conflicte. Selecciona’n una per desar-ne una còpia a part."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Při konfliktu se verze ve výchozím nastavení přeskočí. Chcete-li některou uložit jako samostatnou kopii, vyberte ji."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved konflikter springes versionerne som standard over. Vælg en version for at gemme den som en separat kopi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Konflikten werden die betroffenen Versionen zunächst übersprungen. Wähle eine Version aus, um sie als separate Kopie zu sichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι εκδόσεις που παρουσιάζουν διένεξη παραλείπονται από προεπιλογή. Επιλέξτε μια έκδοση για να την αποθηκεύσετε ως ξεχωριστό αντίγραφο."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting versions are skipped by default. Select one to save a separate copy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por omisión, se omiten las versiones en conflicto. Selecciona una para guardarla como copia independiente."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las versiones en conflicto se omiten de forma predeterminada. Selecciona una para guardar una copia por separado."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por omisión, se omiten las versiones en conflicto. Selecciona una para guardarla como copia independiente."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las versiones en conflicto se omiten de forma predeterminada. Selecciona una para guardar una copia por separado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keskenään ristiriitaiset versiot ohitetaan oletuksena. Valitse versio, jos haluat tallentaa siitä erillisen kopion."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les versions en conflit sont ignorées par défaut. Sélectionnez-en une pour en enregistrer une copie distincte."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les versions en conflit sont ignorées par défaut. Sélectionnez-en une pour en enregistrer une copie distincte."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "એક જ આઇટમનાં વર્ઝન જુદાં હોય તો તે આપમેળે છોડી દેવાય છે. અલગ કૉપિ સાચવવા માટે એક વર્ઝન પસંદ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כברירת מחדל, הייבוא מדלג על גרסאות מתנגשות. ניתן לבחור גרסה כדי לשמור אותה כעותק נפרד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक ही आइटम के अलग-अलग वर्ज़न होने पर उन्हें अपने आप छोड़ दिया जाता है। अलग कॉपी सेव करने के लिए एक वर्ज़न चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U slučaju sukoba verzije se prema zadanim postavkama preskaču. Odaberite verziju kako biste je spremili kao zasebnu kopiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az app alapértelmezés szerint kihagyja az ütköző verziókat. Ha egy verziót külön másolatként szeretne menteni, jelölje ki."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi yang bertentangan akan dilewati secara default. Pilih versi yang ingin disimpan sebagai salinan terpisah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le versioni in conflitto vengono ignorate per impostazione predefinita. Selezionane una per salvarne una copia separata."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "競合するバージョンは通常スキップされます。選択すると、元のデータを残したまま別のコピーとして保存できます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಒಂದೇ ಐಟಂನ ಆವೃತ್ತಿಗಳು ಭಿನ್ನವಾಗಿದ್ದರೆ ಅವುಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ. ಪ್ರತ್ಯೇಕ ಪ್ರತಿಯನ್ನು ಉಳಿಸಲು ಒಂದು ಆವೃತ್ತಿಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "충돌하는 버전은 기본적으로 건너뜁니다. 원하는 버전을 선택하면 별도의 사본으로 저장됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഒരേ ഇനത്തിന്റെ പതിപ്പുകൾ തമ്മിൽ വ്യത്യാസമുണ്ടെങ്കിൽ അവ ഒഴിവാക്കും. പ്രത്യേകം പകർപ്പ് സൂക്ഷിക്കാൻ ഒരു പതിപ്പ് തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एकाच आयटमच्या आवृत्त्यांमध्ये फरक असल्यास त्या आपोआप वगळल्या जातात. वेगळी प्रत सेव्ह करण्यासाठी एक आवृत्ती निवडा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versi yang bercanggah dilangkau secara lalai. Pilih satu versi untuk menyimpan salinan berasingan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ved konflikt hoppes versjonene over som standard. Velg en versjon for å lagre den som en egen kopi."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij conflicten worden de versies standaard overgeslagen. Kies een versie om die als aparte kopie te bewaren."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଗୋଟିଏ ଆଇଟମ୍‌ର ଭର୍ସନ ଭିନ୍ନ ହେଲେ ସେଗୁଡ଼ିକ ଛାଡ଼ି ଦିଆଯାଏ। ଅଲଗା କପି ସେଭ୍ କରିବାକୁ ଗୋଟିଏ ଭର୍ସନ ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੱਕੋ ਆਈਟਮ ਦੇ ਵੱਖ-ਵੱਖ ਵਰਜਨ ਹੋਣ ’ਤੇ ਉਹ ਆਪਣੇ ਆਪ ਛੱਡ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਵੱਖਰੀ ਕਾਪੀ ਸੇਵ ਕਰਨ ਲਈ ਇੱਕ ਵਰਜਨ ਚੁਣੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W razie konfliktu wersje są domyślnie pomijane. Wybierz wersję, aby zachować ją jako osobną kopię."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por padrão, as versões em conflito são ignoradas. Selecione uma delas para salvar uma cópia separada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por predefinição, as versões em conflito são ignoradas. Selecione uma para guardar uma cópia em separado."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În caz de conflict, versiunile sunt omise în mod implicit. Selectează o versiune pentru a o salva drept copie separată."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По умолчанию конфликтующие версии пропускаются. Выберите версию, чтобы сохранить её отдельной копией."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri konflikte sa verzie predvolene preskočia. Ak chcete niektorú z nich uložiť ako samostatnú kópiu, vyberte ju."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ob sporu se različice privzeto preskočijo. Izberite različico, ki jo želite shraniti kot ločeno kopijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vid konflikter hoppas versionerna över som standard. Välj en version för att spara den som en separat kopia."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ஒரே பதிவின் பதிப்புகள் வேறுபட்டால் அவை தானாகத் தவிர்க்கப்படும். தனி நகலாகச் சேமிக்க ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఒకే అంశానికి వేర్వేరు వెర్షన్‌లు ఉంటే వాటిని దాటవేస్తాం. విడిగా కాపీని సేవ్ చేయడానికి ఒక వెర్షన్‌ను ఎంచుకోండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตามค่าเริ่มต้น ระบบจะข้ามเวอร์ชั่นที่ขัดแย้งกัน เลือกเวอร์ชั่นที่ต้องการเพื่อบันทึกเป็นสำเนาแยกต่างหาก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Çakışan sürümler varsayılan olarak atlanır. Ayrı bir kopya kaydetmek için bir sürüm seç."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Типово конфліктні версії пропускаються. Виберіть версію, щоб зберегти її окремою копією."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ایک ہی اندراج کے مختلف ورژن ہوں تو انہیں خود بخود چھوڑ دیا جاتا ہے۔ الگ کاپی محفوظ کرنے کے لیے ایک ورژن منتخب کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo mặc định, các phiên bản xung đột sẽ được bỏ qua. Chọn một phiên bản để lưu thành bản sao riêng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "默认跳过冲突项。选中后会单独另存，保留原有版本。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設會略過有衝突的版本。選取後會另存副本，並保留現有版本。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設會略過有衝突的版本。選取後會另存副本，保留現有版本。"
+          }
+        }
+      }
+    },
     "Conflicts" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30170,6 +30840,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已複製"
+          }
+        }
+      }
+    },
+    "Copied passwords" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كلمات السر المنسوخة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কপি করা পাসওয়ার্ড"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrasenyes copiades"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkopírovaná hesla"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierede adgangskoder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierte Passwörter"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντιγραμμένα συνθηματικά"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied passwords"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseñas copiadas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseñas copiadas"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseñas copiadas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseñas copiadas"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioidut salasanat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots de passe copiés"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mots de passe copiés"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "કૉપિ કરેલા પાસવર્ડ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיסמאות שהועתקו"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉपी किए गए पासवर्ड"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopirane lozinke"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kimásolt jelszavak"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata sandi yang disalin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password copiate"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーしたパスワード"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಕಾಪಿ ಮಾಡಿದ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사한 암호"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പകർത്തിയ പാസ്‌വേഡുകൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कॉपी केलेले पासवर्ड"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kata laluan yang disalin"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierte passord"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gekopieerde wachtwoorden"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କପି କରାଯାଇଥିବା ପାସୱାର୍ଡ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕਾਪੀ ਕੀਤੇ ਪਾਸਵਰਡ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skopiowane hasła"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senhas copiadas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palavras-passe copiadas"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parole copiate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопированные пароли"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skopírované heslá"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopirana gesla"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierade lösenord"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நகலெடுத்த கடவுச்சொற்கள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కాపీ చేసిన పాస్‌వర్డ్‌లు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัสผ่านที่คัดลอกไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopyalanan parolalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопійовані паролі"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کاپی کیے گئے پاس ورڈز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật khẩu đã sao chép"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制过的密码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拷貝的密碼"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已複製的密碼"
           }
         }
       }
@@ -33857,6 +34862,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "無法開啟電郵 App。"
+          }
+        }
+      }
+    },
+    "Couldn’t read iCloud. Check your connection and iCloud account, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّرت قراءة بيانات iCloud. تحقّق من اتصالك بالإنترنت وحساب iCloud ثم أعد المحاولة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud থেকে ডেটা পড়া যায়নি। ইন্টারনেট সংযোগ ও iCloud অ্যাকাউন্ট দেখে আবার চেষ্টা করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’ha pogut accedir a l’iCloud. Comprova la connexió i el compte de l’iCloud i torna-ho a provar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data z iCloudu se nepodařilo načíst. Zkontrolujte připojení k internetu a účet iCloudu a zkuste to znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data i iCloud kunne ikke læses. Tjek din internetforbindelse og iCloud-konto, og prøv igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Zugriff auf iCloud. Prüfe deine Internetverbindung und deinen iCloud-Account und versuche es erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατή η ανάγνωση δεδομένων από το iCloud. Ελέγξτε τη σύνδεση στο διαδίκτυο και τον λογαριασμό iCloud και δοκιμάστε ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read iCloud. Check your connection and iCloud account, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido acceder a iCloud. Comprueba la conexión y la cuenta de iCloud e inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo acceder a iCloud. Revisa la conexión y la cuenta de iCloud y vuelve a intentarlo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido acceder a iCloud. Comprueba la conexión y la cuenta de iCloud e inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo acceder a iCloud. Revisa la conexión y la cuenta de iCloud y vuelve a intentarlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudin tietoja ei voitu lukea. Tarkista internetyhteys ja iCloud-tili ja yritä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’accéder à iCloud. Vérifiez votre connexion et votre compte iCloud, puis réessayez."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’accéder à iCloud. Vérifiez votre connexion et votre compte iCloud, puis réessayez."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudમાંથી ડેટા વાંચી શકાયો નથી. ઇન્ટરનેટ કનેક્શન અને iCloud એકાઉન્ટ તપાસીને ફરી પ્રયાસ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן היה לקרוא נתונים מ־iCloud. יש לבדוק את החיבור לאינטרנט ואת חשבון iCloud ולנסות שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud से डेटा नहीं पढ़ा जा सका। इंटरनेट कनेक्शन और iCloud खाता जाँचकर फिर कोशिश करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije moguće učitati podatke s iClouda. Provjerite internetsku vezu i iCloud račun pa pokušajte ponovno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem sikerült beolvasni az iCloud-adatait. Ellenőrizze az internetkapcsolatot és az iCloud-fiókot, majd próbálkozzon újra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak dapat mengakses iCloud. Periksa koneksi dan akun iCloud Anda, lalu coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile accedere a iCloud. Controlla la connessione e l’account iCloud, poi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudにアクセスできませんでした。ネットワーク接続とiCloudアカウントを確認してから、もう一度お試しください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ನಿಂದ ಡೇಟಾ ಓದಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಮತ್ತು iCloud ಖಾತೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud에 접근할 수 없습니다. 네트워크 연결과 iCloud 계정을 확인한 후 다시 시도하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-ലെ ഡാറ്റ വായിക്കാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷനും iCloud അക്കൗണ്ടും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud मधील डेटा वाचता आला नाही. इंटरनेट कनेक्शन आणि iCloud खाते तपासून पुन्हा प्रयत्न करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak dapat mengakses iCloud. Semak sambungan dan akaun iCloud anda, kemudian cuba lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke lese data fra iCloud. Sjekk internettforbindelsen og iCloud-kontoen, og prøv igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen toegang tot iCloud. Controleer je verbinding en je iCloud-account en probeer het opnieuw."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudରୁ ଡାଟା ପଢ଼ିହେଲା ନାହିଁ। ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଓ iCloud ଆକାଉଣ୍ଟ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ਤੋਂ ਡਾਟਾ ਨਹੀਂ ਪੜ੍ਹਿਆ ਜਾ ਸਕਿਆ। ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਅਤੇ iCloud ਖਾਤਾ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się odczytać danych z iCloud. Sprawdź połączenie z internetem i konto iCloud, a następnie spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível acessar o iCloud. Confira a conexão e a conta do iCloud e tente novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível aceder a iCloud. Verifique a ligação e a conta de iCloud e tente novamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele din iCloud nu au putut fi citite. Verifică conexiunea la internet și contul iCloud, apoi încearcă din nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать данные iCloud. Проверьте подключение к интернету и учётную запись iCloud, затем повторите попытку."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta z iCloudu sa nepodarilo načítať. Skontrolujte pripojenie na internet a iCloud účet a skúste to znova."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatkov iz storitve iCloud ni bilo mogoče prebrati. Preverite internetno povezavo in račun iCloud ter poskusite znova."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att läsa data från iCloud. Kontrollera internetanslutningen och ditt iCloud-konto och försök igen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud தரவைப் படிக்க முடியவில்லை. இணைய இணைப்பையும் iCloud கணக்கையும் சரிபார்த்து மீண்டும் முயலவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud నుంచి డేటాను చదవలేకపోయాం. ఇంటర్నెట్ కనెక్షన్‌ను, iCloud ఖాతాను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เข้าถึง iCloud ไม่ได้ โปรดตรวจสอบการเชื่อมต่อและบัญชี iCloud แล้วลองอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud’daki veriler okunamadı. İnternet bağlantını ve iCloud hesabını kontrol edip tekrar dene."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося прочитати дані з iCloud. Перевірте з’єднання з інтернетом і обліковий запис iCloud та повторіть спробу."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud سے ڈیٹا نہیں پڑھا جا سکا۔ انٹرنیٹ کنکشن اور iCloud اکاؤنٹ چیک کر کے دوبارہ کوشش کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể truy cập iCloud. Hãy kiểm tra kết nối và tài khoản iCloud rồi thử lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 iCloud。请检查网络和 iCloud 账号后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取 iCloud。請檢查網路連線和 iCloud 帳號後再試一次。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法讀取 iCloud。請檢查網絡連線和 iCloud 帳戶後再試。"
           }
         }
       }
@@ -60674,6 +62014,341 @@
         }
       }
     },
+    "Import from PassLock 2" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استيراد من PassLock 2"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 থেকে আমদানি"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa des de PassLock 2"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import z PassLock 2"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer fra PassLock 2"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus PassLock 2 importieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εισαγωγή από το PassLock 2"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from PassLock 2"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar desde PassLock 2"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar desde PassLock 2"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar desde PassLock 2"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar desde PassLock 2"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuo PassLock 2:sta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis PassLock 2"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer depuis PassLock 2"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2માંથી આયાત કરો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא מ־PassLock 2"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 से इंपोर्ट करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvoz iz aplikacije PassLock 2"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importálás a PassLock 2-ből"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor dari PassLock 2"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa da PassLock 2"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2から読み込む"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 ರಿಂದ ಆಮದು ಮಾಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2에서 가져오기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2-ൽ നിന്ന് ഇംപോർട്ട് ചെയ്യുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 मधून इंपोर्ट करा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import daripada PassLock 2"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importer fra PassLock 2"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importeer uit PassLock 2"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2ରୁ ଆମଦାନି କରନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importuj z PassLock 2"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar do PassLock 2"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar do PassLock 2"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import din PassLock 2"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт из PassLock 2"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import z PassLock 2"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvoz iz aplikacije PassLock 2"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importera från PassLock 2"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 இலிருந்து இறக்குமதி"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 నుంచి దిగుమతి చేయండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "นำเข้าจาก PassLock 2"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2’den içe aktar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпорт із PassLock 2"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 سے امپورٹ کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập từ PassLock 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "迁移旧版数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 PassLock 2 移轉"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 PassLock 2 轉移"
+          }
+        }
+      }
+    },
     "Import Passwords" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -61005,6 +62680,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "匯入密碼"
+          }
+        }
+      }
+    },
+    "Import paused. Preview again to continue. Saved items will be skipped." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "توقّف الاستيراد مؤقتًا. للمتابعة، عاين البيانات من جديد. سيتم تخطّي العناصر المحفوظة سابقًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমদানি আপাতত বন্ধ আছে। আবার ডেটা দেখে এগিয়ে যান। আগে সেভ করা আইটেমগুলো বাদ যাবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importació en pausa. Torna a la previsualització per continuar. S’ometran els ítems que ja s’han desat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import je pozastavený. Pokračujte opětovným otevřením náhledu. Uložené položky se přeskočí."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importen er sat på pause. Åbn forhåndsvisningen igen for at fortsætte. Emner, der allerede er gemt, springes over."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import pausiert. Öffne die Vorschau erneut, um fortzufahren. Bereits gesicherte Einträge werden übersprungen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η εισαγωγή τέθηκε σε παύση. Ανοίξτε ξανά την προεπισκόπηση για να συνεχίσετε. Τα ήδη αποθηκευμένα στοιχεία θα παραλειφθούν."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import paused. Preview again to continue. Saved items will be skipped."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importación en pausa. Vuelve a la vista previa para continuar. Se omitirán los ítems ya guardados."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importación en pausa. Vuelve a la vista previa para continuar. Se omitirán los elementos que ya guardaste."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importación en pausa. Vuelve a la vista previa para continuar. Se omitirán los ítems ya guardados."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importación en pausa. Vuelve a la vista previa para continuar. Se omitirán los elementos que ya guardaste."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuonti on keskeytetty. Jatka avaamalla esikatselu uudelleen. Jo tallennetut kohteet ohitetaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importation en pause. Rouvrez l’aperçu pour continuer. Les éléments déjà enregistrés seront ignorés."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importation en pause. Rouvrez l’aperçu pour continuer. Les éléments déjà enregistrés seront ignorés."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આયાત થોભાવી છે. આગળ વધવા ફરી ડેટા જુઓ. અગાઉ સાચવેલી આઇટમો છોડી દેવાશે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הייבוא הושהה. כדי להמשיך, יש לפתוח שוב את התצוגה המקדימה. פריטים שכבר נשמרו לא ייובאו שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंपोर्ट रुका हुआ है। आगे बढ़ने के लिए डेटा फिर से देखें। पहले से सेव आइटम छोड़ दिए जाएँगे।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvoz je pauziran. Za nastavak ponovno otvorite pregled. Spremljene stavke bit će preskočene."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az importálás szünetel. A folytatáshoz nyissa meg újra az előnézetet. Az app kihagyja a már mentett elemeket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impor dijeda. Buka kembali pratinjau untuk melanjutkan. Item yang sudah disimpan akan dilewati."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importazione in pausa. Riapri l’anteprima per continuare. Gli elementi già salvati verranno ignorati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込みを一時停止しました。もう一度プレビューして続けてください。保存済みの項目はスキップされます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆಮದನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಮುಂದುವರಿಯಲು ಡೇಟಾವನ್ನು ಮತ್ತೆ ನೋಡಿ. ಈಗಾಗಲೇ ಉಳಿಸಿದ ಐಟಂಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오기가 일시 정지되었습니다. 계속하려면 미리 보기를 다시 여세요. 이미 저장한 항목은 건너뜁니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇംപോർട്ട് താൽക്കാലികമായി നിർത്തി. തുടരാൻ ഡാറ്റ വീണ്ടും നോക്കുക. നേരത്തേ സൂക്ഷിച്ച ഇനങ്ങൾ ഒഴിവാക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इंपोर्ट तात्पुरता थांबवला आहे. पुढे जाण्यासाठी डेटा पुन्हा पहा. आधी सेव्ह केलेले आयटम वगळले जातील."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import dijeda. Buka semula pratonton untuk meneruskan. Item yang telah disimpan akan dilangkau."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importen er satt på pause. Åpne forhåndsvisningen på nytt for å fortsette. Oppføringer som allerede er lagret, hoppes over."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import gepauzeerd. Open de voorvertoning opnieuw om verder te gaan. Al bewaarde onderdelen worden overgeslagen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆମଦାନି ସାମୟିକ ଭାବେ ବନ୍ଦ ଅଛି। ଆଗକୁ ବଢ଼ିବାକୁ ଡାଟା ପୁଣି ଦେଖନ୍ତୁ। ଆଗରୁ ସେଭ୍ ହୋଇଥିବା ଆଇଟମ୍‌ଗୁଡ଼ିକ ଛାଡ଼ି ଦିଆଯିବ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੰਪੋਰਟ ਫ਼ਿਲਹਾਲ ਰੁਕਿਆ ਹੈ। ਅੱਗੇ ਵਧਣ ਲਈ ਡਾਟਾ ਦੁਬਾਰਾ ਵੇਖੋ। ਪਹਿਲਾਂ ਸੇਵ ਕੀਤੀਆਂ ਆਈਟਮਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਜਾਣਗੀਆਂ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import wstrzymany. Aby kontynuować, ponownie otwórz podgląd. Zachowane wpisy zostaną pominięte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importação pausada. Abra a prévia de novo para continuar. Os itens já salvos serão ignorados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importação em pausa. Volte à pré-visualização para continuar. Os elementos já guardados serão ignorados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importul a fost întrerupt. Redeschide previzualizarea pentru a continua. Elementele deja salvate vor fi omise."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт приостановлен. Чтобы продолжить, снова откройте предпросмотр. Сохранённые записи будут пропущены."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import je pozastavený. Ak chcete pokračovať, znova otvorte náhľad. Uložené položky sa preskočia."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvoz je začasno ustavljen. Za nadaljevanje znova odprite predogled. Shranjeni vnosi bodo preskočeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importen har pausats. Öppna förhandsvisningen igen för att fortsätta. Poster som redan har sparats hoppas över."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இறக்குமதி இடைநிறுத்தப்பட்டது. தொடர, தரவை மீண்டும் பார்க்கவும். ஏற்கெனவே சேமித்த பதிவுகள் தவிர்க்கப்படும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "దిగుమతి తాత్కాలికంగా ఆగింది. కొనసాగించడానికి డేటాను మళ్లీ చూడండి. ఇప్పటికే సేవ్ చేసిన అంశాలను దాటవేస్తాం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หยุดนำเข้าชั่วคราว เปิดตัวอย่างอีกครั้งเพื่อดำเนินการต่อ ระบบจะข้ามรายการที่บันทึกไว้แล้ว"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarma duraklatıldı. Devam etmek için verileri yeniden önizle. Kaydedilmiş öğeler atlanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпорт призупинено. Щоб продовжити, знову відкрийте попередній перегляд. Збережені записи буде пропущено."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امپورٹ عارضی طور پر رک گیا ہے۔ جاری رکھنے کے لیے ڈیٹا دوبارہ دیکھیں۔ پہلے سے محفوظ اندراجات چھوڑ دیے جائیں گے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tạm dừng nhập. Hãy mở lại bản xem trước để tiếp tục. Các mục đã lưu sẽ được bỏ qua."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "迁移已暂停。请重新预览后继续，已保存的项目会自动跳过。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移轉已暫停。請重新預覽以繼續，已儲存的項目會自動略過。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轉移已暫停。請重新預覽以繼續，已儲存的項目會自動略過。"
           }
         }
       }
@@ -66701,341 +68711,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請妥善保管輸出的檔案"
-          }
-        }
-      }
-    },
-    "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احتفظ بالملفات الأصلية حتى يتاح استيراد البيانات القديمة. تبقى البيانات الجديدة على هذا الجهاز ولا تتزامن تلقائيًا مع iCloud."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পুরোনো ডেটা ইমপোর্টের সুবিধা না আসা পর্যন্ত আসল ফাইলগুলো রেখে দিন। নতুন ডেটা এই ডিভাইসেই থাকে, এখন আর নিজে থেকে iCloud-এ সিঙ্ক হয় না।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva els originals fins que es puguin importar les dades de versions anteriors. Les dades noves es desen en aquest dispositiu i ja no se sincronitzen automàticament amb l’iCloud."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Originály uschovejte, dokud nebude možné importovat starší data. Nová data zůstávají v tomto zařízení a už se automaticky nesynchronizují s iCloudem."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behold originalerne, indtil du kan importere ældre data. Nye data bliver på denne enhed og synkroniseres ikke længere automatisk med iCloud."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bewahre die Originale auf, bis der Import älterer Daten verfügbar ist. Neue Daten bleiben auf diesem Gerät und werden nicht mehr automatisch mit iCloud synchronisiert."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Διατηρήστε τα πρωτότυπα μέχρι να υποστηριχθεί η εισαγωγή παλιών δεδομένων. Τα νέα δεδομένα παραμένουν σε αυτή τη συσκευή και δεν συγχρονίζονται πλέον αυτόματα με το iCloud."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva los originales hasta que se puedan importar los datos de versiones anteriores. Los datos nuevos se guardan en este dispositivo y ya no se sincronizan automáticamente con iCloud."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva los originales hasta que se puedan importar los datos de versiones anteriores. Los datos nuevos se guardan en este dispositivo y ya no se sincronizan automáticamente con iCloud."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva los originales hasta que se puedan importar los datos de versiones anteriores. Los datos nuevos se guardan en este dispositivo y ya no se sincronizan automáticamente con iCloud."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva los originales hasta que se puedan importar los datos de versiones anteriores. Los datos nuevos se guardan en este dispositivo y ya no se sincronizan automáticamente con iCloud."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Säilytä alkuperäiset, kunnes vanhojen tietojen tuonti on mahdollista. Uudet tiedot pysyvät tällä laitteella, eikä niitä enää synkronoida automaattisesti iCloudiin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conservez les originaux en attendant de pouvoir importer les anciennes données. Les nouvelles données restent sur cet appareil et ne sont plus synchronisées automatiquement avec iCloud."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conservez les originaux en attendant de pouvoir importer les anciennes données. Les nouvelles données restent sur cet appareil et ne sont plus synchronisées automatiquement avec iCloud."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "જૂનો ડેટા ઇમ્પોર્ટ કરવાની સુવિધા મળે ત્યાં સુધી મૂળ ફાઇલો રાખો. નવો ડેટા આ ડિવાઇસ પર રહે છે અને હવે iCloud સાથે આપમેળે સિંક થતો નથી."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לשמור את המקור עד שיתאפשר ייבוא מהגרסה הקודמת. נתונים חדשים נשמרים במכשיר זה ולא מסתנכרנים עוד אוטומטית עם iCloud."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जब तक पुराने वर्शन का डेटा इम्पोर्ट करने की सुविधा नहीं आती, मूल फ़ाइलें सँभालकर रखें। नया डेटा इसी डिवाइस पर रहता है और अब iCloud से अपने आप सिंक नहीं होता।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sačuvajte izvornike dok uvoz starih podataka ne bude dostupan. Novi podaci ostaju na ovom uređaju i više se ne sinkroniziraju automatski s iCloudom."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Őrizze meg az eredeti fájlokat, amíg a korábbi adatok importálása elérhetővé nem válik. Az új adatok ezen az eszközön maradnak, és már nem szinkronizálódnak automatikusan az iClouddal."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan file asli sampai impor data versi lama tersedia. Data baru tetap berada di perangkat ini dan tidak lagi diselaraskan otomatis ke iCloud."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva gli originali finché non sarà possibile importare i dati precedenti. I nuovi dati rimangono su questo dispositivo e non si sincronizzano più automaticamente con iCloud."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旧データの読み込みに対応するまでは元のデータを保管してください。新しいデータはこのデバイスに保存され、iCloudには自動で同期されません。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಹಳೆಯ ಡೇಟಾ ಆಮದು ಸೌಲಭ್ಯ ಲಭ್ಯವಾಗುವವರೆಗೆ ಮೂಲ ಪ್ರತಿಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. ಹೊಸ ಡೇಟಾ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ ಮತ್ತು iCloud ಗೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이전 버전의 데이터를 가져올 수 있을 때까지 원본을 보관하세요. 새 데이터는 이 기기에 저장되며 더 이상 iCloud에 자동으로 동기화되지 않습니다."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "പഴയ ഡാറ്റ ഇംപോർട്ട് ചെയ്യാനുള്ള സൗകര്യം ലഭ്യമാകുന്നതുവരെ ഒറിജിനലുകൾ സൂക്ഷിക്കുക. പുതിയ ഡാറ്റ ഈ ഉപകരണത്തിൽ തന്നെ തുടരും. ഇനി അത് iCloud-ലേക്ക് സ്വയം സമന്വയിപ്പിക്കില്ല."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "जुना डेटा इम्पोर्ट करण्याची सुविधा येईपर्यंत मूळ फाईल्स जपून ठेवा. नवा डेटा याच डिव्हाइसवर राहतो आणि आता iCloud सोबत आपोआप सिंक होत नाही."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan fail asal sehingga anda boleh mengimport data versi lama. Data baharu disimpan pada peranti ini dan tidak lagi diselaraskan ke iCloud secara automatik."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behold originalene til du kan importere eldre data. Nye data blir på denne enheten og synkroniseres ikke lenger automatisk med iCloud."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bewaar de originelen totdat je oude gegevens kunt importeren. Nieuwe gegevens blijven op dit apparaat en worden niet meer automatisch met iCloud gesynchroniseerd."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଇମ୍ପୋର୍ଟ ସୁବିଧା ମିଳିବା ଯାଏଁ ପୁରୁଣା ଫାଇଲ୍ ରଖନ୍ତୁ। ନୂଆ ଡାଟା ଏହି ଡିଭାଇସ୍‌ରେ ରହେ ଓ ଆଉ ଆପେ iCloud ସହ ସିଙ୍କ୍ ହୁଏନାହିଁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਪੁਰਾਣਾ ਡਾਟਾ ਇੰਪੋਰਟ ਕਰਨ ਦੀ ਸਹੂਲਤ ਆਉਣ ਤੱਕ ਅਸਲ ਫ਼ਾਈਲਾਂ ਰੱਖੋ। ਨਵਾਂ ਡਾਟਾ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਰਹਿੰਦਾ ਹੈ ਤੇ ਹੁਣ iCloud ਨਾਲ ਆਪਣੇ ਆਪ ਸਿੰਕ ਨਹੀਂ ਹੁੰਦਾ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zachowaj oryginały do czasu udostępnienia importu ze starszej wersji. Nowe dane pozostają na tym urządzeniu i nie są już automatycznie synchronizowane z iCloud."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preserve os originais até que a importação de dados antigos esteja disponível. Os novos dados ficam neste dispositivo e não são mais sincronizados automaticamente com o iCloud."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarde os originais até poder importar dados de versões anteriores. Os novos dados ficam neste dispositivo e deixam de ser sincronizados automaticamente com iCloud."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Păstrează originalele până când vei putea importa datele vechi. Datele noi rămân pe acest dispozitiv și nu se mai sincronizează automat cu iCloud."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохраните оригиналы до появления импорта из старой версии. Новые данные остаются на устройстве и больше не синхронизируются с iCloud автоматически."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Originály si ponechajte, kým nebude možné importovať staršie údaje. Nové údaje ostávajú v tomto zariadení a už sa automaticky nesynchronizujú s iCloudom."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvirnike hranite, dokler ne bo na voljo uvoz starih podatkov. Novi podatki ostanejo v tej napravi in se ne sinhronizirajo več samodejno s storitvijo iCloud."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behåll originalen tills du kan importera äldre data. Nya data finns kvar på den här enheten och synkroniseras inte längre automatiskt med iCloud."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "பழைய தரவை இறக்குமதி செய்யும் வசதி வரும் வரை அசல்களைப் பாதுகாக்கவும். புதிய தரவு இந்தச் சாதனத்திலேயே இருக்கும். இனி iCloud உடன் தானாக ஒத்திசைக்கப்படாது."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "పాత డేటాను దిగుమతి చేసుకునే సదుపాయం అందుబాటులోకి వచ్చే వరకు అసలు ఫైళ్లను భద్రపరచండి. కొత్త డేటా ఈ పరికరంలోనే ఉంటుంది. ఇకపై అది iCloudకు ఆటోమేటిక్‌గా సింక్ కాదు."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เก็บต้นฉบับไว้จนกว่าจะนำเข้าข้อมูลเก่าได้ ข้อมูลใหม่จะอยู่บนอุปกรณ์นี้และไม่ซิงค์กับ iCloud โดยอัตโนมัติอีกต่อไป"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eski veriler içe aktarılabilene kadar orijinalleri saklayın. Yeni veriler bu aygıtta kalır ve artık iCloud ile otomatik eşzamanlanmaz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зберігайте оригінали, доки не стане доступним імпорт зі старої версії. Нові дані залишаються на пристрої й більше не синхронізуються з iCloud автоматично."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "پرانا ڈیٹا امپورٹ کرنے کی سہولت دستیاب ہونے تک اصل فائلیں سنبھال کر رکھیں۔ نیا ڈیٹا اسی ڈیوائس پر رہتا ہے اور اب خود بخود iCloud سے سنک نہیں ہوتا۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giữ bản gốc cho đến khi có thể nhập dữ liệu cũ. Dữ liệu mới được lưu trên thiết bị này và không còn tự động đồng bộ với iCloud."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "旧版数据迁移尚未开放，请保留原件。新版数据保存在本机，不再自动同步到 iCloud。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支援匯入舊版資料前，請保留原始檔案。新資料會儲存在這部裝置上，不再自動同步到 iCloud。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "支援輸入舊版資料前，請保留原始檔案。新資料會儲存在此裝置上，不再自動同步到 iCloud。"
           }
         }
       }
@@ -83460,6 +85135,341 @@
         }
       }
     },
+    "No previous data found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يُعثر على بيانات سابقة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পুরোনো কোনো ডেটা পাওয়া যায়নি"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’han trobat dades anteriors"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žádná data z předchozí verze"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen data fra den tidligere version"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Daten aus der alten Version gefunden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν βρέθηκαν δεδομένα από την προηγούμενη έκδοση"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No previous data found"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han encontrado datos anteriores"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron datos anteriores"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han encontrado datos anteriores"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontraron datos anteriores"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiemman version tietoja ei löytynyt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée antérieure trouvée"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune donnée antérieure trouvée"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જૂનો ડેટા મળ્યો નથી"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נמצאו נתונים קודמים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई पुराना डेटा नहीं मिला"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nema podataka iz prethodne verzije"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem találhatók adatok a korábbi verzióból"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidak ada data lama yang ditemukan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun dato precedente trovato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前のデータが見つかりません"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಳೆಯ ಡೇಟಾ ಕಂಡುಬಂದಿಲ್ಲ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 데이터를 찾을 수 없음"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പഴയ ഡാറ്റ കണ്ടെത്തിയില്ല"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जुना डेटा सापडला नाही"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada data lama ditemukan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fant ingen data fra den forrige versjonen"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen gegevens uit de vorige versie gevonden"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୁରୁଣା ଡାଟା ମିଳିଲା ନାହିଁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੋਈ ਪੁਰਾਣਾ ਡਾਟਾ ਨਹੀਂ ਮਿਲਿਆ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono danych z poprzedniej wersji"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum dado anterior encontrado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foram encontrados dados anteriores"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu s-au găsit date din versiunea anterioară"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные предыдущей версии не найдены"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenašli sa žiadne dáta z predošlej verzie"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatkov iz prejšnje različice ni bilo mogoče najti"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inga data från den tidigare versionen hittades"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பழைய தரவு எதுவும் கிடைக்கவில்லை"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాత డేటా ఏదీ కనుగొనబడలేదు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ไม่พบข้อมูลเดิม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski veri bulunamadı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Даних із попередньої версії не знайдено"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کوئی پرانا ڈیٹا نہیں ملا"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy dữ liệu cũ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到旧版数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到舊版資料"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到舊版資料"
+          }
+        }
+      }
+    },
     "No QR code found. Choose a clear image with one setup code." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -89827,6 +91837,341 @@
         }
       }
     },
+    "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح «استيراد من PassLock 2» واختر iCloud. عاين عناصرك قبل الاستيراد. لن تتم مزامنة التغييرات اللاحقة تلقائيًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 থেকে আমদানি” খুলে iCloud বেছে নিন। আমদানির আগে আইটেমগুলো দেখে নিন। পরের পরিবর্তনগুলো নিজে থেকে সিঙ্ক হবে না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obre «Importa des de PassLock 2» i tria l’iCloud. Revisa els ítems abans d’importar-los. Els canvis que facis a la nova versió no se sincronitzaran automàticament."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otevřete „Import z PassLock 2“ a vyberte iCloud. Před importem si položky prohlédněte. Další změny se nebudou automaticky synchronizovat."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn “Importer fra PassLock 2”, og vælg iCloud. Gennemse emnerne, før du importerer dem. Nye ændringer synkroniseres ikke automatisk."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne „Aus PassLock 2 importieren“ und wähle „iCloud“. Prüfe die Einträge vor dem Import. Künftige Änderungen werden nicht automatisch synchronisiert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ανοίξτε την επιλογή «Εισαγωγή από το PassLock 2» και επιλέξτε iCloud. Ελέγξτε τα στοιχεία πριν από την εισαγωγή. Οι νέες αλλαγές δεν θα συγχρονίζονται αυτόματα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre «Importar desde PassLock 2» y elige iCloud. Revisa los ítems antes de importarlos. Los cambios que hagas en la nueva versión no se sincronizarán automáticamente."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre “Importar desde PassLock 2” y elige iCloud. Revisa los elementos antes de importarlos. Los cambios que hagas en la nueva versión no se sincronizarán automáticamente."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre «Importar desde PassLock 2» y elige iCloud. Revisa los ítems antes de importarlos. Los cambios que hagas en la nueva versión no se sincronizarán automáticamente."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre “Importar desde PassLock 2” y elige iCloud. Revisa los elementos antes de importarlos. Los cambios que hagas en la nueva versión no se sincronizarán automáticamente."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa ”Tuo PassLock 2:sta” ja valitse iCloud. Tarkista kohteet ennen tuontia. Uusia muutoksia ei synkronoida automaattisesti."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez « Importer depuis PassLock 2 » et choisissez iCloud. Vérifiez vos éléments avant de les importer. Les modifications apportées dans la nouvelle version ne seront pas synchronisées automatiquement."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez « Importer depuis PassLock 2 » et choisissez iCloud. Vérifiez vos éléments avant de les importer. Les modifications apportées dans la nouvelle version ne seront pas synchronisées automatiquement."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2માંથી આયાત કરો” ખોલીને iCloud પસંદ કરો. આયાત કરતાં પહેલાં આઇટમો જોઈ લો. પછીના ફેરફારો આપમેળે સિંક થશે નહીં."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לפתוח את ״ייבוא מ־PassLock 2״ ולבחור ב־iCloud. לפני הייבוא כדאי לעיין בפריטים. שינויים בהמשך לא יסונכרנו אוטומטית."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 से इंपोर्ट करें” खोलकर iCloud चुनें। इंपोर्ट करने से पहले आइटम देख लें। बाद के बदलाव अपने आप सिंक नहीं होंगे।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorite „Uvoz iz aplikacije PassLock 2” i odaberite iCloud. Pregledajte stavke prije uvoza. Nove se promjene neće automatski sinkronizirati."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyissa meg az „Importálás a PassLock 2-ből” menüpontot, és válassza az iCloudot. Importálás előtt tekintse át az elemeket. A további módosítások nem szinkronizálódnak automatikusan."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka “Impor dari PassLock 2” dan pilih iCloud. Tinjau item sebelum mengimpor. Perubahan di versi baru tidak akan diselaraskan secara otomatis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri “Importa da PassLock 2” e scegli iCloud. Controlla gli elementi prima di importarli. Le modifiche apportate nella nuova versione non verranno sincronizzate automaticamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「PassLock 2から読み込む」を開き、iCloudを選択します。項目を確認してから読み込んでください。新しいバージョンでの変更は自動的には同期されません。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 ರಿಂದ ಆಮದು ಮಾಡಿ” ತೆರೆದು iCloud ಆಯ್ಕೆ ಮಾಡಿ. ಆಮದಿಗೆ ಮೊದಲು ಐಟಂಗಳನ್ನು ನೋಡಿ. ಮುಂದಿನ ಬದಲಾವಣೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿಂಕ್ ಆಗುವುದಿಲ್ಲ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘PassLock 2에서 가져오기’를 열고 iCloud를 선택하세요. 항목을 미리 본 후 가져오세요. 새 버전에서 변경한 내용은 자동으로 동기화되지 않습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2-ൽ നിന്ന് ഇംപോർട്ട് ചെയ്യുക” തുറന്ന് iCloud തിരഞ്ഞെടുക്കുക. ഇംപോർട്ട് ചെയ്യുന്നതിന് മുമ്പ് ഇനങ്ങൾ നോക്കുക. പിന്നീടുള്ള മാറ്റങ്ങൾ തനിയെ സിങ്ക് ചെയ്യില്ല."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 मधून इंपोर्ट करा” उघडून iCloud निवडा. इंपोर्ट करण्यापूर्वी आयटम पाहून घ्या. पुढील बदल आपोआप सिंक होणार नाहीत."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka “Import daripada PassLock 2” dan pilih iCloud. Semak item sebelum mengimport. Perubahan dalam versi baharu tidak akan diselaraskan secara automatik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne «Importer fra PassLock 2» og velg iCloud. Se gjennom oppføringene før du importerer dem. Nye endringer synkroniseres ikke automatisk."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open ‘Importeer uit PassLock 2’ en kies ‘iCloud’. Controleer de onderdelen voordat je ze importeert. Nieuwe wijzigingen worden niet automatisch gesynchroniseerd."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2ରୁ ଆମଦାନି କରନ୍ତୁ” ଖୋଲି iCloud ବାଛନ୍ତୁ। ଆମଦାନି ପୂର୍ବରୁ ଆଇଟମ୍‌ଗୁଡ଼ିକ ଦେଖିନିଅନ୍ତୁ। ପରବର୍ତ୍ତୀ ପରିବର୍ତ୍ତନଗୁଡ଼ିକ ଆପେ ସିଙ୍କ୍ ହେବ ନାହିଁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ” ਖੋਲ੍ਹ ਕੇ iCloud ਚੁਣੋ। ਇੰਪੋਰਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਈਟਮਾਂ ਵੇਖ ਲਓ। ਬਾਅਦ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਆਪਣੇ ਆਪ ਸਿੰਕ ਨਹੀਂ ਹੋਣਗੀਆਂ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otwórz „Importuj z PassLock 2” i wybierz iCloud. Przejrzyj wpisy przed importem. Kolejne zmiany nie będą synchronizowane automatycznie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra “Importar do PassLock 2” e escolha iCloud. Confira os itens antes de importar. As alterações feitas na nova versão não serão sincronizadas automaticamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra «Importar do PassLock 2» e escolha iCloud. Reveja os elementos antes de os importar. As alterações efetuadas na nova versão não serão sincronizadas automaticamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deschide „Import din PassLock 2” și alege iCloud. Verifică elementele înainte să le imporți. Modificările viitoare nu se vor sincroniza automat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте «Импорт из PassLock 2» и выберите iCloud. Перед импортом проверьте записи. Новые изменения не будут синхронизироваться автоматически."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorte „Import z PassLock 2“ a vyberte iCloud. Pred importom si položky prezrite. Ďalšie zmeny sa nebudú automaticky synchronizovať."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odprite »Uvoz iz aplikacije PassLock 2« in izberite iCloud. Pred uvozom preglejte vnose. Nadaljnje spremembe se ne bodo samodejno sinhronizirale."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna ”Importera från PassLock 2” och välj iCloud. Granska posterna innan du importerar dem. Nya ändringar synkroniseras inte automatiskt."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 இலிருந்து இறக்குமதி” என்பதைத் திறந்து iCloud ஐத் தேர்ந்தெடுக்கவும். இறக்குமதிக்கு முன் பதிவுகளைப் பார்க்கவும். அதன் பிறகு செய்யும் மாற்றங்கள் தானாக ஒத்திசைக்கப்படாது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2 నుంచి దిగుమతి చేయండి” తెరిచి iCloud ఎంచుకోండి. దిగుమతికి ముందు అంశాలను చూడండి. ఆ తర్వాత చేసే మార్పులు ఆటోమేటిక్‌గా సింక్ కావు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิด “นำเข้าจาก PassLock 2” แล้วเลือก iCloud ตรวจดูรายการก่อนนำเข้า การเปลี่ยนแปลงในเวอร์ชั่นใหม่จะไม่ซิงค์โดยอัตโนมัติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“PassLock 2’den içe aktar”ı açıp iCloud’u seç. İçe aktarmadan önce öğelerini gözden geçir. Sonraki değişiklikler otomatik olarak eşzamanlanmaz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкрийте «Імпорт із PassLock 2» і виберіть iCloud. Перевірте записи перед імпортом. Подальші зміни не синхронізуватимуться автоматично."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«PassLock 2 سے امپورٹ کریں» کھول کر iCloud منتخب کریں۔ امپورٹ سے پہلے اندراجات دیکھ لیں۔ اس کے بعد کی تبدیلیاں خود بخود سنک نہیں ہوں گی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở “Nhập từ PassLock 2” rồi chọn iCloud. Xem trước các mục trước khi nhập. Các thay đổi trong phiên bản mới sẽ không tự động đồng bộ hóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开「迁移旧版数据」并选择 iCloud，预览后即可导入。新版的修改不会自动同步。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「從 PassLock 2 移轉」並選擇 iCloud，預覽後即可匯入。新版中的變更不會自動同步。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟「從 PassLock 2 轉移」並選擇 iCloud，預覽後即可匯入。新版中的更改不會自動同步。"
+          }
+        }
+      }
+    },
     "Open source" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -93175,6 +95520,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "兩次輸入的密碼不相符，請再試一次。"
+          }
+        }
+      }
+    },
+    "PassLock 2 passcode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "رمز دخول PassLock 2"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2-এর পাসকোড"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codi de PassLock 2"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód pro PassLock 2"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kode til PassLock 2"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code für PassLock 2"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Κωδικός του PassLock 2"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 passcode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de PassLock 2"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de PassLock 2"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de PassLock 2"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de PassLock 2"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2:n pääsykoodi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code de PassLock 2"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code de PassLock 2"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2નો પાસકોડ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קוד הגישה של PassLock 2"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 का पासकोड"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šifra za PassLock 2"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A PassLock 2 jelkódja"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kode sandi PassLock 2"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice di PassLock 2"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2のパスコード"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 ಪಾಸ್‌ಕೋಡ್"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 암호"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 പാസ്‌കോഡ്"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 चा पासकोड"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod laluan PassLock 2"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kode for PassLock 2"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegangscode voor PassLock 2"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2ର ପାସକୋଡ୍"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 ਦਾ ਪਾਸਕੋਡ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod do PassLock 2"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código do PassLock 2"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código do PassLock 2"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codul de acces pentru PassLock 2"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код-пароль PassLock 2"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód pre PassLock 2"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koda za PassLock 2"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod för PassLock 2"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 கடவுக்குறியீடு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 పాస్‌కోడ్"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รหัส PassLock 2"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 parolası"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код допуску PassLock 2"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 کا پاس کوڈ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mật mã PassLock 2"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "旧版应用密码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 的 App 密碼"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PassLock 2 的 App 密碼"
           }
         }
       }
@@ -99209,6 +101889,1011 @@
         }
       }
     },
+    "Preview in iCloud" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينة بيانات iCloud"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-এর ডেটা দেখুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra les dades de l’iCloud"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit data na iCloudu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis data i iCloud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten in iCloud ansehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προεπισκόπηση δεδομένων iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview in iCloud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos de iCloud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos de iCloud"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos de iCloud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos de iCloud"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä iCloudin tiedot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu des données iCloud"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu des données iCloud"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudનો ડેટા જુઓ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תצוגה מקדימה של הנתונים ב־iCloud"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud का डेटा देखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregled podataka na iCloudu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az iCloudban lévő adatok megtekintése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau data iCloud"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima su iCloud"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudのデータを確認"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ಡೇಟಾ ನೋಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud 데이터 미리 보기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-ലെ ഡാറ്റ കാണുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud मधील डेटा पहा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratonton data iCloud"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis data i iCloud"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk gegevens in iCloud"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudର ଡାଟା ଦେଖନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ਦਾ ਡਾਟਾ ਵੇਖੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż dane w iCloud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver dados do iCloud"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver dados de iCloud"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vezi datele din iCloud"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть данные в iCloud"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť dáta v iCloude"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preglej podatke v storitvi iCloud"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa data i iCloud"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud தரவைப் பார்க்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud డేటాను చూడండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูตัวอย่างข้อมูลใน iCloud"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud’daki verileri önizle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянути дані в iCloud"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud کا ڈیٹا دیکھیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem trước dữ liệu trên iCloud"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览 iCloud 数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽 iCloud 資料"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽 iCloud 資料"
+          }
+        }
+      }
+    },
+    "Preview on this device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاينة بيانات هذا الجهاز"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "এই ডিভাইসের ডেটা দেখুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra les dades del dispositiu"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobrazit data v tomto zařízení"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis data på denne enhed"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten auf diesem Gerät ansehen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προεπισκόπηση δεδομένων συσκευής"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview on this device"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos del dispositivo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos del dispositivo"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos del dispositivo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver datos del dispositivo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä tämän laitteen tiedot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu des données de l’appareil"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aperçu des données de l’appareil"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આ ડિવાઇસનો ડેટા જુઓ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תצוגה מקדימה של הנתונים במכשיר"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस का डेटा देखें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregled podataka na uređaju"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszközön lévő adatok megtekintése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratinjau data perangkat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima sul dispositivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このデバイスのデータを確認"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಈ ಸಾಧನದ ಡೇಟಾ ನೋಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 기기의 데이터 미리 보기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഈ ഉപകരണത്തിലെ ഡാറ്റ കാണുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "या डिव्हाइसवरील डेटा पहा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pratonton data peranti"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis data på denne enheten"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk gegevens op dit apparaat"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଏହି ଡିଭାଇସ୍‌ର ଡାଟା ଦେଖନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇਸ ਡਿਵਾਈਸ ਦਾ ਡਾਟਾ ਵੇਖੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż dane na tym urządzeniu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver dados do dispositivo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver dados do dispositivo"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vezi datele de pe dispozitiv"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотреть данные на устройстве"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť dáta v tomto zariadení"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preglej podatke v tej napravi"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa data på den här enheten"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இந்தச் சாதனத்தின் தரவைப் பார்க்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఈ పరికరంలోని డేటాను చూడండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดูตัวอย่างข้อมูลบนอุปกรณ์นี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu cihazdaki verileri önizle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переглянути дані на пристрої"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس ڈیوائس کا ڈیٹا دیکھیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem trước dữ liệu trên thiết bị"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预览本机数据"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽裝置上的資料"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預覽此裝置上的資料"
+          }
+        }
+      }
+    },
+    "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "راجع عناصرك القديمة واختر ما تريد حفظه في خزائن جديدة على هذا الجهاز. ستبقى البيانات الأصلية كما هي."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পুরোনো আইটেমগুলো দেখে বেছে নিন। সেগুলো এই ডিভাইসের নতুন ভল্টে সেভ হবে। মূল ডেটা অপরিবর্তিত থাকবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa els ítems anteriors i desa els que triïs en caixes fortes noves en aquest dispositiu. Els originals es conservaran intactes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projděte si původní položky a vyberte, které chcete uložit do nových trezorů na tomto zařízení. Originály zůstanou beze změn."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gennemse dine gamle emner, og vælg, hvilke du vil gemme i nye bokse på denne enhed. Originalerne forbliver uændrede."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sieh dir deine alten Einträge an und wähle aus, welche du auf diesem Gerät in neuen Tresoren sichern möchtest. Die Originale bleiben unverändert."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ελέγξτε τα παλιά στοιχεία σας και επιλέξτε ποια θέλετε να αποθηκεύσετε σε νέα θησαυροφυλάκια σε αυτή τη συσκευή. Τα πρωτότυπα θα μείνουν ανέπαφα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview your old items, then save the ones you choose in new vaults on this device. Your originals stay untouched."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa los ítems anteriores y guarda los que elijas en nuevas cajas fuertes en este dispositivo. Los originales se conservarán intactos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tus elementos anteriores y guarda los que elijas en nuevas cajas fuertes en este dispositivo. Los originales se conservarán intactos."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa los ítems anteriores y guarda los que elijas en nuevas cajas fuertes en este dispositivo. Los originales se conservarán intactos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa tus elementos anteriores y guarda los que elijas en nuevas cajas fuertes en este dispositivo. Los originales se conservarán intactos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista vanhat kohteet ja valitse, mitkä haluat tallentaa tämän laitteen uusiin holveihin. Alkuperäiset tiedot säilyvät ennallaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passez vos anciens éléments en revue, puis enregistrez ceux de votre choix dans de nouveaux coffres sur cet appareil. Les originaux resteront intacts."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passez vos anciens éléments en revue, puis enregistrez ceux de votre choix dans de nouveaux coffres sur cet appareil. Les originaux resteront intacts."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જૂની આઇટમો જોઈને પસંદ કરો. પસંદ કરેલી આઇટમો આ ડિવાઇસ પર નવી તિજોરીઓમાં સાચવાશે. મૂળ ડેટા જેમનો તેમ રહેશે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר לעיין בפריטים הישנים ולבחור אילו מהם לשמור בכספות חדשות במכשיר הזה. הנתונים המקוריים יישארו ללא שינוי."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुराने आइटम देखकर चुनें। चुने हुए आइटम इस डिवाइस की नई तिजोरियों में सेव होंगे। मूल डेटा में कोई बदलाव नहीं होगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregledajte stare stavke i odaberite koje želite spremiti u nove sefove na ovom uređaju. Izvornici će ostati nepromijenjeni."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekintse át a régi elemeket, és válassza ki, melyeket szeretné új széfekbe menteni ezen az eszközön. Az eredeti adatok nem változnak."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau item lama, lalu simpan item pilihan Anda di brankas baru pada perangkat ini. Data asli tetap utuh."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla gli elementi precedenti e salva quelli che scegli in nuove casseforti su questo dispositivo. Gli originali resteranno invariati."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の項目をプレビューし、必要なものをこのデバイスの新しい保管庫に保存できます。元のデータはそのまま残ります。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಳೆಯ ಐಟಂಗಳನ್ನು ನೋಡಿ ಆಯ್ಕೆ ಮಾಡಿ. ಆಯ್ಕೆ ಮಾಡಿದ ಐಟಂಗಳು ಈ ಸಾಧನದ ಹೊಸ ವಾಲ್ಟ್‌ಗಳಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. ಮೂಲ ಡೇಟಾ ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 항목을 미리 보고 원하는 항목만 이 기기의 새 금고에 저장하세요. 원본은 그대로 유지됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പഴയ ഇനങ്ങൾ നോക്കി തിരഞ്ഞെടുക്കുക. തിരഞ്ഞെടുത്തവ ഈ ഉപകരണത്തിലെ പുതിയ വോൾട്ടുകളിൽ സൂക്ഷിക്കും. പഴയ ഡാറ്റ അതേപടി തുടരും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जुने आयटम पाहून निवडा. निवडलेले आयटम या डिव्हाइसवरील नवीन तिजोऱ्यांमध्ये सेव्ह होतील. मूळ डेटामध्ये कोणताही बदल होणार नाही."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak item lama, kemudian simpan item pilihan anda dalam peti besi baharu pada peranti ini. Data asal kekal seperti sedia ada."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se gjennom de gamle oppføringene og velg hvilke du vil lagre i nye hvelv på denne enheten. Originalene forblir uendret."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bekijk je oude onderdelen en kies welke je op dit apparaat in nieuwe kluizen wilt bewaren. De originelen blijven ongewijzigd."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୁରୁଣା ଆଇଟମ୍‌ଗୁଡ଼ିକ ଦେଖି ବାଛନ୍ତୁ। ବାଛିଥିବା ଆଇଟମ୍‌ଗୁଡ଼ିକ ଏହି ଡିଭାଇସ୍‌ର ନୂଆ ଭଲ୍ଟରେ ସେଭ୍ ହେବ। ମୂଳ ଡାଟା ଅପରିବର୍ତ୍ତିତ ରହିବ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੁਰਾਣੀਆਂ ਆਈਟਮਾਂ ਵੇਖ ਕੇ ਚੁਣੋ। ਚੁਣੀਆਂ ਆਈਟਮਾਂ ਇਸ ਡਿਵਾਈਸ ਦੀਆਂ ਨਵੀਆਂ ਤਿਜੌਰੀਆਂ ਵਿੱਚ ਸੇਵ ਹੋਣਗੀਆਂ। ਅਸਲ ਡਾਟਾ ਜਿਵੇਂ ਦਾ ਤਿਵੇਂ ਰਹੇਗਾ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przejrzyj stare wpisy i wybierz te, które chcesz zachować w nowych sejfach na tym urządzeniu. Oryginały pozostaną bez zmian."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confira os itens antigos e salve os que quiser em novos cofres neste dispositivo. Os originais ficarão intactos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reveja os elementos antigos e guarde os que escolher em novos cofres neste dispositivo. Os originais ficarão intactos."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifică elementele vechi și alege pe care să le salvezi în seifuri noi pe acest dispozitiv. Originalele rămân neschimbate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотрите старые записи и выберите, какие из них сохранить в новых хранилищах на этом устройстве. Оригиналы останутся без изменений."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prezrite si pôvodné položky a vyberte, ktoré chcete uložiť do nových trezorov v tomto zariadení. Originály zostanú bez zmien."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preglejte stare vnose in izberite tiste, ki jih želite shraniti v nove trezorje v tej napravi. Izvirniki bodo ostali nespremenjeni."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Granska dina gamla poster och välj vilka du vill spara i nya valv på den här enheten. Originalen ändras inte."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பழைய பதிவுகளைப் பார்த்துத் தேர்ந்தெடுங்கள். தேர்ந்தெடுத்தவை இந்தச் சாதனத்தில் புதிய பெட்டகங்களில் சேமிக்கப்படும். அசல் தரவு மாறாது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాత అంశాలను చూసి ఎంచుకోండి. ఎంచుకున్నవి ఈ పరికరంలోని కొత్త వాల్ట్‌లలో సేవ్ అవుతాయి. అసలు డేటా అలాగే ఉంటుంది."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจดูรายการเดิม แล้วบันทึกรายการที่เลือกไว้ในตู้นิรภัยใหม่บนอุปกรณ์นี้ ข้อมูลต้นฉบับจะยังคงอยู่เหมือนเดิม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski öğelerini gözden geçirip istediklerini bu cihazdaki yeni kasalara kaydet. Asıl verilerin olduğu gibi kalır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перегляньте старі записи й виберіть, які з них зберегти в нових сховищах на цьому пристрої. Оригінали залишаться без змін."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنے پرانے اندراجات دیکھ کر منتخب کریں۔ منتخب اندراجات اس ڈیوائس پر نئی تجوریوں میں محفوظ ہوں گے۔ اصل ڈیٹا جوں کا توں رہے گا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem trước các mục cũ rồi lưu những mục bạn chọn vào két mới trên thiết bị này. Bản gốc vẫn được giữ nguyên."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先预览，再将所选项目存入本机的新保险库。旧版数据会保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先預覽舊版資料，再將選取的項目存入這部裝置上的新保險庫。原始資料會完整保留。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先預覽舊版資料，再將所選項目儲存到此裝置上的新保險庫。原有資料會完整保留。"
+          }
+        }
+      }
+    },
     "Previous passwords" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -104901,6 +108586,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隨機"
+          }
+        }
+      }
+    },
+    "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد قراءة خزائنك القديمة من حساب iCloud الحالي؟ لن تُرفع أي بيانات أو تُحذف."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বর্তমান iCloud অ্যাকাউন্ট থেকে পুরোনো ভল্টগুলো পড়বেন? কোনো ডেটা আপলোড বা মুছে ফেলা হবে না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vols llegir les caixes fortes anteriors del compte de l’iCloud actual? No es pujarà ni s’eliminarà cap dada."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načíst staré trezory z aktuálního účtu iCloudu? Nic se nenahraje ani nesmaže."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du læse gamle bokse fra den aktuelle iCloud-konto? Intet bliver overført til iCloud eller slettet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alte Tresore aus dem aktuellen iCloud-Account lesen? Es werden keine Daten hochgeladen oder gelöscht."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Να διαβαστούν τα παλιά θησαυροφυλάκια από τον τρέχοντα λογαριασμό iCloud; Δεν θα μεταφορτωθεί ούτε θα διαγραφεί τίποτα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your old vaults from the current iCloud account? Nothing will be uploaded or deleted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres leer las cajas fuertes anteriores de la cuenta de iCloud actual? No se subirá ni se eliminará ningún dato."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres leer las cajas fuertes anteriores de la cuenta de iCloud actual? No se subirá ni se eliminará ningún dato."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres leer las cajas fuertes anteriores de la cuenta de iCloud actual? No se subirá ni se eliminará ningún dato."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Quieres leer las cajas fuertes anteriores de la cuenta de iCloud actual? No se subirá ni se eliminará ningún dato."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luetaanko vanhat holvit nykyiseltä iCloud-tililtä? Mitään ei lähetetä iCloudiin eikä poisteta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire les anciens coffres du compte iCloud actuel ? Aucune donnée ne sera envoyée ni supprimée."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire les anciens coffres du compte iCloud actuel? Aucune donnée ne sera envoyée ni supprimée."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "હાલના iCloud એકાઉન્ટમાંથી જૂની તિજોરીઓ વાંચવી છે? કોઈ ડેટા અપલોડ કે ડિલીટ થશે નહીં."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לקרוא את הכספות הישנות מחשבון iCloud הנוכחי? לא יועלו ולא יימחקו נתונים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मौजूदा iCloud खाते से पुरानी तिजोरियाँ पढ़ें? कुछ भी अपलोड या डिलीट नहीं होगा।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Učitati stare sefove s trenutačnog iCloud računa? Ništa se neće prenijeti na iCloud ni izbrisati."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beolvassa a régi széfeket a jelenlegi iCloud-fiókból? Az app semmit sem tölt fel és nem töröl."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca brankas lama dari akun iCloud saat ini? Tidak ada data yang akan diunggah atau dihapus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuoi leggere le casseforti precedenti dell’account iCloud attuale? Nessun dato verrà caricato o eliminato."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在のiCloudアカウントから以前の保管庫を読み込みますか？データのアップロードや削除は行いません。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪ್ರಸ್ತುತ iCloud ಖಾತೆಯ ಹಳೆಯ ವಾಲ್ಟ್‌ಗಳನ್ನು ಓದಬೇಕೇ? ಯಾವುದೇ ಡೇಟಾವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುವುದಿಲ್ಲ ಅಥವಾ ಅಳಿಸುವುದಿಲ್ಲ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "현재 iCloud 계정에서 이전 금고를 불러올까요? 데이터가 업로드되거나 삭제되지는 않습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിലവിലെ iCloud അക്കൗണ്ടിലെ പഴയ വോൾട്ടുകൾ വായിക്കണോ? ഡാറ്റയൊന്നും അപ്‌ലോഡ് ചെയ്യുകയോ ഇല്ലാതാക്കുകയോ ചെയ്യില്ല."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सध्याच्या iCloud खात्यातील जुन्या तिजोऱ्या वाचायच्या आहेत का? कोणताही डेटा अपलोड किंवा डिलीट होणार नाही."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baca peti besi lama daripada akaun iCloud semasa? Tiada data akan dimuat naik atau dipadamkan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vil du lese inn gamle hvelv fra den gjeldende iCloud-kontoen? Ingenting blir lastet opp eller slettet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oude kluizen uit de huidige iCloud-account lezen? Er wordt niets geüpload of verwijderd."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବର୍ତ୍ତମାନର iCloud ଆକାଉଣ୍ଟରୁ ପୁରୁଣା ଭଲ୍ଟଗୁଡ଼ିକ ପଢ଼ିବେ? କୌଣସି ଡାଟା ଅପଲୋଡ୍ କିମ୍ବା ଡିଲିଟ୍ ହେବ ନାହିଁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਮੌਜੂਦਾ iCloud ਖਾਤੇ ਵਿੱਚੋਂ ਪੁਰਾਣੀਆਂ ਤਿਜੌਰੀਆਂ ਪੜ੍ਹੀਏ? ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਜਾਂ ਡਿਲੀਟ ਨਹੀਂ ਕੀਤਾ ਜਾਵੇਗਾ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczytać stare sejfy z bieżącego konta iCloud? Żadne dane nie zostaną wysłane ani usunięte."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler os cofres antigos da conta atual do iCloud? Nenhum dado será enviado ou apagado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler os cofres antigos da conta de iCloud atual? Não serão enviados nem apagados quaisquer dados."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Citești seifurile vechi din contul iCloud actual? Nu se va încărca și nu se va șterge nimic."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитать старые хранилища из текущей учётной записи iCloud? Данные не будут загружены в облако или удалены."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať staré trezory z aktuálneho iCloud účtu? Nič sa nenahrá ani nevymaže."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Želite prebrati stare trezorje iz trenutnega računa iCloud? Noben podatek ne bo naložen ali izbrisan."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vill du läsa in gamla valv från det aktuella iCloud-kontot? Inget laddas upp eller raderas."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தற்போதைய iCloud கணக்கிலுள்ள பழைய பெட்டகங்களைப் படிக்கலாமா? எந்தத் தரவும் பதிவேற்றப்படாது, நீக்கப்படவும் மாட்டாது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రస్తుత iCloud ఖాతాలోని పాత వాల్ట్‌లను చదవాలా? ఏ డేటానూ అప్‌లోడ్ చేయము లేదా తొలగించము."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "อ่านข้อมูลตู้นิรภัยเดิมจากบัญชี iCloud ปัจจุบันหรือไม่ จะไม่มีการอัปโหลดหรือลบข้อมูลใดๆ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mevcut iCloud hesabındaki eski kasalar okunsun mu? Hiçbir veri yüklenmez veya silinmez."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прочитати старі сховища з поточного облікового запису iCloud? Дані не буде вивантажено в хмару чи видалено."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "موجودہ iCloud اکاؤنٹ سے پرانی تجوریاں پڑھی جائیں؟ کوئی ڈیٹا اپ لوڈ یا حذف نہیں کیا جائے گا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc các két cũ từ tài khoản iCloud hiện tại? Không có dữ liệu nào được tải lên hoặc xóa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取当前 iCloud 账号中的旧版保险库？不会上传或删除任何数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要讀取目前 iCloud 帳號中的舊版保險庫嗎？不會上傳或刪除任何資料。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要讀取目前 iCloud 帳戶中的舊版保險庫嗎？不會上載或刪除任何資料。"
           }
         }
       }
@@ -125348,6 +129368,341 @@
         }
       }
     },
+    "Some items couldn’t be verified. Check the account and original files, then try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر التحقّق من بعض العناصر. راجع الحساب والملفات الأصلية ثم أعد المحاولة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কয়েকটি আইটেম যাচাই করা যায়নি। অ্যাকাউন্ট ও মূল ফাইলগুলো দেখে আবার চেষ্টা করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’han pogut verificar alguns ítems. Comprova el compte i els fitxers originals i torna-ho a provar."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Některé položky se nepodařilo ověřit. Zkontrolujte účet a původní soubory a zkuste to znovu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nogle emner kunne ikke bekræftes. Tjek kontoen og de oprindelige filer, og prøv igen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Einträge konnten nicht überprüft werden. Prüfe den Account und die Originaldateien und versuche es erneut."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατή η επαλήθευση ορισμένων στοιχείων. Ελέγξτε τον λογαριασμό και τα αρχικά αρχεία και δοκιμάστε ξανά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be verified. Check the account and original files, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido verificar algunos ítems. Comprueba la cuenta y los archivos originales e inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron verificar algunos elementos. Revisa la cuenta y los archivos originales y vuelve a intentarlo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido verificar algunos ítems. Comprueba la cuenta y los archivos originales e inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron verificar algunos elementos. Revisa la cuenta y los archivos originales y vuelve a intentarlo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikkia kohteita ei voitu vahvistaa. Tarkista tili ja alkuperäiset tiedostot ja yritä uudelleen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier certains éléments. Vérifiez votre compte et les fichiers d’origine, puis réessayez."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de vérifier certains éléments. Vérifiez votre compte et les fichiers d’origine, puis réessayez."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "અમુક આઇટમોની ચકાસણી થઈ શકી નથી. એકાઉન્ટ અને મૂળ ફાઇલો તપાસીને ફરી પ્રયાસ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן היה לאמת חלק מהפריטים. יש לבדוק את החשבון ואת הקבצים המקוריים ולנסות שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कुछ आइटम की पुष्टि नहीं हो सकी। खाता और मूल फ़ाइलें जाँचकर फिर कोशिश करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neke stavke nije moguće provjeriti. Provjerite račun i izvorne datoteke pa pokušajte ponovno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Néhány elemet nem sikerült ellenőrizni. Ellenőrizze a fiókot és az eredeti fájlokat, majd próbálkozzon újra."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beberapa item tidak dapat diverifikasi. Periksa akun dan file asli, lalu coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile verificare alcuni elementi. Controlla l’account e i file originali, poi riprova."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の項目を検証できませんでした。アカウントと元のファイルを確認してから、もう一度お試しください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಕೆಲವು ಐಟಂಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಖಾತೆ ಮತ್ತು ಮೂಲ ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 항목을 확인할 수 없습니다. 계정과 원본 파일을 확인한 후 다시 시도하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ചില ഇനങ്ങൾ പരിശോധിച്ച് ഉറപ്പിക്കാനായില്ല. അക്കൗണ്ടും യഥാർഥ ഫയലുകളും പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "काही आयटमची पडताळणी करता आली नाही. खाते आणि मूळ फाइल तपासून पुन्हा प्रयत्न करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sesetengah item tidak dapat disahkan. Semak akaun dan fail asal, kemudian cuba lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enkelte oppføringer kunne ikke verifiseres. Sjekk kontoen og originalfilene, og prøv igjen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sommige onderdelen konden niet worden gecontroleerd. Controleer de account en de originele bestanden en probeer het opnieuw."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କିଛି ଆଇଟମ୍ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ। ଆକାଉଣ୍ଟ ଓ ମୂଳ ଫାଇଲ୍‌ଗୁଡ଼ିକ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੁਝ ਆਈਟਮਾਂ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਖਾਤਾ ਅਤੇ ਅਸਲ ਫ਼ਾਈਲਾਂ ਜਾਂਚ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się zweryfikować niektórych wpisów. Sprawdź konto i oryginalne pliki, a następnie spróbuj ponownie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar alguns itens. Confira a conta e os arquivos originais e tente novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível verificar alguns elementos. Confirme a conta e os ficheiros originais e tente novamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unele elemente nu au putut fi verificate. Verifică contul și fișierele originale, apoi încearcă din nou."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить некоторые записи. Проверьте учётную запись и исходные файлы, затем повторите попытку."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niektoré položky sa nepodarilo overiť. Skontrolujte účet a pôvodné súbory a skúste to znova."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nekaterih vnosov ni bilo mogoče preveriti. Preverite račun in izvirne datoteke ter poskusite znova."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vissa poster kunde inte verifieras. Kontrollera kontot och originalfilerna och försök igen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சில பதிவுகளைச் சரிபார்க்க முடியவில்லை. கணக்கையும் அசல் கோப்புகளையும் சரிபார்த்து மீண்டும் முயலவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కొన్ని అంశాలను ధ్రువీకరించలేకపోయాం. ఖాతాను, అసలు ఫైళ్లను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยืนยันความถูกต้องของบางรายการไม่ได้ โปรดตรวจสอบบัญชีและไฟล์ต้นฉบับ แล้วลองอีกครั้ง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazı öğeler doğrulanamadı. Hesabını ve asıl dosyaları kontrol edip tekrar dene."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося перевірити деякі записи. Перевірте обліковий запис і вихідні файли й повторіть спробу."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کچھ اندراجات کی تصدیق نہیں ہو سکی۔ اکاؤنٹ اور اصل فائلیں چیک کر کے دوبارہ کوشش کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xác minh một số mục. Hãy kiểm tra tài khoản và các tệp gốc rồi thử lại."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分项目无法验证。请核对账号和原文件后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法驗證部分項目。請確認帳號和原始檔案後再試一次。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法驗證部分項目。請核對帳戶和原始檔案後再試。"
+          }
+        }
+      }
+    },
     "Sort" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -137741,6 +142096,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "標題"
+          }
+        }
+      }
+    },
+    "To protect your old vaults, set up App Lock in this version first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لحماية خزائنك القديمة، أعدّ قفل التطبيق في هذا الإصدار أولًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পুরোনো ভল্টগুলো সুরক্ষিত রাখতে আগে এই সংস্করণে অ্যাপ লক সেট আপ করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per protegir les caixes fortes anteriors, configura primer el bloqueig de l’app en aquesta versió."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nejdřív v nové verzi nastavte zámek aplikace, aby vaše staré trezory zůstaly chráněné."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indstil først applås i den nye version for at beskytte dine gamle bokse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Richte zuerst die App-Sperre in dieser Version ein, damit deine alten Tresore geschützt bleiben."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Για να προστατεύσετε τα παλιά θησαυροφυλάκιά σας, ρυθμίστε πρώτα το κλείδωμα εφαρμογής στη νέα έκδοση."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your old vaults, set up App Lock in this version first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger tus cajas fuertes anteriores, configura primero el bloqueo de la app en esta versión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger tus cajas fuertes anteriores, configura primero el bloqueo de la app en esta versión."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger tus cajas fuertes anteriores, configura primero el bloqueo de la app en esta versión."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger tus cajas fuertes anteriores, configura primero el bloqueo de la app en esta versión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suojaa vanhat holvit ottamalla ensin apin lukitus käyttöön uudessa versiossa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour protéger vos anciens coffres, configurez d’abord le verrouillage de l’app dans cette version."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour protéger vos anciens coffres, configurez d’abord le verrouillage de l’app dans cette version."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જૂની તિજોરીઓને સુરક્ષિત રાખવા પહેલાં આ વર્ઝનમાં ઍપ લૉક સેટ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כדי להגן על הכספות הישנות, יש להגדיר תחילה את נעילת היישום בגרסה הזו."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पुरानी तिजोरियों को सुरक्षित रखने के लिए पहले इस वर्ज़न में ऐप लॉक सेट अप करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kako biste zaštitili stare sefove, najprije postavite zaključavanje aplikacije u novoj verziji."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A régi széfek védelméhez először állítsa be az alkalmazászárat az új verzióban."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk melindungi brankas lama Anda, atur Kunci App di versi ini terlebih dahulu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per proteggere le casseforti precedenti, configura prima il blocco dell’app in questa versione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以前の保管庫を保護するため、まずこのバージョンでアプリのロックを設定してください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹಳೆಯ ವಾಲ್ಟ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಮೊದಲು ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಆ್ಯಪ್ ಲಾಕ್ ಹೊಂದಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이전 금고를 보호하려면 먼저 이 버전에서 앱 잠금을 설정하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പഴയ വോൾട്ടുകൾ സുരക്ഷിതമായി സൂക്ഷിക്കാൻ ആദ്യം ഈ പതിപ്പിൽ ആപ്പ് ലോക്ക് സജ്ജമാക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जुन्या तिजोऱ्या सुरक्षित ठेवण्यासाठी आधी या आवृत्तीत ॲप लॉक सेट करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untuk melindungi peti besi lama anda, sediakan Kunci App dalam versi ini terlebih dahulu."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konfigurer først applås i den nye versjonen for å beskytte de gamle hvelvene dine."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stel eerst de appvergrendeling in deze versie in om je oude kluizen te beschermen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପୁରୁଣା ଭଲ୍ଟଗୁଡ଼ିକୁ ସୁରକ୍ଷିତ ରଖିବା ପାଇଁ ପ୍ରଥମେ ଏହି ଭର୍ସନରେ ଆପ୍ ଲକ୍ ସେଟ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪੁਰਾਣੀਆਂ ਤਿਜੌਰੀਆਂ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਪਹਿਲਾਂ ਇਸ ਵਰਜਨ ਵਿੱਚ ਐਪ ਲੌਕ ਸੈੱਟ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aby chronić stare sejfy, najpierw skonfiguruj blokadę aplikacji w nowej wersji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger os cofres antigos, configure primeiro o bloqueio do app nesta versão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para proteger os cofres antigos, configure primeiro o bloqueio da aplicação nesta versão."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pentru a proteja seifurile vechi, configurează mai întâi blocarea aplicației în noua versiune."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы защитить старые хранилища, сначала настройте блокировку приложения в новой версии."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najskôr v novej verzii nastavte zámok apky, aby boli vaše staré trezory naďalej chránené."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za zaščito starih trezorjev najprej nastavite zaklep aplikacije v novi različici."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ställ först in applås i den nya versionen för att skydda dina gamla valv."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பழைய பெட்டகங்களைப் பாதுகாக்க முதலில் இந்தப் பதிப்பில் செயலிப் பூட்டை அமைக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాత వాల్ట్‌లను సురక్షితంగా ఉంచడానికి ముందుగా ఈ వెర్షన్‌లో యాప్ లాక్‌ను సెటప్ చేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรดตั้งค่าการล็อกแอปในเวอร์ชั่นนี้ก่อนเพื่อปกป้องตู้นิรภัยเดิมของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eski kasalarını korumak için önce bu sürümde Uygulama kilidini ayarla."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб захистити старі сховища, спершу налаштуйте блокування програми в новій версії."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پرانی تجوریوں کو محفوظ رکھنے کے لیے پہلے اس ورژن میں ایپ لاک سیٹ کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để bảo vệ các két cũ, trước tiên hãy thiết lập Khóa ứng dụng trong phiên bản này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先在新版设置应用锁，继续保护旧版保险库。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先在新版設定「App 鎖定」，繼續保護舊版保險庫。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先在新版設定「App 鎖定」，繼續保護舊版保險庫。"
           }
         }
       }

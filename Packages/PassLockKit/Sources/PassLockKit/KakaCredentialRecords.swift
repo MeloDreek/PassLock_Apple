@@ -45,19 +45,22 @@ public struct KakaPassword: Identifiable, Codable, Equatable, Sendable {
     public let createdAt: Date
     public let createdAtIsEstimated: Bool
     public internal(set) var replacedAt: Date?
+    /// Optional device family recorded by the original password writer.
+    public let sourceDevice: String?
 
     init(id: UUID = UUID(), password: String, createdAt: Date,
-         createdAtIsEstimated: Bool = false, replacedAt: Date? = nil) {
+         createdAtIsEstimated: Bool = false, replacedAt: Date? = nil, sourceDevice: String? = nil) {
         self.id = id
         self.password = password
         self.createdAt = createdAt
         self.createdAtIsEstimated = createdAtIsEstimated
         self.replacedAt = replacedAt
+        self.sourceDevice = sourceDevice
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.id == rhs.id && lhs.password.utf8.elementsEqual(rhs.password.utf8) &&
-            lhs.createdAt == rhs.createdAt && lhs.replacedAt == rhs.replacedAt &&
+            lhs.createdAt == rhs.createdAt && lhs.replacedAt == rhs.replacedAt && lhs.sourceDevice == rhs.sourceDevice &&
             lhs.createdAtIsEstimated == rhs.createdAtIsEstimated
     }
 }

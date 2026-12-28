@@ -84,6 +84,9 @@ struct KakaMacWelcome: View {
                         shortcut: compact ? nil : "⇧⌘N", action: nav.beginVaultCreation)
                 command(KakaL("打开已有保险库…", "Open Existing Vault…"), symbol: "folder",
                         shortcut: compact ? nil : "⌘O", action: nav.chooseVaultFile)
+                command(KakaLegacyPage.title, symbol: KakaLegacyPage.symbol,
+                        shortcut: nil, action: nav.showLegacy)
+                    .accessibilityIdentifier("legacy.open")
             }
             .padding(.top, compact ? 30 : 44)
         }

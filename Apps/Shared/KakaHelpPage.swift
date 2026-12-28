@@ -94,6 +94,8 @@ struct KakaHelpPage: View {
                     .frame(minHeight: 44).contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("help.open." + topic.rawValue)
+            } else if topic == .cloud {
+                KakaLegacyLink()
             }
         }
         .padding(.leading, typeSize.isAccessibilitySize ? 16 : 59)
@@ -204,8 +206,8 @@ struct KakaHelpPage: View {
                 return KakaL("卸载可能移除本机数据。请先把备份存到应用外，并确认可以恢复。",
                              "Uninstalling can remove local data. First save a backup outside the app and verify that you can restore it.")
             case .cloud:
-                return KakaL("旧版数据迁移尚未开放，请保留原件。新版数据保存在本机，不再自动同步到 iCloud。",
-                             "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud.")
+                return KakaL("打开「迁移旧版数据」并选择 iCloud，预览后即可导入。新版的修改不会自动同步。",
+                             "Open Import from PassLock 2 and select iCloud. Preview your items before importing. New changes won’t sync automatically.")
             }
         }
 

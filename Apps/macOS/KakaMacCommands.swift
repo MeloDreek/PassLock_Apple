@@ -33,7 +33,7 @@ private final class KakaMenuFocus: ObservableObject {
     var unlocked: KakaNavigator? {
         guard session.screen == .open, !session.hidden, !session.busy,
               let nav = current, !nav.inFlow, !nav.saving,
-              !nav.showingAdd, !nav.creatingFromWelcome, !nav.pickingVault,
+              !nav.showingAdd, !nav.showingLegacy, !nav.creatingFromWelcome, !nav.pickingVault,
               nav.reviewing == nil, nav.presentedFlow == nil, nav.fileError == nil else { return nil }
         return nav
     }

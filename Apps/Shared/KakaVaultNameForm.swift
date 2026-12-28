@@ -79,6 +79,7 @@ struct KakaVaultNameForm: View {
                     Label(KakaL("打开已有保险库", "Open existing vault"), systemImage: "folder")
                         .frame(minHeight: 44)
                 }.foregroundColor(accent).padding(.top, 6)
+                KakaLegacyLink()
             }
         }
         .frame(maxWidth: formWidth)

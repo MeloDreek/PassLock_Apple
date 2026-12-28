@@ -18,7 +18,9 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 - Generate [verification codes](#authenticator) offline on iPhone, iPad and Mac.
 - Use [Password AutoFill](#password-autofill) with a verified account from the most recently opened vault.
 
-Purchases, third-party CSV import and legacy iCloud migration are unfinished. The apps do not currently charge customers or migrate existing UIKit data. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
+**Upgrading from PassLock 2.** Choose **Import from PassLock 2** in Vault or Settings. On an upgrade with local traces and no current vaults, the first launch opens the source chooser. Preview local data offline, or confirm access to the current iCloud account. Select whole vaults or individual items. Each selection is saved in new local files. The originals stay in place. Rerun the import to recover more items. See the [migration guide](Docs/Data-Migration.md) for coverage and outstanding device checks.
+
+Purchases and third-party CSV import are unfinished. The apps do not currently charge customers. The import guides cover Google, Microsoft Edge, Apple Passwords, 1Password and generic CSV files. You can enter individual records manually.
 
 ## Authenticator
 
@@ -145,7 +147,7 @@ The last onboarding page and the standalone [Pro page](Apps/Shared/KakaPaywall.s
 
 - [Shared UI](Apps/Shared/KakaPassLockApp.swift) contains the app entry point. Project-owned Swift types and source files use the `Kaka` prefix. The Swift package manifest keeps its required name, `Package.swift`.
 - [PassLockKit](Packages/PassLockKit/Sources/PassLockKit) contains the [file store](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift), [AES-256-GCM archive](Packages/PassLockKit/Sources/PassLockKit/KakaVaultArchive.swift), import logic and legacy reader. The filename, format version, vault identifier and length remain visible. Saving the first item upgrades an older 3.0 empty vault while preserving its UUID.
-- [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The legacy entry point is `KakaLegacyReader.localReader()`. SmartCodable parses legacy record IDs while the migration path preserves the raw payload. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
+- [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The [host adapters and preview](Apps/Shared/LegacyMigration) call the [isolated migration code](Packages/PassLockKit/Sources/PassLockKit/LegacyMigration). The credential provider has no cloud entitlement. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
 - The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Launch does not initialize purchasing, download images or import CSV files.
 - The apps and AutoFill extensions share a [string catalog](Apps/Shared/Localizable.xcstrings) covering 55 language and region variants. The [localized app name](Apps/Shared/InfoPlist.xcstrings) is 密码卫士 in Simplified Chinese and PassLock elsewhere. Store metadata is maintained separately.
 - The [original gallery](Design/PassLock-3/Pages/index.html), [design concepts](Design/PassLock-3/index.html) and [Mac navigation recording](Design/PassLock-3/Pages/Mac-Push.mp4) document earlier prototypes with sample data and previous colors.

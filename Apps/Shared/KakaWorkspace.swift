@@ -61,6 +61,9 @@ struct KakaWorkspace: View {
             }
         }
         #endif
+        .sheet(isPresented: $nav.showingLegacy) {
+            KakaLegacyPage()
+        }
         .sheet(isPresented: $nav.showingAdd, onDismiss: nav.didCloseAdd) {
             KakaAddItemSheet(width: addSheetWidth)
         }

@@ -43,7 +43,11 @@ public struct KakaAttachment: Identifiable, Codable, Equatable, Sendable {
     public let data: Data
 
     public init(name: String, data: Data) {
-        self.id = UUID()
+        self.init(id: UUID(), name: name, data: data)
+    }
+
+    init(id: UUID, name: String, data: Data) {
+        self.id = id
         self.name = name
         self.data = data
     }
@@ -104,6 +108,24 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
         self.kind = kind
         createdAt = Date()
         updatedAt = createdAt
+    }
+
+    /// Import a committed record without replaying it as a new user edit.
+    init(importedID: UUID, kind: KakaKind, title: String, note: String, favorite: Bool,
+         createdAt: Date, updatedAt: Date, username: String, websites: [KakaWebsite],
+         passwords: [KakaPassword], attachments: [KakaAttachment]) throws {
+        id = importedID
+        self.kind = kind
+        self.title = title
+        self.note = note
+        self.favorite = favorite
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+        self.websites = websites
+        self.passwords = passwords
+        self.attachments = attachments
+        self[.username] = username
+        try validate()
     }
 
     public subscript(_ field: KakaField) -> String {
@@ -444,5 +466,14 @@ private struct KakaHistoryEvent: Hashable {
     init(_ entry: KakaPassword) {
         bytes = Data(entry.password.utf8)
         replacedAt = entry.replacedAt
+    }
+}
+
+extension KakaVaultDocument {
+    /// Import fully formed records without treating them as newly typed drafts.
+    init(id: UUID, importedItems: [KakaItem]) throws {
+        self.init(id: id)
+        self.items = importedItems
+        try validate()
     }
 }
