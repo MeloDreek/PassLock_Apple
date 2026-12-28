@@ -14755,6 +14755,342 @@
         }
       }
     },
+    "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work." : {
+      "comment" : "Authenticator accounts stay on the original device. Verify the new setup before erasing that device.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبقى حسابات أداة المصادقة على هذا الجهاز فقط. قبل مسح بياناته، أعدّ كل حساب على الجهاز الجديد وتأكد من أن رموز التحقق تعمل."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "প্রমাণীকরণকারীর অ্যাকাউন্টগুলো শুধু এই ডিভাইসে থাকে। পুরোনো ডিভাইসের ডেটা মোছার আগে নতুন ডিভাইসে প্রতিটি অ্যাকাউন্ট সেট আপ করে দেখুন কোডগুলো কাজ করছে কি না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquests comptes només es desen en aquest dispositiu. Abans d’esborrar-ne el contingut, configura cada compte al dispositiu nou i comprova que els codis funcionin."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účty z ověřovací aplikace se ukládají jen do tohoto zařízení. Než ho vymažete, nastavte všechny účty na novém zařízení a ověřte, že kódy fungují."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontiene gemmes kun på denne enhed. Indstil hver konto på den nye enhed, og tjek, at koderne virker, før du sletter indholdet på den gamle."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Konten sind nur auf diesem Gerät gespeichert. Richte jedes Konto auf dem neuen Gerät ein und prüfe, ob die Codes funktionieren, bevor du das alte Gerät löschst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι λογαριασμοί επαλήθευσης παραμένουν μόνο σε αυτή τη συσκευή. Ρυθμίστε τους στη νέα συσκευή και ελέγξτε ότι οι κωδικοί λειτουργούν πριν διαγράψετε τα δεδομένα της παλιάς."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Authenticator accounts stay on this device. Before erasing it, set up each account on the new device and check that the codes work."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas cuentas solo se guardan en este dispositivo. Antes de borrar su contenido, configura cada cuenta en el nuevo dispositivo y comprueba que los códigos funcionan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las cuentas del autenticador solo se guardan en este dispositivo. Antes de borrar sus datos, configura cada cuenta en el dispositivo nuevo y comprueba que los códigos funcionen."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas cuentas solo se guardan en este dispositivo. Antes de borrar su contenido, configura cada cuenta en el nuevo dispositivo y comprueba que los códigos funcionan."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las cuentas del autenticador solo se guardan en este dispositivo. Antes de borrar sus datos, configura cada cuenta en el dispositivo nuevo y comprueba que los códigos funcionen."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilit tallennetaan vain tälle laitteelle. Ota jokainen tili käyttöön uudella laitteella ja tarkista, että koodit toimivat, ennen kuin tyhjennät vanhan laitteen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces comptes sont enregistrés uniquement sur cet appareil. Avant d’en effacer le contenu, configurez chaque compte sur le nouvel appareil et vérifiez que les codes fonctionnent."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces comptes sont enregistrés uniquement sur cet appareil. Avant d’en effacer le contenu, configurez chaque compte sur le nouvel appareil et vérifiez que les codes fonctionnent."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પ્રમાણકર્તાનાં એકાઉન્ટ ફક્ત આ ડિવાઇસ પર જ રહે છે. જૂના ડિવાઇસનો ડેટા ભૂંસતાં પહેલાં નવા ડિવાઇસ પર દરેક એકાઉન્ટ સેટ અપ કરો અને કોડ કામ કરે છે કે નહીં તે ચકાસો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החשבונות במאמת נשמרים רק במכשיר הזה. לפני מחיקת הנתונים ממנו, יש להגדיר כל חשבון במכשיר החדש ולבדוק שקודי האימות פועלים."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑथेंटिकेटर के खाते सिर्फ़ इसी डिवाइस पर रहते हैं। पुराना डिवाइस मिटाने से पहले नए डिवाइस पर हर खाता सेट अप करें और जाँच लें कि कोड काम कर रहे हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Računi iz autentifikatora čuvaju se samo na ovom uređaju. Prije brisanja podataka postavite svaki račun na novom uređaju i provjerite rade li kodovi."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Hitelesítő fiókjai csak ezen az eszközön vannak. Mielőtt törölné az adatokat, állítson be minden fiókot az új eszközön, és ellenőrizze, hogy működnek-e a kódok."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akun autentikator hanya disimpan di perangkat ini. Sebelum menghapus data di perangkat lama, siapkan setiap akun di perangkat baru dan pastikan kode verifikasinya berfungsi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questi account sono salvati solo su questo dispositivo. Prima di inizializzarlo, configura ogni account sul nuovo dispositivo e verifica che i codici funzionino."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認証用のアカウントはこのデバイスにのみ保存されます。データを消去する前に、新しいデバイスで各アカウントを設定し、確認コードが使えるかお試しください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ದೃಢೀಕರಣ ಅಪ್ಲಿಕೇಶನ್‌ನ ಖಾತೆಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ. ಹಳೆಯ ಸಾಧನದ ಡೇಟಾ ಅಳಿಸುವ ಮೊದಲು ಹೊಸ ಸಾಧನದಲ್ಲಿ ಪ್ರತಿ ಖಾತೆಯನ್ನು ಹೊಂದಿಸಿ, ಕೋಡ್‌ಗಳು ಕೆಲಸ ಮಾಡುತ್ತಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인증 앱 계정은 이 기기에만 저장됩니다. 기기를 초기화하기 전에 새 기기에서 계정을 하나씩 설정하고 확인 코드가 작동하는지 확인하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഓതന്റിക്കേറ്റർ അക്കൗണ്ടുകൾ ഈ ഉപകരണത്തിൽ മാത്രമാണുള്ളത്. പഴയ ഉപകരണത്തിലെ ഡാറ്റ മായ്‌ക്കുന്നതിനു മുമ്പ് പുതിയതിൽ ഓരോ അക്കൗണ്ടും സജ്ജീകരിച്ച് കോഡുകൾ പ്രവർത്തിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑथेंटिकेटरची खाती फक्त याच डिव्हाइसवर राहतात. जुन्या डिव्हाइसवरील डेटा पुसण्यापूर्वी नवीन डिव्हाइसवर प्रत्येक खाते सेट करा आणि कोड चालतात का ते तपासा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akaun pengesah hanya disimpan pada peranti ini. Sebelum memadamkan data pada peranti lama, sediakan setiap akaun pada peranti baharu dan pastikan kod pengesahan boleh digunakan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontoene lagres bare på denne enheten. Sett opp hver konto på den nye enheten og sjekk at kodene fungerer før du sletter innholdet på den gamle."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze accounts staan alleen op dit apparaat. Stel elk account in op je nieuwe apparaat en controleer of de codes werken voordat je het oude apparaat wist."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପ୍ରମାଣୀକରଣ ଆପ୍‌ର ଆକାଉଣ୍ଟ କେବଳ ଏହି ଡିଭାଇସ୍‌ରେ ରହେ। ପୁରୁଣା ଡିଭାଇସ୍‌ର ଡାଟା ଲିଭାଇବା ପୂର୍ବରୁ ନୂଆ ଡିଭାଇସ୍‌ରେ ପ୍ରତ୍ୟେକ ଆକାଉଣ୍ଟ ସେଟ୍ ଅପ୍ କରି କୋଡ୍ କାମ କରୁଛି କି ନାହିଁ ଦେଖନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪ੍ਰਮਾਣੀਕਰਨ ਐਪ ਦੇ ਖਾਤੇ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਰਹਿੰਦੇ ਹਨ। ਪੁਰਾਣੀ ਡਿਵਾਈਸ ਦਾ ਡਾਟਾ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਨਵੀਂ ਡਿਵਾਈਸ ’ਤੇ ਹਰ ਖਾਤਾ ਸੈੱਟ ਅੱਪ ਕਰੋ ਤੇ ਜਾਂਚੋ ਕਿ ਕੋਡ ਕੰਮ ਕਰਦੇ ਹਨ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konta do uwierzytelniania są przechowywane tylko na tym urządzeniu. Zanim wymażesz dane ze starego urządzenia, skonfiguruj każde konto na nowym i sprawdź, czy kody działają."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essas contas ficam apenas neste dispositivo. Antes de apagar os dados, configure cada conta no novo dispositivo e verifique se os códigos funcionam."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estas contas só ficam guardadas neste dispositivo. Antes de apagar os dados, configure cada conta no novo dispositivo e confirme que os códigos funcionam."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conturile din Autentificator rămân pe acest dispozitiv. Înainte de a șterge datele, configurează fiecare cont pe noul dispozitiv și verifică dacă funcționează codurile."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аккаунты аутентификатора хранятся только на этом устройстве. Прежде чем стереть данные, настройте каждый аккаунт на новом устройстве и проверьте, что коды работают."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účty z overovacej apky sa ukladajú iba v tomto zariadení. Pred vymazaním dát nastavte všetky účty v novom zariadení a skontrolujte, či kódy fungujú."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Računi za preverjanje pristnosti so shranjeni samo v tej napravi. Preden jo izbrišete, v novi napravi nastavite vsak račun in preverite, ali kode delujejo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontona sparas bara på den här enheten. Ställ in varje konto på den nya enheten och kontrollera att koderna fungerar innan du raderar den gamla."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அங்கீகரிப்புச் செயலியின் கணக்குகள் இந்தச் சாதனத்தில் மட்டுமே இருக்கும். பழைய சாதனத்தின் தரவை அழிக்கும் முன் புதிய சாதனத்தில் ஒவ்வொரு கணக்கையும் அமைத்து, குறியீடுகள் வேலை செய்கிறதா எனச் சரிபார்க்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ప్రామాణీకరణ యాప్ ఖాతాలు ఈ పరికరంలో మాత్రమే ఉంటాయి. పాత పరికరంలోని డేటాను తొలగించే ముందు కొత్త పరికరంలో ప్రతి ఖాతాను సెటప్ చేసి కోడ్‌లు పనిచేస్తున్నాయో లేదో చూడండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บัญชีเหล่านี้เก็บไว้ในอุปกรณ์นี้เท่านั้น ก่อนล้างข้อมูลจากอุปกรณ์เดิม ให้ตั้งค่าทีละบัญชีในอุปกรณ์ใหม่และตรวจสอบว่ารหัสยืนยันใช้ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrulayıcı hesapları yalnızca bu aygıtta saklanır. Eski aygıtındaki verileri silmeden önce her hesabı yeni aygıtta kur ve kodların çalıştığını kontrol et."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Облікові записи автентифікатора зберігаються лише на цьому пристрої. Перш ніж стерти дані, налаштуйте кожен запис на новому пристрої та перевірте, чи працюють коди."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تصدیقی ایپ کے اکاؤنٹس صرف اسی ڈیوائس پر رہتے ہیں۔ پرانی ڈیوائس کا ڈیٹا مٹانے سے پہلے نئی ڈیوائس پر ہر اکاؤنٹ سیٹ اپ کریں اور دیکھیں کہ کوڈز کام کر رہے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các tài khoản xác thực chỉ được lưu trên thiết bị này. Trước khi xóa dữ liệu trên thiết bị cũ, hãy thiết lập từng tài khoản trên thiết bị mới và kiểm tra xem mã xác minh có dùng được không."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "验证器账号仅保存在本机。请先在新设备上逐个设置账号，确认验证码可用后再清除旧设备上的数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "驗證器帳號只儲存在此裝置上。清除舊裝置的資料前，請先在新裝置上逐一設定帳號，並確認驗證碼可以使用。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "認證器帳戶只儲存在此裝置上。清除舊裝置的資料前，請先在新裝置逐一設定帳戶，並確定驗證碼可用。"
+          }
+        }
+      }
+    },
     "Authenticator tab" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -30508,6 +30844,342 @@
         }
       }
     },
+    "Copy email address" : {
+      "comment" : "Accessible label and tooltip for copying the support email address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نسخ عنوان البريد الإلكتروني"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইমেল ঠিকানা কপি করুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia l’adreça electrònica"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkopírovat e-mailovou adresu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiér e-mailadresse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail-Adresse kopieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντιγραφή διεύθυνσης email"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy email address"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar dirección de correo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar dirección de correo"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar dirección de correo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar dirección de correo"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi sähköpostiosoite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l’adresse e-mail"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l’adresse courriel"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઈમેલ ઍડ્રેસ કૉપિ કરો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העתקת כתובת הדוא״ל"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल पता कॉपी करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiraj e-mail adresu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail-cím másolása"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin alamat email"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia indirizzo email"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールアドレスをコピー"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಇಮೇಲ್ ವಿಳಾಸ ನಕಲಿಸಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일 주소 복사"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇമെയിൽ വിലാസം പകർത്തുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल पत्ता कॉपी करा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin alamat e-mel"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopier e-postadresse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopieer e-mailadres"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇମେଲ୍ ଠିକଣା କପି କରନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਈਮੇਲ ਪਤਾ ਕਾਪੀ ਕਰੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiuj adres e-mail"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar endereço de e-mail"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar endereço de e-mail"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiază adresa de e-mail"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать адрес почты"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopírovať emailovú adresu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiraj e-poštni naslov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiera e-postadress"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மின்னஞ்சல் முகவரியை நகலெடு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఇమెయిల్ చిరునామాను కాపీ చేయండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "คัดลอกที่อยู่อีเมล"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-posta adresini kopyala"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопіювати адресу е-пошти"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ای میل پتہ کاپی کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép địa chỉ email"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "复制邮箱地址"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷貝電子郵件地址"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "複製電郵地址"
+          }
+        }
+      }
+    },
     "Copy link" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32849,6 +33521,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未能載入 App Store 資料。"
+          }
+        }
+      }
+    },
+    "Couldn’t open your email app." : {
+      "comment" : "Alert shown when the system cannot open the email composer. The user can still copy the address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذّر فتح تطبيق البريد الإلكتروني."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইমেল অ্যাপ খোলা যায়নি।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s’ha pogut obrir l’app de correu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mailovou aplikaci se nepodařilo otevřít."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din mailapp kunne ikke åbnes."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine E-Mail-App konnte nicht geöffnet werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Δεν ήταν δυνατό το άνοιγμα της εφαρμογής email."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open your email app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido abrir la app de correo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir la app de correo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido abrir la app de correo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo abrir la app de correo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sähköpostiappia ei voitu avata."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir votre app de messagerie."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir votre app de courriel."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઈમેલ ઍપ ખોલી શકાઈ નહીં."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לפתוח את יישום הדוא״ל."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल ऐप नहीं खुल सका।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije moguće otvoriti aplikaciju za e-poštu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nem sikerült megnyitni a levelezőalkalmazást."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App email tidak dapat dibuka."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile aprire l’app di posta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールアプリを開けませんでした。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಇಮೇಲ್ ಆ್ಯಪ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일 앱을 열 수 없습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇമെയിൽ ആപ്പ് തുറക്കാനായില്ല."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ईमेल ॲप उघडता आले नाही."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App e-mel tidak dapat dibuka."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kunne ikke åpne e-postappen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je e-mailapp kan niet worden geopend."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇମେଲ୍ ଆପ୍ ଖୋଲିହେଲା ନାହିଁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਈਮੇਲ ਐਪ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕੀ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się otworzyć aplikacji pocztowej."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir o app de e-mail."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível abrir a aplicação de e-mail."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicația de e-mail nu a putut fi deschisă."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть почтовое приложение."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emailovú apku sa nepodarilo otvoriť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-poštne aplikacije ni bilo mogoče odpreti."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Det gick inte att öppna din e-postapp."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "மின்னஞ்சல் செயலியைத் திறக்க முடியவில்லை."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఇమెయిల్ యాప్ తెరవలేకపోయాం."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เปิดแอปอีเมลไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-posta uygulaması açılamadı."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося відкрити поштову програму."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ای میل ایپ نہیں کھل سکی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể mở ứng dụng email."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开邮件应用。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟郵件 App。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法開啟電郵 App。"
           }
         }
       }
@@ -38883,6 +39891,342 @@
         }
       }
     },
+    "Deselect PassLock in your device’s AutoFill settings." : {
+      "comment" : "Fallback instructions to disable the app as a system AutoFill provider.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ألغِ تحديد PassLock في إعدادات التعبئة التلقائية على جهازك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ডিভাইসের অটোফিল সেটিংসে PassLock-এর পাশের টিক চিহ্ন সরান।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarca PassLock als ajustos d’emplenament automàtic del dispositiu."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavení automatického vyplňování na zařízení zrušte zaškrtnutí u aplikace PassLock."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern markeringen ved PassLock i enhedens indstillinger for automatisk udfyldning."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entferne in den Einstellungen deines Geräts unter „Automatisch ausfüllen“ den Haken bei PassLock."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Καταργήστε την επιλογή PassLock στις ρυθμίσεις αυτόματης συμπλήρωσης της συσκευής σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect PassLock in your device’s AutoFill settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarca PassLock en los ajustes de autorrelleno del dispositivo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarca PassLock en la configuración de autorrelleno del dispositivo."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarca PassLock en los ajustes de autorrelleno del dispositivo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarca PassLock en la configuración de autorrelleno del dispositivo."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista PassLockin valinta laitteen automaattisen täytön asetuksissa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décochez PassLock dans les réglages de remplissage automatique de votre appareil."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Décochez PassLock dans les réglages de remplissage automatique de votre appareil."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા ડિવાઇસનાં ઑટોફિલ સેટિંગમાં PassLock પાસેથી ટિકનું ચિહ્ન દૂર કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבטל את הסימון של PassLock בהגדרות המילוי האוטומטי במכשיר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिवाइस की ऑटोफ़िल सेटिंग में PassLock के आगे लगा चेकमार्क हटाएँ।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U postavkama automatskog ispunjavanja na uređaju odznačite PassLock."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszköz automatikus kitöltési beállításaiban törölje a jelölést a PassLock mellől."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus centang PassLock di pengaturan Isi-Auto perangkat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deseleziona PassLock nelle impostazioni di inserimento automatico del dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デバイスの自動入力設定で PassLock の選択を解除してください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸಾಧನದ ಆಟೋಫಿಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ PassLock ಆಯ್ಕೆ ರದ್ದುಮಾಡಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기의 자동 완성 설정에서 PassLock 선택을 해제하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഉപകരണത്തിലെ ഓട്ടോഫിൽ ക്രമീകരണങ്ങളിൽ PassLock എന്ന ഓപ്ഷൻ ഒഴിവാക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "डिव्हाइसच्या ऑटोफिल सेटिंग्जमध्ये PassLock समोरील खूण काढा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nyahtanda PassLock dalam seting Isi Auto pada peranti anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern avmerkingen for PassLock i enhetens innstillinger for autoutfylling."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vink PassLock uit in de instellingen voor automatisch invullen op je apparaat."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଡିଭାଇସ୍‌ର ଅଟୋଫିଲ୍ ସେଟିଂସ୍‌ରେ PassLock ପାଖରୁ ଟିକ୍ ଚିହ୍ନ ହଟାନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਡੀਵਾਈਸ ਦੀਆਂ ਆਟੋਫਿਲ ਸੈਟਿੰਗਾਂ ਵਿੱਚ PassLock ਤੋਂ ਸਹੀ ਦਾ ਨਿਸ਼ਾਨ ਹਟਾਓ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W ustawieniach autowypełniania na urządzeniu usuń zaznaczenie obok PassLock."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarque PassLock nos ajustes de preenchimento automático do dispositivo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desmarque PassLock nas definições de preenchimento automático do dispositivo."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debifează PassLock în configurările de completare automată ale dispozitivului."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Снимите флажок рядом с PassLock в настройках автозаполнения на устройстве."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastaveniach automatického vypĺňania na zariadení zrušte zaškrtnutie pri apke PassLock."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavitvah samodejnega izpolnjevanja v napravi počistite kljukico ob aplikaciji PassLock."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avmarkera PassLock i enhetens inställningar för autofyll."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சாதனத்தின் தானியங்கு நிரப்பல் அமைப்புகளில் PassLock தேர்வை நீக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పరికరంలో ఆటోఫిల్ సెట్టింగ్‌లకు వెళ్లి PassLock ఎంపికను తీసివేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ยกเลิกการเลือก PassLock ในการตั้งค่าการป้อนอัตโนมัติของอุปกรณ์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aygıtınızın otomatik doldurma ayarlarında PassLock’un işaretini kaldırın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зніміть позначку біля PassLock у параметрах автозаповнення на пристрої."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنے آلے کی آٹو فل کی ترتیبات میں PassLock کے سامنے سے نشان ہٹا دیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ chọn PassLock trong phần cài đặt Tự động điền trên thiết bị."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在系统的自动填充设置中取消勾选「密码卫士」。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在裝置的「自動填寫」設定中取消勾選 PassLock。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在裝置的「自動填寫」設定中取消選取 PassLock。"
+          }
+        }
+      }
+    },
     "Destination" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39553,6 +40897,342 @@
         }
       }
     },
+    "Does a vault backup include my authenticator accounts?" : {
+      "comment" : "FAQ title about whether authenticator accounts move with a vault backup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تشمل النسخة الاحتياطية للخزنة حسابات أداة المصادقة؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ভল্টের ব্যাকআপে কি প্রমাণীকরণকারীর অ্যাকাউন্টগুলোও থাকে?"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La còpia de seguretat de la caixa forta inclou els comptes de l’autenticador?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohují se s trezorem i účty z ověřovací aplikace?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indeholder sikkerhedskopien af boksen også mine konti i Godkender?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthält das Tresor-Backup auch meine Authenticator-Konten?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Περιλαμβάνονται οι λογαριασμοί επαλήθευσης στο αντίγραφο του θησαυροφυλακίου;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Does a vault backup include my authenticator accounts?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿La copia de seguridad de la caja fuerte incluye las cuentas del autenticador?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿La copia de seguridad de mi caja fuerte incluye las cuentas del autenticador?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿La copia de seguridad de la caja fuerte incluye las cuentas del autenticador?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿El respaldo de mi caja fuerte incluye las cuentas del autenticador?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sisältyvätkö todentimen tilit holvin varmuuskopioon?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde du coffre inclut-elle les comptes de l’authentificateur ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sauvegarde du coffre inclut-elle les comptes de l’authentificateur?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તિજોરીના બૅકઅપમાં પ્રમાણકર્તાનાં એકાઉન્ટ પણ સામેલ હોય છે?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האם גיבוי הכספת כולל את החשבונות במאמת?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "क्या तिजोरी के बैकअप में ऑथेंटिकेटर के खाते भी शामिल हैं?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadrži li sigurnosna kopija sefa i račune iz autentifikatora?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A széf biztonsági mentése a Hitelesítőben lévő fiókokat is tartalmazza?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apakah akun autentikator ikut dicadangkan saat saya mencadangkan brankas?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il backup della cassaforte include gli account dell’autenticatore?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保管庫のバックアップに認証アプリのアカウントも含まれますか？"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ವಾಲ್ಟ್ ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ದೃಢೀಕರಣ ಅಪ್ಲಿಕೇಶನ್‌ನ ಖಾತೆಗಳೂ ಇರುತ್ತವೆಯೇ?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "금고를 백업하면 인증 앱 계정도 백업되나요?"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വോൾട്ട് ബാക്കപ്പിൽ ഓതന്റിക്കേറ്റർ അക്കൗണ്ടുകളും ഉണ്ടാകുമോ?"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तिजोरीच्या बॅकअपमध्ये ऑथेंटिकेटरची खातीही येतात का?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adakah sandaran peti besi merangkumi akaun pengesah saya?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blir kontoene under Autentisering med i sikkerhetskopien av hvelvet?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staan mijn accounts uit de authenticator ook in de reservekopie van mijn kluis?"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଭଲ୍ଟ ବ୍ୟାକଅପ୍‌ରେ ପ୍ରମାଣୀକରଣ ଆପ୍‌ର ଆକାଉଣ୍ଟ ବି ରହେ କି?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਕੀ ਤਿਜੌਰੀ ਦੇ ਬੈਕਅੱਪ ਵਿੱਚ ਪ੍ਰਮਾਣੀਕਰਨ ਐਪ ਦੇ ਖਾਤੇ ਵੀ ਹੁੰਦੇ ਹਨ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czy kopia zapasowa sejfu obejmuje konta do uwierzytelniania?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O backup do cofre inclui as contas do autenticador?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A cópia de segurança do cofre inclui as contas do autenticador?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia de siguranță a seifului include și conturile din Autentificator?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Входят ли аккаунты из аутентификатора в резервную копию хранилища?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohujú sa spolu s trezorom aj účty z overovacej apky?"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ali so v varnostni kopiji trezorja tudi računi za preverjanje pristnosti?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingår mina autentiseringskonton när jag säkerhetskopierar valvet?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பெட்டகக் காப்புப்பிரதியில் அங்கீகரிப்புச் செயலியின் கணக்குகளும் இருக்குமா?"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "వాల్ట్ బ్యాకప్‌లో ప్రామాణీకరణ యాప్ ఖాతాలు కూడా ఉంటాయా?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อสำรองข้อมูลตู้นิรภัย บัญชีในแอปยืนยันตัวตนจะถูกสำรองด้วยไหม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrulayıcı hesaplarım kasa yedeğine dahil mi?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чи входять облікові записи автентифікатора до резервної копії сховища?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "کیا تجوری کے بیک اپ میں تصدیقی ایپ کے اکاؤنٹس بھی شامل ہیں؟"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản sao lưu két có bao gồm tài khoản trong trình xác thực không?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保险库备份包含验证器账号吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "備份保險庫時，驗證器帳號也會一起備份嗎？"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保險庫備份會包括認證器帳戶嗎？"
+          }
+        }
+      }
+    },
     "Done" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -39884,6 +41564,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
+          }
+        }
+      }
+    },
+    "Don’t send passwords, verification codes, setup keys, private photos or vault files." : {
+      "comment" : "Privacy reminder beside the email action. Setup keys are secrets used to configure two-factor authentication.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا ترسل كلمات السر أو رموز التحقق أو مفاتيح الإعداد أو الصور الخاصة أو ملفات الخزنة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "পাসওয়ার্ড, যাচাইকরণ কোড, সেটআপ কী, ব্যক্তিগত ছবি বা ভল্টের ফাইল পাঠাবেন না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No enviïs contrasenyes, codis de verificació, claus de configuració, fotos privades ni fitxers de la caixa forta."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neposílejte hesla, ověřovací kódy, klíče nastavení, soukromé fotky ani soubory trezoru."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send ikke adgangskoder, bekræftelseskoder, indstillingsnøgler, private billeder eller filer fra boksen."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sende keine Passwörter, Bestätigungscodes, Einrichtungsschlüssel, privaten Fotos oder Tresordateien."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Μη στέλνετε συνθηματικά, κωδικούς επαλήθευσης, κλειδιά διαμόρφωσης, ιδιωτικές φωτογραφίες ή αρχεία θησαυροφυλακίου."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t send passwords, verification codes, setup keys, private photos or vault files."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No envíes contraseñas, códigos de verificación, claves de configuración, fotos privadas ni archivos de la caja fuerte."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No envíes contraseñas, códigos de verificación, claves de configuración, fotos privadas ni archivos de la caja fuerte."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No envíes contraseñas, códigos de verificación, claves de configuración, fotos privadas ni archivos de la caja fuerte."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No envíes contraseñas, códigos de verificación, claves de configuración, fotos privadas ni archivos de la caja fuerte."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älä lähetä salasanoja, vahvistuskoodeja, käyttöönottoavaimia, yksityisiä kuvia tai holvitiedostoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’envoyez ni mots de passe, ni codes de validation, ni clés de configuration, ni photos privées, ni fichiers de coffre."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’envoyez ni mots de passe, ni codes de validation, ni clés de configuration, ni photos privées, ni fichiers de coffre."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "પાસવર્ડ, ચકાસણી કોડ, સેટઅપ કી, ખાનગી ફોટા કે તિજોરીની ફાઇલો મોકલશો નહીં."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין לשלוח סיסמאות, קודי אימות, מפתחות הגדרה, תמונות פרטיות או קובצי כספת."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड, सत्यापन कोड, सेटअप कुंजियाँ, निजी फ़ोटो या तिजोरी की फ़ाइलें न भेजें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemojte slati lozinke, kodove za potvrdu, ključeve za postavljanje, privatne fotografije ni datoteke sefa."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne küldjön jelszavakat, ellenőrzőkódokat, beállítási kulcsokat, privát fotókat vagy széffájlokat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan kirim kata sandi, kode verifikasi, kunci penyiapan, foto pribadi, atau file brankas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non inviare password, codici di verifica, chiavi di configurazione, foto private o file della cassaforte."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワード、確認コード、セットアップキー、プライベートな写真、保管庫ファイルは送らないでください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಪರಿಶೀಲನೆ ಕೋಡ್‌ಗಳು, ಸೆಟಪ್ ಕೀಗಳು, ಖಾಸಗಿ ಫೋಟೋಗಳು ಅಥವಾ ವಾಲ್ಟ್ ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಬೇಡಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호, 확인 코드, 설정 키, 개인 사진, 금고 파일은 보내지 마세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പാസ്‌വേഡുകൾ, പരിശോധനാ കോഡുകൾ, സജ്ജീകരണ കീകൾ, സ്വകാര്യ ഫോട്ടോകൾ, വോൾട്ട് ഫയലുകൾ എന്നിവ അയയ്‌ക്കരുത്."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड, पडताळणी कोड, सेटअप की, खाजगी फोटो किंवा तिजोरीच्या फाइल पाठवू नका."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jangan hantar kata laluan, kod pengesahan, kunci persediaan, foto peribadi atau fail peti besi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikke send passord, bekreftelseskoder, oppsettnøkler, private bilder eller hvelvfiler."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stuur geen wachtwoorden, verificatiecodes, configuratiesleutels, privéfoto’s of kluisbestanden mee."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପାସୱାର୍ଡ, ଯାଞ୍ଚ କୋଡ୍, ସେଟଅପ୍ କୀ, ବ୍ୟକ୍ତିଗତ ଫଟୋ କିମ୍ବା ଭଲ୍ଟ ଫାଇଲ୍ ପଠାନ୍ତୁ ନାହିଁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਪਾਸਵਰਡ, ਪੁਸ਼ਟੀਕਰਨ ਕੋਡ, ਸੈੱਟਅੱਪ ਕੁੰਜੀਆਂ, ਨਿੱਜੀ ਫ਼ੋਟੋਆਂ ਜਾਂ ਤਿਜੌਰੀ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਨਾ ਭੇਜੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie wysyłaj haseł, kodów weryfikacyjnych, kluczy konfiguracji, prywatnych zdjęć ani plików sejfu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não envie senhas, códigos de verificação, chaves de configuração, fotos privadas nem arquivos do cofre."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não envie palavras-passe, códigos de confirmação, chaves de configuração, fotografias privadas nem ficheiros do cofre."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu trimite parole, coduri de verificare, chei de configurare, fotografii private sau fișiere ale seifului."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не отправляйте пароли, коды подтверждения, ключи настройки, личные фотографии и файлы хранилища."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neposielajte heslá, overovacie kódy, kľúče nastavenia, súkromné fotky ani súbory trezora."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pošiljajte gesel, potrditvenih kod, ključev za nastavitev, zasebnih fotografij ali datotek trezorja."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skicka inte lösenord, verifieringskoder, inställningsnycklar, privata bilder eller valvfiler."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடவுச்சொற்கள், சரிபார்ப்புக் குறியீடுகள், அமைவு விசைகள், தனிப்பட்ட படங்கள் அல்லது பெட்டகக் கோப்புகளை அனுப்ப வேண்டாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాస్‌వర్డ్‌లు, వెరిఫికేషన్ కోడ్‌లు, సెటప్ కీలు, వ్యక్తిగత ఫోటోలు లేదా వాల్ట్ ఫైళ్లను పంపకండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "โปรดอย่าส่งรหัสผ่าน รหัสยืนยัน รหัสสำหรับตั้งค่า รูปภาพส่วนตัว หรือไฟล์ตู้นิรภัย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parola, doğrulama kodu, kurulum anahtarı, özel fotoğraf veya kasa dosyası gönderme."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не надсилайте паролі, коди підтвердження, ключі налаштування, приватні фото й файли сховища."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "پاس ورڈز، تصدیقی کوڈز، سیٹ اپ کلیدیں، نجی تصاویر یا تجوری کی فائلیں نہ بھیجیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vui lòng không gửi mật khẩu, mã xác minh, khóa thiết lập, ảnh riêng tư hoặc tệp két."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请勿发送密码、验证码、设置密钥、私密照片或保险库文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請勿傳送密碼、驗證碼、設定密鑰、私密照片或保險庫檔案。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請勿傳送密碼、驗證碼、設定密鑰、私人相片或保險庫檔案。"
           }
         }
       }
@@ -42899,6 +44915,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "電郵地址、密碼和郵件伺服器"
+          }
+        }
+      }
+    },
+    "Email support" : {
+      "comment" : "Button opening a draft addressed to support. The user sends it in their email app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراسلة الدعم عبر البريد الإلكتروني"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সহায়তা টিমকে ইমেল করুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escriu al suport tècnic"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napsat podpoře"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send en e-mail til support"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support per E-Mail kontaktieren"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποστολή email"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir al soporte técnico"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir a soporte"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir al soporte técnico"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir a soporte"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetä sähköpostia tukeen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire à l’assistance"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire au soutien technique"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સહાય ટીમને ઈમેલ કરો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שליחת דוא״ל לתמיכה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहायता टीम को ईमेल करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošaljite e-mail podršci"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail az ügyfélszolgálatnak"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirim email ke tim dukungan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi all’assistenza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールで問い合わせる"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಬೆಂಬಲ ತಂಡಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일로 문의하기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സഹായത്തിനായി ഇമെയിൽ അയയ്‌ക്കുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहाय्य टीमला ईमेल करा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mel pasukan sokongan"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send e-post til brukerstøtte"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mail de klantenservice"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସହାୟତା ଦଳକୁ ଇମେଲ୍ କରନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਹਾਇਤਾ ਟੀਮ ਨੂੰ ਈਮੇਲ ਕਰੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napisz do zespołu wsparcia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar e-mail ao suporte"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar e-mail ao apoio técnico"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trimite un e-mail"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать в поддержку"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napísať podpore"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pišite podpori"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mejla supporten"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உதவிக் குழுவுக்கு மின்னஞ்சல் அனுப்பு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సహాయం కోసం ఇమెయిల్ చేయండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ส่งอีเมลถึงฝ่ายช่วยเหลือ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desteğe e-posta gönder"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написати в підтримку"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معاونت کی ٹیم کو ای میل کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gửi email cho bộ phận hỗ trợ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写邮件"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撰寫電子郵件"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撰寫電郵"
           }
         }
       }
@@ -54969,6 +57321,342 @@
         }
       }
     },
+    "How can we help?" : {
+      "comment" : "Help & Feedback heading. A welcoming invitation above the support options.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كيف يمكننا مساعدتك؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "কীভাবে সাহায্য করতে পারি?"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com et podem ajudar?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S čím potřebujete pomoct?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvordan kan vi hjælpe dig?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie können wir dir helfen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πώς μπορούμε να βοηθήσουμε;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can we help?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo podemos ayudarte?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo podemos ayudarte?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo podemos ayudarte?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Cómo podemos ayudarte?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miten voimme auttaa?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment pouvons-nous vous aider ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comment pouvons-nous vous aider?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમને શેમાં મદદ જોઈએ છે?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איך נוכל לעזור?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपको किस बारे में मदद चाहिए?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kako vam možemo pomoći?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miben segíthetünk?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apa yang bisa kami bantu?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come possiamo aiutarti?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どのようなことでお困りですか？"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮಗೆ ಯಾವ ವಿಷಯದಲ್ಲಿ ಸಹಾಯ ಬೇಕು?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무엇을 도와드릴까요?"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "എന്ത് സഹായമാണ് വേണ്ടത്?"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुम्हाला कशासाठी मदत हवी आहे?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apa yang boleh kami bantu?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva kan vi hjelpe deg med?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarmee kunnen we je helpen?"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ ଦରକାର?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਤੁਹਾਨੂੰ ਕਿਸ ਬਾਰੇ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jak możemy Ci pomóc?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como podemos ajudar?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como podemos ajudar?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cu ce te putem ajuta?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чем можем помочь?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S čím potrebujete pomôcť?"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kako vam lahko pomagamo?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hur kan vi hjälpa dig?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்களுக்கு என்ன உதவி தேவை?"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీకు ఏ విషయంలో సహాయం కావాలి?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ต้องการให้เราช่วยเรื่องใด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasıl yardımcı olabiliriz?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чим можемо допомогти?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آپ کو کس سلسلے میں مدد چاہیے؟"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn cần trợ giúp gì?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要什么帮助？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要什麼協助？"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要甚麼協助？"
+          }
+        }
+      }
+    },
     "How do I move to a new device?" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -56640,6 +59328,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "身份證明文件"
+          }
+        }
+      }
+    },
+    "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode." : {
+      "comment" : "The placeholder is the exact localized “Forgot your passcode?” button label. Biometric unlock must already be enabled.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا سبق أن فعّلت فتح القفل بالقياسات الحيوية، فاختر «%@» على شاشة القفل وأكّد هويتك. لا يمكن إعادة تعيين رمز الدخول من دون تفعيل هذا الخيار مسبقًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "বায়োমেট্রিক আনলক চালু করে থাকলে লক স্ক্রিনে “%@” বেছে নিয়ে নিজের পরিচয় যাচাই করুন। এটি চালু না থাকলে পাসকোড রিসেট করা যায় না।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si has activat el desbloqueig biomètric, tria «%@» a la pantalla bloquejada i confirma la teva identitat. Si no l’has activat, no podràs restablir el codi."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud máte zapnuté biometrické odemykání, na zamčené obrazovce vyberte „%@“ a ověřte svou totožnost. Pak si můžete nastavit nový kód. Bez biometrického odemykání kód obnovit nelze."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du har slået biometrisk oplåsning til, skal du vælge “%@” på låseskærmen og bekræfte din identitet. Ellers kan du ikke nulstille koden."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du die biometrische Entsperrung aktiviert hast, wähle auf dem Sperrbildschirm „%@“ und bestätige deine Identität. Andernfalls kannst du den Code nicht zurücksetzen."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν έχετε ενεργοποιήσει το βιομετρικό ξεκλείδωμα, επιλέξτε «%@» στην οθόνη κλειδώματος και επιβεβαιώστε την ταυτότητά σας. Διαφορετικά, δεν μπορείτε να επαναφέρετε τον κωδικό."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you enabled biometric unlock, choose “%@” on the lock screen and verify your identity. Otherwise, you can’t reset the passcode."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si has activado el desbloqueo biométrico, selecciona «%@» en la pantalla de bloqueo y verifica tu identidad. Si no lo has activado, no podrás restablecer el código."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activaste el desbloqueo biométrico, elige “%@” en la pantalla de bloqueo y verifica tu identidad. Si no lo activaste, no podrás restablecer el código."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si has activado el desbloqueo biométrico, selecciona «%@» en la pantalla de bloqueo y verifica tu identidad. Si no lo has activado, no podrás restablecer el código."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activaste el desbloqueo biométrico, elige “%@” en la pantalla de bloqueo y verifica tu identidad. Si no lo activaste, no podrás restablecer el código."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos olet ottanut biometrisen lukituksen avauksen käyttöön, valitse lukitulla näytöllä ”%@” ja vahvista henkilöllisyytesi. Muussa tapauksessa et voi nollata pääsykoodia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous avez activé le déverrouillage biométrique, choisissez « %@ » sur l’écran verrouillé et confirmez votre identité. Sinon, vous ne pourrez pas réinitialiser le code."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous avez activé le déverrouillage biométrique, choisissez « %@ » sur l’écran verrouillé et confirmez votre identité. Sinon, vous ne pourrez pas réinitialiser le code."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "જો તમે બાયોમેટ્રિક અનલૉક ચાલુ કર્યું હોય તો લૉક સ્ક્રીન પર “%@” પસંદ કરીને તમારી ઓળખની પુષ્ટિ કરો. તે ચાલુ ન હોય તો પાસકોડ રીસેટ કરી શકાતો નથી."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם פתיחה בזיהוי ביומטרי הופעלה מראש, יש לבחור באפשרות ״%@״ במסך הנעילה ולאמת את הזהות. אחרת לא ניתן לאפס את הקוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अगर आपने बायोमेट्रिक अनलॉक चालू किया है, तो लॉक स्क्रीन पर “%@” चुनें और अपनी पहचान की पुष्टि करें। इसके बिना पासकोड रीसेट नहीं किया जा सकता।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako ste uključili biometrijsko otključavanje, na zaključanom zaslonu odaberite „%@” i potvrdite svoj identitet. Zatim možete postaviti novu šifru. Bez biometrijskog otključavanja šifru nije moguće ponovno postaviti."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bekapcsolta a biometrikus feloldást, a zárolási képernyőn válassza az „%@” lehetőséget. Személyazonossága igazolása után új jelkódot állíthat be. Biometrikus feloldás nélkül erre nincs lehetőség."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika Anda sudah mengaktifkan fitur buka kunci biometrik, pilih “%@” di layar terkunci lalu verifikasi identitas Anda untuk mengatur ulang kode sandi. Jika belum, kode sandi tidak dapat diatur ulang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se hai attivato lo sblocco biometrico, scegli “%@” nella schermata di blocco e conferma la tua identità. Altrimenti non puoi reimpostare il codice."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "生体認証を有効にしている場合は、ロック画面で「%@」を選び、本人確認を行うとパスコードをリセットできます。生体認証が無効な場合はリセットできません。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಬಯೋಮೆಟ್ರಿಕ್ ಅನ್‌ಲಾಕ್ ಆನ್ ಮಾಡಿದ್ದರೆ ಲಾಕ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ “%@” ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ ಗುರುತನ್ನು ದೃಢೀಕರಿಸಿ. ಅದನ್ನು ಆನ್ ಮಾಡಿರದಿದ್ದರೆ ಪಾಸ್‌ಕೋಡ್ ಮರುಹೊಂದಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생체 인식 잠금 해제를 켜 두었다면 잠금 화면에서 ‘%@’를 선택하고 본인 확인을 거쳐 암호를 재설정하세요. 미리 켜 두지 않았다면 암호를 재설정할 수 없습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ബയോമെട്രിക് അൺലോക്ക് ഓണാക്കിയിട്ടുണ്ടെങ്കിൽ ലോക്ക് സ്‌ക്രീനിൽ “%@” തിരഞ്ഞെടുത്ത് നിങ്ങളുടെ ഐഡന്റിറ്റി സ്ഥിരീകരിക്കുക. അത് ഓണാക്കിയിട്ടില്ലെങ്കിൽ പാസ്‌കോഡ് പുനഃസജ്ജമാക്കാനാകില്ല."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बायोमेट्रिक अनलॉक सुरू केले असल्यास लॉक स्क्रीनवर “%@” निवडा आणि तुमच्या ओळखीची पुष्टी करा. ते सुरू नसल्यास पासकोड रीसेट करता येणार नाही."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika anda telah mengaktifkan buka kunci biometrik, pilih “%@” pada skrin kunci dan sahkan identiti anda untuk menetapkan semula kod laluan. Jika tidak, kod laluan tidak boleh ditetapkan semula."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du har slått på biometrisk opplåsing, velger du «%@» på låst skjerm og bekrefter identiteten din. Ellers kan du ikke nullstille koden."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je biometrische ontgrendeling hebt ingeschakeld, kies je ‘%@’ op het vergrendelscherm en bevestig je je identiteit. Anders kun je de toegangscode niet opnieuw instellen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ବାୟୋମେଟ୍ରିକ୍ ଅନଲକ୍ ଚାଲୁ କରିଥିଲେ ଲକ୍ ସ୍କ୍ରିନ୍‌ରେ “%@” ବାଛି ନିଜ ପରିଚୟ ଯାଞ୍ଚ କରନ୍ତୁ। ଏହା ଚାଲୁ ନଥିଲେ ପାସକୋଡ୍ ରିସେଟ୍ କରିପାରିବେ ନାହିଁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਜੇ ਤੁਸੀਂ ਬਾਇਓਮੈਟ੍ਰਿਕ ਅਨਲੌਕ ਚਾਲੂ ਕੀਤਾ ਹੈ ਤਾਂ ਲੌਕ ਸਕ੍ਰੀਨ ’ਤੇ “%@” ਚੁਣ ਕੇ ਆਪਣੀ ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ। ਇਹ ਚਾਲੂ ਨਾ ਹੋਵੇ ਤਾਂ ਪਾਸਕੋਡ ਰੀਸੈੱਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli odblokowywanie biometryczne jest włączone, wybierz „%@” na ekranie blokady i potwierdź tożsamość, aby wyzerować kod. Bez tej funkcji nie można go wyzerować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você ativou o desbloqueio por biometria, selecione “%@” na tela bloqueada e confirme sua identidade. Sem a biometria ativada, não é possível redefinir o código."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ativou o desbloqueio biométrico, selecione «%@» no ecrã bloqueado e confirme a sua identidade. Caso contrário, não é possível repor o código."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă ai activat deblocarea biometrică, alege „%@” pe ecranul de blocare și confirmă-ți identitatea. În caz contrar, codul nu poate fi resetat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если вы включили разблокировку по биометрии, выберите «%@» на экране блокировки и подтвердите свою личность. Без биометрии сбросить код нельзя."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak máte zapnuté biometrické odomykanie, na zamknutej obrazovke vyberte „%@“ a overte svoju totožnosť. Potom si môžete nastaviť nový kód. Bez biometrického odomykania sa kód nedá obnoviť."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Če ste vklopili biometrično odklepanje, na zaklenjenem zaslonu izberite »%@« in potrdite svojo identiteto. Nato lahko nastavite novo kodo. Brez biometričnega odklepanja kode ni mogoče ponastaviti."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du har aktiverat biometrisk upplåsning väljer du ”%@” på låsskärmen och bekräftar din identitet. Annars kan du inte nollställa koden."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "பயோமெட்ரிக் திறப்பை இயக்கியிருந்தால் பூட்டுத் திரையில் “%@” என்பதைத் தேர்ந்தெடுத்து உங்கள் அடையாளத்தை உறுதிப்படுத்தவும். அதை இயக்கியிருக்காவிட்டால் கடவுக்குறியீட்டை மீட்டமைக்க முடியாது."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "బయోమెట్రిక్ అన్‌లాక్ ఆన్ చేసి ఉంటే లాక్ స్క్రీన్‌పై “%@” ఎంచుకుని మీ గుర్తింపును నిర్ధారించండి. అది ఆన్ చేసి లేకపోతే పాస్‌కోడ్ రీసెట్ చేయలేరు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "หากเปิดใช้การปลดล็อกด้วยข้อมูลไบโอเมตริกไว้ ให้เลือก “%@” บนหน้าจอล็อก แล้วยืนยันตัวตนเพื่อตั้งรหัสใหม่ หากไม่ได้เปิดไว้ จะตั้งรหัสใหม่ไม่ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biyometrik kilit açmayı etkinleştirdiysen kilit ekranında “%@” seçeneğine dokun ve kimliğini doğrulayarak parolanı sıfırla. Bu özelliği önceden açmadıysan parolanı sıfırlayamazsın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо ви ввімкнули біометричне розблокування, виберіть «%@» на екрані блокування й підтвердьте свою особу. Без біометрії скинути код неможливо."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر آپ نے بایومیٹرک ان لاک فعال کیا تھا تو لاک اسکرین پر ”%@“ منتخب کر کے اپنی شناخت کی تصدیق کریں۔ یہ سہولت پہلے سے فعال نہ ہو تو پاس کوڈ دوبارہ سیٹ نہیں ہو سکتا۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu đã bật mở khóa bằng sinh trắc học, hãy chọn “%@” trên màn hình khóa rồi xác minh danh tính để đặt lại mật mã. Nếu chưa bật, bạn sẽ không thể đặt lại mật mã."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果已开启生物识别解锁，请在锁屏上选择「%@」，验证身份后重设密码。未开启时无法重设。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果已開啟生物辨識解鎖，請在鎖定畫面選擇「%@」，驗證身分後即可重設密碼。若未事先開啟，就無法重設。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如已啟用生物認證解鎖，請在鎖定畫面選擇「%@」，完成身份驗證後即可重設密碼。若未有預先啟用，便無法重設。"
           }
         }
       }
@@ -63342,341 +66366,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登入資料、備忘錄和相片都儲存在此裝置，毋須註冊，離線也能查看。"
-          }
-        }
-      }
-    },
-    "Keep passwords, private photos, and backups out of support requests." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لا تُرفق كلمات السر أو الصور الخاصة أو النسخ الاحتياطية بطلبات الدعم."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সহায়তা চাইলে পাসওয়ার্ড, ব্যক্তিগত ছবি বা ব্যাকআপ পাঠাবেন না।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No enviïs contrasenyes, fotos privades ni còpies de seguretat al servei de suport."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "K žádostem o podporu nepřikládejte hesla, soukromé fotky ani zálohy."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send ikke adgangskoder, private fotos eller sikkerhedskopier til support."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sende dem Support keine Passwörter, privaten Fotos oder Backups."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Μη συμπεριλαμβάνετε συνθηματικά, ιδιωτικές φωτογραφίες ή αντίγραφα ασφαλείας στα αιτήματα υποστήριξης."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep passwords, private photos, and backups out of support requests."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No incluyas contraseñas, fotos privadas ni copias de seguridad en las consultas a soporte."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No incluyas contraseñas, fotos privadas ni respaldos en tus solicitudes de soporte técnico."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No incluyas contraseñas, fotos privadas ni copias de seguridad en las consultas a soporte."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No incluyas contraseñas, fotos privadas ni respaldos en tus solicitudes de soporte técnico."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Älä liitä tukipyyntöön salasanoja, yksityisiä kuvia tai varmuuskopioita."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "N’envoyez ni mots de passe, ni photos privées, ni sauvegardes à l’assistance."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "N’envoyez ni mots de passe, ni photos privées, ni sauvegardes au soutien technique."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "મદદ માગતી વખતે પાસવર્ડ, ખાનગી ફોટા કે બૅકઅપ મોકલશો નહીં."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אין לצרף לפנייה לתמיכה סיסמאות, תמונות פרטיות או גיבויים."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सहायता माँगते समय पासवर्ड, निजी फ़ोटो या बैकअप न भेजें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podršci nemojte slati lozinke, privatne fotografije ni sigurnosne kopije."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne küldjön jelszót, privát fotót vagy biztonsági mentést a támogatási kérelemmel."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jangan sertakan kata sandi, foto pribadi, atau cadangan saat menghubungi dukungan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non includere password, foto private o backup nelle richieste di assistenza."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "お問い合わせにパスワード、私的な写真、バックアップを含めないでください。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಸಹಾಯ ಕೇಳುವಾಗ ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಖಾಸಗಿ ಫೋಟೋಗಳು ಅಥವಾ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಕಳುಹಿಸಬೇಡಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "지원 요청에 암호, 개인 사진, 백업 파일을 포함하지 마세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "സഹായം അഭ്യർഥിക്കുമ്പോൾ പാസ്‌വേഡുകളോ സ്വകാര്യ ഫോട്ടോകളോ ബാക്കപ്പുകളോ അയയ്‌ക്കരുത്."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "मदत मागताना पासवर्ड, खाजगी फोटो किंवा बॅकअप पाठवू नका."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jangan sertakan kata laluan, foto peribadi atau sandaran dalam permintaan sokongan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ikke send passord, private bilder eller sikkerhetskopier til kundestøtte."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stuur geen wachtwoorden, privéfoto’s of reservekopieën mee als je om hulp vraagt."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ସହାୟତା ମାଗିବା ବେଳେ ପାସୱାର୍ଡ, ବ୍ୟକ୍ତିଗତ ଫଟୋ କିମ୍ବା ବ୍ୟାକଅପ୍ ପଠାନ୍ତୁ ନାହିଁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਮਦਦ ਮੰਗਣ ਵੇਲੇ ਪਾਸਵਰਡ, ਨਿੱਜੀ ਫ਼ੋਟੋਆਂ ਜਾਂ ਬੈਕਅੱਪ ਨਾ ਭੇਜੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nie dołączaj do zgłoszenia haseł, prywatnych zdjęć ani kopii zapasowych."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não envie senhas, fotos privadas nem backups ao suporte."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não inclua palavras-passe, fotografias privadas nem cópias de segurança nos pedidos de suporte."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nu include parole, poze private sau copii de siguranță în solicitările de asistență."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не отправляйте в поддержку пароли, личные фото и резервные копии."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "K žiadostiam o podporu neprikladajte heslá, súkromné fotky ani zálohy."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podpori ne pošiljajte gesel, zasebnih fotografij ali varnostnih kopij."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skicka inte lösenord, privata bilder eller säkerhetskopior till supporten."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உதவி கேட்கும்போது கடவுச்சொற்கள், தனிப்பட்ட படங்கள் அல்லது காப்புப்பிரதிகளை அனுப்ப வேண்டாம்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "సహాయం కోరేటప్పుడు పాస్‌వర్డ్‌లు, వ్యక్తిగత ఫోటోలు లేదా బ్యాకప్‌లను పంపకండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "อย่าส่งรหัสผ่าน รูปส่วนตัว หรือไฟล์สำรองเมื่อติดต่อฝ่ายช่วยเหลือ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Destek taleplerinize parola, özel fotoğraf veya yedek eklemeyin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не надсилайте службі підтримки паролі, приватні фото й резервні копії."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "معاونت کی درخواست کے ساتھ پاس ورڈ، نجی تصاویر یا بیک اپ نہ بھیجیں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Không gửi mật khẩu, ảnh riêng tư hoặc bản sao lưu khi liên hệ hỗ trợ."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请勿在反馈中附上密码、私密图片或备份文件。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "聯絡技術支援時，請勿提供密碼、私密照片或備份檔案。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "聯絡支援時，請勿提供密碼、私密照片或備份檔案。"
           }
         }
       }
@@ -116289,6 +118978,342 @@
         }
       }
     },
+    "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site." : {
+      "comment" : "How to check the active AutoFill provider, saved username, password and exact domain.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر ⁦PassLock⁩ في إعدادات التعبئة التلقائية. افتح بيانات تسجيل الدخول في الخزنة الحالية وتأكد من وجود اسم المستخدم وكلمة السر ومن أن اسم النطاق يطابق نطاق الموقع تمامًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অটোফিল সেটিংসে PassLock বেছে নিন। বর্তমান ভল্টে লগইন তথ্য খুলে দেখুন ব্যবহারকারীর নাম ও পাসওয়ার্ড দুটোই আছে কি না। ডোমেনটি ওয়েবসাইটের ডোমেনের সঙ্গে হুবহু মিলতে হবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tria PassLock als ajustos d’emplenament automàtic. Comprova que les dades d’accés de la caixa forta actual incloguin el nom d’usuari, la contrasenya i el domini exacte del lloc web."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavení automatického vyplňování vyberte PassLock. Zkontrolujte, že záznam v aktuálním trezoru obsahuje uživatelské jméno a heslo a že se uložená doména přesně shoduje s doménou webu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg PassLock i indstillingerne for autoudfyldning. Kontrollér, at loginoplysningerne i den aktuelle boks indeholder brugernavn, adgangskode og webstedets nøjagtige domænenavn."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle in den Einstellungen für das automatische Ausfüllen PassLock aus. Prüfe, ob der Eintrag im aktuellen Tresor den Benutzernamen, das Passwort und die genaue Domain der Website enthält."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε το PassLock στις ρυθμίσεις αυτόματης συμπλήρωσης. Ελέγξτε αν η καταχώριση στο τρέχον θησαυροφυλάκιο περιέχει όνομα χρήστη, συνθηματικό και το ακριβές όνομα τομέα του ιστοτόπου."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select PassLock in AutoFill settings. Check that the login in your current vault includes a username, a password and the exact domain of the site."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona PassLock en los ajustes de autorrelleno. Comprueba que los datos de acceso de la caja fuerte actual incluyen el nombre de usuario, la contraseña y el dominio exacto del sitio web."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona PassLock en la configuración de autorrelleno. Revisa que los datos de inicio de sesión de tu caja fuerte actual incluyan el nombre de usuario, la contraseña y el dominio exacto del sitio."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona PassLock en los ajustes de autorrelleno. Comprueba que los datos de acceso de la caja fuerte actual incluyen el nombre de usuario, la contraseña y el dominio exacto del sitio web."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona PassLock en la configuración de autorrelleno. Revisa que los datos de inicio de sesión de tu caja fuerte actual incluyan el nombre de usuario, la contraseña y el dominio exacto del sitio."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse PassLock automaattisen täytön asetuksissa. Tarkista, että nykyiseen holviin on tallennettu käyttäjätunnus ja salasana ja että verkkotunnus vastaa täsmälleen sivuston verkkotunnusta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez PassLock dans les réglages de remplissage automatique. Dans le coffre actuel, vérifiez que la fiche contient le nom d’utilisateur, le mot de passe et le nom de domaine exact du site."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez PassLock dans les réglages de remplissage automatique. Dans le coffre actuel, vérifiez que la fiche contient le nom d’utilisateur, le mot de passe et le nom de domaine exact du site."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઑટોફિલ સેટિંગ્સમાં PassLock પસંદ કરો. હાલની તિજોરીમાં લૉગિન વિગતો ખોલીને તપાસો કે યુઝરનેમ અને પાસવર્ડ બંને દાખલ કરેલા છે અને ડોમેન વેબસાઇટના ડોમેન સાથે બરાબર મેળ ખાય છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש לבחור ב־PassLock בהגדרות המילוי האוטומטי. כדאי לבדוק שבכספת הנוכחית שמורים שם המשתמש, הסיסמה ושם המתחם המדויק של האתר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑटोफ़िल सेटिंग में PassLock चुनें। मौजूदा तिजोरी में लॉगिन विवरण खोलें। जाँच लें कि यूज़रनेम और पासवर्ड दोनों दर्ज हैं और डोमेन वेबसाइट के डोमेन से पूरी तरह मेल खाता है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U postavkama automatskog ispunjavanja odaberite PassLock. Provjerite sadrži li zapis u trenutačnom sefu korisničko ime i lozinku te podudara li se spremljena domena u potpunosti s domenom web-mjesta."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az automatikus kitöltés beállításaiban válassza a PassLockot. Ellenőrizze, hogy az aktuális széfben szereplő bejegyzés tartalmazza-e a felhasználónevet és a jelszót, és hogy a mentett domainnév pontosan egyezik-e a webhelyével."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih PassLock di pengaturan Isi-Auto. Pastikan info masuk di brankas aktif memuat nama pengguna dan kata sandi. Nama domain yang tersimpan harus sama persis dengan domain situs yang Anda buka."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona PassLock nelle impostazioni di inserimento automatico. Nella cassaforte attuale, verifica che le credenziali includano il nome utente, la password e il dominio esatto del sito."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動入力の設定で PassLock を選択してください。現在の保管庫にユーザ名とパスワードが保存され、登録したドメインがログイン先と完全に一致しているか確認してください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆಟೋಫಿಲ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ PassLock ಆಯ್ಕೆಮಾಡಿ. ಈಗಿನ ವಾಲ್ಟ್‌ನಲ್ಲಿ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ತೆರೆದು ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಎರಡೂ ಇವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ. ಡೊಮೇನ್ ವೆಬ್‌ಸೈಟ್‌ನ ಡೊಮೇನ್‌ಗೆ ನಿಖರವಾಗಿ ಹೊಂದಬೇಕು."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 완성 설정에서 PassLock을 선택하세요. 현재 금고의 로그인 정보에 사용자 이름과 암호가 저장되어 있는지, 등록한 도메인이 로그인할 사이트의 도메인과 정확히 일치하는지 확인하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഓട്ടോഫിൽ ക്രമീകരണങ്ങളിൽ PassLock തിരഞ്ഞെടുക്കുക. ഇപ്പോഴത്തെ വോൾട്ടിലെ ലോഗിൻ വിവരങ്ങളിൽ ഉപയോക്തൃനാമവും പാസ്‌വേഡും ഉണ്ടെന്ന് ഉറപ്പാക്കുക. ഡൊമെയ്ൻ വെബ്‌സൈറ്റിലേതുമായി കൃത്യമായി പൊരുത്തപ്പെടണം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऑटोफिल सेटिंग्जमध्ये PassLock निवडा. सध्याच्या तिजोरीतील लॉगिन तपशिलांत वापरकर्तानाव आणि पासवर्ड दोन्ही दिले आहेत का ते तपासा. डोमेन वेबसाइटच्या डोमेनशी तंतोतंत जुळले पाहिजे."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih PassLock dalam seting Isi Auto. Pastikan butiran log masuk dalam peti besi semasa mengandungi nama pengguna dan kata laluan. Nama domain yang disimpan mesti sepadan sepenuhnya dengan domain laman web."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg PassLock i innstillingene for autoutfylling. Sjekk at oppføringen i det aktive hvelvet inneholder brukernavn, passord og nøyaktig samme domenenavn som nettstedet."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies PassLock in de instellingen voor automatisch invullen. Controleer of de inloggegevens in je huidige kluis een gebruikersnaam, een wachtwoord en de exacte domeinnaam van de website bevatten."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଅଟୋଫିଲ୍ ସେଟିଂସ୍‌ରେ PassLock ବାଛନ୍ତୁ। ବର୍ତ୍ତମାନର ଭଲ୍ଟରେ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ଖୋଲି ୟୁଜରନେମ୍ ଓ ପାସୱାର୍ଡ ଉଭୟ ଅଛି କି ନାହିଁ ଦେଖନ୍ତୁ। ଡୋମେନ୍ ୱେବସାଇଟ୍‌ର ଡୋମେନ୍ ସହ ସମ୍ପୂର୍ଣ୍ଣ ମେଳ ଖାଇବା ଦରକାର।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਟੋਫ਼ਿਲ ਸੈਟਿੰਗਾਂ ਵਿੱਚ PassLock ਚੁਣੋ। ਮੌਜੂਦਾ ਤਿਜੌਰੀ ਵਿੱਚ ਲੌਗਇਨ ਵੇਰਵੇ ਖੋਲ੍ਹ ਕੇ ਜਾਂਚੋ ਕਿ ਵਰਤੋਂਕਾਰ ਨਾਂ ਤੇ ਪਾਸਵਰਡ ਦੋਵੇਂ ਦਰਜ ਹਨ ਅਤੇ ਡੋਮੇਨ ਵੈੱਬਸਾਈਟ ਦੇ ਡੋਮੇਨ ਨਾਲ ਹੂਬਹੂ ਮੇਲ ਖਾਂਦਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz PassLock w ustawieniach autowypełniania. Sprawdź, czy wpis w bieżącym sejfie zawiera nazwę użytkownika i hasło oraz czy zapisana domena dokładnie odpowiada domenie witryny."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione o PassLock nos ajustes de preenchimento automático. No cofre atual, confira se os dados de login incluem o nome de usuário, a senha e o domínio exato do site."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione o PassLock nas definições de preenchimento automático. Verifique se os dados de acesso no cofre atual incluem o nome de utilizador, a palavra-passe e o domínio exato do site."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alege PassLock în configurările pentru completarea automată. Verifică dacă în seiful curent ai salvat numele de utilizator, parola și domeniul exact al site-ului."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите PassLock в настройках автозаполнения. Проверьте, что для этой учётной записи в текущем хранилище указаны имя пользователя, пароль и точный домен сайта."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastaveniach automatického vypĺňania vyberte PassLock. Skontrolujte, či záznam v aktuálnom trezore obsahuje meno používateľa a heslo a či sa uložená doména presne zhoduje s doménou webu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V nastavitvah samodejnega izpolnjevanja izberite PassLock. Preverite, ali vnos v trenutnem trezorju vsebuje uporabniško ime in geslo ter ali se shranjena domena povsem ujema z domeno spletnega mesta."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj PassLock i inställningarna för autofyll. Kontrollera att posten i det aktuella valvet innehåller användarnamn, lösenord och exakt samma domännamn som webbplatsen."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "தானியங்கு நிரப்பல் அமைப்புகளில் PassLock என்பதைத் தேர்ந்தெடுக்கவும். தற்போதைய பெட்டகத்தின் உள்நுழைவு விவரங்களில் பயனர் பெயரும் கடவுச்சொல்லும் உள்ளதா எனப் பார்க்கவும். டொமைன் இணையதளத்தின் டொமைனுடன் சரியாகப் பொருந்த வேண்டும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఆటోఫిల్ సెట్టింగ్‌లలో PassLock ఎంచుకోండి. ప్రస్తుత వాల్ట్‌లో లాగిన్ వివరాలు తెరిచి యూజర్‌నేమ్, పాస్‌వర్డ్ రెండూ ఉన్నాయో లేదో చూడండి. డొమైన్ వెబ్‌సైట్ డొమైన్‌తో సరిగ్గా సరిపోలాలి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือก PassLock ในการตั้งค่าการป้อนอัตโนมัติ แล้วตรวจสอบว่าข้อมูลเข้าสู่ระบบในตู้นิรภัยปัจจุบันมีทั้งชื่อผู้ใช้และรหัสผ่าน และชื่อโดเมนตรงกับเว็บไซต์ที่กำลังเข้าสู่ระบบทุกตัวอักษร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatik doldurma ayarlarında PassLock’u seç. Geçerli kasadaki kayıtta kullanıcı adı ve parola olduğundan, kayıtlı alan adının da sitenin alan adıyla birebir eşleştiğinden emin ol."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть PassLock у параметрах автозаповнення. Перевірте, чи вказано для цього облікового запису в поточному сховищі ім’я користувача, пароль і точний домен сайту."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آٹو فل کی ترتیبات میں ⁦PassLock⁩ منتخب کریں۔ موجودہ تجوری میں لاگ اِن کی تفصیلات کھول کر دیکھیں کہ صارف نام اور پاس ورڈ دونوں درج ہیں اور ڈومین ویب سائٹ کے ڈومین سے بالکل ملتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn PassLock trong cài đặt Tự động điền. Kiểm tra xem thông tin đăng nhập trong két hiện tại đã có tên người dùng và mật khẩu chưa. Tên miền đã lưu phải khớp hoàn toàn với tên miền của trang web."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在自动填充设置中选中「密码卫士」。检查当前保险库中的登录项，确认已填好用户名和密码，且域名与登录网站完全一致。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「自動填寫」設定中勾選 PassLock。確認目前保險庫中的登入資料已填妥使用者名稱和密碼，且網域與登入網站完全相符。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請在「自動填寫」設定中勾選 PassLock。檢查目前保險庫的登入資料，確定已填寫使用者名稱和密碼，而且網域與登入網站完全相符。"
+          }
+        }
+      }
+    },
     "Selected items imported" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -119973,6 +122998,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "設定密鑰"
+          }
+        }
+      }
+    },
+    "Share an idea, or tell us what you tried and what went wrong." : {
+      "comment" : "Invite users to suggest improvements or explain the steps that led to a problem.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "شاركنا اقتراحاتك. إذا واجهت مشكلة، فأخبرنا بالخطوات التي اتبعتها وما حدث بعدها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার পরামর্শ জানান। কোনো সমস্যা হলে কী কী করেছিলেন আর কোথায় অসুবিধা হয়েছে তা লিখুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envia’ns un suggeriment. Si alguna cosa ha fallat, explica’ns quins passos has seguit i què ha passat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napište nám svůj nápad. Pokud něco nefunguje, popište, jak jste postupovali a co se stalo."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send os gerne et forslag. Hvis noget gik galt, så fortæl os, hvad du prøvede at gøre, og hvad der skete."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir freuen uns über deine Ideen. Bei Problemen beschreibe bitte, was du versucht hast und was dabei passiert ist."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πείτε μας την ιδέα σας ή περιγράψτε τι δοκιμάσατε και ποιο πρόβλημα αντιμετωπίσατε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share an idea, or tell us what you tried and what went wrong."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuéntanos tu idea o, si algo ha fallado, indícanos qué pasos has seguido y qué ha ocurrido."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte una idea o, si algo falló, cuéntanos qué pasos seguiste y qué pasó."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuéntanos tu idea o, si algo ha fallado, indícanos qué pasos has seguido y qué ha ocurrido."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte una idea o, si algo falló, cuéntanos qué pasos seguiste y qué pasó."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kerro meille ideasi. Jos jokin meni pieleen, kerro, mitä yritit tehdä ja mitä tapahtui."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une idée ? Faites-nous-en part. En cas de problème, décrivez les étapes suivies et ce qui s’est passé."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une idée? Faites-nous-en part. En cas de problème, décrivez les étapes suivies et ce qui s’est passé."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમારા સૂચનો મોકલો. કોઈ મુશ્કેલી આવી હોય તો તમે શું કર્યું અને ક્યાં સમસ્યા આવી તે જણાવો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשמח לשמוע רעיונות. אם נתקלת בבעיה, כדאי לתאר מה ניסית לעשות ומה קרה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अपने सुझाव भेजें। कोई दिक्कत आई हो तो बताएँ कि आपने क्या किया और कहाँ परेशानी हुई।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošaljite nam prijedlog. Ako naiđete na problem, opišite što ste pokušali i što se dogodilo."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ossza meg velünk ötletét. Ha hibát tapasztalt, írja le, mit próbált tenni, és mi történt."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sampaikan saran Anda. Jika ada kendala, beri tahu kami langkah yang Anda coba dan masalah yang muncul."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proponi un’idea oppure, se hai riscontrato un problema, descrivi i passaggi che hai seguito e cosa è successo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ご意見やご要望をお寄せください。不具合については、操作手順と発生した問題をお知らせください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನಿಮ್ಮ ಸಲಹೆಗಳನ್ನು ಕಳುಹಿಸಿ. ಸಮಸ್ಯೆ ಎದುರಾದರೆ ನೀವು ಏನು ಪ್ರಯತ್ನಿಸಿದಿರಿ ಮತ್ತು ಎಲ್ಲಿ ತೊಂದರೆಯಾಯಿತು ಎಂದು ತಿಳಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이디어를 보내 주세요. 문제가 있다면 어떤 작업을 했고 어떤 문제가 발생했는지 알려 주세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങളുടെ നിർദ്ദേശങ്ങൾ അയയ്‌ക്കുക. പ്രശ്‌നമുണ്ടായെങ്കിൽ നിങ്ങൾ എന്താണ് ചെയ്‌തതെന്നും എവിടെയാണ് തടസ്സം നേരിട്ടതെന്നും അറിയിക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुमच्या सूचना पाठवा. काही अडचण आली असल्यास तुम्ही काय केले आणि अडचण कुठे आली ते सांगा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kongsikan cadangan anda. Jika anda menghadapi masalah, beritahu kami langkah yang anda cuba dan apa yang berlaku."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send oss gjerne et forslag. Hvis noe gikk galt, kan du beskrive hva du prøvde å gjøre, og hva som skjedde."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deel je idee met ons. Ging er iets mis? Vertel ons wat je hebt geprobeerd en wat er gebeurde."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣଙ୍କ ପରାମର୍ଶ ପଠାନ୍ତୁ। ସମସ୍ୟା ହୋଇଥିଲେ ଆପଣ କ’ଣ କରିଥିଲେ ଓ କେଉଁଠି ଅସୁବିଧା ହେଲା ଜଣାନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਆਪਣੇ ਸੁਝਾਅ ਭੇਜੋ। ਜੇ ਕੋਈ ਮੁਸ਼ਕਲ ਆਈ ਹੈ ਤਾਂ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੀ ਕੀਤਾ ਅਤੇ ਕਿੱਥੇ ਦਿੱਕਤ ਆਈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podziel się pomysłem. Jeśli coś nie działa, opisz po kolei swoje działania i napotkany problem."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie uma sugestão ou, se algo deu errado, conte o que você tentou fazer e o que aconteceu."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envie-nos uma sugestão. Se algo correu mal, indique os passos que seguiu e o que aconteceu."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrie-ne dacă ai o sugestie. Dacă ai întâmpinat o problemă, spune-ne ce ai încercat și ce s-a întâmplat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделитесь идеей или расскажите, что вы сделали и на каком этапе возникла проблема."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napíšte nám svoj návrh. Ak niečo nefunguje, opíšte, ako ste postupovali a čo sa stalo."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošljite nam svoj predlog. Če ste naleteli na težavo, opišite, kaj ste poskusili in kaj se je zgodilo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Har du ett förslag? Hör gärna av dig. Om något gick fel, berätta vad du försökte göra och vad som hände."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உங்கள் பரிந்துரைகளை அனுப்புங்கள். சிக்கல் ஏற்பட்டால் என்ன செய்தீர்கள், எங்கே சிக்கல் ஏற்பட்டது எனத் தெரிவியுங்கள்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీ సూచనలు పంపండి. సమస్య వస్తే మీరు ఏం ప్రయత్నించారో, ఎక్కడ ఇబ్బంది ఎదురైందో చెప్పండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เรายินดีรับข้อเสนอแนะ หากพบปัญหา โปรดบอกขั้นตอนที่ทำและสิ่งที่เกิดขึ้น"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önerilerini bizimle paylaş. Bir sorun yaşadıysan hangi adımları izlediğini ve ne olduğunu bize anlat."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поділіться ідеєю або опишіть свої дії й проблему, яка виникла."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنی تجاویز بھیجیں۔ اگر کوئی مسئلہ پیش آیا تو بتائیں کہ آپ نے کیا کیا اور کہاں مشکل پیش آئی۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy chia sẻ ý tưởng của bạn. Nếu gặp sự cố, hãy cho chúng tôi biết các bước bạn đã thực hiện và điều gì đã xảy ra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "欢迎提出建议。反馈问题时，请说明操作步骤和实际结果。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎提供建議。若遇到問題，請告訴我們操作步驟和發生的狀況。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎提出建議。如遇到問題，請告訴我們操作步驟和出現的情況。"
           }
         }
       }
@@ -137402,678 +140763,6 @@
         }
       }
     },
-    "Turn off %@" : {
-      "comment" : "App Lock. %@ is Touch ID or Face ID.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إيقاف %@"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ বন্ধ করুন"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactiva %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnout %@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slå %@ fra"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ deaktivieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Απενεργοποίηση %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar %@"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar %@"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar %@"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar %@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poista %@ käytöstä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Désactiver %@"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Désactiver %@"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ બંધ કરો"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "כיבוי %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ बंद करें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isključi %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ kikapcsolása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matikan %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disattiva %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@をオフにする"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ಆಫ್ ಮಾಡಿ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 끄기"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ഓഫാക്കുക"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ बंद करा"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matikan %@"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slå av %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schakel %@ uit"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ବନ୍ଦ କରନ୍ତୁ"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ਬੰਦ ਕਰੋ"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyłącz %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativar %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativar %@"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dezactivează %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отключить %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnúť %@"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izklopi %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stäng av %@"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ முடக்கவும்"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ ఆఫ్ చేయండి"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปิด %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ özelliğini kapat"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вимкнути %@"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ بند کریں"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tắt %@"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "停用 %@"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "關閉 %@"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "關閉 %@"
-          }
-        }
-      }
-    },
-    "Turn off App Lock" : {
-      "comment" : "App-wide screen lock. A passcode is a numeric PIN for this device, separate from the document.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إيقاف قفل التطبيق"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "অ্যাপ লক বন্ধ করুন"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactiva el bloqueig de l’app"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnout zámek aplikace"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slå applås fra"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App-Sperre deaktivieren"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Απενεργοποίηση κλειδώματος εφαρμογής"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Turn off App Lock"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar el bloqueo de la app"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar el bloqueo de la app"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar el bloqueo de la app"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desactivar el bloqueo de la app"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poista apin lukitus käytöstä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Désactiver le verrouillage de l’app"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Désactiver le verrouillage de l’app"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ઍપ લૉક બંધ કરો"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ביטול נעילת היישום"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ऐप लॉक बंद करें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Isključi zaključavanje aplikacije"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alkalmazászár kikapcsolása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matikan Kunci App"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disattiva il blocco dell’app"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "アプリのロックをオフにする"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಆ್ಯಪ್ ಲಾಕ್ ಆಫ್ ಮಾಡಿ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앱 잠금 끄기"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ആപ്പ് ലോക്ക് ഓഫാക്കുക"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ॲप लॉक बंद करा"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Matikan Kunci App"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slå av applås"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schakel appvergrendeling uit"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଆପ୍ ଲକ୍ ବନ୍ଦ କରନ୍ତୁ"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਐਪ ਲੌਕ ਬੰਦ ਕਰੋ"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyłącz blokadę aplikacji"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativar o bloqueio do app"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desativar o bloqueio da aplicação"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dezactivează blocarea aplicației"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отключить блокировку приложения"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vypnúť zámok apky"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izklopi zaklep aplikacije"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stäng av applås"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "செயலிப் பூட்டை முடக்கவும்"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "యాప్ లాక్ ఆఫ్ చేయండి"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ปิดการล็อกแอป"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uygulama kilidini kapat"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вимкнути блокування програми"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ایپ لاک بند کریں"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tắt Khóa ứng dụng"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "关闭应用锁"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "關閉 App 鎖定"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "關閉 App 鎖定"
-          }
-        }
-      }
-    },
     "Two-factor authentication" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -151148,6 +153837,342 @@
         }
       }
     },
+    "What if I forget my app passcode?" : {
+      "comment" : "FAQ title. The app passcode is a device-local PIN, distinct from a saved login password.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ماذا أفعل إذا نسيت رمز دخول التطبيق؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "অ্যাপের পাসকোড ভুলে গেলে কী করব?"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Què faig si oblido el codi de l’app?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co když zapomenu kód k aplikaci?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvad gør jeg, hvis jeg glemmer koden til appen?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was mache ich, wenn ich den App-Code vergessen habe?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τι γίνεται αν ξεχάσω τον κωδικό της εφαρμογής;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if I forget my app passcode?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué hago si olvido el código de la app?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué hago si olvido el código de la app?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué hago si olvido el código de la app?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Qué hago si olvido el código de la app?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entä jos unohdan apin pääsykoodin?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’ai oublié le code de l’app. Que faire ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’ai oublié le code de l’app. Que faire?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ઍપનો પાસકોડ ભૂલી જાઉં તો શું કરું?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מה עושים אם שוכחים את קוד הגישה ליישום?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ऐप का पासकोड भूल जाऊँ तो क्या करूँ?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Što ako zaboravim šifru aplikacije?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi a teendő, ha elfelejtem az alkalmazás jelkódját?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana jika saya lupa kode sandi app?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa faccio se dimentico il codice dell’app?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリのパスコードを忘れたら？"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆ್ಯಪ್‌ನ ಪಾಸ್‌ಕೋಡ್ ಮರೆತರೆ ಏನು ಮಾಡಬೇಕು?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 암호를 잊어버리면 어떻게 하나요?"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ആപ്പിന്റെ പാസ്‌കോഡ് മറന്നാൽ എന്തു ചെയ്യണം?"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ॲपचा पासकोड विसरल्यास काय करावे?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bagaimana jika saya terlupa kod laluan app?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hva gjør jeg hvis jeg glemmer koden til appen?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wat als ik de toegangscode van de app vergeet?"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପ୍‌ର ପାସକୋଡ୍ ଭୁଲିଗଲେ କ’ଣ କରିବି?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਐਪ ਦਾ ਪਾਸਕੋਡ ਭੁੱਲ ਜਾਵਾਂ ਤਾਂ ਕੀ ਕਰਾਂ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Co zrobić, jeśli zapomnę kodu aplikacji?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esqueci o código do app. O que faço?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esqueci-me do código da aplicação. O que faço?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fac dacă uit codul aplicației?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что делать, если я забуду код приложения?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čo ak zabudnem kód do apky?"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaj če pozabim kodo za odklepanje aplikacije?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vad gör jag om jag glömmer koden till appen?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "செயலியின் கடவுக்குறியீட்டை மறந்தால் என்ன செய்வது?"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "యాప్ పాస్‌కోడ్ మర్చిపోతే ఏం చేయాలి?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถ้าลืมรหัสปลดล็อกแอปต้องทำอย่างไร"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama parolamı unutursam ne yapabilirim?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Що робити, якщо я забуду код програми?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اگر میں ایپ کا پاس کوڈ بھول جاؤں تو کیا کروں؟"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu quên mật mã ứng dụng thì sao?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘了应用密码怎么办？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘記 App 密碼怎麼辦？"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘記了 App 密碼怎麼辦？"
+          }
+        }
+      }
+    },
     "What’s included" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -152484,6 +155509,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "舊版的 iCloud 資料在哪裡？"
+          }
+        }
+      }
+    },
+    "Why isn’t my login suggested?" : {
+      "comment" : "FAQ title about missing account suggestions when signing in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لماذا لا يظهر حسابي ضمن الاقتراحات؟"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আমার অ্যাকাউন্টটি প্রস্তাবে দেখাচ্ছে না কেন?"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per què no se’m suggereixen les dades d’accés?"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proč se mi nenabízejí přihlašovací údaje?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvorfor får jeg ikke foreslået mine loginoplysninger?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warum werden meine Anmeldedaten nicht vorgeschlagen?"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Γιατί δεν προτείνονται τα στοιχεία σύνδεσής μου;"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Why isn’t my login suggested?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué no se sugieren mis datos de acceso?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué no aparece mi cuenta entre las sugerencias?"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué no se sugieren mis datos de acceso?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Por qué no aparece mi cuenta entre las sugerencias?"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miksi kirjautumistietojani ei ehdoteta?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourquoi mes identifiants ne sont-ils pas proposés ?"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourquoi mes identifiants ne sont-ils pas proposés?"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સૂચનોમાં મારું એકાઉન્ટ કેમ દેખાતું નથી?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למה לא מופיעה הצעה למילוי פרטי ההתחברות שלי?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मेरा खाता सुझावों में क्यों नहीं दिख रहा?"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zašto mi se ne nude podaci za prijavu?"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miért nem jelennek meg a mentett bejelentkezési adataim?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengapa info masuk saya tidak disarankan?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perché le mie credenziali non compaiono tra i suggerimenti?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン情報が候補に出ないのはなぜですか？"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಸಲಹೆಗಳಲ್ಲಿ ನನ್ನ ಖಾತೆ ಏಕೆ ಕಾಣಿಸುತ್ತಿಲ್ಲ?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인 정보가 추천되지 않는 이유는 무엇인가요?"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "എന്റെ അക്കൗണ്ട് നിർദ്ദേശങ്ങളിൽ കാണാത്തത് എന്തുകൊണ്ടാണ്?"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "माझे खाते सूचनांमध्ये का दिसत नाही?"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengapa butiran log masuk saya tidak dicadangkan?"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvorfor får jeg ikke forslag til pålogging?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarom worden mijn inloggegevens niet voorgesteld?"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପରାମର୍ଶରେ ମୋ ଆକାଉଣ୍ଟ କାହିଁକି ଦେଖାଯାଉନି?"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੁਝਾਵਾਂ ਵਿੱਚ ਮੇਰਾ ਖਾਤਾ ਕਿਉਂ ਨਹੀਂ ਦਿਸਦਾ?"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dlaczego nie widzę sugestii logowania?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por que minha conta não aparece nas sugestões?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porque é que a minha conta não aparece nas sugestões?"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De ce nu apar sugestii de autentificare?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почему не предлагаются данные для входа?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prečo sa mi neponúkajú prihlasovacie údaje?"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zakaj se podatki za prijavo ne prikažejo med predlogi?"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varför föreslås inte mina inloggningsuppgifter?"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "என் கணக்கு ஏன் பரிந்துரைக்கப்படவில்லை?"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సూచనల్లో నా ఖాతా ఎందుకు కనిపించడం లేదు?"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ทำไมระบบจึงไม่แนะนำข้อมูลเข้าสู่ระบบของฉัน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giriş bilgilerim neden önerilmiyor?"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чому не з’являються пропозиції для входу?"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "میرا اکاؤنٹ تجاویز میں کیوں نہیں دکھائی دیتا؟"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vì sao thông tin đăng nhập của tôi không được gợi ý?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为什么自动填充找不到我的账号？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為什麼沒有顯示建議的登入帳號？"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "為何沒有顯示建議的登入帳戶？"
           }
         }
       }

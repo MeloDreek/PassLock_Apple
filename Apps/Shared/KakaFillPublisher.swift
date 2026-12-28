@@ -12,6 +12,9 @@ final class KakaFillPublisher: ObservableObject {
 
     enum Status: Equatable { case checking, disabled, noVault, ready(Int), manual(Int), failed }
     @Published private(set) var status = Status.checking
+    // System approval is independent of whether this vault could publish its index.
+    @Published private(set) var suggestionsEnabled: Bool?
+    @Published private(set) var changingSettings = false
 
     var selectedName: String? { source?.name }
     private static let manualKey = "PassLock.v3.autoFill.keepManualCopy"
@@ -43,7 +46,7 @@ final class KakaFillPublisher: ObservableObject {
     private var revision = 0
     private var updating = false
     private var suspended = false
-    private var lastSuggestionsEnabled: Bool?
+    private var nextEnablePrompt: TimeInterval = 0
 
     private init() {
         if let data = UserDefaults.standard.data(forKey: sourceKey) {
@@ -106,14 +109,43 @@ final class KakaFillPublisher: ObservableObject {
         try? store.invalidate()
     }
 
+    enum SettingsResult { case handled, offerSettings, manualSteps }
+
+    /// The system owns both approval and revocation. Never optimistically
+    /// enable the switch or persist a second copy of the system preference.
+    func requestAutoFill(_ enabled: Bool) async -> SettingsResult {
+        guard !changingSettings, let current = suggestionsEnabled, enabled != current else { return .handled }
+        changingSettings = true
+        defer { changingSettings = false }
+        guard #available(iOS 17, macOS 14, *) else { return .manualSteps }
+        // Apple limits prompt requests to one per ten seconds, across all windows.
+        let uptime = ProcessInfo.processInfo.systemUptime
+        if #available(iOS 18, macOS 15, *), enabled, uptime >= nextEnablePrompt {
+            nextEnablePrompt = uptime + 10
+            let approved = await ASSettingsHelper.requestToTurnOnCredentialProviderExtension()
+            await checkSettings()
+            // An unconfirmed request may not have displayed a system prompt.
+            // Offer a choice before leaving the app, including after a cancellation.
+            return approved || suggestionsEnabled == true ? .handled : .offerSettings
+        } else {
+            do { try await ASSettingsHelper.openCredentialProviderAppSettings() }
+            catch { return .manualSteps }
+        }
+        await checkSettings()
+        return .handled
+    }
+
     /// Settings may be visible beside PassLock. Avoid reading a vault or
     /// republishing its logins unless the system reports an actual change.
+    private func checkSettings() async {
+        guard !updating else { return }
+        let enabled = await identities.state().isEnabled
+        if !Task.isCancelled, !updating, enabled != suggestionsEnabled { refresh() }
+    }
+
     func observeSettings() async {
         while !Task.isCancelled {
-            if !updating {
-                let enabled = await identities.state().isEnabled
-                if !Task.isCancelled, !updating, enabled != lastSuggestionsEnabled { refresh() }
-            }
+            await checkSettings()
             do { try await Task.sleep(nanoseconds: 2_000_000_000) }
             catch { return }
         }
@@ -141,7 +173,7 @@ final class KakaFillPublisher: ObservableObject {
     private func synchronize(_ token: Int) async -> Status {
         let enabled = await identities.state().isEnabled
         guard token == revision else { return .checking }
-        lastSuggestionsEnabled = enabled
+        if suggestionsEnabled != enabled { suggestionsEnabled = enabled }
         guard enabled || keepManualCopy else {
             try? store.invalidate()
             return .disabled

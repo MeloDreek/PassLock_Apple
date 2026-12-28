@@ -158,6 +158,12 @@ When opening a prototype `PassLock.Empty/1` file, create an empty document in me
 
 **Backups and future work.** Before uninstalling or moving to another device, save each file outside the app directory and verify that it opens. Last-backup timestamps, change reminders, and single- or multi-item exports are pending. Sync with private cloud drives or NAS storage will require a separate design for versioning and conflict resolution.
 
+### Settings and support
+
+Use trailing switches for binary preferences. The [App Lock controls](../Apps/Shared/KakaLockScreen.swift) reflect the verified session state. Enabling the lock starts passcode setup. Disabling it or changing biometric unlock requires verification. Canceling keeps the previous setting.
+
+The [Help & Feedback page](../Apps/Shared/KakaHelpPage.swift) opens from Settings and Transparency. Keep support and common questions side by side when space permits. On smaller screens, show contact options first. Questions expand in place with direct links to relevant settings. The email action opens a draft with the app name, version and localized subject. Keep the body empty and offer the support address for copying even without a configured mail app.
+
 ### Device-level App Lock
 
 All windows share one [lock session](../Apps/Shared/KakaLockSession.swift). When creating or first importing a vault, users who have no lock can enter and confirm a six-digit passcode or defer setup. Reopening a registered vault does not repeat the prompt.
@@ -240,7 +246,7 @@ Localize each feature during implementation. Cover string catalogs, Info.plist d
 
 ## 6. Password AutoFill
 
-Both apps embed a [password credential provider](../Apps/AutoFill/KakaCredentialProviderViewController.swift). Enable it in system settings and return to the host. The most recently opened vault supplies both system suggestions and the searchable list. Another window can save changes to its own vault without changing that selection.
+Both apps embed a [password credential provider](../Apps/AutoFill/KakaCredentialProviderViewController.swift). The Settings switch requests system approval or directs users to the device’s AutoFill settings. Its state reflects the availability of system suggestions, independent of vault contents and indexing errors. The row title opens setup details. The most recently opened vault supplies both system suggestions and the searchable list. Another window can save changes to its own vault without changing that selection.
 
 - **Setup and status.** The [configuration view](../Apps/AutoFill/KakaCredentialProviderViewController.swift) confirms activation in Settings without opening the vault. The app reads the system identity store on foregrounding and checks for changes every two seconds while the status is visible. It never persists an enabled flag. The store reports suggestion availability, which can differ from manual picker availability. An empty vault shows how to save an eligible login, while a missing publication prompts the user to open a vault.
 - **Matching.** Logins and email accounts need a username, a current password and at least one valid HTTP(S) host. Keep the original address for editing. [Normalize](../Packages/PassLockKit/Sources/KakaAutoFillKit/KakaFillHost.swift) each distinct hostname for lookup. Do not infer parent or sibling domains. A manual choice without an exact match requires an explicit confirmation.

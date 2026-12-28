@@ -13,7 +13,7 @@ struct KakaSecurityPages: View {
             case .weak, .reused: risks
             case .settings: settings
             case .privacy: KakaPrivacyOptions()
-            case .help: help
+            case .help: KakaHelpPage()
             case .about: about
             default: EmptyView()
             }
@@ -108,6 +108,7 @@ struct KakaSecurityPages: View {
             KakaPanel {
                 KakaRow(KakaPage.privacy.title, icon: "lock.shield",
                         color: nav.theme.accent) { nav.go(.privacy) }
+                    .accessibilityIdentifier("settings.privacy")
                 KakaDivider()
                 KakaAutoFillRow()
                 KakaDivider()
@@ -131,6 +132,7 @@ struct KakaSecurityPages: View {
             KakaPanel {
                 KakaRow(KakaPage.help.title, icon: "questionmark.circle",
                         color: nav.theme.accent) { nav.go(.help) }
+                    .accessibilityIdentifier("settings.help")
                 KakaDivider()
                 KakaRow(KakaPage.about.title, icon: "info.circle",
                         color: nav.theme.accent, value: KakaBrand.version) { nav.go(.about) }
@@ -139,36 +141,6 @@ struct KakaSecurityPages: View {
             KakaAction(KakaL("立即锁定", "Lock now"), icon: "lock.fill", primary: false) { nav.go(.lock) }
                 .accessibilityIdentifier("lock.now")
         }
-    }
-
-    private var help: some View {
-        VStack(spacing: 16) {
-            KakaSection(KakaL("常见问题", "Common questions")) {
-                KakaAnswer(title: KakaL("如何在新设备上恢复？", "How do I move to a new device?"),
-                           answer: KakaL("在原设备保存一份 .passlock 文件副本，传到新设备后选择“打开已有保险库”，再核对内容。",
-                                         "Save a copy of your .passlock file and transfer it to the new device. Choose Open Existing Vault, then check your items."))
-                KakaDivider()
-                KakaAnswer(title: KakaL("卸载后能找回数据吗？", "Can I reinstall without losing data?"),
-                           answer: KakaL("卸载可能移除本机数据。请先把备份存到应用外，并确认可以恢复。",
-                                         "Uninstalling can remove local data. First save a backup outside the app and verify that you can restore it."))
-                KakaDivider()
-                KakaAnswer(title: KakaL("旧版 iCloud 数据在哪里？", "Where is my old iCloud data?"),
-                           answer: KakaL("旧版数据迁移尚未开放，请保留原件。新版数据保存在本机，不再自动同步到 iCloud。",
-                                         "Keep the originals until legacy import is available. New data stays on this device and no longer syncs automatically to iCloud."))
-            }
-            KakaPanel {
-                KakaAutoFillRow()
-                KakaDivider()
-                contact
-            }
-            KakaHint(KakaL("请勿在反馈中附上密码、私密图片或备份文件。",
-                           "Keep passwords, private photos, and backups out of support requests."))
-        }
-    }
-
-    private var contact: some View {
-        KakaRow(KakaL("联系支持", "Contact support"), icon: "envelope", color: nav.theme.accent,
-                detail: KakaBrand.supportEmail)
     }
 
     private var about: some View {
@@ -221,17 +193,6 @@ private struct KakaIntro: View {
                 Text(detail).font(.subheadline).foregroundColor(KakaTheme.secondary)
             }.fixedSize(horizontal: false, vertical: true)
         }.padding(16)
-    }
-}
-
-private struct KakaAnswer: View {
-    let title: String
-    let answer: String
-    var body: some View {
-        DisclosureGroup {
-            Text(answer).font(.subheadline).foregroundColor(KakaTheme.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 8)
-        } label: { Text(title).font(.headline) }.padding(16)
     }
 }
 

@@ -408,10 +408,11 @@ struct KakaToggle: View {
         HStack(spacing: 12) {
             KakaGlyph(icon, color: color, size: 31)
             Text(title).font(.body.weight(.medium)).fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
             Spacer(minLength: 0)
             Toggle(title, isOn: $isOn).labelsHidden().toggleStyle(.switch).tint(KakaTheme.tint)
-        }.accessibilityElement(children: .combine)
-            .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 56)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 11).frame(minHeight: 56)
     }
 }
 

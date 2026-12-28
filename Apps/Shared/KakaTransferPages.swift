@@ -67,12 +67,58 @@ private extension KakaFillPublisher.Status {
 struct KakaAutoFillRow: View {
     @ObservedObject private var autofill = KakaFillPublisher.shared
     @EnvironmentObject private var nav: KakaNavigator
+    @State private var showManualSteps = false
+    @State private var offerSettings = false
 
     var body: some View {
-        KakaRow(KakaPage.autofill.title, icon: "key", color: nav.theme.accent,
-                detail: autofill.status.statusTitle) { nav.go(.autofill) }
+        HStack(spacing: 0) {
+            KakaRow(KakaPage.autofill.title, icon: "key", color: nav.theme.accent, indicator: "info.circle") {
+                nav.go(.autofill)
+            }
             .accessibilityIdentifier("settings.autofill")
-            .task { await autofill.observeSettings() }
+            Toggle(KakaPage.autofill.title, isOn: Binding(
+                get: { autofill.suggestionsEnabled == true },
+                set: requestChange
+            ))
+            .labelsHidden().toggleStyle(.switch).tint(KakaTheme.tint)
+            .disabled(autofill.suggestionsEnabled == nil || autofill.changingSettings)
+            .accessibilityIdentifier("settings.autofill.switch")
+            .padding(.trailing, 16)
+        }
+        .task { await autofill.observeSettings() }
+        .alert(KakaPage.autofill.title, isPresented: $showManualSteps) {
+            if #available(iOS 17, macOS 14, *), offerSettings {
+                Button(KakaL("打开自动填充设置", "Open AutoFill settings")) {
+                    Task {
+                        do { try await ASSettingsHelper.openCredentialProviderAppSettings() }
+                        catch {
+                            offerSettings = false
+                            showManualSteps = true
+                        }
+                    }
+                }
+                Button(KakaL("取消", "Cancel"), role: .cancel) { }
+            } else {
+                Button(KakaL("知道了", "OK"), role: .cancel) { }
+            }
+        } message: {
+            if autofill.suggestionsEnabled == true {
+                Text(KakaL("在系统的自动填充设置中取消勾选「密码卫士」。",
+                           "Deselect PassLock in your device’s AutoFill settings."))
+            } else {
+                Text(KakaL("在系统设置中找到“密码自动填充”，勾选“密码卫士”。",
+                           "Choose PassLock in your device’s Password AutoFill settings."))
+            }
+        }
+    }
+
+    private func requestChange(_ enabled: Bool) {
+        Task {
+            let result = await autofill.requestAutoFill(enabled)
+            guard result != .handled else { return }
+            offerSettings = result == .offerSettings
+            showManualSteps = true
+        }
     }
 }
 

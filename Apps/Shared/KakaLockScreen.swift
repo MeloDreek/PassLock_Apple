@@ -212,17 +212,26 @@ struct KakaLockOptions: View {
     @ObservedObject private var session = KakaLockSession.shared
     @EnvironmentObject private var nav: KakaNavigator
     var body: some View {
-        KakaSection(KakaL("应用锁", "App Lock")) {
+        KakaPanel {
+            KakaToggle(KakaL("应用锁", "App Lock"), icon: "lock.shield.fill", color: nav.theme.accent,
+                       isOn: Binding(get: { session.enabled }, set: { enabled in
+                           guard enabled != session.enabled else { return }
+                           if enabled { session.beginSetup() } else { session.request(.disable) }
+                       }))
+                .accessibilityIdentifier("privacy.appLock")
             if session.enabled {
+                KakaDivider()
                 KakaRow(KakaL("更改密码", "Change passcode"), icon: "number", color: nav.theme.accent) {
                     session.request(.change)
                 }
                 if session.biometrics || session.biometricType != .none {
                     KakaDivider()
-                    let action = session.biometrics ? KakaL("停用 %@", "Turn off %@") : KakaL("启用 %@", "Use %@")
-                    KakaRow(String(format: action, session.method), icon: session.symbol, color: nav.theme.accent) {
-                        session.request(.biometrics(!session.biometrics))
-                    }
+                    let title = String(format: KakaL("使用 %@ 解锁", "Unlock with %@"), session.method)
+                    KakaToggle(title, icon: session.symbol, color: nav.theme.accent,
+                               isOn: Binding(get: { session.biometrics }, set: { enabled in
+                                   if enabled != session.biometrics { session.request(.biometrics(enabled)) }
+                               }))
+                        .accessibilityIdentifier("privacy.biometrics")
                 }
                 KakaDivider()
                 KakaMenuRow(identifier: "privacy.autoLock",
@@ -231,14 +240,6 @@ struct KakaLockOptions: View {
                             selection: Binding(get: { session.delay }, set: { delay in
                                 if delay != session.delay { session.request(.delay(delay)) }
                             }), options: session.delay.options, label: { $0.title })
-                KakaDivider()
-                KakaRow(KakaL("关闭应用锁", "Turn off App Lock"), icon: "lock.open.fill", color: KakaTheme.red) {
-                    session.request(.disable)
-                }
-            } else {
-                KakaRow(KakaL("设置应用锁", "Set up App Lock"), icon: "lock.shield.fill", color: nav.theme.accent) {
-                    session.beginSetup()
-                }
             }
         }
     }

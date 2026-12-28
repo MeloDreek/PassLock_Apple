@@ -36,7 +36,7 @@ This version supports time-based codes (RFC 6238). It does not approve Duo Push 
 ## Password AutoFill
 
 1. Open a vault. Save a **Login** or **Email Account** with a username, a current password and at least one website. Enter `example.com` or paste an HTTP or HTTPS URL. Add each additional hostname, including subdomains, to the same item.
-2. In **Settings → Password AutoFill**, enable PassLock in your device’s AutoFill settings. Tap **Done** on the confirmation screen and return to PassLock. The app checks the system status and shows the selected vault and eligible accounts.
+2. In **Settings**, use the switch next to **Password AutoFill** and follow the device prompt. The switch reflects the system’s account suggestion setting. Select the row title to see the selected vault, eligible logins and setup instructions.
 3. Choose a system suggestion or open PassLock from the password picker. Verify your identity on the device. A manual selection for a different or unknown site requires confirmation.
 
 Some devices allow manual selection while the system suggestion store is unavailable. If needed, turn on **Keep a copy for manual selection** in PassLock. This opt-in keeps the encrypted local copy even when suggestions are off. To remove it, turn off the option and disable the system provider, then return to PassLock.
@@ -156,4 +156,4 @@ The last onboarding page and the standalone [Pro page](Apps/Shared/KakaPaywall.s
 
 Keep `LocalOnly/`, build products, keys, certificates and personal data out of Git. Before publishing, review the [open-source scope](Docs/Technical-Specification.md#open-source-scope). Check the link in Transparency while signed out of GitHub before submitting the app. The page uses the release copy in every build.
 
-Contact [support@kakainc.com](mailto:support@kakainc.com). Please omit passwords, personal photos and vault files.
+Open **Settings → Help & Feedback** for answers about AutoFill, App Lock, backups, authenticator accounts and older iCloud data. From there you can draft a message or copy [support@kakainc.com](mailto:support@kakainc.com). Leave out passwords, verification codes, setup keys, private photos and vault files.
