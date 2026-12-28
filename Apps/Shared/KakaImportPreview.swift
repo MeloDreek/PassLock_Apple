@@ -227,7 +227,12 @@ struct KakaImportPreview: View {
     private var header: some View {
         VStack(spacing: 13) {
             HStack(spacing: 12) {
-                KakaGlyph("doc.fill", color: KakaTheme.tint, size: 42)
+                if let format = file.csvFormat,
+                   let provider = KakaImportSource.allCases.first(where: { $0.csvFormat == format }) {
+                    KakaServiceLogo(id: provider.logoID, size: 42)
+                } else {
+                    KakaGlyph("doc.fill", color: KakaTheme.tint, size: 42)
+                }
                 VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: file.url.lastPathComponent).font(.headline)
                         .lineLimit(1).truncationMode(.middle)

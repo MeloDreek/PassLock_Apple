@@ -189,14 +189,28 @@ private struct KakaServiceTile: View {
 }
 
 struct KakaServiceLogo: View {
-    let service: KakaAuthenticatorService
+    let id: String
     let size: CGFloat
+
+    init(service: KakaAuthenticatorService, size: CGFloat) {
+        self.init(id: service.id, size: size)
+    }
+
+    init(id: String, size: CGFloat) {
+        self.id = id
+        self.size = size
+    }
+
+    private var logo: Image { Image("Authenticator-" + id) }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
         ZStack {
-            let logo = Image("Authenticator-" + service.id)
-            if service.id == "instagram" {
+            if id == "apple" {
+                Color.white
+                Image(systemName: "applelogo").resizable().scaledToFit()
+                    .foregroundColor(.black).padding(size * 0.18)
+            } else if id == "instagram" {
                 RadialGradient(colors: [.yellow, .orange, .pink, .purple],
                                center: .bottomLeading, startRadius: 0, endRadius: size * 1.1)
                 logo.renderingMode(.template).resizable().scaledToFit()

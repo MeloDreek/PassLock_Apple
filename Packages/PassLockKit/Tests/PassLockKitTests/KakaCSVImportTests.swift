@@ -6,6 +6,9 @@ import XCTest
 final class KakaCSVImportTests: XCTestCase {
     private let chrome = "name,url,username,password,note\r\n"
     private let apple = "Title,URL,Username,Password,Notes,OTPAuth\n"
+    private let edge = "name,url,username,password\r\n"
+    private let onePassword = "Title,Url,Username,Password,OTPAuth,Favorite,Archived,Tags,Notes\n"
+    private let bitwarden = "folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp\n"
 
     private func parse(_ text: String, _ source: KakaCSVImport.Source = .chrome) throws -> KakaCSVImport {
         try KakaCSVImport.parse(Data(text.utf8), source: source)
@@ -66,6 +69,136 @@ final class KakaCSVImportTests: XCTestCase {
         XCTAssertTrue(none.document.items.isEmpty)
         XCTAssertEqual(none.skippedCount, 1)
         XCTAssertEqual(none.otpCount, 1)
+    }
+
+    func testEdgeFourColumnAndNoteVariants() throws {
+        let basic = try parse("\u{FEFF}" + edge + "Site,example.test, user ,  pass  \r\n", .edge)
+        let item = try XCTUnwrap(basic.document.items.first)
+        XCTAssertEqual(item.account, " user ")
+        XCTAssertEqual(item.password, "  pass  ")
+        XCTAssertTrue(item.note.isEmpty)
+        for field in ["note", "Notes"] {
+            let csv = "Username,\(field),Password,URL,Name\r\n" +
+                "user,\"line 1\r\nline 2, \"\"ok\"\"\",\"a,b\",https://example.test/login,Site"
+            let login = try XCTUnwrap(parse(csv, .edge).document.items.first)
+            XCTAssertEqual(login.note, "line 1\r\nline 2, \"ok\"")
+            XCTAssertEqual(login.password, "a,b")
+            XCTAssertEqual(login.websiteHosts, ["example.test"])
+        }
+    }
+
+    func testOnePasswordKeepsFavoritesAndSkipsArchivedAndIncompleteRows() throws {
+        let csv = onePassword +
+            "Site,https://example.test, account ,\"a,\"\"b\",otpauth://totp/MOCK,true,false,ignored,\" note\nline \"\n" +
+            "Archived,old.test,user,old,,false,true,,\n" +
+            "Invalid status,old.test,user,old,,false,unknown,,\n" +
+            "No password,no.test,user,,EXAMPLE,false,false,,\n" +
+            "App,,,local,,0,0,,"
+        let result = try parse(csv, .onePassword)
+        XCTAssertEqual(result.skippedCount, 3)
+        XCTAssertEqual(result.otpCount, 2)
+        XCTAssertEqual(result.document.items.count, 2)
+        let item = try XCTUnwrap(result.document.items.first)
+        XCTAssertTrue(item.favorite)
+        XCTAssertEqual(item.account, " account ")
+        XCTAssertEqual(item.password, "a,\"b")
+        XCTAssertEqual(item.note, " note\nline ")
+        XCTAssertEqual(result.document.items.last?.favorite, false)
+        XCTAssertEqual(result.document.autoFillEntries.count, 1)
+    }
+
+    func testOnePasswordLegacyCommonFieldsDoNotConvertOtherCategories() throws {
+        let csv = "First One-time Password,Notes,Password,Title,Type,URL,Username\n" +
+            "TEST,Details,pw,Site,Login,example.test,user\n" +
+            ",Notes,content,Personal,Secure Note,other.test,user"
+        let result = try parse(csv, .onePassword)
+        XCTAssertEqual(result.skippedCount, 1)
+        XCTAssertEqual(result.otpCount, 1)
+        XCTAssertEqual(result.document.items.first?.note, "Details")
+        XCTAssertEqual(result.document.items.first?.password, "pw")
+        let minimal = "Title,Website,Username,Password,Notes\nSite,example.test,user,pass,text"
+        XCTAssertEqual(try parse(minimal, .onePassword).document.items.first?.note, "text")
+    }
+
+    func testBitwardenPreservesMultipleURIsButNeverCopiesCustomFieldsOrTOTP() throws {
+        let csv = bitwarden +
+            "Personal,1,login,Site,\" a, b \",\"hidden: HIDDEN\nother: value\",1," +
+            "\"https://one.test/a,b, https://two.test/path\r\nhttps://one.test/a,b\nandroidapp://app.test\"," +
+            " user ,\" pass,\r\nword \",SECRET\n" +
+            ",,note,Secure note,private,,,example.test,user,password,\n" +
+            ",,card,Card,,,,example.test,user,password,\n" +
+            ",,login,Empty,,,,example.test,user,,"
+        let result = try parse(csv, .bitwarden)
+        XCTAssertEqual(result.document.items.count, 1)
+        XCTAssertEqual(result.skippedCount, 3)
+        XCTAssertEqual(result.otpCount, 1)
+        let item = try XCTUnwrap(result.document.items.first)
+        XCTAssertTrue(item.favorite)
+        XCTAssertEqual(item.websites.map(\.url), ["https://one.test/a,b", "https://two.test/path", "androidapp://app.test"])
+        XCTAssertEqual(item.websiteHosts, ["one.test", "two.test"])
+        XCTAssertEqual(item.note, " a, b ")
+        XCTAssertEqual(item.account, " user ")
+        XCTAssertEqual(item.password, " pass,\r\nword ")
+        let bytes = try PropertyListEncoder().encode(result.document)
+        for value in ["HIDDEN", "SECRET", "Personal"] {
+            XCTAssertNil(bytes.range(of: Data(value.utf8)))
+        }
+    }
+
+    func testBitwardenSharedAndLegacyExports() throws {
+        let shared = "collections,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp\n" +
+            "\"Team,Shared\",login,Test,,otpauth://totp/EXAMPLE,0,\"one.test,two.test\",user,pw,\n" +
+            "Team,login,Test,,other,0,\"https://one.test/,two.test\",user,pw,\n" +
+            "Team,login,Test,,other,0,\"https://one.test/?a=x,two.test\",user,pw,\n" +
+            "Team,login,Secret,otpauth://totp/EXAMPLE,,0,example.test,user,pw,"
+        let result = try parse(shared, .bitwarden)
+        XCTAssertEqual(result.skippedCount, 1)
+        XCTAssertEqual(result.otpCount, 2)
+        XCTAssertEqual(result.document.items.first?.favorite, false)
+        XCTAssertEqual(result.document.items.first?.websiteHosts, ["one.test", "two.test"])
+        XCTAssertEqual(result.document.items.dropFirst().first?.websiteHosts, ["one.test", "two.test"])
+        XCTAssertEqual(result.document.items.last?.websiteHosts, ["one.test"])
+        let legacy = "folder,favorite,type,name,notes,fields,login_uri,login_username,login_password,login_totp\n" +
+            ",,login,,,,-,u,p,\n,,login,,,,https://example.test/login,u,p,"
+        XCTAssertEqual(try parse(legacy, .bitwarden).document.items.last?.title, "example.test")
+    }
+
+    func testRejectsWrongSourceAndAmbiguousOrShiftedHeaders() {
+        let invalid: [(KakaCSVImport.Source, String)] = [
+            (.edge, onePassword), (.onePassword, edge), (.bitwarden, apple),
+            (.edge, "name,url,username,password,note,notes\n"),
+            (.onePassword, "Title,Url,Website,Username,Password\n"),
+            (.onePassword, "Title,URL,Username,Password,OTPAuth,First One-Time Password\n"),
+            (.bitwarden, "name,login_uri,login_username,login_password\n"),
+            (.bitwarden, "type,name,url,username,password\n"),
+            (.bitwarden, "type,name,login_uri,login_username,login_password,unknown\n"),
+            (.edge, edge + "Site,example.test,user,pw,extra"),
+            (.onePassword, onePassword + "Site,example.test,user,pw,,true,false,"),
+            (.bitwarden, bitwarden + ",,login,Title,,,0,\"https://example.test,user,pw,")
+        ]
+        for (source, text) in invalid {
+            XCTAssertThrowsError(try parse(text, source)) { XCTAssertEqual($0 as? KakaCSVError, .invalidFormat) }
+        }
+    }
+
+    func testCrossProviderPreviewAndMergeKeepHistoryAndSecondaryHosts() throws {
+        let edgeCopy = try parse(edge + "Site,example.test,user,old", .edge)
+        var local = edgeCopy.document
+        let same = try parse(onePassword + "Site,example.test,user,old,,false,false,,", .onePassword)
+        XCTAssertEqual(KakaImportPlan(source: same.document, destination: local).rows.first?.status, .duplicate)
+        let csv = bitwarden + ",1,login,Site,,,0,\"alternate.test,example.test\",user,new,"
+        let update = KakaImportPlan(source: try parse(csv, .bitwarden).document, destination: local)
+        let row = try XCTUnwrap(update.rows.first)
+        XCTAssertEqual(row.status, .conflict)
+        XCTAssertEqual(row.defaultAction, .skip)
+        try local.apply(update, decisions: [row.id: .merge])
+        let merged = try XCTUnwrap(local.items.first)
+        XCTAssertTrue(merged.favorite)
+        XCTAssertEqual(merged.password, "new")
+        XCTAssertEqual(merged.history.first?.password, "old")
+        XCTAssertEqual(merged.websiteHosts, ["example.test", "alternate.test"])
+        let reimport = KakaImportPlan(source: try parse(csv, .bitwarden).document, destination: local)
+        XCTAssertEqual(reimport.rows.first?.status, .duplicate)
     }
 
     func testRejectsMalformedOrShiftedRowsWithoutPartialResults() throws {
@@ -141,17 +274,25 @@ final class KakaCSVImportTests: XCTestCase {
         XCTAssertEqual(local.items.first?.history.first?.password, "first")
     }
 
-    /// Opt in by setting both paths in the test process. Never log a path,
+    /// Opt in with any combination of export paths. Never log a path,
     /// assertion operand containing user data, or underlying I/O error.
     func testLocalExportsInMemoryIfProvided() throws {
         let env = ProcessInfo.processInfo.environment
-        guard let applePath = env["PASSLOCK_APPLE_CSV"], let chromePath = env["PASSLOCK_CHROME_CSV"] else {
+        let inputs: [(KakaCSVImport.Source, String)] = [
+            (.apple, "PASSLOCK_APPLE_CSV"), (.chrome, "PASSLOCK_CHROME_CSV"),
+            (.edge, "PASSLOCK_EDGE_CSV"), (.onePassword, "PASSLOCK_1PASSWORD_CSV"),
+            (.bitwarden, "PASSLOCK_BITWARDEN_CSV")
+        ]
+        let exports = inputs.compactMap { source, name in
+            env[name].flatMap { $0.isEmpty ? nil : (source, $0) }
+        }
+        guard !exports.isEmpty else {
             throw XCTSkip("No local password exports configured.")
         }
         do {
             let key = SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) }
             var archive = try KakaVaultArchive.create(keyData: key)
-            for (source, path) in [(KakaCSVImport.Source.apple, applePath), (.chrome, chromePath)] {
+            for (source, path) in exports {
                 let url = URL(fileURLWithPath: path)
                 let result = try KakaCSVImport.preview(at: url, source: source)
                 XCTAssertTrue(try result.matchesFile(at: url))

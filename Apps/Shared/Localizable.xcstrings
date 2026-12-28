@@ -6710,341 +6710,6 @@
         }
       }
     },
-    "Add a Login Manually" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "إضافة بيانات الدخول يدويًا"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "নিজে লগইন তথ্য যোগ করুন"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afegeix dades d’accés manualment"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Přidat přihlašovací údaje ručně"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tilføj loginoplysninger manuelt"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anmeldedaten manuell hinzufügen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Χειροκίνητη προσθήκη στοιχείων σύνδεσης"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add a Login Manually"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir datos de acceso manualmente"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agregar datos de inicio de sesión manualmente"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añadir datos de acceso manualmente"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Agregar datos de inicio de sesión manualmente"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lisää kirjautumistiedot käsin"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter des identifiants manuellement"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter des identifiants de connexion manuellement"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "જાતે લૉગિન વિગતો ઉમેરો"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הוספת פרטי התחברות ידנית"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लॉगिन विवरण खुद जोड़ें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ručno dodaj podatke za prijavu"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bejelentkezési adatok kézi hozzáadása"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tambah info masuk secara manual"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi credenziali manualmente"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ログイン情報を手動で追加"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಸ್ವತಃ ಸೇರಿಸಿ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "로그인 정보 직접 추가"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ലോഗിൻ വിവരങ്ങൾ നേരിട്ട് ചേർക്കുക"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "लॉगिन तपशील स्वतः जोडा"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tambah butiran log masuk secara manual"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legg til påloggingsinformasjon manuelt"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voeg inloggegevens handmatig toe"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ନିଜେ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ଯୋଡ଼ନ୍ତୁ"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਲੌਗਇਨ ਵੇਰਵੇ ਆਪ ਜੋੜੋ"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dodaj dane logowania ręcznie"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar dados de login manualmente"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicionar dados de acesso manualmente"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adaugă manual date de autentificare"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить логин вручную"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pridať prihlasovacie údaje manuálne"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ročno dodaj podatke za prijavo"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lägg till inloggningsuppgifter manuellt"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "உள்நுழைவு விவரங்களைக் கைமுறையாகச் சேர்"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "లాగిన్ వివరాలను స్వయంగా జోడించండి"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เพิ่มข้อมูลเข้าสู่ระบบด้วยตนเอง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giriş bilgilerini elle ekle"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Додати логін вручну"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "لاگ اِن کی تفصیلات خود درج کریں"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thêm thông tin đăng nhập thủ công"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "手动添加登录项"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "手動加入登入資料"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "手動加入登入資料"
-          }
-        }
-      }
-    },
     "Add account" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20450,341 +20115,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "分行"
-          }
-        }
-      }
-    },
-    "Bulk import isn’t available yet. You can add logins manually." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "الاستيراد الجماعي غير متاح بعد. يمكنك إضافة بيانات الدخول يدويًا."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এখনও একসঙ্গে অনেক লগইন ইমপোর্ট করা যায় না। আপাতত একটি করে লগইন নিজে যোগ করতে পারেন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La importació en bloc encara no està disponible. Pots afegir les dades d’accés manualment."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hromadný import zatím není dostupný. Přihlašovací údaje můžete přidat ručně."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du kan endnu ikke importere flere login på én gang. Du kan tilføje loginoplysninger manuelt."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Sammelimport ist noch nicht verfügbar. Du kannst Anmeldedaten manuell hinzufügen."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η μαζική εισαγωγή δεν είναι ακόμη διαθέσιμη. Μπορείτε να προσθέσετε στοιχεία σύνδεσης χειροκίνητα."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bulk import isn’t available yet. You can add logins manually."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La importación en bloque aún no está disponible. Puedes añadir los datos de acceso manualmente."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La importación masiva aún no está disponible. Puedes agregar los datos de inicio de sesión manualmente."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La importación en bloque aún no está disponible. Puedes añadir los datos de acceso manualmente."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La importación masiva aún no está disponible. Puedes agregar los datos de inicio de sesión manualmente."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Joukkotuonti ei ole vielä käytettävissä. Voit lisätä kirjautumistiedot käsin."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’importation en masse n’est pas encore disponible. Vous pouvez ajouter vos identifiants manuellement."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’importation en lot n’est pas encore disponible. Vous pouvez ajouter vos identifiants de connexion manuellement."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "એકસાથે ઘણાં લૉગિન ઇમ્પોર્ટ કરવાની સુવિધા હજી ઉપલબ્ધ નથી. તમે એક પછી એક જાતે ઉમેરી શકો છો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "עדיין אי אפשר לייבא פריטים במרוכז. אפשר להוסיף פרטי התחברות ידנית."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अभी कई लॉगिन एक साथ इम्पोर्ट नहीं किए जा सकते। आप उन्हें एक-एक करके खुद जोड़ सकते हैं।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skupni uvoz još nije dostupan. Podatke za prijavu možete dodati ručno."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A tömeges importálás még nem érhető el. A bejelentkezési adatokat kézzel is hozzáadhatja."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impor massal belum tersedia. Anda dapat menambahkan info masuk secara manual."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’importazione in blocco non è ancora disponibile. Puoi aggiungere le credenziali manualmente."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "一括読み込みにはまだ対応していません。ログイン情報を手動で追加できます。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಒಟ್ಟಿಗೆ ಹಲವು ಲಾಗಿನ್‌ಗಳನ್ನು ಆಮದು ಮಾಡುವ ಸೌಲಭ್ಯ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ. ಒಂದೊಂದಾಗಿ ಸ್ವತಃ ಸೇರಿಸಬಹುದು."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "아직 일괄 가져오기를 지원하지 않습니다. 로그인 정보를 직접 추가할 수 있습니다."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഒന്നിച്ച് നിരവധി ഇനങ്ങൾ ഇംപോർട്ട് ചെയ്യാൻ ഇപ്പോൾ കഴിയില്ല. ലോഗിൻ വിവരങ്ങൾ നേരിട്ട് ചേർക്കാം."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अनेक लॉगिन एकाच वेळी इम्पोर्ट करता येत नाहीत. सध्या तुम्ही ते स्वतः एकेक करून जोडू शकता."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import pukal belum tersedia. Anda boleh menambah butiran log masuk secara manual."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masseimport er ennå ikke tilgjengelig. Du kan legge til påloggingsinformasjon manuelt."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je kunt nog niet meerdere inloggegevens tegelijk importeren. Je kunt ze wel handmatig toevoegen."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏବେ ଏକାଥରେ ଅନେକ ଲଗ୍‌ଇନ୍ ଇମ୍ପୋର୍ଟ କରିହେବ ନାହିଁ। ଆପଣ ନିଜେ ଗୋଟିଏ ପରେ ଗୋଟିଏ ଯୋଡ଼ିପାରିବେ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਹਾਲੇ ਕਈ ਲੌਗਇਨ ਇਕੱਠੇ ਇੰਪੋਰਟ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਤੁਸੀਂ ਇਹਨਾਂ ਨੂੰ ਆਪ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਜੋੜ ਸਕਦੇ ਹੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import zbiorczy nie jest jeszcze dostępny. Możesz dodać dane logowania ręcznie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A importação em lote ainda não está disponível. Você pode adicionar os dados de login manualmente."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A importação em massa ainda não está disponível. Pode adicionar os dados de acesso manualmente."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importul în masă nu este încă disponibil. Poți adăuga manual datele de autentificare."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Массовый импорт пока недоступен. Логины можно добавить вручную."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hromadný import zatiaľ nie je k dispozícii. Prihlasovacie údaje môžete pridať manuálne."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Množični uvoz še ni na voljo. Podatke za prijavo lahko dodate ročno."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Det går ännu inte att importera flera inloggningar samtidigt. Du kan lägga till dem manuellt."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "பல உள்நுழைவுகளை ஒரே நேரத்தில் இறக்குமதி செய்யும் வசதி இன்னும் இல்லை. ஒவ்வொன்றாகக் கைமுறையில் சேர்க்கலாம்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఒకేసారి అనేక అంశాలను దిగుమతి చేసుకునే సదుపాయం ఇంకా అందుబాటులో లేదు. మీరు లాగిన్ వివరాలను స్వయంగా జోడించవచ్చు."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ยังนำเข้าหลายรายการพร้อมกันไม่ได้ คุณเพิ่มข้อมูลเข้าสู่ระบบด้วยตนเองได้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toplu içe aktarma henüz desteklenmiyor. Giriş bilgilerini elle ekleyebilirsiniz."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Масовий імпорт поки недоступний. Можна додавати логіни вручну."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فی الحال کئی لاگ اِن ایک ساتھ امپورٹ نہیں ہو سکتے۔ آپ لاگ اِن کی تفصیلات خود درج کر سکتے ہیں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa hỗ trợ nhập hàng loạt. Bạn có thể thêm thông tin đăng nhập thủ công."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂不支持批量导入。你可以先手动添加登录项。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "目前尚未支援批次匯入。你可以手動加入登入資料。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "現時尚未支援批次輸入。你可以手動加入登入資料。"
           }
         }
       }
@@ -51958,341 +51288,6 @@
         }
       }
     },
-    "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "صدّر ملف CSV من مدير كلمات السر. خصّص صفًا لكل حساب وضع عناوين لأعمدة الموقع واسم المستخدم وكلمة السر."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পাসওয়ার্ড ম্যানেজার থেকে CSV ফাইল এক্সপোর্ট করুন। প্রতি সারিতে একটি করে লগইন রাখুন। প্রথম সারিতে ওয়েবসাইট, ব্যবহারকারীর নাম ও পাসওয়ার্ড কলামের শিরোনাম দিন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta un fitxer CSV des del gestor de contrasenyes. Fes servir una fila per compte i afegeix capçaleres per al lloc web, el nom d’usuari i la contrasenya."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ze správce hesel exportujte soubor CSV s jedním účtem na každém řádku. První řádek musí obsahovat názvy sloupců pro web, uživatelské jméno a heslo."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter en CSV-fil fra din adgangskodeadministrator. Brug én række pr. login og kolonneoverskrifter til websted, brugernavn og adgangskode."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportiere eine CSV-Datei aus deinem Passwortmanager. Verwende eine Zeile pro Anmeldung und Spaltenüberschriften für Website, Benutzername und Passwort."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Εξαγάγετε ένα αρχείο CSV από τη διαχείριση συνθηματικών. Χρησιμοποιήστε μία γραμμή ανά λογαριασμό, με επικεφαλίδες για τον ιστότοπο, το όνομα χρήστη και το συνθηματικό."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export a CSV file from your password manager. Use one login per row and include column names for website, username and password."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta un archivo CSV desde tu gestor de contraseñas. Usa una fila por cuenta y añade encabezados para el sitio web, el nombre de usuario y la contraseña."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta un archivo CSV desde tu administrador de contraseñas. Usa una fila por cuenta y agrega encabezados para el sitio web, el nombre de usuario y la contraseña."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta un archivo CSV desde tu gestor de contraseñas. Usa una fila por cuenta y añade encabezados para el sitio web, el nombre de usuario y la contraseña."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta un archivo CSV desde tu administrador de contraseñas. Usa una fila por cuenta y agrega encabezados para el sitio web, el nombre de usuario y la contraseña."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vie tiedot salasananhallinnasta CSV-tiedostoon. Käytä omaa riviä kullekin tilille ja nimeä verkkosivuston, käyttäjätunnuksen ja salasanan sarakkeet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportez un fichier CSV depuis votre gestionnaire de mots de passe. Prévoyez une ligne par compte et des en-têtes de colonne pour le site web, le nom d’utilisateur et le mot de passe."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportez un fichier CSV à partir de votre gestionnaire de mots de passe. Prévoyez une ligne par compte et des en-têtes de colonne pour le site Web, le nom d’utilisateur et le mot de passe."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "પાસવર્ડ મૅનેજરમાંથી CSV ફાઇલ એક્સપોર્ટ કરો. દરેક પંક્તિમાં એક લૉગિન રાખો. પહેલી પંક્તિમાં વેબસાઇટ, યુઝરનેમ અને પાસવર્ડ કૉલમનાં નામ લખો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לייצא ממנהל הסיסמאות קובץ CSV עם שורה נפרדת לכל חשבון וכותרות לעמודות האתר, שם המשתמש והסיסמה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अपने पासवर्ड मैनेजर से CSV फ़ाइल एक्सपोर्ट करें। हर पंक्ति में एक लॉगिन रखें और पहली पंक्ति में वेबसाइट, यूज़रनेम और पासवर्ड के कॉलम का नाम लिखें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvezite CSV datoteku iz upravitelja lozinki. U svaki redak stavite podatke za jednu prijavu. Dodajte zaglavlja stupaca za web-stranicu, korisničko ime i lozinku."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportáljon CSV-fájlt a jelszókezelőből. Minden fiók adatai külön sorba kerüljenek. Az első sorban adja meg a webhely, a felhasználónév és a jelszó oszlopának nevét."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekspor file CSV dari pengelola kata sandi. Gunakan satu baris per akun dan beri judul pada kolom situs web, nama pengguna, dan kata sandi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esporta un file CSV dal gestore di password. Usa una riga per ogni account e specifica le intestazioni delle colonne per sito web, nome utente e password."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワード管理アプリからCSVファイルを書き出してください。先頭行にWebサイト、ユーザ名、パスワードの列名を入れ、ログイン情報は1行につき1件にします。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಪಾಸ್‌ವರ್ಡ್ ನಿರ್ವಾಹಕದಿಂದ CSV ಫೈಲ್ ರಫ್ತು ಮಾಡಿ. ಪ್ರತಿ ಸಾಲಿನಲ್ಲಿ ಒಂದು ಲಾಗಿನ್ ಇರಲಿ. ವೆಬ್‌ಸೈಟ್, ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಕಾಲಮ್‌ಗಳಿಗೆ ಮೊದಲ ಸಾಲಿನಲ್ಲಿ ಶೀರ್ಷಿಕೆ ನೀಡಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "암호 관리자에서 CSV 파일을 내보내세요. 첫 줄에는 웹사이트, 사용자 이름, 암호 등의 열 이름을 넣고, 이후에는 한 줄에 하나씩 로그인 정보를 넣으세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "പാസ്‌വേഡ് മാനേജറിൽ നിന്ന് ഒരു CSV ഫയൽ എക്‌സ്‌പോർട്ട് ചെയ്യുക. ഓരോ വരിയിലും ഒരു അക്കൗണ്ടിന്റെ ലോഗിൻ വിവരങ്ങൾ നൽകുക. വെബ്‌സൈറ്റ്, ഉപയോക്തൃനാമം, പാസ്‌വേഡ് എന്നീ കോളങ്ങൾക്ക് തലക്കെട്ടുകൾ നൽകുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पासवर्ड मॅनेजरमधून CSV फाईल एक्सपोर्ट करा. प्रत्येक ओळीत एक लॉगिन ठेवा. पहिल्या ओळीत वेबसाइट, वापरकर्तानाव आणि पासवर्ड या स्तंभांची नावे द्या."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksport fail CSV daripada pengurus kata laluan anda. Gunakan satu baris bagi setiap akaun dan sertakan tajuk lajur untuk laman web, nama pengguna dan kata laluan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter en CSV-fil fra passordbehandleren. Bruk én rad per pålogging og kolonneoverskrifter for nettsted, brukernavn og passord."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporteer een CSV-bestand uit je wachtwoordbeheerder. Gebruik één rij per account en kolomkoppen voor website, gebruikersnaam en wachtwoord."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ପାସୱାର୍ଡ ମ୍ୟାନେଜର୍‌ରୁ CSV ଫାଇଲ୍ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ। ପ୍ରତି ଧାଡ଼ିରେ ଗୋଟିଏ ଲଗ୍‌ଇନ୍ ରଖନ୍ତୁ। ପ୍ରଥମ ଧାଡ଼ିରେ ୱେବସାଇଟ୍, ୟୁଜରନେମ୍ ଓ ପାସୱାର୍ଡ କଲମ୍‌ର ନାମ ଦିଅନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਪਾਸਵਰਡ ਮੈਨੇਜਰ ਤੋਂ CSV ਫ਼ਾਈਲ ਐਕਸਪੋਰਟ ਕਰੋ। ਹਰ ਕਤਾਰ ਵਿੱਚ ਇੱਕ ਲੌਗਇਨ ਰੱਖੋ। ਪਹਿਲੀ ਕਤਾਰ ਵਿੱਚ ਵੈੱਬਸਾਈਟ, ਵਰਤੋਂਕਾਰ ਨਾਂ ਤੇ ਪਾਸਵਰਡ ਵਾਲੇ ਕਾਲਮਾਂ ਦੇ ਨਾਂ ਲਿਖੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyeksportuj plik CSV z menedżera haseł. Umieść dane każdego konta w osobnym wierszu. W pierwszym wierszu podaj nazwy kolumn z witryną, nazwą użytkownika i hasłem."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporte um arquivo CSV do gerenciador de senhas. Use uma linha por login e inclua cabeçalhos para as colunas de site, nome de usuário e senha."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporte um ficheiro CSV do gestor de palavras-passe. Use uma linha por conta e inclua cabeçalhos nas colunas de site, nome de utilizador e palavra-passe."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportă un fișier CSV din managerul de parole. Folosește câte un rând pentru fiecare cont și include pe primul rând denumirile coloanelor pentru site, nume de utilizator și parolă."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Экспортируйте данные из менеджера паролей в CSV. В первой строке укажите названия столбцов для сайта, имени пользователя и пароля. Каждый логин разместите в отдельной строке."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zo správcu hesiel exportujte súbor CSV s jedným účtom v každom riadku. Prvý riadok musí obsahovať názvy stĺpcov pre web, užívateľské meno a heslo."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iz upravitelja gesel izvozite datoteko CSV. V vsako vrstico vnesite podatke za eno prijavo. Dodajte imena stolpcev za spletno mesto, uporabniško ime in geslo."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportera en CSV-fil från lösenordshanteraren. Använd en rad per inloggning och ange kolumnrubriker för webbplats, användarnamn och lösenord."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "கடவுச்சொல் நிர்வாகியிலிருந்து CSV கோப்பை ஏற்றுமதி செய்யவும். ஒவ்வொரு வரியிலும் ஓர் உள்நுழைவு இருக்க வேண்டும். இணையதளம், பயனர் பெயர், கடவுச்சொல் ஆகிய நெடுவரிசைகளின் தலைப்புகளை முதல் வரியில் இடவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "మీ పాస్‌వర్డ్ మేనేజర్ నుంచి CSV ఫైల్‌ను ఎగుమతి చేయండి. ఒక్కో వరుసలో ఒక ఖాతా లాగిన్ వివరాలను ఉంచండి. వెబ్‌సైట్, యూజర్‌నేమ్, పాస్‌వర్డ్ కాలమ్‌లకు పేర్లు ఇవ్వండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ส่งออกไฟล์ CSV จากเครื่องมือจัดการรหัสผ่าน ให้แต่ละแถวมีข้อมูลเข้าสู่ระบบหนึ่งชุด และระบุชื่อคอลัมน์เว็บไซต์ ชื่อผู้ใช้ และรหัสผ่านในแถวแรก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parola yöneticinizden bir CSV dosyası dışa aktarın. Her giriş ayrı bir satırda olmalı. İlk satıra web sitesi, kullanıcı adı ve parola sütunlarının adlarını ekleyin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Експортуйте файл CSV з менеджера паролів. Укажіть заголовки стовпців для сайту, імені користувача й пароля. Кожен логін має бути в окремому рядку."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اپنے پاس ورڈ مینیجر سے CSV فائل ایکسپورٹ کریں۔ ہر قطار میں ایک لاگ اِن رکھیں اور پہلی قطار میں ویب سائٹ، صارف نام اور پاس ورڈ کے کالموں کے نام لکھیں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xuất tệp CSV từ trình quản lý mật khẩu. Mỗi hàng chứa một thông tin đăng nhập. Hàng đầu tiên phải có tên cột trang web, tên người dùng và mật khẩu."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从密码管理器导出 CSV 文件。每行对应一个登录项，首行应标明网址、用户名和密码等列名。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請從密碼管理工具匯出 CSV 檔案。每列一筆登入資料，第一列須包含網站、使用者名稱和密碼等欄位名稱。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請從密碼管理工具輸出 CSV 檔案。每列一筆登入資料，第一列須包含網站、用戶名稱和密碼等欄位名稱。"
-          }
-        }
-      }
-    },
     "Export a smaller CSV file and try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -52959,341 +51954,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "輸出保險庫副本…"
-          }
-        }
-      }
-    },
-    "Export your logins as CSV in the 1Password desktop app. Save attachments separately." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "في تطبيق 1Password للكمبيوتر، صدّر بيانات الدخول بتنسيق CSV واحفظ المرفقات على حدة."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "কম্পিউটারের 1Password অ্যাপ থেকে লগইন তথ্য CSV হিসেবে এক্সপোর্ট করুন। সংযুক্ত ফাইলগুলো আলাদা করে সেভ করুন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A l’app d’escriptori de l’1Password, exporta les dades d’accés en CSV. Desa els adjunts per separat."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V počítačové aplikaci 1Password exportujte přihlašovací údaje do CSV. Přílohy uložte zvlášť."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter dine loginoplysninger som CSV i 1Password på computeren. Gem bilag separat."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportiere die Anmeldedaten in der Desktop-App von 1Password als CSV-Datei. Sichere Anhänge separat."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Στο 1Password στον υπολογιστή σας, εξαγάγετε τα στοιχεία σύνδεσης σε CSV. Αποθηκεύστε τα συνημμένα ξεχωριστά."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export your logins as CSV in the 1Password desktop app. Save attachments separately."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En la app de escritorio de 1Password, exporta tus datos de acceso en formato CSV. Guarda los adjuntos por separado."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En la app de escritorio de 1Password, exporta tus datos de inicio de sesión en formato CSV. Guarda los archivos adjuntos por separado."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En la app de escritorio de 1Password, exporta tus datos de acceso en formato CSV. Guarda los adjuntos por separado."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En la app de escritorio de 1Password, exporta tus datos de inicio de sesión en formato CSV. Guarda los archivos adjuntos por separado."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vie kirjautumistiedot CSV-tiedostoon 1Passwordin työpöytäversiossa. Tallenna liitteet erikseen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans l’app de bureau 1Password, exportez vos identifiants au format CSV. Enregistrez les pièces jointes séparément."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans l’app de bureau 1Password, exportez vos identifiants de connexion au format CSV. Enregistrez les pièces jointes séparément."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "કમ્પ્યુટર પર 1Password ઍપમાંથી લૉગિન વિગતો CSV તરીકે એક્સપોર્ટ કરો. જોડાણો અલગ સાચવો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ביישום 1Password במחשב יש לייצא את פרטי ההתחברות כקובץ CSV ולשמור את הקבצים המצורפים בנפרד."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कंप्यूटर पर 1Password ऐप से लॉगिन विवरण CSV में एक्सपोर्ट करें। अटैचमेंट अलग से सहेजें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "U aplikaciji 1Password na računalu izvezite podatke za prijavu u CSV datoteku. Privitke spremite zasebno."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A 1Password asztali alkalmazásban exportálja a bejelentkezési adatokat CSV-fájlba. A mellékleteket külön mentse."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekspor info masuk dalam format CSV dari app 1Password di komputer. Simpan lampiran secara terpisah."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nell’app desktop di 1Password, esporta le credenziali in formato CSV. Salva gli allegati a parte."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "デスクトップ版1Passwordでログイン情報をCSV形式で書き出してください。添付ファイルは別途保存してください。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1Password ಡೆಸ್ಕ್‌ಟಾಪ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು CSV ರೂಪದಲ್ಲಿ ರಫ್ತು ಮಾಡಿ. ಲಗತ್ತುಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಉಳಿಸಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "데스크탑용 1Password에서 로그인 정보를 CSV로 내보내세요. 첨부 파일은 따로 저장하세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1Password ഡെസ്‌ക്‌ടോപ്പ് ആപ്പിൽ ലോഗിൻ വിവരങ്ങൾ CSV ആയി എക്‌സ്‌പോർട്ട് ചെയ്യുക. അറ്റാച്ച്‌മെന്റുകൾ പ്രത്യേകം സേവ് ചെയ്യുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "संगणकावरील 1Password ॲपमधून लॉगिन तपशील CSV स्वरूपात एक्सपोर्ट करा. जोडलेल्या फाईल्स स्वतंत्रपणे जतन करा."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dalam app desktop 1Password, eksport butiran log masuk anda sebagai CSV. Simpan lampiran secara berasingan."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter påloggingsinformasjonen som CSV i 1Password på datamaskinen. Lagre vedlegg separat."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporteer je inloggegevens als CSV-bestand in de desktopapp van 1Password. Bewaar bijlagen apart."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "କମ୍ପ୍ୟୁଟରରେ 1Password ଆପ୍‌ରୁ ଲଗ୍‌ଇନ୍ ବିବରଣୀ CSV ଭାବେ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ। ସଂଲଗ୍ନ ଫାଇଲ୍ ଅଲଗା ସେଭ୍ କରନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਕੰਪਿਊਟਰ ’ਤੇ 1Password ਐਪ ਤੋਂ ਲੌਗਇਨ ਵੇਰਵੇ CSV ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ। ਨੱਥੀ ਫ਼ਾਈਲਾਂ ਵੱਖਰੀਆਂ ਸੇਵ ਕਰੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "W aplikacji 1Password na komputerze wyeksportuj dane logowania do pliku CSV. Załączniki zachowaj osobno."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No app 1Password para computador, exporte os dados de login em CSV. Salve os anexos separadamente."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Na aplicação 1Password para computador, exporte os dados de acesso em CSV. Guarde os anexos em separado."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "În aplicația 1Password de pe computer, exportă datele de autentificare în format CSV. Salvează separat fișierele atașate."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В настольном приложении 1Password экспортируйте логины в CSV. Вложения сохраните отдельно."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V apke 1Password na počítači exportujte prihlasovacie údaje do CSV. Prílohy uložte samostatne."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V namizni aplikaciji 1Password izvozite podatke za prijavo v datoteko CSV. Priloge shranite posebej."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportera dina inloggningsuppgifter som CSV i 1Password på datorn. Spara bilagor separat."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "கணினியில் 1Password செயலியிலிருந்து உள்நுழைவு விவரங்களை CSV கோப்பாக ஏற்றுமதி செய்யவும். இணைப்புகளைத் தனியாகச் சேமிக்கவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1Password డెస్క్‌టాప్ యాప్‌లో మీ లాగిన్ వివరాలను CSVగా ఎగుమతి చేయండి. అటాచ్‌మెంట్‌లను విడిగా సేవ్ చేయండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ส่งออกข้อมูลเข้าสู่ระบบเป็น CSV ในแอป 1Password บนคอมพิวเตอร์ บันทึกไฟล์แนบแยกต่างหาก"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1Password masaüstü uygulamasında giriş bilgilerinizi CSV olarak dışa aktarın. Ekleri ayrı kaydedin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У програмі 1Password на комп’ютері експортуйте логіни у форматі CSV. Вкладення збережіть окремо."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کمپیوٹر پر 1Password ایپ سے لاگ اِن کی تفصیلات CSV فائل میں ایکسپورٹ کریں۔ منسلک فائلیں الگ محفوظ کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xuất thông tin đăng nhập dưới dạng CSV trong ứng dụng 1Password trên máy tính. Lưu riêng các tệp đính kèm."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在电脑版 1Password 中导出登录项，格式选 CSV。附件需另行保存。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在電腦版 1Password 將登入資料匯出為 CSV 檔案，附件需另行儲存。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在電腦版 1Password 將登入資料輸出為 CSV 檔案，附件需另行儲存。"
           }
         }
       }
@@ -67039,337 +65699,337 @@
         }
       }
     },
-    "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file." : {
+    "In Edge on your computer, open Passwords and choose Export passwords from the menu." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في Microsoft Edge على الكمبيوتر، افتح «كلمات المرور» واختر «تصدير كلمات المرور» لحفظ ملف CSV على الكمبيوتر."
+            "value" : "افتح «كلمات المرور» في Edge على الكمبيوتر، ثم اختر «تصدير كلمات المرور» من القائمة."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "কম্পিউটারে Microsoft Edge-এর “পাসওয়ার্ড” খুলুন। “পাসওয়ার্ড এক্সপোর্ট করুন” বেছে নিয়ে CSV ফাইলটি কম্পিউটারে সেভ করুন।"
+            "value" : "কম্পিউটারে Edge-এ “পাসওয়ার্ড” খুলুন এবং মেনু থেকে “পাসওয়ার্ড এক্সপোর্ট করুন” বেছে নিন।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A l’ordinador, obre «Contrasenyes» al Microsoft Edge. Tria «Exporta les contrasenyes» per desar un fitxer CSV local."
+            "value" : "A l’Edge de l’ordinador, obre «Contrasenyes» i tria «Exporta les contrasenyes» al menú."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V Microsoft Edgi na počítači otevřete „Hesla“ a vyberte „Exportovat hesla“. Soubor CSV uložte do počítače."
+            "value" : "V prohlížeči Edge na počítači otevřete Hesla a v nabídce zvolte Exportovat hesla."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Adgangskoder i Microsoft Edge på computeren. Vælg Eksportér adgangskoder for at gemme en CSV-fil lokalt."
+            "value" : "Åbn “Adgangskoder” i Edge på computeren, og vælg “Eksportér adgangskoder” i menuen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne in Microsoft Edge auf deinem Computer „Passwörter“. Wähle „Passwörter exportieren“, um eine CSV-Datei lokal zu speichern."
+            "value" : "Öffne in Edge auf deinem Computer „Kennwörter“ und wähle im Menü „Kennwörter exportieren“."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Στο Microsoft Edge στον υπολογιστή σας, ανοίξτε τους κωδικούς πρόσβασης και επιλέξτε εξαγωγή για να αποθηκεύσετε ένα τοπικό αρχείο CSV."
+            "value" : "Στο Edge στον υπολογιστή σας, ανοίξτε τους «Κωδικούς πρόσβασης» και επιλέξτε «Εξαγωγή κωδικών πρόσβασης» από το μενού."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "en-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "en-IN" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge on your computer, open Passwords and choose Export passwords to save a local CSV file."
+            "value" : "In Edge on your computer, open Passwords and choose Export passwords from the menu."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Microsoft Edge, abre «Contraseñas» en el ordenador y elige «Exportar contraseñas» para guardar un archivo CSV local."
+            "value" : "En Edge para ordenador, abre «Contraseñas» y elige «Exportar contraseñas» en el menú."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Microsoft Edge en tu computadora, abre “Contraseñas” y elige “Exportar contraseñas” para guardar un archivo CSV local."
+            "value" : "En tu computadora, abre “Contraseñas” en Edge y elige “Exportar contraseñas” en el menú."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Microsoft Edge, abre «Contraseñas» en el ordenador y elige «Exportar contraseñas» para guardar un archivo CSV local."
+            "value" : "En Edge para ordenador, abre «Contraseñas» y elige «Exportar contraseñas» en el menú."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En Microsoft Edge en tu computadora, abre “Contraseñas” y elige “Exportar contraseñas” para guardar un archivo CSV local."
+            "value" : "En tu computadora, abre “Contraseñas” en Edge y elige “Exportar contraseñas” en el menú."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa tietokoneen Microsoft Edgessä Salasanat ja tallenna CSV-tiedosto tietokoneelle valitsemalla Vie salasanat."
+            "value" : "Avaa tietokoneen Edgessä Salasanat ja valitse valikosta Vie salasanat."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur votre ordinateur, ouvrez « Mots de passe » dans Microsoft Edge et choisissez « Exporter les mots de passe » pour enregistrer un fichier CSV en local."
+            "value" : "Dans Edge sur votre ordinateur, ouvrez « Mots de passe », puis choisissez « Exporter les mots de passe » dans le menu."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sur votre ordinateur, ouvrez « Mots de passe » dans Microsoft Edge et choisissez « Exporter les mots de passe » pour enregistrer un fichier CSV sur l’ordinateur."
+            "value" : "Dans Edge sur votre ordinateur, ouvrez « Mots de passe », puis choisissez « Exporter les mots de passe » dans le menu."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "કમ્પ્યુટર પર Microsoft Edgeમાં “પાસવર્ડ” ખોલો. “પાસવર્ડ એક્સપોર્ટ કરો” પસંદ કરીને CSV ફાઇલ કમ્પ્યુટર પર સાચવો."
+            "value" : "કમ્પ્યુટર પર Edgeમાં “પાસવર્ડ” ખોલો અને મેનૂમાંથી “પાસવર્ડની નિકાસ કરો” પસંદ કરો."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ב‑Microsoft Edge במחשב יש לפתוח את ״סיסמאות״ ולבחור ב״ייצוא סיסמאות״ כדי לשמור קובץ CSV במחשב."
+            "value" : "ב‑Edge במחשב יש לפתוח את ״סיסמאות״ ולבחור ״ייצוא סיסמאות״ בתפריט."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "कंप्यूटर पर Microsoft Edge में “पासवर्ड” खोलें। “पासवर्ड एक्सपोर्ट करें” चुनकर CSV फ़ाइल कंप्यूटर पर सहेजें।"
+            "value" : "कंप्यूटर पर Edge में “पासवर्ड” खोलें और मेनू से “पासवर्ड निर्यात करें” चुनें।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "U pregledniku Microsoft Edge na računalu otvorite Lozinke i odaberite Izvezi lozinke da biste spremili CSV datoteku na računalo."
+            "value" : "U pregledniku Edge na računalu otvorite Lozinke pa na izborniku odaberite Izvezi lozinke."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Számítógépén nyissa meg a Microsoft Edge „Jelszavak” részét, majd a „Jelszavak exportálása” lehetőséggel mentse a CSV-fájlt a gépre."
+            "value" : "A számítógépeden nyisd meg az Edge-ben a Jelszavak lapot, és válaszd a menüből a Jelszavak exportálása lehetőséget."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Di Microsoft Edge pada komputer, buka “Kata Sandi” dan pilih “Ekspor kata sandi” untuk menyimpan file CSV di komputer."
+            "value" : "Di Edge pada komputer, buka Kata Sandi dan pilih Ekspor kata sandi dari menu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Microsoft Edge sul computer, apri “Password” e scegli “Esporta password” per salvare un file CSV in locale."
+            "value" : "In Edge sul computer, apri “Password” e scegli “Esporta password” dal menu."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "パソコンのMicrosoft Edgeで「パスワード」を開き、「パスワードのエクスポート」を選んでCSVファイルをパソコンに保存してください。"
+            "value" : "パソコンのEdgeで「パスワード」を開き、メニューから「パスワードのエクスポート」を選択します。"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Microsoft Edge ತೆರೆಯಿರಿ. ‘ಪಾಸ್‌ವರ್ಡ್‌ಗಳು’ ವಿಭಾಗದಲ್ಲಿ ‘ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ’ ಆಯ್ಕೆಮಾಡಿ CSV ಫೈಲ್ ಅನ್ನು ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಉಳಿಸಿ."
+            "value" : "ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Edge ತೆರೆಯಿರಿ. “ಪಾಸ್‌ವರ್ಡ್‌ಗಳು” ವಿಭಾಗದ ಮೆನುವಿನಲ್ಲಿ “ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ” ಆಯ್ಕೆಮಾಡಿ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "컴퓨터의 Microsoft Edge에서 ‘암호’를 열고 ‘암호 내보내기’를 선택해 CSV 파일을 컴퓨터에 저장하세요."
+            "value" : "컴퓨터의 Edge에서 ‘암호’를 열고 메뉴에서 ‘암호 내보내기’를 선택하세요."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "കമ്പ്യൂട്ടറിൽ Microsoft Edge തുറന്ന് ‘പാസ്‌വേഡുകൾ’ എന്നതിലേക്ക് പോകുക. ‘പാസ്‌വേഡുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യുക’ തിരഞ്ഞെടുത്ത് CSV ഫയൽ കമ്പ്യൂട്ടറിൽ സേവ് ചെയ്യുക."
+            "value" : "കമ്പ്യൂട്ടറിൽ Edge-ൽ “പാസ്‌വേഡുകൾ” തുറന്ന് മെനുവിൽ നിന്ന് “പാസ്‌വേഡുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യുക” തിരഞ്ഞെടുക്കുക."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "संगणकावर Microsoft Edge मध्ये “पासवर्ड” उघडा. “पासवर्ड एक्सपोर्ट करा” निवडून CSV फाईल संगणकावर जतन करा."
+            "value" : "संगणकावर Edge मध्ये “पासवर्ड” उघडा आणि मेनूमधून “पासवर्ड निर्यात करा” निवडा."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dalam Microsoft Edge pada komputer, buka Kata laluan dan pilih Eksport kata laluan untuk menyimpan fail CSV pada komputer."
+            "value" : "Dalam Edge pada komputer anda, buka Kata Laluan dan pilih Eksport kata laluan daripada menu."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Passord i Microsoft Edge på datamaskinen. Velg Eksporter passord for å lagre en CSV-fil lokalt."
+            "value" : "Åpne «Passord» i Edge på datamaskinen og velg «Eksporter passord» i menyen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open ‘Wachtwoorden’ in Microsoft Edge op je computer. Kies ‘Wachtwoorden exporteren’ om een CSV-bestand lokaal te bewaren."
+            "value" : "Open ‘Wachtwoorden’ in Edge op je computer en kies ‘Wachtwoorden exporteren’ in het menu."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "କମ୍ପ୍ୟୁଟରରେ Microsoft Edgeରେ “ପାସୱାର୍ଡ” ଖୋଲନ୍ତୁ। “ପାସୱାର୍ଡ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ” ବାଛି କମ୍ପ୍ୟୁଟରରେ CSV ଫାଇଲ୍ ସେଭ୍ କରନ୍ତୁ।"
+            "value" : "କମ୍ପ୍ୟୁଟରରେ Edge ରେ “ପାସୱାର୍ଡ” ଖୋଲନ୍ତୁ ଏବଂ ମେନୁରୁ “ପାସୱାର୍ଡ ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ” ବାଛନ୍ତୁ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਕੰਪਿਊਟਰ ’ਤੇ Microsoft Edge ਵਿੱਚ “ਪਾਸਵਰਡ” ਖੋਲ੍ਹੋ। “ਪਾਸਵਰਡ ਐਕਸਪੋਰਟ ਕਰੋ” ਚੁਣ ਕੇ CSV ਫ਼ਾਈਲ ਕੰਪਿਊਟਰ ’ਤੇ ਸੇਵ ਕਰੋ।"
+            "value" : "ਕੰਪਿਊਟਰ ’ਤੇ Edge ਵਿੱਚ “ਪਾਸਵਰਡ” ਖੋਲ੍ਹੋ ਅਤੇ ਮੀਨੂ ਵਿੱਚੋਂ “ਪਾਸਵਰਡ ਐਕਸਪੋਰਟ ਕਰੋ” ਚੁਣੋ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W Microsoft Edge na komputerze otwórz „Hasła” i wybierz „Eksportuj hasła”, aby zapisać plik CSV na komputerze."
+            "value" : "W przeglądarce Edge na komputerze otwórz Hasła i wybierz z menu opcję Eksportuj hasła."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Microsoft Edge do computador, abra “Senhas” e escolha “Exportar senhas” para salvar um arquivo CSV no dispositivo."
+            "value" : "No Edge do computador, abra “Senhas” e escolha “Exportar senhas” no menu."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Microsoft Edge do computador, abra “Palavras-passe” e escolha “Exportar palavras-passe” para guardar um ficheiro CSV localmente."
+            "value" : "No Edge do computador, abra «Palavras-passe» e escolha «Exportar palavras-passe» no menu."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "În Microsoft Edge pe computer, deschide „Parole” și alege „Exportați parolele” pentru a salva local fișierul CSV."
+            "value" : "În Edge pe computer, deschideți Parole și alegeți Exportați parolele din meniu."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В Microsoft Edge на компьютере откройте «Пароли» и выберите «Экспорт паролей», чтобы сохранить CSV на компьютере."
+            "value" : "В Edge на компьютере откройте раздел «Пароли» и выберите в меню «Экспорт паролей»."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V prehliadači Microsoft Edge na počítači otvorte „Heslá“ a vyberte „Exportovať heslá“. Súbor CSV uložte do počítača."
+            "value" : "V prehliadači Edge na počítači otvorte Heslá a v ponuke vyberte Exportovať heslá."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V brskalniku Microsoft Edge v računalniku odprite razdelek Gesla in izberite Izvozi gesla, da datoteko CSV shranite v računalnik."
+            "value" : "V brskalniku Edge v računalniku odpri Gesla in v meniju izberi Izvozi gesla."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Lösenord i Microsoft Edge på datorn och välj Exportera lösenord för att spara en CSV-fil lokalt."
+            "value" : "Öppna ”Lösenord” i Edge på datorn och välj ”Exportera lösenord” i menyn."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "கணினியில் Microsoft Edge-இல் ‘கடவுச்சொற்கள்’ பகுதியைத் திறக்கவும். ‘கடவுச்சொற்களை ஏற்றுமதி செய்’ என்பதைத் தேர்ந்தெடுத்து CSV கோப்பைக் கணினியில் சேமிக்கவும்."
+            "value" : "கணினியில் Edge உலாவியில் “கடவுச்சொற்கள்” பகுதியைத் திறந்து, மெனுவில் “கடவுச்சொற்களை ஏற்றுமதி செய்” என்பதைத் தேர்ந்தெடுக்கவும்."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "కంప్యూటర్‌లో Microsoft Edge తెరిచి “పాస్‌వర్డ్‌లు” విభాగానికి వెళ్లండి. “పాస్‌వర్డ్‌లను ఎగుమతి చేయండి” ఎంచుకుని CSV ఫైల్‌ను కంప్యూటర్‌లో సేవ్ చేయండి."
+            "value" : "కంప్యూటర్‌లో Edgeలో “పాస్‌వర్డ్‌లు” తెరిచి, మెనూ నుంచి “పాస్‌వర్డ్‌లను ఎగుమతి చేయండి” ఎంచుకోండి."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เปิด “รหัสผ่าน” ใน Microsoft Edge บนคอมพิวเตอร์ แล้วเลือก “ส่งออกรหัสผ่าน” เพื่อบันทึกไฟล์ CSV ไว้ในเครื่อง"
+            "value" : "ใน Edge บนคอมพิวเตอร์ ให้เปิดรหัสผ่าน แล้วเลือกส่งออกรหัสผ่านจากเมนู"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilgisayarınızda Microsoft Edge’in “Parolalar” bölümünü açın. CSV dosyasını bilgisayarınıza kaydetmek için “Parolaları dışarı aktar”ı seçin."
+            "value" : "Bilgisayarınızda Edge’i açıp Parolalar’a gidin. Menüden Parolaları dışa aktar’ı seçin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У Microsoft Edge на комп’ютері відкрийте «Паролі» й виберіть «Експортувати паролі», щоб зберегти CSV на комп’ютері."
+            "value" : "В Edge на комп’ютері відкрийте розділ «Паролі» й виберіть у меню «Експортувати паролі»."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "کمپیوٹر پر Microsoft Edge میں ”پاس ورڈز“ کھولیں۔ CSV فائل کمپیوٹر پر محفوظ کرنے کے لیے ”پاس ورڈ ایکسپورٹ کریں“ منتخب کریں۔"
+            "value" : "کمپیوٹر پر Edge میں ”پاس ورڈز“ کھولیں اور مینیو سے ”پاس ورڈز برآمد کریں“ منتخب کریں۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trong Microsoft Edge trên máy tính, hãy mở “Mật khẩu” và chọn “Xuất mật khẩu” để lưu tệp CSV vào máy."
+            "value" : "Trong Edge trên máy tính, mở mục Mật khẩu và chọn Xuất mật khẩu trong menu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在电脑版 Microsoft Edge 中打开「密码」，选择「导出密码」，将 CSV 文件保存在本机。"
+            "value" : "在电脑上打开 Edge，进入「密码」，在菜单中选择「导出密码」。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在電腦版 Microsoft Edge 中開啟「密碼」，選擇「匯出密碼」，將 CSV 檔案儲存到電腦。"
+            "value" : "在電腦版 Edge 中開啟「密碼」，從選單中選擇「匯出密碼」。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在電腦版 Microsoft Edge 中打開「密碼」，選擇「輸出密碼」，將 CSV 檔案儲存到電腦。"
+            "value" : "在電腦版 Edge 開啟「密碼」，從選單中選擇「匯出密碼」。"
           }
         }
       }
@@ -67705,6 +66365,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Mac 的「密碼」App 中，從「檔案」選單將所選或所有密碼輸出為 CSV 檔案。"
+          }
+        }
+      }
+    },
+    "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "في تطبيق Bitwarden على الويب، انتقل إلى «الإعدادات» ← «تصدير». اختر خزنة ثم اختر تنسيق ‎.csv‎."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden ওয়েব অ্যাপে “সেটিংস” → “এক্সপোর্ট” খুলুন। একটি ভল্ট বেছে নিয়ে .csv ফরম্যাট নির্বাচন করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A l’aplicació web de Bitwarden, ves a «Configuració» → «Exporta». Selecciona una caixa forta i tria el format .csv."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ve webové aplikaci Bitwarden otevřete Nastavení → Exportovat. Vyberte trezor a formát .csv."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå til “Indstillinger” → “Eksportér” i Bitwardens webapp. Vælg en boks og formatet .csv."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne in der Bitwarden-Web-App „Einstellungen“ → „Exportieren“. Wähle einen Tresor und das Format .csv aus."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στην εφαρμογή web του Bitwarden, μεταβείτε στις «Ρυθμίσεις» → «Εξαγωγή». Επιλέξτε μια θυρίδα και τη μορφή .csv."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Bitwarden web app, go to Settings → Export, select a vault and choose .csv."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la aplicación web de Bitwarden, ve a «Configuración» → «Exportar». Selecciona una caja fuerte y elige el formato .csv."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la app web de Bitwarden, ve a “Configuración” → “Exportar”. Selecciona una bóveda y elige el formato .csv."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la aplicación web de Bitwarden, ve a «Configuración» → «Exportar». Selecciona una caja fuerte y elige el formato .csv."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la app web de Bitwarden, ve a “Configuración” → “Exportar”. Selecciona una bóveda y elige el formato .csv."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse Bitwardenin verkkosovelluksessa Asetukset → Vie. Valitse holvi ja tiedostomuodoksi .csv."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’application web Bitwarden, ouvrez « Paramètres » → « Exporter ». Sélectionnez un coffre et choisissez le format .csv."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans l’application web Bitwarden, ouvrez « Paramètres » → « Exporter ». Sélectionnez un coffre et choisissez le format .csv."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden વેબ ઍપમાં “સેટિંગ્સ” → “નિકાસ કરો” પર જાઓ. વૉલ્ટ પસંદ કરો અને પછી .csv ફૉર્મેટ પસંદ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביישום האינטרנט של Bitwarden יש לעבור אל ״הגדרות״ ← ״ייצוא״, לבחור כספת ואז לבחור בפורמט ‎.csv‎."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden वेब ऐप में “सेटिंग्स” → “निर्यात करें” पर जाएँ। वॉल्ट चुनें, फिर .csv फ़ॉर्मैट चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U web-aplikaciji Bitwarden otvorite Postavke → Izvoz. Odaberite trezor i format .csv."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Bitwarden webalkalmazásban nyisd meg a Beállítások → Exportálás menüpontot. Válassz egy széfet, majd a .csv formátumot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di aplikasi web Bitwarden, buka Pengaturan → Ekspor. Pilih brankas lalu pilih format .csv."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nell’app web di Bitwarden, vai su “Impostazioni” → “Esporta”. Seleziona una cassaforte e scegli il formato .csv."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwardenのウェブアプリで「設定」→「エクスポート」を開き、保管庫を選んでから .csv を選択します。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden ವೆಬ್ ಆ್ಯಪ್‌ನಲ್ಲಿ “ಸೆಟ್ಟಿಂಗ್‌ಗಳು” → “ರಫ್ತು” ತೆರೆಯಿರಿ. ವಾಲ್ಟ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ .csv ಸ್ವರೂಪವನ್ನು ಆರಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden 웹 앱에서 ‘설정’ → ‘내보내기’로 이동해 보관함을 선택하고 .csv 형식을 고르세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden വെബ് ആപ്പിൽ “ക്രമീകരണങ്ങൾ” → “എക്‌സ്‌പോർട്ട്” തുറക്കുക. ഒരു വോൾട്ട് തിരഞ്ഞെടുത്ത് .csv ഫോർമാറ്റ് തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden वेब ॲपमध्ये “सेटिंग्ज” → “निर्यात करा” उघडा. व्हॉल्ट निवडा आणि नंतर .csv स्वरूप निवडा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dalam app web Bitwarden, pergi ke Tetapan → Eksport. Pilih peti besi dan format .csv."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå til «Innstillinger» → «Eksporter» i nettappen til Bitwarden. Velg et hvelv og formatet .csv."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ga in de webapp van Bitwarden naar ‘Instellingen’ → ‘Exporteren’. Selecteer een kluis en kies de indeling .csv."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden ୱେବ୍ ଆପ୍‌ରେ “ସେଟିଂସ୍” → “ଏକ୍ସପୋର୍ଟ” ଖୋଲନ୍ତୁ। ଏକ ଭଲ୍ଟ ବାଛି ତା’ପରେ .csv ଫର୍ମାଟ୍ ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden ਵੈੱਬ ਐਪ ਵਿੱਚ “ਸੈਟਿੰਗਾਂ” → “ਐਕਸਪੋਰਟ” ਖੋਲ੍ਹੋ। ਵਾਲਟ ਚੁਣੋ, ਫਿਰ .csv ਫਾਰਮੈਟ ਚੁਣੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W aplikacji internetowej Bitwarden przejdź do Ustawienia → Eksport. Wybierz sejf i format .csv."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No app web do Bitwarden, acesse “Configurações” → “Exportar”. Selecione um cofre e escolha o formato .csv."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na aplicação web do Bitwarden, aceda a «Definições» → «Exportar». Selecione um cofre e escolha o formato .csv."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "În aplicația web Bitwarden, accesați Setări → Export. Selectați un seif și alegeți formatul .csv."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В веб-приложении Bitwarden откройте «Настройки» → «Экспорт». Выберите хранилище и формат .csv."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vo webovej aplikácii Bitwarden prejdite na Nastavenia → Exportovať. Vyberte trezor a formát .csv."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V spletni aplikaciji Bitwarden odpri Nastavitve → Izvoz. Izberi trezor in obliko zapisa .csv."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gå till ”Inställningar” → ”Exportera” i Bitwardens webbapp. Välj ett valv och formatet .csv."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden இணையச் செயலியில் “அமைப்புகள்” → “ஏற்றுமதி” என்பதைத் திறக்கவும். பெட்டகத்தைத் தேர்ந்தெடுத்து, .csv வடிவத்தைத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden వెబ్ యాప్‌లో “సెట్టింగ్‌లు” → “ఎగుమతి” తెరవండి. వాల్ట్‌ను ఎంచుకుని, ఆపై .csv ఫార్మాట్‌ను ఎంచుకోండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ในเว็บแอป Bitwarden ให้ไปที่การตั้งค่า → ส่งออก เลือกคลังแล้วเลือกรูปแบบ .csv"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden web uygulamasında Ayarlar → Dışa aktar yolunu izleyin. Bir kasa ve ardından .csv biçimini seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вебзастосунку Bitwarden відкрийте «Налаштування» → «Експорт». Виберіть сховище й формат .csv."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitwarden کی ویب ایپ میں ”ترتیبات“ ← ”برآمد کریں“ کھولیں، والٹ منتخب کریں اور ‎.csv‎ فارمیٹ چنیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong ứng dụng web Bitwarden, vào Cài đặt → Xuất. Chọn một kho rồi chọn định dạng .csv."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Bitwarden 网页版打开「设置」→「导出」，选择密码库和 .csv 格式。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Bitwarden 網頁版開啟「設定」→「匯出」，選取密碼庫，再選擇 .csv 格式。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Bitwarden 網頁版開啟「設定」→「匯出」，選擇密碼庫及 .csv 格式。"
           }
         }
       }
@@ -71391,341 +70386,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "登入資料、備忘錄和相片都儲存在此裝置，毋須註冊，離線也能查看。"
-          }
-        }
-      }
-    },
-    "Keep the export private" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حافظ على سرية الملف المصدّر"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এক্সপোর্ট করা ফাইল গোপন রাখুন"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protegeix el fitxer exportat"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chraňte exportovaný soubor"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beskyt den eksporterede fil"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportdatei schützen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Προστατεύστε το αρχείο εξαγωγής"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the export private"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protege el archivo exportado"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protege el archivo exportado"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protege el archivo exportado"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protege el archivo exportado"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suojaa viety tiedosto"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protégez le fichier exporté"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Protégez le fichier exporté"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "એક્સપોર્ટ કરેલી ફાઇલ ખાનગી રાખો"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "שמירה על פרטיות הקובץ"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक्सपोर्ट की गई फ़ाइल निजी रखें"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaštitite izvezenu datoteku"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Óvja az exportált fájlt"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rahasiakan file hasil ekspor"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proteggi il file esportato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "書き出したファイルは厳重に管理してください"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ರಫ್ತು ಮಾಡಿದ ಫೈಲ್ ಖಾಸಗಿಯಾಗಿಡಿ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내보낸 파일을 안전하게 보관하세요"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "എക്‌സ്‌പോർട്ട് ചെയ്ത ഫയൽ രഹസ്യമായി സൂക്ഷിക്കുക"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "एक्सपोर्ट केलेली फाईल गोपनीय ठेवा"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lindungi fail yang dieksport"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beskytt den eksporterte filen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Houd het exportbestand privé"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏକ୍ସପୋର୍ଟ ଫାଇଲ୍ ଗୋପନ ରଖନ୍ତୁ"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਐਕਸਪੋਰਟ ਕੀਤੀ ਫ਼ਾਈਲ ਗੁਪਤ ਰੱਖੋ"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chroń wyeksportowany plik"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantenha o arquivo exportado em sigilo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proteja o ficheiro exportado"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Păstrează confidențial fișierul exportat"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Защитите экспортированные данные"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chráňte exportovaný súbor"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaščitite izvoženo datoteko"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skydda den exporterade filen"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ஏற்றுமதி செய்த கோப்பைத் தனிப்பட்டதாக வைக்கவும்"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఎగుమతి చేసిన ఫైల్‌ను గోప్యంగా ఉంచండి"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เก็บไฟล์ที่ส่งออกเป็นความลับ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dışa aktarılan dosyayı gizli tutun"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Захистіть експортований файл"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ایکسپورٹ کی گئی فائل نجی رکھیں"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giữ kín tệp đã xuất"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请保护导出文件"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請妥善保管匯出的檔案"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請妥善保管輸出的檔案"
           }
         }
       }
@@ -85804,6 +84464,341 @@
         }
       }
     },
+    "New logins are selected automatically. You decide how to handle conflicts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحدَّد بيانات تسجيل الدخول الجديدة تلقائيًا. أنت تختار كيفية حل التعارضات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "নতুন লগইন তথ্য স্বয়ংক্রিয়ভাবে বেছে নেওয়া হয়। আগের তথ্যের সঙ্গে অমিল থাকলে কী করবেন তা আপনি ঠিক করবেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les dades d’accés noves se seleccionen automàticament. Tu decideixes com resoldre els conflictes."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové přihlašovací údaje se vyberou automaticky. O řešení konfliktů rozhodujete vy."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nye loginoplysninger vælges automatisk. Du bestemmer, hvordan konflikter skal løses."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Anmeldedaten werden automatisch ausgewählt. Du entscheidest, wie du Konflikte löst."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Τα νέα στοιχεία σύνδεσης επιλέγονται αυτόματα. Εσείς αποφασίζετε πώς θα επιλύσετε τυχόν διενέξεις."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New logins are selected automatically. You decide how to handle conflicts."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos de acceso nuevos se seleccionan automáticamente. Tú decides cómo resolver los conflictos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nuevos datos de inicio de sesión se seleccionan automáticamente. Tú decides cómo resolver los conflictos."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los datos de acceso nuevos se seleccionan automáticamente. Tú decides cómo resolver los conflictos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los nuevos datos de inicio de sesión se seleccionan automáticamente. Tú decides cómo resolver los conflictos."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uudet kirjautumistiedot valitaan automaattisesti. Päätät itse, miten ristiriidat ratkaistaan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux identifiants sont sélectionnés automatiquement. En cas de conflit, vous choisissez la marche à suivre."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les nouveaux identifiants sont sélectionnés automatiquement. En cas de conflit, vous choisissez la marche à suivre."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "નવી લૉગિન વિગતો આપમેળે પસંદ થાય છે. અગાઉની વિગતો સાથે મેળ ન ખાય તો શું કરવું તે તમે નક્કી કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי התחברות חדשים נבחרים אוטומטית. במקרה של התנגשות, הבחירה כיצד לטפל בה היא שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नए लॉगिन अपने आप चुन लिए जाते हैं। अगर कोई जानकारी पहले से सहेजी गई जानकारी से अलग है, तो आप तय करेंगे कि क्या करना है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novi podaci za prijavu odabiru se automatski. Vi odlučujete kako riješiti sukobe."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az új bejelentkezési adatokat az app automatikusan kijelöli. Te döntöd el, hogyan oldod fel az ütközéseket."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info masuk baru dipilih secara otomatis. Anda menentukan cara menangani konflik."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le nuove credenziali vengono selezionate automaticamente. Decidi tu come gestire i conflitti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいログイン情報は自動で選択されます。既存の情報と競合する場合は、処理方法を選べます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಹೊಸ ಲಾಗಿನ್ ವಿವರಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಯ್ಕೆಯಾಗುತ್ತವೆ. ಹಿಂದಿನ ವಿವರಗಳೊಂದಿಗೆ ಹೊಂದಿಕೆಯಾಗದಿದ್ದರೆ ಏನು ಮಾಡಬೇಕೆಂದು ನೀವೇ ನಿರ್ಧರಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 로그인 정보는 자동으로 선택됩니다. 기존 정보와 충돌하는 항목은 처리 방법을 직접 선택할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പുതിയ ലോഗിൻ വിവരങ്ങൾ സ്വയമേവ തിരഞ്ഞെടുക്കും. നിലവിലെ വിവരങ്ങളുമായി പൊരുത്തപ്പെടാത്തവ എങ്ങനെ കൈകാര്യം ചെയ്യണമെന്ന് നിങ്ങൾക്ക് തീരുമാനിക്കാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "नवीन लॉगिन तपशील आपोआप निवडले जातात. आधीच्या तपशिलांशी ते जुळत नसल्यास काय करायचे ते तुम्ही ठरवा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Butiran log masuk baharu dipilih secara automatik. Anda tentukan cara menyelesaikan konflik."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ny påloggingsinformasjon velges automatisk. Du bestemmer hvordan konflikter skal løses."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe inloggegevens worden automatisch geselecteerd. Je bepaalt zelf hoe je conflicten oplost."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ନୂଆ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ଆପେଆପେ ଚୟନ ହୁଏ। ପୂର୍ବ ବିବରଣୀ ସହ ମେଳ ନ ଖାଇଲେ କ’ଣ କରିବେ ତାହା ଆପଣ ସ୍ଥିର କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਨਵੇਂ ਲੌਗਇਨ ਵੇਰਵੇ ਆਪਣੇ ਆਪ ਚੁਣੇ ਜਾਂਦੇ ਹਨ। ਜੇ ਵੇਰਵੇ ਪਹਿਲਾਂ ਤੋਂ ਸਾਂਭੇ ਵੇਰਵਿਆਂ ਨਾਲ ਮੇਲ ਨਾ ਖਾਣ ਤਾਂ ਤੁਸੀਂ ਫ਼ੈਸਲਾ ਕਰੋ ਕਿ ਕੀ ਕਰਨਾ ਹੈ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nowe dane logowania są zaznaczane automatycznie. Ty decydujesz, jak rozwiązać konflikty."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os novos logins são selecionados automaticamente. Você decide como resolver os conflitos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os novos dados de acesso são selecionados automaticamente. Se houver conflitos, decide como os resolver."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datele de autentificare noi sunt selectate automat. Dvs. decideți cum se rezolvă conflictele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые данные для входа выбираются автоматически. Как поступить с конфликтующими записями, решаете вы."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové prihlasovacie údaje sa vyberú automaticky. O riešení konfliktov rozhodujete vy."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Novi podatki za prijavo se izberejo samodejno. O tem, kako razrešiti spore, odločiš ti."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nya inloggningsuppgifter markeras automatiskt. Du bestämmer hur konflikter ska hanteras."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "புதிய உள்நுழைவு விவரங்கள் தானாகத் தேர்ந்தெடுக்கப்படும். ஏற்கெனவே உள்ள விவரங்களுடன் முரண்பட்டால் என்ன செய்வது என்பதை நீங்களே முடிவு செய்யலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "కొత్త లాగిన్ వివరాలు ఆటోమేటిక్‌గా ఎంపికవుతాయి. అవి ఇప్పటికే ఉన్న వివరాలతో సరిపోలకపోతే ఏం చేయాలో మీరే నిర్ణయించుకోండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระบบจะเลือกข้อมูลเข้าสู่ระบบใหม่ให้โดยอัตโนมัติ หากข้อมูลขัดแย้งกัน คุณเลือกวิธีจัดการได้เอง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni giriş bilgileri otomatik olarak seçilir. Çakışmaları nasıl çözeceğinize siz karar verirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нові дані для входу вибираються автоматично. Ви вирішуєте, як усунути конфлікти."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاگ اِن کی نئی تفصیلات خود بخود منتخب ہو جاتی ہیں۔ اگر کوئی تفصیل پہلے سے موجود معلومات سے مختلف ہو تو فیصلہ آپ کریں گے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông tin đăng nhập mới được chọn tự động. Bạn quyết định cách xử lý các mục xung đột."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系统会自动选中新增登录项，冲突项由你决定如何处理。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統會自動勾選新的登入資料。如有衝突，由你決定如何處理。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統會自動選取新增的登入資料。如有衝突，由你決定如何處理。"
+          }
+        }
+      }
+    },
     "New Vault" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -93846,6 +92841,341 @@
         }
       }
     },
+    "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "افتح 1Password على جهاز Mac واختر «ملف» ← «تصدير». حدد حسابك ثم اختر CSV."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-এ 1Password খুলে “ফাইল” → “এক্সপোর্ট” বেছে নিন। আপনার অ্যাকাউন্ট বেছে নিয়ে CSV নির্বাচন করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al Mac, obre 1Password i tria «Arxiu» → «Exporta». Selecciona el teu compte i tria CSV."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Macu otevřete 1Password a zvolte Soubor → Exportovat. Vyberte svůj účet a formát CSV."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbn 1Password på din Mac, og vælg “Arkiv” → “Eksportér”. Vælg din konto og formatet CSV."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne 1Password auf deinem Mac und wähle „Ablage“ → „Exportieren“. Wähle dein Konto und das Format CSV aus."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στο Mac, ανοίξτε το 1Password και επιλέξτε «Αρχείο» → «Εξαγωγή». Επιλέξτε τον λογαριασμό σας και τη μορφή CSV."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Mac, open 1Password and choose File → Export. Select your account and choose CSV."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tu Mac, abre 1Password y ve a «Archivo» → «Exportar». Selecciona tu cuenta y elige CSV."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tu Mac, abre 1Password y ve a “Archivo” → “Exportar”. Selecciona tu cuenta y elige CSV."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tu Mac, abre 1Password y ve a «Archivo» → «Exportar». Selecciona tu cuenta y elige CSV."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En tu Mac, abre 1Password y ve a “Archivo” → “Exportar”. Selecciona tu cuenta y elige CSV."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avaa 1Password Macissa ja valitse Arkisto → Vie. Valitse tilisi ja tiedostomuodoksi CSV."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur votre Mac, ouvrez 1Password et choisissez « Fichier » → « Exporter ». Sélectionnez votre compte, puis le format CSV."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur votre Mac, ouvrez 1Password et choisissez « Fichier » → « Exporter ». Sélectionnez votre compte, puis le format CSV."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac પર 1Password ખોલો અને “ફાઇલ” → “નિકાસ કરો” પસંદ કરો. તમારું એકાઉન્ટ પસંદ કરો અને પછી CSV પસંદ કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ב‑Mac יש לפתוח את 1Password ולבחור ״קובץ״ ← ״ייצוא״. לאחר מכן יש לבחור את החשבון ואת הפורמט CSV."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac पर 1Password खोलें और “फ़ाइल” → “निर्यात करें” चुनें। अपना खाता चुनें और फिर CSV चुनें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Macu otvorite 1Password i odaberite Datoteka → Izvezi. Odaberite svoj račun i format CSV."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Macen nyisd meg a 1Password alkalmazást, majd válaszd a Fájl → Exportálás menüpontot. Válaszd ki a fiókodat és a CSV formátumot."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Di Mac, buka 1Password dan pilih File → Ekspor. Pilih akun Anda lalu pilih CSV."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sul Mac, apri 1Password e scegli “File” → “Esporta”. Seleziona il tuo account e scegli CSV."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macで1Passwordを開き、「ファイル」→「エクスポート」を選びます。アカウントを選び、形式をCSVにします。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac ನಲ್ಲಿ 1Password ತೆರೆಯಿರಿ ಮತ್ತು “ಫೈಲ್” → “ರಫ್ತು” ಆಯ್ಕೆಮಾಡಿ. ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಆರಿಸಿ, ನಂತರ CSV ಆಯ್ಕೆಮಾಡಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac에서 1Password를 열고 ‘파일’ → ‘내보내기’를 선택하세요. 계정을 선택하고 CSV 형식을 고르세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-ൽ 1Password തുറന്ന് “ഫയൽ” → “എക്‌സ്‌പോർട്ട്” തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ അക്കൗണ്ട് തിരഞ്ഞെടുത്ത ശേഷം CSV തിരഞ്ഞെടുക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac वर 1Password उघडा आणि “फाइल” → “निर्यात करा” निवडा. तुमचे खाते निवडा आणि नंतर CSV निवडा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada Mac, buka 1Password dan pilih Fail → Eksport. Pilih akaun anda dan format CSV."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åpne 1Password på Macen og velg «Arkiv» → «Eksporter». Velg kontoen din og formatet CSV."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open 1Password op je Mac en kies ‘Archief’ → ‘Exporteer’. Selecteer je account en kies CSV."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac ରେ 1Password ଖୋଲି “ଫାଇଲ୍” → “ଏକ୍ସପୋର୍ଟ” ବାଛନ୍ତୁ। ଆପଣଙ୍କ ଆକାଉଣ୍ଟ ବାଛି ତା’ପରେ CSV ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac ’ਤੇ 1Password ਖੋਲ੍ਹੋ ਅਤੇ “ਫ਼ਾਈਲ” → “ਐਕਸਪੋਰਟ” ਚੁਣੋ। ਆਪਣਾ ਖਾਤਾ ਚੁਣੋ, ਫਿਰ CSV ਚੁਣੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Macu otwórz 1Password i wybierz Plik → Eksportuj. Wybierz swoje konto i format CSV."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Mac, abra o 1Password e escolha “Arquivo” → “Exportar”. Selecione sua conta e escolha CSV."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Mac, abra o 1Password e escolha «Ficheiro» → «Exportar». Selecione a sua conta e escolha CSV."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pe Mac, deschideți 1Password și alegeți Fișier → Exportați. Selectați contul și alegeți formatul CSV."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На Mac откройте 1Password и выберите «Файл» → «Экспорт». Укажите свою учётную запись и формат CSV."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na Macu otvorte 1Password a vyberte Súbor → Exportovať. Vyberte svoj účet a formát CSV."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Macu odpri 1Password in izberi Datoteka → Izvozi. Izberi svoj račun in obliko zapisa CSV."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öppna 1Password på din Mac och välj ”Arkiv” → ”Exportera”. Välj ditt konto och formatet CSV."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac-இல் 1Passwordஐத் திறந்து “கோப்பு” → “ஏற்றுமதி” என்பதைத் தேர்ந்தெடுக்கவும். உங்கள் கணக்கைத் தேர்ந்தெடுத்து, CSVஐத் தேர்ந்தெடுக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macలో 1Password తెరిచి “ఫైల్” → “ఎగుమతి” ఎంచుకోండి. మీ ఖాతాను ఎంచుకుని, ఆపై CSV ఎంచుకోండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บน Mac ให้เปิด 1Password แล้วเลือกไฟล์ → ส่งออก เลือกบัญชีของคุณแล้วเลือก CSV"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mac’inizde 1Password’ü açıp Dosya → Dışa Aktar’ı seçin. Hesabınızı ve ardından CSV biçimini seçin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На Mac відкрийте 1Password і виберіть «Файл» → «Експортувати». Виберіть обліковий запис і формат CSV."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اپنے Mac پر 1Password کھولیں اور ”فائل“ ← ”برآمد کریں“ منتخب کریں۔ اپنا اکاؤنٹ چنیں، پھر CSV منتخب کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên máy Mac, mở 1Password và chọn Tệp → Xuất. Chọn tài khoản của bạn rồi chọn CSV."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上打开 1Password，选择「文件」→「导出」，再选择账户和 CSV 格式。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上打開 1Password，選擇「檔案」→「匯出」，再選取帳號和 CSV 格式。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Mac 上開啟 1Password，選擇「檔案」→「匯出」，再選擇帳戶及 CSV 格式。"
+          }
+        }
+      }
+    },
     "Onboarding" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -94847,6 +94177,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只在此裝置上檢查目前保險庫中使用中的密碼。即使同一個項目有多個問題，總數也只計入一次。"
+          }
+        }
+      }
+    },
+    "Only logins are imported. Transfer verification codes separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سيتم استيراد بيانات تسجيل الدخول فقط. انقل رموز التحقق بشكل منفصل."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শুধু লগইন তথ্য ইমপোর্ট করা হবে। যাচাইকরণ কোড আলাদাভাবে স্থানান্তর করুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Només s’importen les dades d’accés. Transfereix els codis de verificació per separat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importují se jen přihlašovací údaje. Ověřovací kódy přeneste zvlášť."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun loginoplysninger importeres. Overfør bekræftelseskoder separat."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Anmeldedaten werden importiert. Übertrage deine Bestätigungscodes separat."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Εισάγονται μόνο τα στοιχεία σύνδεσης. Μεταφέρετε τους κωδικούς επαλήθευσης ξεχωριστά."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only logins are imported. Transfer verification codes separately."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se importan los datos de acceso. Transfiere los códigos de verificación por separado."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se importan los datos de inicio de sesión. Transfiere los códigos de verificación por separado."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se importan los datos de acceso. Transfiere los códigos de verificación por separado."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se importan los datos de inicio de sesión. Transfiere los códigos de verificación por separado."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain kirjautumistiedot tuodaan. Siirrä vahvistuskoodit erikseen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les identifiants sont importés. Transférez les codes de validation séparément."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les identifiants de connexion sont importés. Transférez les codes de validation séparément."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ફક્ત લૉગિન વિગતો આયાત થશે. ચકાસણી કોડ અલગથી ટ્રાન્સફર કરો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רק פרטי התחברות ייובאו. את קודי האימות יש להעביר בנפרד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सिर्फ़ लॉगिन विवरण आयात होंगे। सत्यापन कोड अलग से ट्रांसफ़र करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvoze se samo podaci za prijavu. Kodove za potvrdu prenesite zasebno."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Csak a bejelentkezési adatok kerülnek át. Az ellenőrzőkódokat külön kell átvinned."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya info masuk yang diimpor. Pindahkan kode verifikasi secara terpisah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vengono importate solo le credenziali di accesso. Trasferisci i codici di verifica separatamente."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込まれるのはログイン情報のみです。確認コードは別途移行してください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಮಾತ್ರ ಆಮದು ಮಾಡಲಾಗುತ್ತದೆ. ಪರಿಶೀಲನೆ ಕೋಡ್‌ಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ವರ್ಗಾಯಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인 정보만 가져옵니다. 확인 코드는 별도로 옮겨 주세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ലോഗിൻ വിവരങ്ങൾ മാത്രമേ ഇംപോർട്ട് ചെയ്യൂ. പരിശോധനാ കോഡുകൾ പ്രത്യേകം കൈമാറുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फक्त लॉगिन तपशील आयात केले जातील. पडताळणी कोड स्वतंत्रपणे हस्तांतरित करा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya butiran log masuk diimport. Pindahkan kod pengesahan secara berasingan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare påloggingsinformasjon importeres. Overfør bekreftelseskoder separat."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen inloggegevens worden geïmporteerd. Zet je verificatiecodes apart over."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "କେବଳ ଲଗ୍‌ଇନ୍ ବିବରଣୀ ଇମ୍ପୋର୍ଟ ହେବ। ଯାଞ୍ଚ କୋଡ୍ ଅଲଗା ଭାବେ ସ୍ଥାନାନ୍ତର କରନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿਰਫ਼ ਲੌਗਇਨ ਵੇਰਵੇ ਇੰਪੋਰਟ ਹੋਣਗੇ। ਪੁਸ਼ਟੀਕਰਨ ਕੋਡ ਵੱਖਰੇ ਤੌਰ ’ਤੇ ਟ੍ਰਾਂਸਫ਼ਰ ਕਰੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importowane są tylko dane logowania. Kody weryfikacyjne przenieś osobno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só os dados de login são importados. Transfira os códigos de verificação separadamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só são importados os dados de acesso. Transfira os códigos de confirmação separadamente."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se importă doar datele de autentificare. Transferați separat codurile de verificare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортируются только данные для входа. Перенесите коды проверки отдельно."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importujú sa len prihlasovacie údaje. Overovacie kódy preneste samostatne."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uvozijo se samo podatki za prijavo. Potrditvene kode prenesi posebej."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endast inloggningsuppgifter importeras. Överför verifieringskoder separat."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உள்நுழைவு விவரங்கள் மட்டுமே இறக்குமதி செய்யப்படும். சரிபார்ப்புக் குறியீடுகளைத் தனியாக மாற்றவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "లాగిన్ వివరాలు మాత్రమే దిగుమతి అవుతాయి. వెరిఫికేషన్ కోడ్‌లను విడిగా బదిలీ చేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระบบจะนำเข้าเฉพาะข้อมูลเข้าสู่ระบบ โปรดโอนรหัสยืนยันแยกต่างหาก"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yalnızca giriş bilgileri içe aktarılır. Doğrulama kodlarını ayrıca aktarın."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Імпортуються лише дані для входу. Перенесіть коди підтвердження окремо."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "صرف لاگ اِن کی تفصیلات درآمد ہوں گی۔ تصدیقی کوڈز الگ سے منتقل کریں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ thông tin đăng nhập được nhập. Hãy chuyển riêng các mã xác minh."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅导入登录项，验证码需另行迁移。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只會匯入登入資料，請另外移轉驗證碼。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只會匯入登入資料，驗證碼須另行轉移。"
           }
         }
       }
@@ -99538,341 +99203,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "其他"
-          }
-        }
-      }
-    },
-    "Other CSV file" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ملف CSV آخر"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "অন্য CSV ফাইল"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un altre fitxer CSV"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jiný soubor CSV"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anden CSV-fil"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Andere CSV-Datei"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Άλλο αρχείο CSV"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other CSV file"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otro archivo CSV"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otro archivo CSV"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otro archivo CSV"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otro archivo CSV"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muu CSV-tiedosto"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autre fichier CSV"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autre fichier CSV"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "અન્ય CSV ફાઇલ"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "קובץ CSV אחר"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "अन्य CSV फ़ाइल"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Druga CSV datoteka"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Másik CSV-fájl"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File CSV lain"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altro file CSV"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "その他のCSVファイル"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಬೇರೆ CSV ಫೈಲ್"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기타 CSV 파일"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "മറ്റൊരു CSV ഫയൽ"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इतर CSV फाईल"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fail CSV lain"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annen CSV-fil"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ander CSV-bestand"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଅନ୍ୟ CSV ଫାଇଲ୍"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਹੋਰ CSV ਫ਼ਾਈਲ"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inny plik CSV"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outro arquivo CSV"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outro ficheiro CSV"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alt fișier CSV"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Другой файл CSV"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iný súbor CSV"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Druga datoteka CSV"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annan CSV-fil"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "வேறு CSV கோப்பு"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఇతర CSV ఫైల్"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ไฟล์ CSV อื่น"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diğer CSV dosyası"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Інший файл CSV"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "دوسری CSV فائل"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tệp CSV khác"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "其他 CSV 文件"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "其他 CSV 檔案"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "其他 CSV 檔案"
           }
         }
       }
@@ -121318,6 +120648,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "顯示"
+          }
+        }
+      }
+    },
+    "Review before importing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مراجعة قبل الاستيراد"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ইমপোর্টের আগে দেখে নিন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa les dades abans d’importar-les"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zkontrolovat před importem"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gennemgå før import"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Import prüfen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Έλεγχος πριν από την εισαγωγή"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review before importing"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de importar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de importar"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de importar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de importar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista ennen tuontia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier avant d’importer"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier avant l’importation"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "આયાત કરતાં પહેલાં ચકાસો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקה לפני הייבוא"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आयात से पहले जाँचें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregled prije uvoza"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ellenőrzés importálás előtt"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tinjau sebelum mengimpor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla prima di importare"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込む前に内容を確認"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆಮದು ಮಾಡುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오기 전에 확인하기"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഇംപോർട്ട് ചെയ്യുന്നതിന് മുൻപ് പരിശോധിക്കുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आयात करण्यापूर्वी तपासा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak sebelum mengimport"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se gjennom før import"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleren vóór het importeren"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଇମ୍ପୋର୍ଟ ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਇੰਪੋਰਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprawdź przed importem"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisar antes de importar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rever antes de importar"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificați înainte de import"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка перед импортом"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skontrolovať pred importom"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pregled pred uvozom"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Granska före import"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இறக்குமதிக்கு முன் சரிபார்க்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "దిగుమతికి ముందు సమీక్షించండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตรวจสอบก่อนนำเข้า"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İçe aktarmadan önce gözden geçirin"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка перед імпортом"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "درآمد سے پہلے جائزہ لیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem lại trước khi nhập"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先预览，再导入"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入前先預覽"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匯入前先預覽"
           }
         }
       }

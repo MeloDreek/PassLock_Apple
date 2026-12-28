@@ -173,7 +173,7 @@ swift KakaVerify.swift
 - [ ] Check privacy disclosures, encryption export declarations, support access and the App Review demo. Roll out in phases. Pause expansion if migration or AutoFill issues arise. Preserve legacy data and new files and ship a fix that reads the current format. Avoid downgrading over new files.
 - [ ] On day 7, review upgrade failures and refunds. On day 30, review impressions, product page conversion, downloads and purchases by region. On day 90, review actual proceeds and maintenance time. The reference target of CNY 3,000 in annual developer proceeds averages about CNY 250 per month. Use store reports and keep behavioral tracking out of the vault.
 
-**Scope limits.** Identity documents and passports use structured items. The first release excludes OCR, NAS integration and automatic cloud sync. Google Password Manager and Apple Passwords support batch CSV import, preview and conflict resolution. Microsoft Edge, 1Password and other CSV sources have export guidance and manual entry.
+**Scope limits.** Identity documents and passports use structured items. The first release excludes OCR, NAS integration and automatic cloud sync. Google Password Manager, Microsoft Edge, Apple Passwords, 1Password and Bitwarden support guided CSV import, preview and conflict resolution.
 
 ## Historical design archive
 

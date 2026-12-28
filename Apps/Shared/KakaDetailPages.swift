@@ -94,69 +94,95 @@ struct KakaSaveItemButton: View {
 struct KakaAddItemList: View {
     @EnvironmentObject private var nav: KakaNavigator
 
+    @ViewBuilder
     var body: some View {
+        if #available(iOS 16, macOS 13, *) {
+            items.scrollContentBackground(.hidden)
+        } else {
+            items
+        }
+    }
+
+    private var items: some View {
         List {
             Section {
                 Button(action: nav.chooseVaultFile) {
                     Label {
                         Text(KakaL("从 .passlock 导入", "Import from .passlock"))
                     } icon: {
-                        Image(systemName: "square.and.arrow.down.fill").foregroundColor(nav.theme.accent)
+                        KakaGlyph("square.and.arrow.down.fill", color: nav.theme.accent, size: 30)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("item.import.passlock")
+                .listRowBackground(KakaTheme.surface)
             }
             // Older password-only items remain editable. New logins can omit the username.
             templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
             templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
             templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
-            Section(KakaPage.passwordImport.title) {
+            Section {
                 ForEach(KakaImportSource.allCases) { source in
                     Button { source.open(in: nav) } label: {
                         Label {
                             Text(source.title)
                         } icon: {
-                            Image(systemName: source.symbol).foregroundColor(sourceTint(source))
+                            KakaServiceLogo(id: source.logoID, size: 30)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
                     }
                     .accessibilityIdentifier("item.import." + source.rawValue)
+                    .listRowBackground(KakaTheme.surface)
                 }
+            } header: {
+                Text(KakaPage.passwordImport.title).foregroundColor(KakaTheme.secondary)
             }
         }
+        #if os(iOS)
+        .listStyle(.insetGrouped)
+        #else
+        .listStyle(.inset)
+        .labelStyle(TemplateLabelStyle())
+        #endif
+        .foregroundColor(KakaTheme.primary)
+        .tint(KakaTheme.tint)
         .buttonStyle(.plain)
     }
 
+    #if os(macOS)
+    // The standard Mac label reserves only a small symbol slot next to the first baseline.
+    private struct TemplateLabelStyle: LabelStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            HStack {
+                configuration.icon
+                configuration.title
+            }
+        }
+    }
+    #endif
+
     private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
-        Section(title) {
+        Section {
             ForEach(kinds) { kind in
                 Button { nav.beginNew(kind) } label: {
                     Label {
                         VStack(alignment: .leading) {
                             Text(kind.title)
-                            Text(kind.summary).font(.subheadline).foregroundColor(.secondary)
+                            Text(kind.summary).font(.subheadline).foregroundColor(KakaTheme.secondary)
                         }
                     } icon: {
-                        Image(systemName: kind.symbol).foregroundColor(kind.tint)
+                        KakaGlyph(kind.symbol, color: kind.tint, size: 30)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("item.new." + kind.rawValue)
+                .listRowBackground(KakaTheme.surface)
             }
-        }
-    }
-
-    private func sourceTint(_ source: KakaImportSource) -> Color {
-        switch source {
-        case .google: return .blue
-        case .microsoft: return .teal
-        case .apple: return KakaTheme.primary
-        case .onePassword: return .indigo
-        case .csv: return .green
+        } header: {
+            Text(title).foregroundColor(KakaTheme.secondary)
         }
     }
 }

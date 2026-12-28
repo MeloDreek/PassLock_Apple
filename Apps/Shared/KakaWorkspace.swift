@@ -575,6 +575,8 @@ struct KakaScreen: View {
                         }
                     }
                     #endif
+            } else if route == .passwordImport {
+                KakaPasswordImport()
             } else if route == .generator {
                 KakaGenerator()
             } else if route == .authenticator {
@@ -659,9 +661,7 @@ struct KakaScreen: View {
             KakaSecurityPages(page: route)
         case .lock:
             EmptyView()
-        case .passwordImport:
-            KakaPasswordImport()
-        case .premium,.welcome,.introFill,.introBackup,.introOffer,.generator,.add,.authenticator:
+        case .premium,.welcome,.introFill,.introBackup,.introOffer,.generator,.add,.passwordImport,.authenticator:
             // These pages own their scrolling and measure the available viewport.
             EmptyView()
         case .terms:

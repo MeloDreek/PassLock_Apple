@@ -528,7 +528,7 @@ final class KakaNavigator: ObservableObject {
     func beginNew(_ kind: KakaKind) {
         guard canReplaceDraft() else { return }
         if !showingAdd { go(.add) }
-        guard showingAdd, page == .add || page == .passwordImport else { return }
+        guard showingAdd, page == .add else { return }
         draft = KakaItem(kind: kind)
         generated = ""
         go(.newItem)

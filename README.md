@@ -21,13 +21,17 @@ PassLock is an offline password manager. Keep logins, notes, password history an
 
 **Upgrading from PassLock 2.** Choose **Import from PassLock 2** in Vault or Settings. On an upgrade with local traces and no current vaults, the first launch opens the source chooser. Preview local data offline, or confirm access to the current iCloud account. Select whole vaults or individual items. Each selection is saved in new local files. The originals stay in place. Rerun the import to recover more items. See the [migration guide](Docs/Data-Migration.md) for coverage and outstanding device checks.
 
-### Import passwords from Chrome or Apple Passwords
+### Import passwords from another password manager
 
-1. Open a vault and choose **Add Item → Import Passwords**. Pick **Google Password Manager** or **Apple Passwords** and choose the CSV exported by that app.
+PassLock reads CSV exports from [Google Password Manager](https://support.google.com/chrome/answer/13068232), [Microsoft Edge](https://support.microsoft.com/en-us/edge/export-passwords-in-microsoft-edge), [Apple Passwords](https://support.apple.com/guide/passwords/mchl35b12625/mac), [1Password](https://support.1password.com/export/) and [Bitwarden](https://bitwarden.com/help/export-your-data/).
+
+1. Open a vault and choose **Add Item → Import Passwords**. Select the source, check the destination vault and choose the CSV exported by that app.
 2. Review the destination and the proposed logins. PassLock selects new logins and skips duplicates and conflicts by default. Choose **Keep both** or, for a unique match, **Merge**. Merging saves the previous password in history.
 3. Choose **Import selected items**, check the saved logins, then delete the plaintext CSV when you no longer need it.
 
-The importer reads names, websites, usernames, passwords and notes locally. It reports skipped rows and omitted verification codes. Keep your existing authenticator until you finish transferring those accounts separately. Microsoft Edge, 1Password and other CSV sources still offer export guides and manual entry.
+PassLock processes the file locally. It imports login names, websites, usernames, passwords and notes. It preserves favorites from 1Password and Bitwarden, skips archived 1Password entries and supports multiple websites in Bitwarden personal and organization exports.
+
+Check the preview for skipped rows and omitted verification codes. Transfer authenticator accounts separately. Keep a copy in the original manager for attachments, tags, folders, custom fields and other data outside the login fields.
 
 ## Authenticator
 

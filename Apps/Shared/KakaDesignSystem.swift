@@ -322,7 +322,7 @@ struct KakaMenuRow<Value: Hashable>: View {
 }
 
 #if os(macOS)
-private struct KakaMenuPopUp: NSViewRepresentable {
+struct KakaMenuPopUp: NSViewRepresentable {
     let identifier: String
     let title: String
     let detail: String
