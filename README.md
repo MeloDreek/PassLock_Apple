@@ -100,6 +100,8 @@ After onboarding, name your first vault or open an existing one. The app adds th
 
 Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes and one photo for free, or up to 12 photos with Pro. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
 
+Select **Username** to see up to three [frequently used usernames](Packages/PassLockKit/Sources/PassLockKit/KakaUsernameSuggestions.swift) from the current vault. Type part of a name to narrow the list, then choose a suggestion to fill the field. PassLock keeps this list in memory while you edit.
+
 Choose **Add website** to keep several addresses with one item. Save at the top right on Mac (⌘S) or above the keyboard on iPhone and iPad. Each address can be copied separately. Editing an address preserves its original creation date.
 
 **Compatibility.** Opening a vault from an earlier 3.0 test build leaves the file unchanged. The next successful save upgrades it to [schema 3](Docs/Technical-Specification.md). Update both devices before editing a shared file. Older builds cannot reopen upgraded files. Keep a copy if you need to return to an earlier build.
@@ -124,7 +126,7 @@ The [local scanner](Packages/PassLockKit/Sources/PassLockKit/KakaPasswordCheck.s
 ### Export, import and merge
 
 1. Select the filename in the toolbar or open **Settings → Manage Vaults**. In **Backups & New Devices**, choose the vault to export. Use the system save panel to store the copy in a private folder or on a private cloud drive. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. Export again after changes.
-2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+ → Import from .passlock**. Changing the destination recalculates matches and clears previous decisions.
+2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+** and select **Import from .passlock** under **Import Passwords**. Changing the destination recalculates matches and clears previous decisions.
 3. Review new items, conflicts and duplicates. New items start selected. Exact duplicates are skipped. Conflicts start skipped. Keep both copies or merge when one matching record of the same type exists.
 4. Confirm any merges. Nonempty incoming fields take precedence. Notes, photos and password histories from both records are preserved. A replaced local password goes into history. Only the destination changes.
 

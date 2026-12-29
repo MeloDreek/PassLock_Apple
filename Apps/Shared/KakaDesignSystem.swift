@@ -258,11 +258,18 @@ struct KakaRow<Leading: View>: View {
         self.action = action
     }
     var body: some View {
+        let label = content.padding(.horizontal, 16).padding(.vertical, 12)
+            .frame(minHeight: 56).contentShape(Rectangle())
         if let action = action {
             Button(action: action) { label }.buttonStyle(KakaPressStyle(pressedScale: 0.99))
         } else { label }
     }
-    private var label: some View {
+    // Let List supply the hit area, row insets and separators.
+    var listRow: some View {
+        Button(action: { action?() }) { content.foregroundColor(KakaTheme.primary) }
+            .listRowBackground(KakaTheme.surface)
+    }
+    private var content: some View {
         HStack(spacing: 12) {
             leading
             VStack(alignment: .leading, spacing: 4) {
@@ -279,8 +286,7 @@ struct KakaRow<Leading: View>: View {
                 Image(systemName: indicator).font(.caption.weight(.bold))
                     .foregroundColor(KakaTheme.muted).accessibilityHidden(true)
             }
-        }.padding(.horizontal, 16).padding(.vertical, 12)
-            .frame(minHeight: 56).contentShape(Rectangle())
+        }
     }
 }
 

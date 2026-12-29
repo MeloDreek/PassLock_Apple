@@ -1,4 +1,5 @@
 import SwiftUI
+import PassLockKit
 import UniformTypeIdentifiers
 
 struct KakaWorkspace: View {
@@ -619,7 +620,15 @@ struct KakaScreen: View {
                 #if os(iOS)
                 if route.isEditor {
                     VStack(spacing: 0) {
-                        ScrollView { scrollBody }
+                        ScrollViewReader { proxy in
+                            ScrollView { scrollBody }
+                                .onPreferenceChange(KakaUsernameMenu.self) { visible in
+                                    guard visible else { return }
+                                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                                        proxy.scrollTo(KakaField.username, anchor: .top)
+                                    }
+                                }
+                        }
                         KakaSaveItemButton().padding(.horizontal, 18).padding(.vertical, 9)
                     }
                 } else {
