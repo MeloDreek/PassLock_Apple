@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import KakaAutoFillKit
 
 /// A website keeps its identity when the user edits its URL or reorders rows.
 public struct KakaWebsite: Identifiable, Codable, Equatable, Sendable {
@@ -15,6 +16,18 @@ public struct KakaWebsite: Identifiable, Codable, Equatable, Sendable {
         createdAt = Date()
         updatedAt = createdAt
         createdAtIsEstimated = false
+    }
+
+    /// Open only web addresses accepted by AutoFill, keeping the saved path and query.
+    public var browserURL: URL? {
+        let value = url.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let host = KakaFillHost.normalize(value) else { return nil }
+        if host.contains(":"), !value.contains("[") {
+            return URL(string: "https://[\(host)]")
+        }
+        let lower = value.lowercased()
+        let absolute = lower.hasPrefix("https://") || lower.hasPrefix("http://") ? value : "https://" + value
+        return URLComponents(string: absolute)?.url
     }
 
     public static func == (lhs: Self, rhs: Self) -> Bool {

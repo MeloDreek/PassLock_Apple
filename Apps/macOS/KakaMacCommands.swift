@@ -14,7 +14,7 @@ private final class KakaMenuFocus: ObservableObject {
     private var pending = false
 
     private struct KakaAvailability: Equatable {
-        let canLock, canBrowse, hasVault, canSave, hasPIN: Bool
+        let canLock, canBrowse, hasVault, canSearch, canSave, canGoBack, hasPIN: Bool
     }
     @Published private var availability: KakaAvailability?
 
@@ -49,16 +49,27 @@ private final class KakaMenuFocus: ObservableObject {
         return nav
     }
 
-    // Only Save is available in an Add Item sheet. Never target its parent or
+    // Save and Back can act in an Add Item sheet. Never target its parent or
     // another window while a file chooser, error alert or photo viewer is open.
-    var saveTarget: KakaNavigator? {
-        if let nav = unlocked { return nav.canSaveItem ? nav : nil }
+    private var activeStack: KakaNavigator? {
+        if let nav = unlocked { return nav }
         guard session.screen == .open, !session.hidden, !session.busy,
               let window = anchor?.window, window.isKeyWindow, window.isSheet,
               window.attachedSheet == nil, NSApp.modalWindow == nil || NSApp.modalWindow === window,
               let nav = anchor?.navigator, nav.showingAdd, nav.fileError == nil,
-              !nav.pickingVault, nav.canSaveItem else { return nil }
+              !nav.pickingVault, !nav.saving else { return nil }
         return nav
+    }
+
+    var saveTarget: KakaNavigator? {
+        guard let nav = activeStack, nav.canSaveItem else { return nil }
+        return nav
+    }
+
+    var backPath: Binding<[KakaPage]>? {
+        guard let nav = activeStack else { return nil }
+        let path = nav.showingAdd ? nav.addStack : nav.stack(for: nav.section)
+        return path.wrappedValue.isEmpty ? nil : path
     }
 
     func update(_ view: KakaMenuAnchor.KakaWindowView) {
@@ -78,13 +89,15 @@ private final class KakaMenuFocus: ObservableObject {
         DispatchQueue.main.async {
             self.pending = false
             let next = KakaAvailability(canLock: self.unlocked != nil, canBrowse: self.browsing != nil,
-                                    hasVault: self.vault != nil, canSave: self.saveTarget != nil,
+                                    hasVault: self.vault != nil, canSearch: self.vault?.items.isEmpty == false,
+                                    canSave: self.saveTarget != nil,
+                                    canGoBack: self.backPath != nil,
                                     hasPIN: self.session.enabled)
             guard self.availability != next else { return }
             self.availability = next
             DispatchQueue.main.async {
                 for menu in NSApp.mainMenu?.items.compactMap({ $0.submenu }) ?? [] {
-                    guard menu.items.contains(where: { [",", "o", "f", "l"].contains($0.keyEquivalent) }) else { continue }
+                    guard menu.items.contains(where: { [",", "o", "f", "l", "["].contains($0.keyEquivalent) }) else { continue }
                     menu.delegate?.menuNeedsUpdate?(menu)
                     menu.update()
                 }
@@ -173,8 +186,17 @@ struct KakaMacCommands: Commands {
         }
         CommandGroup(after: .pasteboard) {
             Divider()
-            Button(KakaPage.search.title) { showInVault(.search) }
-                .keyboardShortcut("f").disabled(vault == nil)
+            Button(KakaPage.search.title) {
+                guard let nav = vault, !nav.items.isEmpty else { return }
+                if nav.page != .vault { nav.switchTab(.vault) }
+                guard nav.page == .vault else { return }
+                nav.searchFocusRequest = UUID()
+            }
+            .keyboardShortcut("f").disabled(vault?.items.isEmpty != false)
+        }
+        CommandGroup(after: .toolbar) {
+            Button(KakaL("返回", "Back")) { focus.backPath?.wrappedValue.removeLast() }
+                .keyboardShortcut("[").disabled(focus.backPath == nil)
         }
         CommandMenu(KakaL("工具", "Tools")) {
             Button(KakaPage.vault.title) { vault?.switchTab(.vault) }

@@ -142,72 +142,23 @@ private struct KakaAddItemSheet: View {
     let width: CGFloat
 
     var body: some View {
-        Group {
+        KakaStack(root: .add, path: nav.addStack)
             #if os(macOS)
-            VStack(spacing: 0) {
-                header
-                Divider()
-                KakaMacDetail(routes: nav.addPath, onBack: nav.back)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
             .frame(minWidth: min(500, width), idealWidth: width, maxWidth: width,
                    minHeight: 460, idealHeight: 660)
-            .background(KakaBackdrop())
             .background(KakaMenuAnchor(navigator: nav).frame(width: 0, height: 0))
-            #else
-            KakaStack(root: .add, path: nav.addStack)
             #endif
-        }
-        .tint(nav.theme.accent)
-        .disabled(nav.saving)
-        .overlay { if nav.saving { ProgressView().padding(18).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)) } }
-        .interactiveDismissDisabled(nav.saving || nav.addPath.contains(.newItem))
-        .modifier(KakaOfferPresenter(active: nav.showingAdd))
-        .modifier(KakaVaultPrompts(inAddSheet: true))
-        #if os(iOS)
-        .overlay { KakaPrivacyCover() }
-        #endif
-        .kakaAppearance()
+            .tint(nav.theme.accent)
+            .disabled(nav.saving)
+            .overlay { if nav.saving { ProgressView().padding(18).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14)) } }
+            .interactiveDismissDisabled(nav.saving || nav.addPath.contains(.newItem))
+            .modifier(KakaOfferPresenter(active: nav.showingAdd))
+            .modifier(KakaVaultPrompts(inAddSheet: true))
+            #if os(iOS)
+            .overlay { KakaPrivacyCover() }
+            #endif
+            .kakaAppearance()
     }
-
-    #if os(macOS)
-    private var header: some View {
-        HStack {
-            HStack {
-                if nav.page == .add {
-                    Button(action: nav.back) {
-                        Image(systemName: "xmark").font(.system(size: 12, weight: .semibold))
-                            .frame(width: 28, height: 28)
-                            .background(KakaTheme.primary.opacity(0.09), in: Circle())
-                            .contentShape(Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .keyboardShortcut(.cancelAction)
-                    .accessibilityLabel(Text(KakaL("关闭", "Close")))
-                    .help(KakaL("关闭", "Close"))
-                    .accessibilityIdentifier("document.cancel")
-                } else {
-                    Button(action: nav.back) {
-                        Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
-                    }
-                    .keyboardShortcut("[", modifiers: .command)
-                    .accessibilityIdentifier("navigation.back")
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Text(nav.page.title).font(.headline).accessibilityAddTraits(.isHeader)
-            HStack(spacing: 12) {
-                if nav.page.isEditor {
-                    KakaEditorFavorite().buttonStyle(.plain)
-                    KakaSaveItemButton()
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .trailing)
-        }
-        .padding(.horizontal, 18)
-        .frame(minHeight: 56)
-    }
-    #endif
 }
 
 /// Present from the topmost sheet so trying Pro never closes an unsaved draft.
@@ -252,19 +203,6 @@ private struct KakaStack: View {
     var embedded = false
 
     var body: some View {
-        #if os(macOS)
-        if embedded {
-            // Keep the native split view fixed. Only its detail stack should slide.
-            KakaMacDetailStack(root: root, path: $path)
-        } else {
-            standalone
-        }
-        #else
-        standalone
-        #endif
-    }
-
-    @ViewBuilder private var standalone: some View {
         if #available(iOS 16, macOS 13, *) {
             NavigationStack(path: $path) {
                 KakaScreen(route: root, root: true)
@@ -508,15 +446,13 @@ struct KakaScreen: View {
     @EnvironmentObject private var nav: KakaNavigator
     let route: KakaPage
     let root: Bool
+    #if os(iOS)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    #endif
     var column = false
-    var hostedDetail = false
 
     var body: some View {
-        if hostedDetail {
-            // The split view owns this toolbar, including while a parent is cached.
-            pageBody
-        } else if route == .createVault && nav.creatingFromWelcome {
+        if route == .createVault && nav.creatingFromWelcome {
             page.toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(KakaL("取消", "Cancel")) { nav.creatingFromWelcome = false }
@@ -538,19 +474,39 @@ struct KakaScreen: View {
                 ToolbarItem(placement: .primaryAction) { KakaTransparencyHelp() }
             }
         } else if route == .vault {
-            // The middle column's principal item would anchor Save next to the split divider.
-            page.modifier(KakaVaultToolbar(visible: !nav.page.isEditor && nav.page != .manageVaults))
-        } else {
+            page.modifier(KakaVaultToolbar())
+        } else if route == .record {
+            page.toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    if nav.selected != nil {
+                        Button(KakaL("编辑", "Edit"), action: nav.beginEditing)
+                            .accessibilityIdentifier("item.edit")
+                    }
+                }
+            }
+        } else if route.isEditor {
             #if os(iOS)
-            if #available(iOS 16, *), route.isEditor {
-                page.toolbar(.hidden, for: .tabBar)
+            if #available(iOS 16, *) {
+                editor.toolbar(.hidden, for: .tabBar)
             } else {
-                page
+                editor
             }
             #else
-            page
+            editor
             #endif
+        } else {
+            page
         }
+    }
+
+    private var editor: some View {
+        page.kakaNavigationBackButtonHidden(nav.saving)
+            .toolbar {
+                // macOS sheets render confirmation actions in their native button row.
+                ToolbarItem(placement: route == .newItem ? .confirmationAction : .primaryAction) {
+                    KakaSaveItemButton()
+                }
+            }
     }
 
     private var scrollBody: some View {
@@ -576,14 +532,22 @@ struct KakaScreen: View {
         Group {
             if route == .add {
                 KakaAddItemList()
-                    #if os(iOS)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
+                            #if os(macOS)
+                            Button(action: nav.back) {
+                                Label(KakaL("关闭", "Close"), systemImage: "xmark")
+                                    .labelStyle(.iconOnly)
+                            }
+                            .keyboardShortcut(.cancelAction)
+                            .help(KakaL("关闭", "Close"))
+                            .accessibilityIdentifier("document.cancel")
+                            #else
                             Button(KakaL("取消", "Cancel"), action: nav.back)
                                 .accessibilityIdentifier("document.cancel")
+                            #endif
                         }
                     }
-                    #endif
             } else if route == .passwordImport {
                 KakaPasswordImport()
             } else if route == .generator {
@@ -592,31 +556,10 @@ struct KakaScreen: View {
                 KakaAuthenticator()
             } else if route == .premium {
                 KakaPaywall(onboarding: false, dismiss: nav.home)
-            } else if route == .vault && !emptyVault {
-                // Cover gaps and the unused viewport below short result lists. Putting
-                // this behind the content leaves buttons, menus and scrolling intact.
-                GeometryReader { viewport in
-                    ScrollView {
-                        scrollBody
-                            .frame(minHeight: viewport.size.height, alignment: .top)
-                            .background {
-                                if nav.passwordFilter != nil {
-                                    Button {
-                                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
-                                            nav.applyPasswordFilter(nil)
-                                        }
-                                    } label: {
-                                        Color.clear.contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    #if os(macOS)
-                                    .focusable(false)
-                                    #endif
-                                    .accessibilityHidden(true)
-                                }
-                            }
-                    }
-                }
+            } else if route == .record || route == .history || route == .search || (route == .vault && !emptyVault) {
+                content(route, column: column)
+                    .foregroundColor(KakaTheme.primary)
+                    .buttonStyle(.plain)
             } else if route.isIntroduction || route == .createVault || emptyVault {
                 GeometryReader { viewport in
                     ScrollView {
@@ -626,17 +569,14 @@ struct KakaScreen: View {
             } else {
                 #if os(iOS)
                 if route.isEditor {
-                    VStack(spacing: 0) {
-                        ScrollViewReader { proxy in
-                            ScrollView { scrollBody }
-                                .onPreferenceChange(KakaSuggestionAnchor.self) { field in
-                                    guard let field else { return }
-                                    withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
-                                        proxy.scrollTo(field, anchor: .top)
-                                    }
+                    ScrollViewReader { proxy in
+                        ScrollView { scrollBody }
+                            .onPreferenceChange(KakaSuggestionAnchor.self) { field in
+                                guard let field else { return }
+                                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+                                    proxy.scrollTo(field, anchor: .top)
                                 }
-                        }
-                        KakaSaveItemButton().padding(.horizontal, 18).padding(.vertical, 9)
+                            }
                     }
                 } else {
                     ScrollView { scrollBody }
@@ -653,9 +593,6 @@ struct KakaScreen: View {
         .background {
             if route == .lock {
                 KakaLockBackdrop()
-            } else if hostedDetail {
-                // The AppKit detail stack draws the background behind all of its pages.
-                Color.clear
             } else {
                 KakaBackdrop(column: column)
             }

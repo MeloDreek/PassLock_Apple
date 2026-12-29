@@ -52,6 +52,13 @@ struct KakaProBenefit: Identifiable {
              detail: KakaL("随时查看历史密码", "Look up past passwords"),
              more: KakaL("保存新密码时，之前的密码会出现在这里。", "When you save a new password, your previous password will appear here."))
     ]
+
+    static let fullBenefits = [
+        Self(id: "templates", symbol: "square.grid.2x2", title: KakaL("全部项目类型", "All item types"),
+             detail: "",
+             more: KakaL("登录项和私密笔记免费，升级后还可添加银行卡、证件、Wi-Fi 等。",
+                         "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."))
+    ] + items
 }
 
 struct KakaPaywall: View {
@@ -249,9 +256,9 @@ struct KakaPaywall: View {
         VStack(alignment: .leading, spacing: 10) {
             sectionHeading(KakaL("会员权益", "What’s included"))
             VStack(spacing: 0) {
-                ForEach(KakaProBenefit.items) { item in
+                ForEach(KakaProBenefit.fullBenefits) { item in
                     let collapsed = collapsedBenefits.contains(item.id)
-                    if item.id != KakaProBenefit.items.first?.id { Divider().padding(.leading, 65).padding(.trailing, 18) }
+                    if item.id != KakaProBenefit.fullBenefits.first?.id { Divider().padding(.leading, 65).padding(.trailing, 18) }
                     Button {
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
                             if collapsed { collapsedBenefits.remove(item.id) }
@@ -262,7 +269,7 @@ struct KakaPaywall: View {
                             KakaGlyph(item.symbol, color: accent, size: 35).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(item.title).font(.body.weight(.medium))
-                                Text(item.detail).foregroundColor(KakaTheme.secondary)
+                                if !item.detail.isEmpty { Text(item.detail).foregroundColor(KakaTheme.secondary) }
                                 if !collapsed { Text(item.more).foregroundColor(KakaTheme.secondary) }
                             }.font(.subheadline).fixedSize(horizontal: false, vertical: true)
                             Spacer(minLength: 0)

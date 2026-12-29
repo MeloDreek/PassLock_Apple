@@ -19,10 +19,10 @@ extension KakaPasswordCheck.Filter {
         }
     }
 
-    fileprivate var symbol: String {
+    var symbol: String {
         switch self {
         case .weak: return "exclamationmark.triangle.fill"
-        case .reused: return "square.on.square.fill"
+        case .reused: return "repeat"
         case .unflagged: return "checkmark.shield.fill"
         case .both: return "exclamationmark.2"
         }
@@ -46,7 +46,7 @@ extension KakaPasswordCheck.Filter {
         }
     }
 
-    fileprivate var gradient: LinearGradient {
+    var gradient: LinearGradient {
         LinearGradient(colors: [highlight, color], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 }

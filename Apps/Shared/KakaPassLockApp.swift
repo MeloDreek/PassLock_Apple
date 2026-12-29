@@ -119,6 +119,9 @@ private struct KakaWindow: View {
                 KakaStore.shared.start()
                 session.start()
             }
+            .task(id: phase) {
+                if phase == .active { try? await KakaGeneratorHistory.shared.purgeExpired() }
+            }
             .onOpenURL { url in
                 guard url.isFileURL, url.pathExtension.lowercased() == "passlock" else { return }
                 nav.enqueue(KakaPendingDocument(url))
@@ -130,6 +133,8 @@ private struct KakaWindow: View {
                 if screen == .open {
                     nav.refreshVaults()
                     KakaFillPublisher.shared.resume()
+                } else {
+                    nav.clearVaultSearch()
                 }
             }
             .onChange(of: phase) { phase in

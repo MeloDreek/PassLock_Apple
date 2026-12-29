@@ -44,66 +44,20 @@ import CoreTransferable
     }
 }
 
-struct KakaEditorFavorite: View {
-    @EnvironmentObject private var nav: KakaNavigator
-
-    var body: some View {
-        let active = nav.draft.favorite
-        let title = active ? KakaL("取消收藏", "Unfavorite") : KakaL("收藏", "Favorite")
-        Button { nav.draft.favorite.toggle() } label: {
-            Label(title, systemImage: active ? "star.fill" : "star")
-                .labelStyle(.iconOnly).foregroundStyle(active ? Color.orange : KakaTheme.tint)
-        }
-        .disabled(nav.saving)
-        .help(title)
-        .accessibilityIdentifier("item.favorite")
-    }
-}
-
 struct KakaSaveItemButton: View {
     @EnvironmentObject private var nav: KakaNavigator
 
     var body: some View {
-        let title = KakaL("保存", "Save")
-        Button(action: nav.saveItem) {
-            #if os(macOS)
-            Text(title).fontWeight(.semibold)
-                .frame(minWidth: 86)
-            #else
-            Label(title, systemImage: "checkmark")
-                .font(.headline).foregroundColor(KakaTheme.onBrand)
-                .padding(.horizontal, 20).padding(.vertical, 12)
-                .frame(maxWidth: .infinity, minHeight: 54)
-                .frame(maxWidth: 460)
-                .background(KakaTheme.brandGradient, in: Capsule())
-                .overlay(Capsule().strokeBorder(.white.opacity(0.18)))
-                .contentShape(Capsule())
-                .shadow(color: KakaTheme.selection.opacity(0.28), radius: 12, y: 5)
-            #endif
-        }
-        #if os(macOS)
-        .buttonStyle(.borderedProminent).controlSize(.large).tint(KakaTheme.tint)
-        #else
-        .buttonStyle(KakaPressStyle())
-        #endif
-        .disabled(!nav.canSaveItem)
-        .accessibilityIdentifier("item.save")
+        Button(KakaL("保存", "Save"), action: nav.saveItem)
+            .disabled(!nav.canSaveItem)
+            .accessibilityIdentifier("item.save")
     }
 }
 
 struct KakaAddItemList: View {
     @EnvironmentObject private var nav: KakaNavigator
 
-    @ViewBuilder
     var body: some View {
-        if #available(iOS 16, macOS 13, *) {
-            items.scrollContentBackground(.hidden)
-        } else {
-            items
-        }
-    }
-
-    private var items: some View {
         List {
             // Older password-only items remain editable. New logins can omit the username.
             templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
@@ -123,24 +77,75 @@ struct KakaAddItemList: View {
                 }
             }
         }
-        #if os(iOS)
-        .listStyle(.insetGrouped)
-        #else
-        .listStyle(.inset)
-        #endif
+        .kakaInsetGroupedList()
         .tint(KakaTheme.tint)
     }
 
     private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
         Section(title) {
             ForEach(kinds) { kind in
-                KakaRow(kind.title, icon: kind.symbol, color: kind.tint, detail: kind.summary) {
+                KakaRow(kind.title, icon: kind.symbol, color: kind.tint,
+                        value: nav.requiresProToCreate(kind) ? "Pro" : "", detail: kind.summary) {
                     nav.beginNew(kind)
                 }
                 .listRow(first: kind == kinds.first, last: kind == kinds.last)
                 .accessibilityIdentifier("item.new." + kind.rawValue)
             }
         }
+    }
+}
+
+private extension View {
+    // Value rows provide their own padding around the label and action buttons.
+    func kakaDetailRow(first: Bool = true, last: Bool = true) -> some View {
+        listRowInsets(EdgeInsets())
+            .kakaGroupedRow(first: first, last: last)
+    }
+}
+
+private struct KakaPasswordHistoryArt: View {
+    var body: some View {
+        ZStack {
+            Ellipse()
+                .fill(RadialGradient(colors: [KakaTheme.tint.opacity(0.26), .clear],
+                                     center: .center, startRadius: 8, endRadius: 86))
+                .frame(width: 220, height: 158)
+            ForEach([2, 1, 0], id: \.self) { layer in
+                let card = RoundedRectangle(cornerRadius: 17, style: .continuous)
+                card.fill(KakaTheme.brandGradient)
+                    .overlay(card.strokeBorder(.white.opacity(0.38), lineWidth: 1))
+                    .overlay {
+                        if layer == 0 {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Image(systemName: "key.fill").font(.system(size: 21))
+                                HStack(spacing: 6) {
+                                    ForEach(0..<6, id: \.self) { _ in Circle().frame(width: 5, height: 5) }
+                                }
+                            }
+                            .foregroundColor(.white)
+                            .offset(x: -17)
+                        }
+                    }
+                    .frame(width: 128, height: 81)
+                    .opacity(1 - Double(layer) * 0.32)
+                    .rotationEffect(.degrees(-Double(layer) * 8))
+                    .offset(x: -CGFloat(layer) * 7, y: 11 - CGFloat(layer) * 10)
+            }
+            Image(systemName: "clock.arrow.circlepath")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundColor(KakaTheme.rgb(0x5833BF))
+                .frame(width: 56, height: 56)
+                .background(LinearGradient(colors: [.white, KakaTheme.rgb(0xD7C9FF)],
+                                           startPoint: .top, endPoint: .bottom), in: Circle())
+                .shadow(color: .black.opacity(0.22), radius: 6, y: 4)
+                .offset(x: 59, y: 32)
+            Image(systemName: "sparkles").font(.title2).foregroundColor(KakaTheme.tint)
+                .offset(x: 83, y: -39)
+            Image(systemName: "sparkle").font(.body).foregroundColor(KakaTheme.tint)
+                .offset(x: -90, y: 28)
+        }
+        .frame(height: 140)
+        .accessibilityHidden(true)
     }
 }
 
@@ -157,11 +162,6 @@ struct KakaDetailPages: View {
             switch page {
             case .newItem, .editItem:
                 VStack(spacing: 10) { editor }
-                    #if os(iOS)
-                    .toolbar {
-                        ToolbarItem(placement: .navigationBarTrailing) { KakaEditorFavorite() }
-                    }
-                    #endif
             case .record:
                 if let item = nav.selected {
                     detail(item)
@@ -216,84 +216,79 @@ struct KakaDetailPages: View {
         }
     }
 
-    private func favoriteButton(_ selected: Bool, action: @escaping () -> Void) -> some View {
-        KakaCircleButton(selected ? "star.fill" : "star",
-                         selected ? KakaL("取消收藏", "Unfavorite") : KakaL("收藏", "Favorite"),
-                         selected ? .orange : KakaTheme.tint, action: action)
-            .accessibilityIdentifier("item.favorite")
-    }
-
     private func detailHeader(_ item: KakaItem) -> some View {
         VStack(spacing: 9) {
-            HStack(spacing: 8) {
-                favoriteButton(item.favorite) { nav.toggleFavorite(item) }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if item.kind == .login {
-                    KakaItemIcon(item: item, size: 62)
-                } else {
-                    badge(item.kind, size: 62)
-                }
-                Button(action: nav.beginEditing) {
-                    Text(KakaL("编辑", "Edit"))
-                        .font(.subheadline.weight(.semibold))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 15).padding(.vertical, 9)
-                        .foregroundColor(KakaTheme.onBrand)
-                        .background(KakaTheme.brandGradient, in: Capsule())
-                        .frame(minWidth: 44, minHeight: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("item.edit")
-                .buttonStyle(KakaPressStyle())
-                .frame(maxWidth: .infinity, alignment: .trailing)
+            if item.kind == .login {
+                KakaItemIcon(item: item, size: 62)
+            } else {
+                badge(item.kind, size: 62)
             }
             Text(verbatim: item.title).font(.title2.bold())
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text(item.kind.title + "  ·  " + nav.vaultName)
+            Text(item.kind.title + "  ·  " + nav.vaultName + KakaVaultStore.suffix)
                 .font(.subheadline).foregroundColor(KakaTheme.secondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
     }
 
-    @ViewBuilder private func detail(_ item: KakaItem) -> some View {
-        detailHeader(item)
+    private func detail(_ item: KakaItem) -> some View {
         let fields = item.kind.fields.filter { $0 != .website && !item[$0].isEmpty }
-        if !fields.isEmpty || item.kind.hasPassword {
-            KakaPanel {
-                ForEach(fields) { field in
-                    if field != fields.first { KakaDivider() }
-                    valueRow(label(field, in: item.kind), item[field], secret: field.isSecret ? field.rawValue : nil)
-                }
-                if item.kind.hasPassword {
-                    if !fields.isEmpty { KakaDivider() }
-                    KakaRow(KakaPage.history.title, icon: "clock.arrow.circlepath",
-                            color: item.kind.tint, value: item.history.count.formatted()) {
-                        nav.go(.history)
-                    }.accessibilityIdentifier("item.history")
-                }
-            }
-        }
-        if !item.websites.isEmpty {
-            KakaPanel {
-                ForEach(Array(item.websites.enumerated()), id: \.element.id) { index, website in
-                    if index > 0 { KakaDivider() }
-                    let suffix = item.websites.count == 1 ? "" : " " + (index + 1).formatted()
-                    valueRow(KakaField.website.title + suffix, website.url)
-                        .accessibilityIdentifier("item.website.value." + String(index))
+        return List {
+            detailHeader(item).kakaPlainListRow()
+            if !fields.isEmpty || item.kind.hasPassword {
+                Section {
+                    ForEach(fields) { field in
+                        valueRow(label(field, in: item.kind), item[field], secret: field.isSecret ? field.rawValue : nil)
+                            .kakaDetailRow(first: field == fields.first,
+                                           last: field == fields.last && !item.kind.hasPassword)
+                    }
+                    if item.kind.hasPassword {
+                        KakaRow(KakaPage.history.title, icon: "clock.arrow.circlepath",
+                                color: item.kind.tint, value: item.history.count.formatted()) {
+                            nav.go(.history)
+                        }
+                        .kakaDetailRow(first: fields.isEmpty)
+                        .accessibilityIdentifier("item.history")
+                    }
                 }
             }
-        }
-        if !item.note.isEmpty {
-            KakaPanel {
-                valueRow(item.kind == .note ? KakaL("正文", "Note text") : KakaL("备注", "Notes"), item.note)
+            if !item.websites.isEmpty {
+                Section {
+                    ForEach(Array(item.websites.enumerated()), id: \.element.id) { index, website in
+                        let suffix = item.websites.count == 1 ? "" : " " + (index + 1).formatted()
+                        valueRow(KakaField.website.title + suffix, website.url, link: website.browserURL)
+                            .kakaDetailRow(first: index == 0, last: index == item.websites.count - 1)
+                            .accessibilityIdentifier("item.website.value." + String(index))
+                    }
+                }
             }
+            if !item.note.isEmpty {
+                Section {
+                    valueRow(item.kind == .note ? KakaL("正文", "Note text") : KakaL("备注", "Notes"), item.note)
+                        .kakaDetailRow()
+                }
+            }
+            if !item.attachments.isEmpty {
+                Section {
+                    KakaPhotosPanel(owner: item.id, attachments: item.attachments, editable: false)
+                        .listRowInsets(EdgeInsets()).kakaPlainListRow()
+                }
+            }
+            detailFooter(item)
+                .frame(maxWidth: .infinity)
+                #if os(macOS)
+                .padding(.top, 14)
+                #endif
+                .kakaPlainListRow()
         }
-        if !item.attachments.isEmpty {
-            KakaPhotosPanel(owner: item.id, attachments: item.attachments, editable: false)
-        }
+        .kakaInsetGroupedList()
+        .accessibilityIdentifier("item.detail.list")
+    }
+
+    private func detailFooter(_ item: KakaItem) -> some View {
         VStack(spacing: 12) {
             Text(KakaL("最近修改", "Last modified") + "  " + item.updatedAt.formatted(date: .abbreviated, time: .shortened))
                 .font(.footnote).foregroundColor(KakaTheme.secondary).multilineTextAlignment(.center)
@@ -324,16 +319,29 @@ struct KakaDetailPages: View {
         }
     }
 
-    private func valueRow(_ title: String, _ value: String, secret: String? = nil) -> some View {
+    private func valueRow(_ title: String, _ value: String, secret: String? = nil, link: URL? = nil) -> some View {
         let masked = secret != nil && revealed != secret
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
-                Text(verbatim: masked ? "••••••••••••" : value)
-                    .font(secret == nil ? .body : .system(.body, design: .monospaced))
-                    .lineLimit(masked ? 1 : nil)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityHidden(masked)
+                if let link {
+                    Link(destination: link) {
+                        HStack(spacing: 6) {
+                            Text(verbatim: value)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Image(systemName: "arrow.up.right").font(.caption.bold())
+                        }
+                        .foregroundColor(KakaTheme.tint)
+                        .contentShape(Rectangle())
+                    }
+                } else {
+                    Text(verbatim: masked ? "••••••••••••" : value)
+                        .font(secret == nil ? .body : .system(.body, design: .monospaced))
+                        .lineLimit(masked ? 1 : nil)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityHidden(masked)
+                }
             }
             Spacer(minLength: 0)
             if let key = secret { revealButton(key) }
@@ -355,45 +363,62 @@ struct KakaDetailPages: View {
         return start + " – " + end.formatted(date: sameDay ? .omitted : .abbreviated, time: .standard)
     }
 
-    @ViewBuilder private func history(_ item: KakaItem) -> some View {
-        if let current = item.currentPassword {
-            let date = current.createdAtIsEstimated ? "" : " · " + current.createdAt.formatted(date: .abbreviated, time: .standard)
-            KakaPanel {
-                valueRow(KakaL("当前密码", "Current password") + date, current.password, secret: current.id.uuidString)
-            }
-        }
+    private func history(_ item: KakaItem) -> some View {
         let previous = item.history
-        if nav.hasResolvedEntitlements && !nav.hasProAccess {
-            KakaPanel { historyUpgrade }
-        }
-        if previous.isEmpty && nav.hasProAccess {
-            KakaHint(KakaL("更改密码并保存后，旧密码会出现在这里。", "When you save a new password, your previous password will appear here."))
-        } else if !previous.isEmpty {
-            KakaSection(KakaL("之前使用的密码", "Previous passwords")) {
-                ForEach(previous) { revision in
-                    if revision.id != previous.first?.id { KakaDivider() }
-                    valueRow(lifetime(revision), revision.password, secret: revision.id.uuidString)
-                    if !revision.password.utf8.elementsEqual(item.password.utf8) {
-                        Button { restoring = revision.id } label: {
-                            Label(KakaL("恢复为当前密码", "Restore password"), systemImage: "arrow.uturn.backward")
-                                .font(.subheadline.weight(.medium)).frame(minHeight: 44)
-                        }.padding(.horizontal, 16)
+        return List {
+            KakaPasswordHistoryArt()
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 10)
+                .kakaPlainListRow()
+            if let current = item.currentPassword {
+                let date = current.createdAtIsEstimated ? "" : " · " + current.createdAt.formatted(date: .abbreviated, time: .standard)
+                Section {
+                    valueRow(KakaL("当前密码", "Current password") + date, current.password, secret: current.id.uuidString)
+                        .kakaDetailRow()
+                }
+            }
+            if nav.hasResolvedEntitlements && !nav.hasProAccess {
+                Section {
+                    historyUpgrade.kakaDetailRow()
+                }
+            }
+            if previous.isEmpty && nav.hasProAccess {
+                KakaHint(KakaL("更改密码并保存后，旧密码会出现在这里。", "When you save a new password, your previous password will appear here."))
+                    .kakaPlainListRow()
+            } else if !previous.isEmpty {
+                Section(KakaL("之前使用的密码", "Previous passwords")) {
+                    ForEach(previous) { revision in
+                        VStack(alignment: .leading, spacing: 0) {
+                            valueRow(lifetime(revision), revision.password, secret: revision.id.uuidString)
+                            if !revision.password.utf8.elementsEqual(item.password.utf8) {
+                                Button { restoring = revision.id } label: {
+                                    Label(KakaL("恢复为当前密码", "Restore password"), systemImage: "arrow.uturn.backward")
+                                        .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+                                        .foregroundColor(KakaTheme.tint)
+                                }.padding(.horizontal, 16)
+                            }
+                        }
+                        .kakaDetailRow(first: revision.id == previous.first?.id, last: revision.id == previous.last?.id)
                     }
                 }
             }
-            .alert(KakaL("恢复这个密码？", "Restore this password?"),
-                   isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }),
-                   presenting: previous.first(where: { $0.id == restoring })) { revision in
-                Button(KakaL("恢复", "Restore")) {
-                    guard nav.selected?.id == item.id else { return }
-                    revealed = nil
-                    nav.restorePassword(revision)
-                }
-                Button(KakaL("取消", "Cancel"), role: .cancel) {}
-            } message: { _ in
-                Text(KakaL("当前密码会保留在历史记录中。此操作只更新保险库，不会更改网站或 App 的密码。",
-                           "The current password will stay in your history. This only updates your vault. It won’t change the password on the website or in the app."))
+        }
+        .kakaInsetGroupedList()
+        .foregroundColor(KakaTheme.primary)
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("item.history.list")
+        .alert(KakaL("恢复这个密码？", "Restore this password?"),
+               isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }),
+               presenting: previous.first(where: { $0.id == restoring })) { revision in
+            Button(KakaL("恢复", "Restore")) {
+                guard nav.selected?.id == item.id else { return }
+                revealed = nil
+                nav.restorePassword(revision)
             }
+            Button(KakaL("取消", "Cancel"), role: .cancel) {}
+        } message: { _ in
+            Text(KakaL("当前密码会保留在历史记录中。此操作只更新保险库，不会更改网站或 App 的密码。",
+                       "The current password will stay in your history. This only updates your vault. It won’t change the password on the website or in the app."))
         }
     }
 
@@ -799,9 +824,9 @@ private struct KakaPhotosPanel: View {
         editable && !importing && !nav.saving && nav.page.isEditor && nav.draft.id == owner
     }
 
-    private var limit: Int { editable ? nav.draftPhotoLimit : KakaAttachment.maxCount }
+    private let limit = KakaAttachment.maxCount
     private var remaining: Int { limit - attachments.count }
-    private var offerMorePhotos: Bool { remaining <= 0 && limit < KakaAttachment.maxCount }
+    private var offerMorePhotos: Bool { editable && !nav.hasProAccess }
 
     var body: some View {
         KakaPanel {
@@ -860,9 +885,11 @@ private struct KakaPhotosPanel: View {
             Spacer(minLength: 0)
             if importing { ProgressView().controlSize(.small) }
             let count = attachments.count.formatted()
-            Text(verbatim: editable ? count + " / " + limit.formatted() : count)
-                .font(.subheadline.monospacedDigit()).foregroundColor(KakaTheme.secondary)
-                .fixedSize()
+            if !offerMorePhotos || !attachments.isEmpty {
+                Text(verbatim: editable && !offerMorePhotos ? count + " / " + limit.formatted() : count)
+                    .font(.subheadline.monospacedDigit()).foregroundColor(KakaTheme.secondary)
+                    .fixedSize()
+            }
             if editable && (remaining > 0 || offerMorePhotos) {
                 Image(systemName: offerMorePhotos ? "crown.fill" : "plus.circle.fill").font(.title3)
                     .foregroundColor(nav.theme.accent)
@@ -1008,9 +1035,6 @@ private struct KakaPhotosPanel: View {
         if offerMorePhotos {
             return "Pro · " + KakaL("每条记录可附多张图片", "Attach multiple photos per item")
         }
-        if limit < KakaAttachment.maxCount {
-            return "≤ " + ByteCountFormatter.string(fromByteCount: Int64(KakaAttachment.maxBytes), countStyle: .binary)
-        }
         return KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")
     }
 
@@ -1087,9 +1111,9 @@ private struct KakaPhotosPanel: View {
     }
 
     private func load(count: Int, imageAt: @escaping (Int) async throws -> KakaAttachment) {
+        guard nav.hasProAccess else { nav.presentedFlow = .premium; return }
         guard count <= remaining else {
-            if limit < KakaAttachment.maxCount { nav.presentedFlow = .premium }
-            else { error = KakaL("每个项目最多可添加 12 张图片。", "Each item can have up to 12 photos.") }
+            error = KakaL("每个项目最多可添加 12 张图片。", "Each item can have up to 12 photos.")
             return
         }
         error = nil
@@ -1111,6 +1135,7 @@ private struct KakaPhotosPanel: View {
                 }
                 // A picker can complete after a vault or window has changed.
                 guard nav.attachmentImportID == request, nav.draft.id == owner, nav.page.isEditor else { return }
+                guard nav.hasProAccess else { nav.presentedFlow = .premium; return }
                 nav.draft.attachments.append(contentsOf: images)
             } catch KakaVaultError.tooLarge {
                 self.error = KakaL("图片过大，请压缩或减少图片后重试。", "These photos are too large. Try smaller or fewer photos.")

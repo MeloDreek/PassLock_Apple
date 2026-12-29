@@ -11068,6 +11068,341 @@
         }
       }
     },
+    "All item types" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "كل أنواع العناصر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সব ধরনের আইটেম"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tots els tipus d’elements"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všechny typy položek"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle emnetyper"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Eintragstypen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όλοι οι τύποι στοιχείων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All item types"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los tipos de elementos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los tipos de elementos"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los tipos de elementos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los tipos de elementos"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki kohdetyypit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les types d’éléments"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les types d’éléments"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમામ પ્રકારની આઇટમ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל סוגי הפריטים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सभी तरह के आइटम"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sve vrste stavki"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minden elemtípus"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semua jenis item"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i tipi di elementi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての項目タイプ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಎಲ್ಲಾ ಬಗೆಯ ಐಟಂಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 항목 유형"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "എല്ലാ തരം ഇനങ്ങളും"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सर्व प्रकारचे आयटम"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semua jenis item"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle objekttyper"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle soorten onderdelen"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସବୁ ପ୍ରକାରର ଆଇଟମ୍"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਰ ਕਿਸਮ ਦੀਆਂ ਆਈਟਮਾਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wszystkie typy rzeczy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os tipos de itens"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os tipos de elementos"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toate tipurile de articole"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все типы записей"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky typy položiek"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vse vrste elementov"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alla objekttyper"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "அனைத்து வகையான உருப்படிகளும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "అన్ని రకాల అంశాలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "รายการทุกประเภท"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tüm öğe türleri"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Усі типи записів"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ہر قسم کے آئٹمز"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả các loại mục"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有項目類型"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部项目类型"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有項目類型"
+          }
+        }
+      }
+    },
     "Already imported" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -75419,6 +75754,341 @@
         }
       }
     },
+    "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ بيانات تسجيل الدخول والملاحظات الآمنة مجاني. مع Pro، يمكنك أيضًا حفظ البطاقات ووثائق الهوية وبيانات Wi-Fi وغيرها."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "লগইন তথ্য ও সুরক্ষিত নোট বিনামূল্যে রাখা যায়। Pro-তে কার্ড, পরিচয়পত্র, Wi-Fi-এর তথ্যসহ আরও অনেক কিছু যোগ করতে পারবেন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pots desar dades d’accés i notes segures de franc. Amb Pro també hi pots afegir targetes, documents d’identitat, xarxes Wi-Fi i més."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Přihlašovací údaje a zabezpečené poznámky můžete ukládat zdarma. S verzí Pro můžete přidávat i karty, doklady, údaje k Wi-Fi a další položky."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan gemme loginoplysninger og sikre noter gratis. Med Pro kan du også gemme betalingskort, ID-dokumenter, Wi-Fi-oplysninger og meget mere."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anmeldedaten und sichere Notizen sind kostenlos. Mit Pro kannst du auch Karten, Ausweise, WLAN-Zugänge und mehr speichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αποθηκεύστε δωρεάν στοιχεία σύνδεσης και ασφαλείς σημειώσεις. Με το Pro μπορείτε να προσθέσετε κάρτες, ταυτότητες, στοιχεία Wi-Fi και άλλα."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logins and secure notes are free. Pro adds cards, IDs, Wi-Fi and more."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda datos de acceso y notas seguras gratis. Con Pro también puedes añadir tarjetas, documentos de identidad, redes Wi-Fi y más."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda datos de inicio de sesión y notas seguras gratis. Con Pro también puedes agregar tarjetas, identificaciones, redes Wi-Fi y más."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda datos de acceso y notas seguras gratis. Con Pro también puedes añadir tarjetas, documentos de identidad, redes Wi-Fi y más."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda datos de inicio de sesión y notas seguras gratis. Con Pro también puedes agregar tarjetas, identificaciones, redes Wi-Fi y más."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voit tallentaa kirjautumistietoja ja suojattuja muistiinpanoja maksutta. Prolla voit lisätä myös kortteja, henkilötodistuksia, Wi-Fi-tietoja ja muuta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez gratuitement vos identifiants et vos notes sécurisées. Avec Pro, ajoutez aussi des cartes, des pièces d’identité, des réseaux Wi-Fi et plus encore."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrez gratuitement vos identifiants de connexion et vos notes sécurisées. Avec Pro, ajoutez aussi des cartes, des pièces d’identité, des réseaux Wi-Fi et plus encore."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "લૉગિન વિગતો અને સુરક્ષિત નોંધો મફતમાં સાચવો. Pro સાથે તમે કાર્ડ, ઓળખપત્ર, Wi-Fiની વિગતો અને બીજું ઘણું ઉમેરી શકો છો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירת פרטי התחברות ופתקים מאובטחים היא בחינם. עם Pro אפשר להוסיף גם כרטיסים, תעודות מזהות, פרטי Wi-Fi ועוד."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लॉगिन विवरण और सुरक्षित नोट मुफ़्त में सेव करें। Pro में आप कार्ड, पहचान पत्र, Wi-Fi की जानकारी और भी बहुत कुछ जोड़ सकते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatke za prijavu i sigurne bilješke možete spremati besplatno. Uz Pro možete dodati i kartice, osobne dokumente, podatke za Wi-Fi i još mnogo toga."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A bejelentkezési adatokat és a biztonságos jegyzeteket ingyen mentheted. A Pro verzióban kártyákat, igazolványokat, Wi-Fi-adatokat és más elemeket is hozzáadhatsz."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan info masuk dan catatan aman secara gratis. Dengan Pro, Anda juga bisa menambahkan kartu, tanda pengenal, info Wi-Fi, dan lainnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva gratis credenziali di accesso e note protette. Con Pro puoi aggiungere anche carte, documenti d’identità, reti Wi-Fi e altro."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン情報とセキュアノートは無料で保存できます。Proではカード、身分証明書、Wi-Fi情報なども追加できます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಲಾಗಿನ್ ವಿವರಗಳು ಮತ್ತು ಸುರಕ್ಷಿತ ಟಿಪ್ಪಣಿಗಳನ್ನು ಉಚಿತವಾಗಿ ಉಳಿಸಿ. Pro ಮೂಲಕ ಕಾರ್ಡ್‌ಗಳು, ಗುರುತಿನ ಚೀಟಿಗಳು, Wi-Fi ವಿವರಗಳು ಮತ್ತು ಇನ್ನೂ ಹೆಚ್ಚಿನದನ್ನು ಸೇರಿಸಬಹುದು."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인 정보와 보안 메모는 무료로 저장할 수 있습니다. Pro에서는 카드, 신분증, Wi-Fi 정보 등도 추가할 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ലോഗിൻ വിവരങ്ങളും സുരക്ഷിത കുറിപ്പുകളും സൗജന്യമായി സൂക്ഷിക്കാം. Pro ഉപയോഗിച്ച് കാർഡുകൾ, തിരിച്ചറിയൽ രേഖകൾ, Wi-Fi വിവരങ്ങൾ എന്നിവയും മറ്റും ചേർക്കാം."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "लॉगिन तपशील आणि सुरक्षित नोंदी मोफत जतन करा. Pro मध्ये कार्ड, ओळखपत्रे, Wi-Fi तपशील आणि इतरही बरेच काही जोडता येते."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan butiran log masuk dan nota selamat secara percuma. Dengan Pro, anda juga boleh menambah kad, dokumen pengenalan, maklumat Wi-Fi dan banyak lagi."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan lagre påloggingsinformasjon og sikre notater gratis. Med Pro kan du også legge til kort, ID-dokumenter, Wi-Fi-informasjon og mer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je kunt gratis inloggegevens en beveiligde notities bewaren. Met Pro kun je ook betaalkaarten, identiteitsbewijzen, wifigegevens en meer toevoegen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଲଗ୍‌ଇନ୍ ବିବରଣୀ ଓ ସୁରକ୍ଷିତ ନୋଟ୍ ମାଗଣାରେ ରଖନ୍ତୁ। Pro ସହିତ କାର୍ଡ, ପରିଚୟପତ୍ର, Wi-Fi ବିବରଣୀ ଓ ଆହୁରି ଅନେକ କିଛି ଯୋଡ଼ିପାରିବେ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਲੌਗਇਨ ਵੇਰਵੇ ਅਤੇ ਸੁਰੱਖਿਅਤ ਨੋਟ ਮੁਫ਼ਤ ਵਿੱਚ ਸਾਂਭੋ। Pro ਨਾਲ ਤੁਸੀਂ ਕਾਰਡ, ਪਛਾਣ ਪੱਤਰ, Wi-Fi ਦੇ ਵੇਰਵੇ ਅਤੇ ਹੋਰ ਵੀ ਬਹੁਤ ਕੁਝ ਸ਼ਾਮਲ ਕਰ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dane logowania i bezpieczne notatki możesz zapisywać bezpłatnie. W wersji Pro możesz też dodawać karty, dokumenty tożsamości, dane sieci Wi-Fi i nie tylko."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salve dados de login e notas seguras de graça. Com o Pro, você também pode adicionar cartões, documentos de identidade, redes Wi-Fi e muito mais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarde dados de acesso e notas seguras gratuitamente. Com a versão Pro, pode também adicionar cartões, documentos de identificação, redes Wi-Fi e muito mais."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poți salva gratuit date de autentificare și notițe securizate. Cu Pro, poți adăuga și carduri, acte de identitate, date pentru Wi-Fi și multe altele."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные для входа и защищённые заметки можно сохранять бесплатно. С Pro вы также сможете добавлять карты, документы, данные сетей Wi-Fi и многое другое."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlasovacie údaje a zabezpečené poznámky si môžete ukladať zadarmo. S verziou Pro môžete pridávať aj karty, doklady, údaje k Wi-Fi a ďalšie položky."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatke za prijavo in varne zapiske lahko shranjujete brezplačno. Z različico Pro lahko dodate tudi kartice, osebne dokumente, podatke za Wi-Fi in drugo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kan spara inloggningsuppgifter och säkra anteckningar gratis. Med Pro kan du även lägga till kort, id-handlingar, wifi-uppgifter och mycket mer."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "உள்நுழைவு விவரங்களையும் பாதுகாப்பான குறிப்புகளையும் இலவசமாகச் சேமிக்கலாம். Pro மூலம் கார்டுகள், அடையாள அட்டைகள், Wi-Fi விவரங்கள் உள்ளிட்ட பலவற்றையும் சேர்க்கலாம்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "లాగిన్ వివరాలు, సురక్షిత గమనికలను ఉచితంగా సేవ్ చేయవచ్చు. Proతో కార్డులు, గుర్తింపు పత్రాలు, Wi-Fi వివరాలు వంటివి కూడా జోడించవచ్చు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "บันทึกข้อมูลเข้าสู่ระบบและโน้ตส่วนตัวได้ฟรี เมื่ออัปเกรดเป็น Pro คุณจะเพิ่มบัตร เอกสารยืนยันตัวตน ข้อมูล Wi-Fi และอื่น ๆ ได้ด้วย"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giriş bilgilerini ve güvenli notları ücretsiz kaydedebilirsiniz. Pro ile kartlar, kimlikler, Wi-Fi bilgileri ve daha fazlasını da ekleyebilirsiniz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дані для входу й захищені нотатки можна зберігати безкоштовно. З Pro ви також зможете додавати картки, посвідчення особи, дані мереж Wi-Fi тощо."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاگ اِن کی تفصیلات اور محفوظ نوٹس مفت رکھیں۔ Pro کے ساتھ آپ کارڈ، شناختی دستاویزات، Wi-Fi کی تفصیلات اور بہت کچھ شامل کر سکتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn có thể lưu miễn phí thông tin đăng nhập và ghi chú bảo mật. Với Pro, bạn còn có thể thêm thẻ, giấy tờ tùy thân, thông tin Wi-Fi và nhiều mục khác."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入資料和私密筆記可免費儲存。升級至 Pro 後，還可以加入銀行卡、證件、Wi-Fi 資料等。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录项和私密笔记免费，升级后还可添加银行卡、证件、Wi-Fi 等。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登入資料和私密筆記可免費儲存。升級至 Pro 後，還能加入銀行卡、證件、Wi-Fi 資料等。"
+          }
+        }
+      }
+    },
     "Look up past passwords" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -96194,6 +96864,341 @@
         }
       }
     },
+    "Only passwords you copy or use are kept on this device for up to one month." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ كلمات السر التي تنسخها أو تستخدمها فقط على هذا الجهاز لمدة لا تتجاوز شهرًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "শুধু যে পাসওয়ার্ডগুলো আপনি কপি বা ব্যবহার করেন, সেগুলোই এই ডিভাইসে সর্বোচ্চ এক মাস রাখা হয়।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En aquest dispositiu només es desen les contrasenyes que copies o fas servir, durant un mes com a màxim."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V zařízení se nejdéle měsíc uchovávají jen hesla, která zkopírujete nebo použijete."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun adgangskoder, du kopierer eller bruger, gemmes på denne enhed i op til en måned."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät werden nur kopierte oder verwendete Passwörter gespeichert, höchstens einen Monat lang."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Στη συσκευή αποθηκεύονται για έως και έναν μήνα μόνο τα συνθηματικά που αντιγράφετε ή χρησιμοποιείτε."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only passwords you copy or use are kept on this device for up to one month."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guardan en este dispositivo las contraseñas que copies o uses, durante un mes como máximo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guardan en este dispositivo las contraseñas que copies o uses, por un máximo de un mes."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guardan en este dispositivo las contraseñas que copies o uses, durante un mes como máximo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se guardan en este dispositivo las contraseñas que copies o uses, por un máximo de un mes."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain kopioimasi tai käyttämäsi salasanat säilyvät tällä laitteella enintään kuukauden ajan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les mots de passe que vous copiez ou utilisez sont conservés sur cet appareil, pendant un mois au maximum."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls les mots de passe que vous copiez ou utilisez sont conservés sur cet appareil, pendant un mois au maximum."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તમે કૉપિ કરો કે વાપરો એ જ પાસવર્ડ આ ડિવાઇસ પર વધુમાં વધુ એક મહિના સુધી રહે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רק סיסמאות שהועתקו או שנעשה בהן שימוש יישמרו במכשיר זה למשך חודש לכל היותר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "इस डिवाइस पर सिर्फ़ वही पासवर्ड ज़्यादा से ज़्यादा एक महीने तक रखे जाते हैं जिन्हें आप कॉपी या इस्तेमाल करते हैं।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na ovom se uređaju najviše mjesec dana čuvaju samo lozinke koje kopirate ili upotrijebite."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Az eszköz csak a kimásolt vagy felhasznált jelszavakat őrzi meg, legfeljebb egy hónapig."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya kata sandi yang Anda salin atau gunakan yang disimpan di perangkat ini, paling lama satu bulan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su questo dispositivo vengono conservate solo le password che copi o usi, per un massimo di un mese."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーまたは使用したパスワードのみ、このデバイスに最長1か月間保存されます。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ನೀವು ನಕಲಿಸಿದ ಅಥವಾ ಬಳಸಿದ ಪಾಸ್‌ವರ್ಡ್‌ಗಳನ್ನು ಮಾತ್ರ ಈ ಸಾಧನದಲ್ಲಿ ಗರಿಷ್ಠ ಒಂದು ತಿಂಗಳವರೆಗೆ ಇರಿಸಲಾಗುತ್ತದೆ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사하거나 사용한 암호만 이 기기에 최대 한 달 동안 보관됩니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "നിങ്ങൾ പകർത്തുകയോ ഉപയോഗിക്കുകയോ ചെയ്യുന്ന പാസ്‌വേഡുകൾ മാത്രം ഈ ഉപകരണത്തിൽ പരമാവധി ഒരു മാസം സൂക്ഷിക്കും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तुम्ही कॉपी केलेले किंवा वापरलेले पासवर्डच या डिव्हाइसवर जास्तीत जास्त एक महिना ठेवले जातात."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanya kata laluan yang anda salin atau gunakan disimpan pada peranti ini selama maksimum sebulan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bare passord du kopierer eller bruker, lagres på denne enheten i opptil én måned."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen wachtwoorden die je kopieert of gebruikt, worden maximaal één maand op dit apparaat bewaard."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଆପଣ କପି କରିଥିବା କିମ୍ବା ବ୍ୟବହାର କରିଥିବା ପାସୱାର୍ଡଗୁଡ଼ିକ ହିଁ ଏହି ଡିଭାଇସ୍‌ରେ ଅତି ବେଶିରେ ଏକ ମାସ ଯାଏଁ ରହିବ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸਿਰਫ਼ ਉਹ ਪਾਸਵਰਡ ਹੀ ਇਸ ਡਿਵਾਈਸ ’ਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਮਹੀਨੇ ਲਈ ਰੱਖੇ ਜਾਂਦੇ ਹਨ ਜੋ ਤੁਸੀਂ ਕਾਪੀ ਜਾਂ ਵਰਤਦੇ ਹੋ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tym urządzeniu przechowujemy tylko skopiowane lub użyte hasła, maksymalnie przez miesiąc."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Só as senhas que você copia ou usa ficam salvas neste dispositivo, por no máximo um mês."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apenas as palavras-passe que copiar ou usar ficam guardadas neste dispositivo, no máximo durante um mês."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pe acest dispozitiv se păstrează doar parolele pe care le copiezi sau le folosești, timp de cel mult o lună."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом устройстве до одного месяца хранятся только те пароли, которые вы скопировали или использовали."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto zariadení sa najviac mesiac uchovávajú iba heslá, ktoré skopírujete alebo použijete."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tej napravi se največ en mesec hranijo le gesla, ki jih kopirate ali uporabite."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bara lösenord som du kopierar eller använder sparas på den här enheten i upp till en månad."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "நீங்கள் நகலெடுக்கும் அல்லது பயன்படுத்தும் கடவுச்சொற்கள் மட்டுமே இந்தச் சாதனத்தில் அதிகபட்சம் ஒரு மாதம் வரை சேமிக்கப்படும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "మీరు కాపీ చేసిన లేదా ఉపయోగించిన పాస్‌వర్డ్‌లు మాత్రమే ఈ పరికరంలో గరిష్ఠంగా ఒక నెల పాటు ఉంటాయి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระบบจะเก็บเฉพาะรหัสผ่านที่คุณคัดลอกหรือใช้ไว้ในอุปกรณ์นี้นานสูงสุด 1 เดือน"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta yalnızca kopyaladığınız veya kullandığınız parolalar en fazla bir ay saklanır."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На цьому пристрої до одного місяця зберігаються лише паролі, які ви скопіювали або використали."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اس ڈیوائس پر صرف وہی پاس ورڈ زیادہ سے زیادہ ایک ماہ تک رکھے جاتے ہیں جو آپ کاپی یا استعمال کرتے ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ những mật khẩu bạn sao chép hoặc sử dụng mới được lưu trên thiết bị này và được giữ tối đa một tháng."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有複製或使用過的密碼才會儲存在此裝置，最長保留一個月。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅将复制或使用过的密码保存在本机，最长保留一个月。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有複製或使用過的密碼才會儲存在此裝置上，最多保留一個月。"
+          }
+        }
+      }
+    },
     "Only unchanged clipboard items copied from this app are cleared." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -114954,6 +115959,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近使用"
+          }
+        }
+      }
+    },
+    "Recent searches" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عمليات البحث الأخيرة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সাম্প্রতিক অনুসন্ধান"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerques recents"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslední hledání"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seneste søgninger"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Letzte Suchanfragen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Πρόσφατες αναζητήσεις"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent searches"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búsquedas recientes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búsquedas recientes"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búsquedas recientes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Búsquedas recientes"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viimeisimmät haut"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherches récentes"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherches récentes"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "તાજેતરની શોધ"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיפושים אחרונים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हाल की खोजें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedavna pretraživanja"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legutóbbi keresések"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pencarian terbaru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerche recenti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近の検索"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 검색어"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സമീപകാല തിരയലുകൾ"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अलीकडील शोध"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carian terkini"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nylige søk"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recente zoekopdrachten"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସାମ୍ପ୍ରତିକ ସନ୍ଧାନ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਹਾਲੀਆ ਖੋਜਾਂ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatnie wyszukiwania"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscas recentes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pesquisas recentes"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Căutări recente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавние запросы"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posledné vyhľadávania"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedavna iskanja"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senaste sökningar"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சமீபத்திய தேடல்கள்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఇటీవలి శోధనలు"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "การค้นหาล่าสุด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Son aramalar"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нещодавні пошукові запити"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حالیہ تلاشیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm kiếm gần đây"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近搜尋"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近搜索"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近搜尋"
           }
         }
       }
@@ -155841,341 +157181,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最多 12 張照片，每張不超過 8 MB。"
-          }
-        }
-      }
-    },
-    "Up to 5 passwords are kept here until you leave this page." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تظهر هنا آخر 5 كلمات سر كحد أقصى. يُمسح السجل عند مغادرة الصفحة."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "এখানে সর্বোচ্চ ৫টি পাসওয়ার্ড থাকে। এই পৃষ্ঠা ছেড়ে গেলেই তালিকা মুছে যাবে।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquí es conserven fins a 5 contrasenyes. L’historial s’esborra quan surts de la pàgina."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zůstane tu až 5 hesel. Jakmile stránku opustíte, historie se vymaže."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her vises op til 5 adgangskoder. Historikken ryddes, når du forlader siden."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hier werden bis zu 5 Passwörter angezeigt. Beim Verlassen der Seite wird der Verlauf gelöscht."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Εδώ διατηρούνται έως 5 συνθηματικά. Το ιστορικό διαγράφεται όταν φύγετε από τη σελίδα."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to 5 passwords are kept here until you leave this page."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquí se conservan hasta 5 contraseñas. El historial se borra al salir de esta página."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquí se conservan hasta 5 contraseñas. El historial se borra al salir de esta página."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquí se conservan hasta 5 contraseñas. El historial se borra al salir de esta página."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aquí se conservan hasta 5 contraseñas. El historial se borra al salir de esta página."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tässä säilyy enintään 5 salasanaa, kunnes poistut sivulta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu’à 5 mots de passe sont conservés ici. L’historique s’efface dès que vous quittez cette page."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu’à 5 mots de passe sont conservés ici. L’historique s’efface dès que vous quittez cette page."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "અહીં વધુમાં વધુ 5 પાસવર્ડ રહે છે. આ પેજ છોડતાં જ યાદી સાફ થઈ જાય છે."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "עד 5 סיסמאות נשמרות כאן. ההיסטוריה נמחקת ביציאה מהעמוד."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "यहाँ ज़्यादा से ज़्यादा 5 पासवर्ड रहते हैं। इस पेज से जाते ही सूची साफ़ हो जाती है।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ovdje se čuva do 5 lozinki. Povijest se briše kad napustite ovu stranicu."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Itt legfeljebb 5 jelszó marad meg. Az oldal elhagyásakor az előzmények törlődnek."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Maksimal 5 kata sandi disimpan di sini. Riwayat dihapus saat Anda meninggalkan halaman ini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qui restano fino a 5 password. La cronologia si cancella quando esci da questa pagina."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "パスワードは最大5件まで表示されます。このページを離れると履歴は消去されます。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಇಲ್ಲಿ ಗರಿಷ್ಠ 5 ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಇರುತ್ತವೆ. ನೀವು ಈ ಪುಟದಿಂದ ಹೊರಬಂದಾಗ ಪಟ್ಟಿ ತೆರವಾಗುತ್ತದೆ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "암호는 최대 5개까지 보관되며 이 페이지를 벗어나면 기록이 지워집니다."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഇവിടെ പരമാവധി 5 പാസ്‌വേഡുകൾ സൂക്ഷിക്കും. ഈ പേജിൽ നിന്ന് പുറത്തുകടക്കുമ്പോൾ പട്ടിക മായ്‌ക്കും."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "इथे जास्तीत जास्त 5 पासवर्ड ठेवले जातात. हे पेज सोडताच यादी साफ होते."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sehingga 5 kata laluan disimpan di sini. Sejarah dikosongkan apabila anda meninggalkan halaman ini."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Her vises opptil 5 passord. Loggen tømmes når du forlater siden."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hier blijven maximaal 5 wachtwoorden staan totdat je deze pagina verlaat."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଏଠାରେ ଅତି ବେଶି 5ଟି ପାସୱାର୍ଡ ରହେ। ଏହି ପୃଷ୍ଠା ଛାଡ଼ିଲେ ତାଲିକା ସଫା ହୋଇଯାଏ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਇੱਥੇ ਵੱਧ ਤੋਂ ਵੱਧ 5 ਪਾਸਵਰਡ ਰੱਖੇ ਜਾਂਦੇ ਹਨ। ਇਹ ਪੰਨਾ ਛੱਡਦੇ ਹੀ ਸੂਚੀ ਸਾਫ਼ ਹੋ ਜਾਂਦੀ ਹੈ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lista zawiera do 5 haseł i jest czyszczona po opuszczeniu tej strony."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Até 5 senhas ficam aqui. O histórico é apagado quando você sai desta página."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "São mantidas aqui até 5 palavras-passe. O histórico é apagado ao sair desta página."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aici se păstrează cel mult 5 parole. Istoricul se șterge când părăsești pagina."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Здесь хранится до 5 паролей. Когда вы покинете страницу, история очистится."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zostane tu najviac 5 hesiel. Keď opustíte túto stránku, história sa vymaže."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu se hrani največ 5 gesel. Ko zapustite stran, se zgodovina izbriše."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Här sparas upp till 5 lösenord tills du lämnar sidan."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "இங்கே அதிகபட்சம் 5 கடவுச்சொற்கள் வைக்கப்படும். இந்தப் பக்கத்திலிருந்து வெளியேறும்போது பட்டியல் அழிக்கப்படும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఇక్కడ గరిష్ఠంగా 5 పాస్‌వర్డ్‌లు ఉంటాయి. మీరు ఈ పేజీ నుంచి బయటకు వెళ్లగానే జాబితా ఖాళీ అవుతుంది."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ระบบจะเก็บรหัสผ่านไว้ที่นี่สูงสุด 5 รายการ และล้างประวัติเมื่อคุณออกจากหน้านี้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Burada en fazla 5 parola tutulur. Bu sayfadan ayrıldığınızda geçmiş temizlenir."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тут зберігається до 5 паролів. Коли ви залишаєте сторінку, історія очищується."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "یہاں زیادہ سے زیادہ 5 پاس ورڈ رہتے ہیں۔ اس صفحے سے نکلتے ہی فہرست صاف ہو جاتی ہے۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tối đa 5 mật khẩu được giữ ở đây. Lịch sử sẽ bị xóa khi bạn rời khỏi trang này."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多保留 5 条记录，离开此页后自动清空。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多保留 5 筆記錄，離開此頁後會自動清除。"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多保留 5 項紀錄，離開此頁後會自動清除。"
           }
         }
       }

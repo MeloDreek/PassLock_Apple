@@ -4,6 +4,17 @@ import XCTest
 @testable import PassLockKit
 
 final class KakaWebsiteTests: XCTestCase {
+    func testBrowserURLKeepsWebPathsAndRejectsOtherSchemes() {
+        XCTAssertEqual(KakaWebsite(url: " example.org:8443/login?a=1#tab ").browserURL?.absoluteString,
+                       "https://example.org:8443/login?a=1#tab")
+        XCTAssertEqual(KakaWebsite(url: "http://example.org/a%20b").browserURL?.absoluteString,
+                       "http://example.org/a%20b")
+        XCTAssertEqual(KakaWebsite(url: "2001:db8::1").browserURL?.absoluteString, "https://[2001:db8::1]")
+        for value in ["", "file:///tmp/demo", "javascript:alert(1)", "app://open", "https://", "https://user@example.org"] {
+            XCTAssertNil(KakaWebsite(url: value).browserURL)
+        }
+    }
+
     private let key = SymmetricKey(size: .bits256)
     private var keyData: Data { key.withUnsafeBytes { Data($0) } }
 

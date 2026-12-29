@@ -197,6 +197,14 @@ final class KakaNavigator: ObservableObject {
     private var toastTask: Task<Void, Never>?
     @Published var message: String?
     @Published var query = ""
+    @Published var recentSearches: [String] = []
+    @Published var searchFocusRequest: UUID?
+
+    func clearVaultSearch() {
+        query = ""
+        recentSearches.removeAll()
+        searchFocusRequest = nil
+    }
     @Published var filter: KakaKind?
     @Published var favoritesOnly = false
     @Published var draft = KakaItem(kind: .login)
@@ -281,10 +289,9 @@ final class KakaNavigator: ObservableObject {
     // existing data while StoreKit resolves a purchase or after a subscription ends.
     private var onFreePlan: Bool { hasResolvedEntitlements && !hasProAccess }
     private var requiresProForNewVault: Bool { onFreePlan && !vaultNames.isEmpty }
-    var draftPhotoLimit: Int {
-        guard onFreePlan else { return KakaAttachment.maxCount }
-        let previous = selected.flatMap { $0.id == draft.id ? $0.attachments.count : nil }
-        return max(1, previous ?? 0)
+
+    func requiresProToCreate(_ kind: KakaKind) -> Bool {
+        !hasProAccess && kind != .login && kind != .note
     }
 
     func beginVaultCreation() {
@@ -466,7 +473,7 @@ final class KakaNavigator: ObservableObject {
         addPath.removeAll()
         showingAdd = false
         savedPaths.removeAll()
-        query = ""
+        clearVaultSearch()
         filter = nil
         favoritesOnly = false
         clearDraft()
@@ -541,6 +548,7 @@ final class KakaNavigator: ObservableObject {
         guard canReplaceDraft() else { return }
         if !showingAdd { go(.add) }
         guard showingAdd, page == .add else { return }
+        guard !requiresProToCreate(kind) else { presentedFlow = .premium; return }
         draft = KakaItem(kind: kind)
         generated = ""
         go(.newItem)
@@ -601,7 +609,16 @@ final class KakaNavigator: ObservableObject {
         let item = draft
         let editing = page == .editItem
         guard !editing || selected?.id == item.id else { return }
-        guard item.attachments.count <= draftPhotoLimit else { presentedFlow = .premium; return }
+        // Check again in case a subscription changed while the editor was open.
+        // Existing photos can still be viewed, reordered or removed after expiry.
+        if !hasProAccess {
+            let existing = editing ? selected?.attachments ?? [] : []
+            guard (editing || !requiresProToCreate(item.kind)),
+                  item.attachments.allSatisfy({ existing.contains($0) }) else {
+                presentedFlow = .premium
+                return
+            }
+        }
         let recordPasswordChange = !onFreePlan
         let changed = !editing || selected != item
         commit({ try $0.save(item, recordPasswordChange: recordPasswordChange) }) { [weak self] in
@@ -619,7 +636,7 @@ final class KakaNavigator: ObservableObject {
     func toggleFavorite(_ item: KakaItem) {
         guard var updated = items.first(where: { $0.id == item.id }) else { return }
         if hasEditor && draft.id == item.id {
-            toast(KakaL("请在编辑页修改收藏状态。", "Change the favorite setting in the editor."))
+            toast(KakaL("请先保存项目，或返回以放弃编辑。", "Save the item first, or go back to discard your changes."))
             return
         }
         updated.favorite.toggle()

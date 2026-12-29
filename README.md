@@ -110,11 +110,11 @@ After onboarding, name your first vault or open an existing one. The app adds th
 
 ### Save and edit items
 
-Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes and one photo for free, or up to 12 photos with Pro. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
+Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes. Adding photos requires Pro, with up to 12 photos per item. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
 
 Select **Username** or **Email address** to see up to three [frequently used entries](Packages/PassLockKit/Sources/PassLockKit/KakaUsernameSuggestions.swift) from the current vault. Email fields suggest saved addresses, including usernames that look like email addresses. Type to narrow the list, then choose an entry to fill the field. PassLock keeps these suggestions in memory while you edit.
 
-Choose **Add website** to keep several addresses with one item. Save at the top right on Mac (⌘S) or above the keyboard on iPhone and iPad. Each address can be copied separately. Editing an address preserves its original creation date.
+Choose **Add website** to keep several addresses with one item. Choose **Save** or press **⌘S** on Mac. In item details, select a website to open it or use the adjacent button to copy its address. Editing an address preserves its original creation date.
 
 **Compatibility.** Opening a vault from an earlier 3.0 test build leaves the file unchanged. The next successful save upgrades it to [schema 3](Docs/Technical-Specification.md). Update both devices before editing a shared file. Older builds cannot reopen upgraded files. Keep a copy if you need to return to an earlier build.
 
@@ -122,7 +122,13 @@ Open an item and select **Edit** to update its fields or add images. Tap a thumb
 
 Deleting an item removes its history and photos from the current file. Older backups retain their original contents.
 
+### Search and favorites
+
+Use the search field above the iPhone list or in the Mac toolbar (⌘F). Focus the empty field to repeat a recent search. PassLock remembers the last eight searches you submitted or used to open an item. These stay in memory until you clear them, lock the app or switch vaults. Use the item’s context menu to change its favorite status or copy its password.
+
 ### Security Check
+
+An orange triangle marks a weak password. Blue loop arrows mark a reused password. A login can show both warnings. Select the row to open its details.
 
 Select a slice of the [pie chart](Apps/Shared/KakaSecurityFilters.swift) or its label to filter the entire vault. This clears any category or favorites restriction. Select the same filter again, select the result heading or tap an empty part of the list to return to all items.
 
@@ -156,9 +162,9 @@ The [local preference store](Packages/PassLockKit/Sources/PassLockKit/KakaAppLoc
 
 Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks.
 
-**Recently generated** shows up to five previous passwords, masked by default. Reveal one, copy it or choose it from the item editor. Leaving the generator, locking PassLock or clearing the list removes these entries. They stay in memory and never become part of a vault’s password history.
+**Recently generated** lists only passwords you copied or used in the editor. PassLock masks them by default and keeps them in the device keychain for up to one month from their last use. You can clear the list at any time. Vault backups and AutoFill exclude this list.
 
-Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, swipe right with two fingers on the trackpad, press **⌘[** or click the back button to return to the previous page. Trackpad navigation follows the system’s **Swipe between pages** setting.
+Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list. macOS handles navigation gestures.
 
 The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 
@@ -174,7 +180,7 @@ The Mac menu bar acts on the current window. The File menu also offers Show in F
 
 ### PassLock Pro
 
-The free plan includes one vault, unlimited passwords and one photo per item. Pro adds multiple vaults, more photos and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
+The free plan includes one vault with unlimited logins and secure notes. Pro unlocks all 13 templates, photo attachments, additional vaults and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
 
 The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and **Get started** to open the App Store purchase flow. Close the offer with **×** to continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the discounted individual lifetime plan selected. You can also open it from **Settings → Explore Pro**. When Family Sharing is available, use the link below the plans to switch between individual and family lifetime prices. All benefit descriptions start expanded.
 

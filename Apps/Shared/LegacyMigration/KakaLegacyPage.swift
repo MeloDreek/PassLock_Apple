@@ -60,14 +60,14 @@ struct KakaLegacyPage: View {
     // Navigation belongs to this sheet. Back cancels the current read without
     // dismissing the chooser or changing the caller's navigation stack.
     @ViewBuilder private var navigation: some View {
-        #if os(iOS)
         let presented = Binding(get: { step != .sources }, set: { if !$0 { back() } })
-        if #available(iOS 16, *) {
+        if #available(iOS 16, macOS 13, *) {
             NavigationStack {
                 screen(.sources)
                     .navigationDestination(isPresented: presented) { screen(step) }
             }
         } else {
+            #if os(iOS)
             NavigationView {
                 screen(.sources)
                     .background {
@@ -78,47 +78,27 @@ struct KakaLegacyPage: View {
                         .accessibilityHidden(true)
                     }
             }.navigationViewStyle(.stack)
-        }
-        #else
-        VStack(spacing: 0) {
-            HStack {
-                if step != .sources && output.isEmpty {
-                    Button(action: back) {
-                        Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
+            #else
+            screen(step).id(step)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        if step != .sources && output.isEmpty {
+                            Button(KakaL("返回", "Back"), action: back)
+                                .disabled(writing)
+                                .keyboardShortcut("[", modifiers: .command)
+                                .accessibilityIdentifier("legacy.back")
+                        }
                     }
-                    .disabled(writing)
-                    .keyboardShortcut("[", modifiers: .command)
-                    .accessibilityIdentifier("legacy.back")
-                } else {
-                    closeButton
                 }
-                Spacer(minLength: 8)
-                Text(step.title).font(.headline).multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 8)
-                if step != .sources && output.isEmpty { closeButton }
-                else { Color.clear.frame(width: 32, height: 32) }
-            }
-            .padding(.horizontal, 16).padding(.vertical, 10)
-            Divider()
-            KakaLegacySlide(step: step, content: AnyView(screen(step).environmentObject(nav)
-                .environmentObject(session).tint(accent)), onBack: writing || !output.isEmpty ? nil : back)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            #endif
         }
-        .background(KakaBackdrop())
-        #endif
     }
 
     private var closeButton: some View {
         Button(action: close) {
             Image(systemName: "xmark")
-                #if os(macOS)
-                .font(.body.weight(.semibold)).frame(width: 32, height: 32)
-                .background(KakaTheme.tint.opacity(0.12), in: Circle())
-                #endif
         }
         #if os(macOS)
-        .buttonStyle(.plain)
         .keyboardShortcut(.cancelAction)
         #endif
         .accessibilityLabel(KakaL("关闭", "Close"))
@@ -159,15 +139,19 @@ struct KakaLegacyPage: View {
                     .padding(16)
             }
         }
-        #if os(iOS)
         .background(KakaBackdrop())
         .navigationTitle(route.title)
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(writing || !output.isEmpty)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) { closeButton }
-        }
         #endif
+        .kakaNavigationBackButtonHidden(writing || !output.isEmpty)
+        .toolbar {
+            #if os(iOS)
+            ToolbarItem(placement: .navigationBarTrailing) { closeButton }
+            #else
+            ToolbarItem(placement: .cancellationAction) { closeButton }
+            #endif
+        }
     }
 
     private func badge(_ icon: String) -> some View {
@@ -425,27 +409,6 @@ struct KakaLegacyPage: View {
         }
     }
 }
-
-#if os(macOS)
-/// Use the same AppKit push and pop transitions as the main detail column.
-private struct KakaLegacySlide: NSViewControllerRepresentable {
-    let step: KakaLegacyStep
-    let content: AnyView
-    let onBack: (() -> Void)?
-
-    func makeNSViewController(context: Context) -> KakaMacDetailController<KakaLegacyStep> {
-        KakaMacDetailController()
-    }
-
-    func updateNSViewController(_ controller: KakaMacDetailController<KakaLegacyStep>, context: Context) {
-        controller.onBack = onBack
-        let routes: [KakaLegacyStep] = step == .sources ? [.sources] : [.sources, step]
-        let screen = content.environment(\.colorScheme, context.environment.kakaWindowScheme)
-            .foregroundColor(KakaTheme.primary)
-        controller.show(routes, content: AnyView(screen), reduceMotion: context.environment.accessibilityReduceMotion)
-    }
-}
-#endif
 
 struct KakaLegacyLink: View {
     @EnvironmentObject private var nav: KakaNavigator

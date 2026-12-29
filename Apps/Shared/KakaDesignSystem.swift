@@ -169,6 +169,49 @@ private struct KakaSurface: ViewModifier {
 
 extension View {
     func kakaSurface(_ radius: CGFloat = 16) -> some View { modifier(KakaSurface(radius: radius)) }
+
+    @ViewBuilder func kakaInsetGroupedList() -> some View {
+        #if os(iOS)
+        let list = listStyle(.insetGrouped)
+        #else
+        let list = listStyle(.inset)
+        #endif
+        if #available(iOS 16, macOS 13, *) {
+            list.scrollContentBackground(.hidden)
+        } else {
+            list
+        }
+    }
+
+    @ViewBuilder func kakaGroupedRow(first: Bool = true, last: Bool = true) -> some View {
+        #if os(macOS)
+        // InsetListStyle on Mac paints a custom background edge to edge.
+        let inset = listRowBackground(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(KakaTheme.surface)
+                .padding(.top, first ? 0 : -14)
+                .padding(.bottom, last ? 0 : -14)
+                .clipped()
+                .padding(.horizontal, 16)
+        )
+        if #available(macOS 13, *) {
+            inset.listRowSeparator(first ? .hidden : .automatic, edges: .top)
+                .listRowSeparator(last ? .hidden : .automatic, edges: .bottom)
+        } else {
+            inset
+        }
+        #else
+        listRowBackground(KakaTheme.surface)
+        #endif
+    }
+
+    @ViewBuilder func kakaPlainListRow() -> some View {
+        if #available(macOS 13, *) {
+            listRowBackground(Color.clear).listRowSeparator(.hidden)
+        } else {
+            listRowBackground(Color.clear)
+        }
+    }
 }
 
 struct KakaPanel<Content: View>: View {
@@ -272,25 +315,7 @@ struct KakaRow<Leading: View>: View {
                 #endif
                 .contentShape(Rectangle())
         }
-        #if os(macOS)
-        // InsetListStyle on Mac still paints a custom row background edge to edge.
-        let inset = row.listRowBackground(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(KakaTheme.surface)
-                .padding(.top, first ? 0 : -14)
-                .padding(.bottom, last ? 0 : -14)
-                .clipped()
-                .padding(.horizontal, 12)
-        )
-        if #available(macOS 13, *) {
-            inset.listRowSeparator(first ? .hidden : .automatic, edges: .top)
-                .listRowSeparator(last ? .hidden : .automatic, edges: .bottom)
-        } else {
-            inset
-        }
-        #else
-        row.listRowBackground(KakaTheme.surface)
-        #endif
+        row.kakaGroupedRow(first: first, last: last)
     }
     private var content: some View {
         HStack(spacing: 12) {

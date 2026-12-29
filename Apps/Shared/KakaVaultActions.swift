@@ -4,7 +4,6 @@ import SwiftUI
 /// Open the generator in the detail stack and present the add/import sheet from the plus.
 struct KakaVaultToolbar: ViewModifier {
     @EnvironmentObject private var nav: KakaNavigator
-    var visible = true
 
     func body(content: Content) -> some View {
         #if os(iOS)
@@ -21,17 +20,16 @@ struct KakaVaultToolbar: ViewModifier {
             ToolbarItem(placement: .navigationBarTrailing) { KakaVaultActions() }
         }
         #else
-        // Keep the host's identity stable while pushing or popping a detail page.
         if #available(macOS 26, *) {
             content.toolbar {
-                ToolbarItem(placement: .principal) { if visible { KakaVaultSwitch() } }
+                ToolbarItem(placement: .principal) { KakaVaultSwitch() }
                     .sharedBackgroundVisibility(.hidden)
-                ToolbarItem(placement: .primaryAction) { if visible { KakaVaultActions() } }
+                ToolbarItem(placement: .primaryAction) { KakaVaultActions() }
             }
         } else {
             content.toolbar {
-                ToolbarItem(placement: .principal) { if visible { KakaVaultSwitch() } }
-                ToolbarItem(placement: .primaryAction) { if visible { KakaVaultActions() } }
+                ToolbarItem(placement: .principal) { KakaVaultSwitch() }
+                ToolbarItem(placement: .primaryAction) { KakaVaultActions() }
             }
         }
         #endif

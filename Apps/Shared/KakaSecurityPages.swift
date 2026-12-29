@@ -37,7 +37,7 @@ struct KakaSecurityPages: View {
                             color: weak.isEmpty ? nav.theme.accent : KakaTheme.red,
                             value: weak.count.formatted()) { nav.go(.weak) }
                     KakaDivider()
-                    KakaRow(KakaPage.reused.title, icon: "square.on.square.fill",
+                    KakaRow(KakaPage.reused.title, icon: KakaPasswordCheck.Filter.reused.symbol,
                             color: nav.theme.accent, value: reused.count.formatted()) { nav.go(.reused) }
                 }
                 KakaHint(KakaL("少于 12 个字符，或不同字符少于 4 种，会被标为弱密码。重复使用只在当前保险库内检查。「未见异常」表示这两项检查均未发现问题。",

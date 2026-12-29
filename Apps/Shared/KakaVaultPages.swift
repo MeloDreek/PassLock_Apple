@@ -1,14 +1,128 @@
 import SwiftUI
 import PassLockKit
 import UniformTypeIdentifiers
+#if os(macOS)
+import AppKit
+#endif
 
 struct KakaVaultPages: View {
     @EnvironmentObject private var nav: KakaNavigator
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let page: KakaPage
     var column = false
+    #if os(macOS)
+    @FocusState private var searchFocused: Bool
+    #else
+    @State private var showingSearch = false
+    #endif
+
+    @ViewBuilder var body: some View {
+        switch page {
+        case .vault where nav.items.isEmpty:
+            empty
+        case .search where nav.items.isEmpty:
+            ScrollView { empty.padding(.horizontal, 18) }
+        case .vault, .search:
+            searchableList
+                .onSubmit(of: .search) { nav.rememberVaultSearch() }
+                #if os(iOS)
+                .textInputAutocapitalization(.never)
+                #endif
+                .disableAutocorrection(true)
+        case .manageVaults:
+            KakaVaultDirectory()
+        case .createVault, .renameVault:
+            KakaVaultNameForm(editing: page == .renameVault)
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder private var searchableList: some View {
+        let prompt = Text(KakaL("搜索名称、类型或网站", "Search titles, categories or sites"))
+        let list = KakaVaultList(page: page, column: column)
+        #if os(macOS)
+        let searchable = list.searchable(text: $nav.query, placement: .toolbar, prompt: prompt)
+        if #available(macOS 15, *) {
+            searchable.searchFocused($searchFocused)
+                .task(id: nav.searchFocusRequest) {
+                    guard nav.searchFocusRequest != nil, nav.page == .vault else { return }
+                    searchFocused = true
+                    nav.searchFocusRequest = nil
+                }
+        } else {
+            searchable.task(id: nav.searchFocusRequest) {
+                guard nav.searchFocusRequest != nil, nav.page == .vault else { return }
+                let items = KakaMenuAnchor.activeWindow(for: nav)?.toolbar?.items ?? []
+                items.compactMap { $0 as? NSSearchToolbarItem }.first?.beginSearchInteraction()
+                nav.searchFocusRequest = nil
+            }
+        }
+        #else
+        let placement = SearchFieldPlacement.navigationBarDrawer(displayMode: .always)
+        if #available(iOS 17, *), page == .search {
+            // The iPad sidebar also provides a direct entry into search.
+            list.searchable(text: $nav.query, isPresented: $showingSearch, placement: placement, prompt: prompt)
+                .onAppear { if nav.query.isEmpty { showingSearch = true } }
+        } else {
+            list.searchable(text: $nav.query, placement: placement, prompt: prompt)
+        }
+        #endif
+    }
+
+    private var empty: some View {
+        VStack(spacing: 0) {
+            KakaEmptyVaultArt()
+            Text(KakaL("还没有项目", "No items yet"))
+                .font(.title.bold())
+                .accessibilityAddTraits(.isHeader)
+            Text(KakaL("从登录项开始，或添加银行卡、证件、私密笔记和图片。",
+                       "Start with a login, or add a card, identity document, secure note or photos."))
+                .foregroundColor(KakaTheme.secondary)
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: 350)
+                .padding(.top, 10)
+            Button { nav.go(.add) } label: {
+                Label(KakaPage.add.title, systemImage: "plus")
+                    .font(.title3.weight(.semibold))
+                    .padding(.horizontal, 20).padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .foregroundColor(KakaTheme.onBrand)
+                    .background(KakaTheme.brandGradient, in: Capsule())
+                    .overlay(Capsule().strokeBorder(.white.opacity(0.22)))
+                    .shadow(color: KakaTheme.selection.opacity(0.26), radius: 14, y: 6)
+                    .contentShape(Capsule())
+            }
+            .buttonStyle(KakaPressStyle())
+            .accessibilityIdentifier("vault.empty.add")
+            .padding(.top, 30)
+            KakaLegacyLink().padding(.top, 10)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.vertical, 20)
+        .frame(maxWidth: 460)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+private extension KakaNavigator {
+    // Keep explicit submissions and searches used to open an item, never every keystroke.
+    func rememberVaultSearch() {
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !term.isEmpty, term.count <= 128 else { return }
+        let older = recentSearches.filter { $0.localizedCaseInsensitiveCompare(term) != .orderedSame }
+        recentSearches = [term] + older.prefix(7)
+    }
+}
+
+// isSearching is available only below the system search field.
+private struct KakaVaultList: View {
+    @EnvironmentObject private var nav: KakaNavigator
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isSearching) private var isSearching
+    let page: KakaPage
+    let column: Bool
     @State private var sorting: KakaVaultOrder = .updated
-    @FocusState private var searching: Bool
 
     private var accent: Color { nav.theme.accent }
     private var favorites: String { KakaL("收藏", "Favorites") }
@@ -16,147 +130,157 @@ struct KakaVaultPages: View {
     private var categoryTitle: String {
         nav.filter?.title ?? (nav.favoritesOnly ? favorites : allItems)
     }
+    private var query: String { nav.query.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var searching: Bool { page == .search || isSearching || !query.isEmpty }
 
-    // Only search the unlocked document's visible metadata. Notes, passwords,
-    // historical values, private fields and attachments stay out of the index.
-    private var scopedItems: [KakaItem] {
-        let query = nav.query.trimmingCharacters(in: .whitespacesAndNewlines)
+    // Search the visible metadata of the whole vault independently of the list filters.
+    // Never match passwords, previous values, notes, private fields or attachments.
+    private var rows: [KakaItem] {
+        let term = query
+        let search = searching
+        let matches = nav.passwordFilter.map { nav.passwordCheck[$0] }
         return nav.items.filter { item in
-            if page == .search {
-                if query.isEmpty { return true }
-                return item.title.localizedStandardContains(query)
-                    || item.kind.title.localizedStandardContains(query)
-                    || item.subtitle.localizedStandardContains(query)
-                    || item.websiteHosts.contains { $0.localizedStandardContains(query) }
+            if search {
+                return term.isEmpty || item.title.localizedStandardContains(term)
+                    || item.kind.title.localizedStandardContains(term)
+                    || item.subtitle.localizedStandardContains(term)
+                    || item.websiteHosts.contains { $0.localizedStandardContains(term) }
             }
             return (nav.filter == nil || nav.filter == item.kind) && (!nav.favoritesOnly || item.favorite)
-        }
+                && (matches?.contains(item.id) ?? true)
+        }.sorted(by: sorting.precedes)
     }
 
     var body: some View {
-        VStack(spacing: 16) {
-            switch page {
-            case .vault:
-                if nav.items.isEmpty {
-                    empty
+        let items = rows
+        return List {
+            if searching {
+                if query.isEmpty && !nav.recentSearches.isEmpty { recentSearches }
+            } else if !nav.passwordCheck.checked.isEmpty {
+                KakaSecurityFilters()
+                    .listRowInsets(EdgeInsets())
+                    .kakaPlainListRow()
+            }
+            Section {
+                if items.isEmpty {
+                    noMatches.kakaPlainListRow()
                 } else {
-                    let scope = scopedItems
-                    Button { nav.go(.search) } label: { searchBox }
-                        .accessibilityIdentifier("vault.search")
-                    if !nav.passwordCheck.checked.isEmpty {
-                        KakaSecurityFilters()
-                    }
-                    itemList(scope, filter: nav.passwordFilter)
-                    KakaLegacyLink()
-                }
-            case .search:
-                searchBox.onAppear { searching = true }
-                itemList(scopedItems, filter: nil)
-            case .manageVaults:
-                KakaVaultDirectory()
-            case .createVault, .renameVault:
-                KakaVaultNameForm(editing: page == .renameVault)
-            default:
-                EmptyView()
-            }
-        }
-    }
-
-    private var searchBox: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "magnifyingglass").font(.body.weight(.medium))
-            let label = KakaL("搜索名称、类型或网站", "Search titles, categories or sites")
-            if page == .search {
-                TextField(label, text: $nav.query)
-                    .textFieldStyle(.plain).focused($searching)
-                    .foregroundColor(KakaTheme.primary).disableAutocorrection(true)
-                    .accessibilityIdentifier("vault.query")
-                if !nav.query.isEmpty {
-                    Button {
-                        nav.query = ""
-                        searching = true
-                    } label: {
-                        Image(systemName: "xmark.circle.fill").frame(width: 44, height: 44)
-                    }.accessibilityLabel(Text(KakaL("清除搜索", "Clear search")))
-                }
-            } else {
-                Text(label).lineLimit(1).minimumScaleFactor(0.82)
-                Spacer(minLength: 0)
-            }
-        }
-        .foregroundColor(KakaTheme.secondary).font(.subheadline)
-        .padding(.horizontal, 15).frame(minHeight: 46).kakaSurface(16).contentShape(Rectangle())
-    }
-
-    private func itemList(_ scope: [KakaItem], filter: KakaPasswordCheck.Filter?) -> some View {
-        let matches = filter.map { nav.passwordCheck[$0] }
-        let filtered = matches.map { ids in scope.filter { ids.contains($0.id) } } ?? scope
-        let rows = filtered.sorted(by: sorting.precedes)
-        return VStack(spacing: 4) {
-            HStack(spacing: 6) {
-                if page == .search {
-                    Text(nav.query.isEmpty ? nav.vaultName : KakaL("搜索结果", "Results"))
-                        .font(.headline).lineLimit(1).truncationMode(.middle)
-                } else if let filter {
-                    Button {
-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
-                            nav.applyPasswordFilter(nil)
-                        }
-                    } label: {
-                        HStack(spacing: 6) {
-                            Text(filter.title).font(.headline).lineLimit(2)
-                            Image(systemName: "xmark").font(.caption2.bold())
-                        }
-                        .foregroundColor(accent).frame(minHeight: 44).contentShape(Rectangle())
-                    }
-                    .accessibilityIdentifier("vault.security.results")
-                    .accessibilityHint(Text(KakaL("清除筛选条件", "Clear filters")))
-                } else {
-                    categories
-                }
-                Text(String(rows.count)).font(.subheadline.monospacedDigit())
-                    .foregroundColor(KakaTheme.secondary)
-                Spacer(minLength: 0)
-                if page == .vault {
-                    Button {
-                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
-                            nav.favoritesOnly.toggle()
-                        }
-                    } label: {
-                        Image(systemName: nav.favoritesOnly ? "star.fill" : "star")
-                            .foregroundColor(nav.favoritesOnly ? accent : KakaTheme.secondary)
-                            .frame(width: 44, height: 44).contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(Text(favorites))
-                    .accessibilityAddTraits(nav.favoritesOnly ? .isSelected : [])
-                    .accessibilityIdentifier("vault.favorites")
-                    .help(favorites)
-                }
-                orderMenu
-            }
-            .padding(.leading, 4)
-            if rows.isEmpty {
-                noMatches
-            } else {
-                LazyVStack(spacing: 0) {
-                    ForEach(rows) { item in
+                    ForEach(items) { item in
                         row(item)
-                        if item.id != rows.last?.id { KakaDivider() }
+                            .kakaGroupedRow(first: item.id == items.first?.id, last: item.id == items.last?.id)
                     }
                 }
-                .kakaSurface()
+            } header: {
+                controls(count: items.count)
+            }
+            if !searching {
+                KakaLegacyLink()
+                    .frame(maxWidth: .infinity)
+                    .background(clearFilterArea)
+                    .kakaPlainListRow()
             }
         }
-        .onChange(of: column ? rows.map(\.id) : []) { ids in
+        .kakaInsetGroupedList()
+        .buttonStyle(.plain)
+        .foregroundColor(KakaTheme.primary)
+        .tint(accent)
+        .background(clearFilterArea)
+        .onChange(of: column ? items.map(\.id) : []) { ids in
             if column { nav.alignColumnSelection(with: ids) }
         }
         .onChange(of: nav.addPath.isEmpty) { closed in
-            // The visible rows may have changed while the sheet's draft owned selection.
-            if column && closed { nav.alignColumnSelection(with: rows.map(\.id)) }
+            if column && closed { nav.alignColumnSelection(with: items.map(\.id)) }
         }
         .onAppear {
-            if column { nav.alignColumnSelection(with: rows.map(\.id)) }
+            if column { nav.alignColumnSelection(with: items.map(\.id)) }
         }
+    }
+
+    private var recentSearches: some View {
+        Section {
+            ForEach(nav.recentSearches, id: \.self) { term in
+                Button {
+                    nav.query = term
+                    nav.rememberVaultSearch()
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "clock.arrow.circlepath").foregroundColor(accent)
+                        Text(verbatim: term).lineLimit(1).truncationMode(.middle)
+                        Spacer(minLength: 0)
+                        Image(systemName: "arrow.up.backward").foregroundColor(KakaTheme.secondary)
+                    }
+                    .frame(minHeight: 40)
+                    #if os(macOS)
+                    .padding(.horizontal, 8)
+                    #endif
+                    .contentShape(Rectangle())
+                }
+                .privacySensitive()
+                .kakaGroupedRow(first: term == nav.recentSearches.first, last: term == nav.recentSearches.last)
+            }
+        } header: {
+            HStack {
+                Text(KakaL("最近搜索", "Recent searches")).font(.headline)
+                Spacer()
+                Button(KakaL("清空记录", "Clear history")) { nav.recentSearches.removeAll() }
+                    .foregroundColor(accent)
+                    .accessibilityIdentifier("vault.search.clearHistory")
+            }.textCase(nil)
+        }
+    }
+
+    @ViewBuilder private var clearFilterArea: some View {
+        if !searching && nav.passwordFilter != nil {
+            Color.clear.contentShape(Rectangle()).onTapGesture(perform: clearFilter)
+        }
+    }
+
+    private func clearFilter() {
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
+            nav.applyPasswordFilter(nil)
+        }
+    }
+
+    private func controls(count: Int) -> some View {
+        HStack(spacing: 6) {
+            if searching {
+                Text(query.isEmpty ? allItems : KakaL("搜索结果", "Results"))
+                    .font(.headline).lineLimit(1).truncationMode(.middle)
+            } else if let filter = nav.passwordFilter {
+                Button(action: clearFilter) {
+                    HStack(spacing: 6) {
+                        Text(filter.title).font(.headline).lineLimit(2)
+                        Image(systemName: "xmark").font(.caption2.bold())
+                    }
+                    .foregroundColor(accent).frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("vault.security.results")
+                .accessibilityHint(Text(KakaL("清除筛选条件", "Clear filters")))
+            } else {
+                categories
+            }
+            Text(count.formatted()).font(.subheadline.monospacedDigit())
+                .foregroundColor(KakaTheme.secondary)
+            Spacer(minLength: 0)
+            if !searching {
+                Button {
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
+                        nav.favoritesOnly.toggle()
+                    }
+                } label: {
+                    Image(systemName: nav.favoritesOnly ? "star.fill" : "star")
+                        .foregroundColor(nav.favoritesOnly ? accent : KakaTheme.secondary)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text(favorites))
+                .accessibilityAddTraits(nav.favoritesOnly ? .isSelected : [])
+                .accessibilityIdentifier("vault.favorites")
+                .help(favorites)
+            }
+            orderMenu
+        }
+        .textCase(nil)
+        .background(clearFilterArea)
     }
 
     private var categories: some View {
@@ -212,10 +336,10 @@ struct KakaVaultPages: View {
 
     private var noMatches: some View {
         VStack(spacing: 14) {
-            KakaGlyph(page == .search ? "magnifyingglass" : "line.3.horizontal.decrease.circle",
+            KakaGlyph(searching ? "magnifyingglass" : "line.3.horizontal.decrease.circle",
                       color: accent, size: 56)
             Text(KakaL("没有匹配的项目", "No matches")).font(.headline)
-            if page == .search {
+            if searching {
                 Text(KakaL("请在当前保险库中尝试其他关键词。", "Try another search in this vault."))
                     .font(.subheadline).foregroundColor(KakaTheme.secondary)
             } else {
@@ -231,62 +355,62 @@ struct KakaVaultPages: View {
 
     private func row(_ item: KakaItem) -> some View {
         let selected = column && nav.selected?.id == item.id
-        let copy = KakaL("复制密码", "Copy password")
         let favorite = item.favorite ? KakaL("取消收藏", "Remove from Favorites") : KakaL("添加到收藏", "Add to Favorites")
-        return HStack(spacing: 4) {
-            Button {
-                if column { nav.selectInColumn(item) } else { nav.select(item) }
-            } label: {
-                HStack(spacing: 12) {
-                    KakaItemIcon(item: item, size: 41)
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack(spacing: 6) {
-                            Text(verbatim: item.title).font(.body.weight(.semibold)).lineLimit(1)
-                            if item.favorite && !item.password.isEmpty {
-                                Image(systemName: "star.fill").font(.caption2).foregroundColor(accent)
-                                    .accessibilityLabel(Text(favorites))
-                            }
-                            if !item.attachments.isEmpty {
-                                Image(systemName: "paperclip").font(.caption2).foregroundColor(KakaTheme.secondary)
-                                    .accessibilityLabel(Text(KakaL("含附件", "Has attachments")))
-                            }
+        return Button {
+            nav.rememberVaultSearch()
+            if column { nav.selectInColumn(item) } else { nav.select(item) }
+        } label: {
+            HStack(spacing: 12) {
+                KakaItemIcon(item: item, size: 41)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text(verbatim: item.title).font(.body.weight(.semibold)).lineLimit(1)
+                        if item.favorite {
+                            Image(systemName: "star.fill").font(.caption2).foregroundColor(accent)
+                                .accessibilityLabel(Text(favorites))
                         }
-                        Text(verbatim: item.subtitle.isEmpty ? item.kind.title : item.subtitle)
-                            .font(.subheadline).foregroundColor(KakaTheme.secondary).lineLimit(1)
+                        if !item.attachments.isEmpty {
+                            Image(systemName: "paperclip").font(.caption2).foregroundColor(KakaTheme.secondary)
+                                .accessibilityLabel(Text(KakaL("含附件", "Has attachments")))
+                        }
                     }
-                    Spacer(minLength: 0)
+                    Text(verbatim: item.subtitle.isEmpty ? item.kind.title : item.subtitle)
+                        .font(.subheadline).foregroundColor(KakaTheme.secondary).lineLimit(1)
                 }
-                .frame(minHeight: 50).contentShape(Rectangle())
+                Spacer(minLength: 0)
+                HStack(spacing: 5) {
+                    if nav.passwordCheck[.weak].contains(item.id) { warning(.weak) }
+                    if nav.passwordCheck[.reused].contains(item.id) { warning(.reused) }
+                }
+                Image(systemName: "chevron.forward").font(.caption.weight(.bold))
+                    .foregroundColor(KakaTheme.muted).accessibilityHidden(true)
             }
-            .accessibilityAddTraits(selected ? .isSelected : [])
-            .accessibilityIdentifier("vault.item." + item.id.uuidString)
-            if !item.password.isEmpty {
-                Button { copyPassword(item) } label: {
-                    Image(systemName: "doc.on.doc").font(.body).foregroundColor(accent)
-                        .frame(width: 44, height: 44).contentShape(Rectangle())
-                }
-                .accessibilityLabel(Text(copy + " · " + item.title))
-                .help(copy)
-            } else {
-                Button { nav.toggleFavorite(item) } label: {
-                    Image(systemName: item.favorite ? "star.fill" : "star")
-                        .foregroundColor(item.favorite ? accent : KakaTheme.secondary)
-                        .frame(width: 44, height: 44).contentShape(Rectangle())
-                }
-                .accessibilityLabel(Text(favorite + " · " + item.title))
-                .help(favorite)
-            }
+            .frame(minHeight: 50)
+            #if os(macOS)
+            .padding(.horizontal, 8).padding(.vertical, 6)
+            #endif
+            .contentShape(Rectangle())
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(selected ? accent.opacity(0.18) : .clear))
         }
-        .padding(.leading, 15).padding(.trailing, 7).padding(.vertical, 9)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(selected ? accent.opacity(0.18) : .clear))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("vault.item." + item.id.uuidString)
         .contextMenu {
             if !item.password.isEmpty {
-                Button { copyPassword(item) } label: { Label(copy, systemImage: "doc.on.doc") }
+                Button { copyPassword(item) } label: { Label(KakaL("复制密码", "Copy password"), systemImage: "doc.on.doc") }
             }
             Button { nav.toggleFavorite(item) } label: {
                 Label(favorite, systemImage: item.favorite ? "star.slash" : "star")
             }
         }
+    }
+
+    private func warning(_ issue: KakaPasswordCheck.Filter) -> some View {
+        Image(systemName: issue.symbol)
+            .font(.system(size: 11, weight: .semibold)).foregroundColor(.white)
+            .frame(width: 22, height: 22)
+            .background(issue.gradient, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .accessibilityLabel(Text(issue.label))
+            .help(issue.title)
     }
 
     private func copyPassword(_ item: KakaItem) {
@@ -295,40 +419,6 @@ struct KakaVaultPages: View {
                   : KakaL("复制失败", "Couldn’t copy"))
     }
 
-    private var empty: some View {
-        VStack(spacing: 0) {
-            KakaEmptyVaultArt()
-            Text(KakaL("还没有项目", "No items yet"))
-                .font(.title.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text(KakaL("从登录项开始，或添加银行卡、证件、私密笔记和图片。",
-                       "Start with a login, or add a card, identity document, secure note or photos."))
-                .foregroundColor(KakaTheme.secondary)
-                .lineSpacing(3)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 350)
-                .padding(.top, 10)
-            Button { nav.go(.add) } label: {
-                Label(KakaPage.add.title, systemImage: "plus")
-                    .font(.title3.weight(.semibold))
-                    .padding(.horizontal, 20).padding(.vertical, 12)
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .foregroundColor(KakaTheme.onBrand)
-                    .background(KakaTheme.brandGradient, in: Capsule())
-                    .overlay(Capsule().strokeBorder(.white.opacity(0.22)))
-                    .shadow(color: KakaTheme.selection.opacity(0.26), radius: 14, y: 6)
-                    .contentShape(Capsule())
-            }
-            .buttonStyle(KakaPressStyle())
-            .accessibilityIdentifier("vault.empty.add")
-            .padding(.top, 30)
-            KakaLegacyLink().padding(.top, 10)
-        }
-        .multilineTextAlignment(.center)
-        .padding(.vertical, 20)
-        .frame(maxWidth: 460)
-        .frame(maxWidth: .infinity)
-    }
 }
 
 private enum KakaVaultOrder: CaseIterable {
