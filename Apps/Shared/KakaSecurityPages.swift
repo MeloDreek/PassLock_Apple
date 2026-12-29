@@ -306,7 +306,7 @@ private struct KakaPrivacyOptions: View {
     @ObservedObject private var session = KakaLockSession.shared
     @AppStorage("PassLock.v3.privacyCover") private var cover = true
     #endif
-    @AppStorage(KakaWebsiteIcons.preference) private var onlineIcons = false
+    @AppStorage(KakaWebsiteIcons.preference) private var onlineIcons = KakaWebsiteIcons.defaultEnabled
     @AppStorage("PassLock.v3.clipboardDelay") private var clear = 0
 
     var body: some View {

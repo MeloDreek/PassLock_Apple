@@ -6,6 +6,19 @@ import UniformTypeIdentifiers
 import XCTest
 
 final class KakaWebsiteIconTests: XCTestCase {
+    func testDownloadsDefaultToOnAndRespectSavedChoices() throws {
+        let suite = "PassLock.WebsiteIcons.Tests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        XCTAssertTrue(KakaWebsiteIcons.isEnabled(in: defaults))
+        XCTAssertNil(defaults.object(forKey: KakaWebsiteIcons.preference))
+        defaults.set(false, forKey: KakaWebsiteIcons.preference)
+        XCTAssertFalse(KakaWebsiteIcons.isEnabled(in: defaults))
+        defaults.set(true, forKey: KakaWebsiteIcons.preference)
+        XCTAssertTrue(KakaWebsiteIcons.isEnabled(in: defaults))
+    }
+
     func testOnlyNormalizedHostnamesAreCandidates() throws {
         let host = try XCTUnwrap(KakaFillHost.normalize("https://login.example.com:8080/sign-in?secret=unused#fragment"))
         XCTAssertEqual(host, "login.example.com")

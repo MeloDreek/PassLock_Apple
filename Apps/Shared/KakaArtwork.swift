@@ -5,7 +5,7 @@ struct KakaItemIcon: View {
     let item: KakaItem
     let size: CGFloat
 
-    @AppStorage(KakaWebsiteIcons.preference) private var online = false
+    @AppStorage(KakaWebsiteIcons.preference) private var online = KakaWebsiteIcons.defaultEnabled
     @State private var downloaded: (host: String, data: Data)?
 
     var body: some View {

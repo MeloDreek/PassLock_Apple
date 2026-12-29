@@ -203,7 +203,7 @@ final class KakaFillPublisher: ObservableObject {
                 try store.replace(snapshot)
                 current = snapshot
             }
-            if UserDefaults.standard.bool(forKey: KakaWebsiteIcons.preference) {
+            if KakaWebsiteIcons.isEnabled() {
                 await KakaWebsiteIcons.shared.attach(to: current.generation, hosts: Set(current.entries.flatMap(\.hosts)))
                 guard token == revision else { return .checking }
             }

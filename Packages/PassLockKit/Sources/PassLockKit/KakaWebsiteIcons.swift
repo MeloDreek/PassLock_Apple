@@ -7,6 +7,12 @@ import UniformTypeIdentifiers
 public actor KakaWebsiteIcons {
     public static let shared = KakaWebsiteIcons()
     public static let preference = "PassLock.v3.downloadWebsiteIcons"
+    public static let defaultEnabled = true
+
+    public static func isEnabled(in defaults: UserDefaults = .standard) -> Bool {
+        guard defaults.object(forKey: preference) != nil else { return defaultEnabled }
+        return defaults.bool(forKey: preference)
+    }
 
     private let store = KakaFillStore()
     private var generation: UUID?
@@ -15,7 +21,7 @@ public actor KakaWebsiteIcons {
     private var retryAfter: [String: Date] = [:]
     private var images: [String: Data] = [:]
     private var lastReset = Date()
-    private var enabled: Bool { UserDefaults.standard.bool(forKey: Self.preference) }
+    private var enabled: Bool { Self.isEnabled() }
 
     public func attach(to publication: UUID, hosts: Set<String>) {
         guard enabled, generation != publication else { return }
