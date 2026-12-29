@@ -11,5 +11,20 @@
 xcuserdata/
 *.xcuserstate
 DerivedData/
+*.xcresult/
 .build/
 .DS_Store
+
+# Local workspace notes and development tools
+AGENTS.md
+CLAUDE.md
+.agents/
+.codex/
+.claude/
+
+# Keep new design drafts local. Allow reviewed screenshots for the README.
+/Design/PassLock-3/*
+!/Design/PassLock-3/macOS-Vault.png
+!/Design/PassLock-3/iOS-Vault.png
+!/Design/PassLock-3/iOS-Generator.png
+!/Design/PassLock-3/iOS-Authenticator.png

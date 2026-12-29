@@ -1,13 +1,23 @@
 # PassLock for iPhone, iPad and Mac
 
-PassLock is an offline password manager. Keep logins, notes, password history and photos together in a local `.passlock` file. You choose where to store each vault and when to move a copy to another device. No PassLock account is required.
+PassLock is a password manager that works offline. Keep logins, notes, password history and photos together in a local `.passlock` file. You choose where to store each vault and when to move a copy to another device. No PassLock account is required.
 
-**Version 3.0.0 is in development.** Browse the [source on GitHub](https://github.com/MeloDreek/PassLock_Apple). The project license is still under consideration.
+**Version 3.0.0 is in development.** The project license is still under consideration.
 
 > [!IMPORTANT]
 > Use fictional data while testing. Both apps bundle the same legacy encryption key. Anyone with a copy of your vault can open it in a compatible build on another device. App Lock protects the interface on your device. It does not add a password to the file. Keep vaults, exports and backups private.
 
-![Earlier iPhone preview of the vault, item details, security checks and Transparency](Docs/PassLock-Preview.jpg)
+## Screenshots
+
+The Mac vault shows the sidebar and the item list. Select a login to open its details in the same pane.
+
+![PassLock on macOS with a security summary and a list of example logins](Design/PassLock-3/macOS-Vault.png)
+
+<p align="center">
+  <img src="Design/PassLock-3/iOS-Vault.png" width="32%" alt="Vault and password checks on iPhone">
+  <img src="Design/PassLock-3/iOS-Generator.png" width="32%" alt="Random password generator on iPhone">
+  <img src="Design/PassLock-3/iOS-Authenticator.png" width="32%" alt="Authenticator setup on iPhone">
+</p>
 
 ## What works today
 
@@ -54,7 +64,7 @@ This version supports time-based codes (RFC 6238). It does not approve Duo Push 
 
 Some devices allow manual selection while the system suggestion store is unavailable. If needed, turn on **Keep a copy for manual selection** in PassLock. This opt-in keeps the encrypted local copy even when suggestions are off. To remove it, turn off the option and disable the system provider, then return to PassLock.
 
-PassLock includes offline icons for common websites. To fetch missing icons, enable **Settings → Security & Privacy → Download website icons**. This is off by default. Websites can see your IP address when the app requests their icons. PassLock uses the website host only, without the saved path, query, or login details. AutoFill uses local images and never requests icons while you search.
+**Website icons.** PassLock uses bundled icons first. By default, the app asks each site directly for missing icons. The site can see your IP address. Requests use only the hostname from your saved address and omit the saved path, query and login details. To use only local icons, turn off **Settings → Security & Privacy → Download website icons**. AutoFill always uses local images.
 
 The host gives the system domains, usernames and opaque record identifiers for suggestions. The [provider](Apps/AutoFill/KakaCredentialProviderViewController.swift) can work offline after the host closes. Each request requires device authentication. **Lock Now** pauses filling until you unlock PassLock. An automatic background lock expires any open picker and permits a fresh authenticated request.
 
@@ -144,7 +154,7 @@ The [local preference store](Packages/PassLockKit/Sources/PassLockKit/KakaAppLoc
 
 ### Appearance and navigation
 
-Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks. Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use **⌘[** to go back within the detail column.
+Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks. Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, swipe right with two fingers on the trackpad, press **⌘[** or click the back button to return to the previous page. Trackpad navigation follows the system’s **Swipe between pages** setting.
 
 The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 
@@ -164,7 +174,7 @@ The free plan includes one vault, unlimited passwords and one photo per item. Pr
 
 The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and **Get started** to open the App Store purchase flow. Close the offer with **×** to continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the discounted individual lifetime plan selected. You can also open it from **Settings → Explore Pro**. When Family Sharing is available, use the link below the plans to switch between individual and family lifetime prices. All benefit descriptions start expanded.
 
-Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift). See the [release checklist](Docs/Refactoring-Plan.md#step-7-purchases-offline-access-and-returning-users) for outstanding checks on older purchases.
+Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift).
 
 ## Project layout and compatibility
 
@@ -173,12 +183,9 @@ Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product name
 - [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The [host adapters and preview](Apps/Shared/LegacyMigration) call the [isolated migration code](Packages/PassLockKit/Sources/PassLockKit/LegacyMigration). The credential provider has no cloud entitlement. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
 - The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Each host starts a StoreKit transaction listener at launch. RevenueCat remains uninitialized.
 - The apps and AutoFill extensions share a [string catalog](Apps/Shared/Localizable.xcstrings) covering 55 language and region variants. The [localized app name](Apps/Shared/InfoPlist.xcstrings) is 密码卫士 in Simplified Chinese and PassLock elsewhere. Store metadata is maintained separately.
-- The [original gallery](Design/PassLock-3/Pages/index.html), [design concepts](Design/PassLock-3/index.html) and [Mac navigation recording](Design/PassLock-3/Pages/Mac-Push.mp4) document earlier prototypes with sample data and previous colors.
 
 ## Documentation and support
 
-[Architecture](Docs/Architecture.md) · [Technical specification](Docs/Technical-Specification.md) · [Refactoring plan](Docs/Refactoring-Plan.md) · [Migration guide](Docs/Data-Migration.md)
+[Architecture](Docs/Architecture.md) · [Technical specification](Docs/Technical-Specification.md) · [Migration guide](Docs/Data-Migration.md)
 
-Keep `LocalOnly/`, build products, keys, certificates and personal data out of Git. Before publishing, review the [open-source scope](Docs/Technical-Specification.md#open-source-scope). Check the link in Transparency while signed out of GitHub before submitting the app. The page uses the release copy in every build.
-
-Open **Settings → Help & Feedback** for answers about AutoFill, App Lock, backups, authenticator accounts and older iCloud data. From there you can draft a message or copy [support@kakainc.com](mailto:support@kakainc.com). Leave out passwords, verification codes, setup keys, private photos and vault files.
+Open **Settings → Help & Feedback** for answers about AutoFill, App Lock, backups, authenticator accounts and older iCloud data. On Mac, all answers appear in a single list. Choose any question to collapse or expand its answer. You can also draft a message or copy [support@kakainc.com](mailto:support@kakainc.com). Leave out passwords, verification codes, setup keys, private photos and vault files.
