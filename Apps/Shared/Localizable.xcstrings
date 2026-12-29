@@ -45256,6 +45256,341 @@
         }
       }
     },
+    "Download website icons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنزيل أيقونات المواقع"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ওয়েবসাইটের আইকন ডাউনলোড করুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarrega les icones dels llocs web"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stahovat ikony webů"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hent webstedssymboler"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website-Symbole laden"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Λήψη εικονιδίων ιστοτόπων"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download website icons"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar iconos de sitios web"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar iconos de sitios web"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar iconos de sitios web"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar iconos de sitios web"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lataa sivustojen kuvakkeet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger les icônes des sites"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Télécharger les icônes des sites"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વેબસાઇટનાં આઇકન ડાઉનલોડ કરો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הורדת סמלי אתרים"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेबसाइट के आइकन डाउनलोड करें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzmi ikone web-mjesta"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webhelyikonok letöltése"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unduh ikon situs web"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica le icone dei siti web"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Webサイトのアイコンをダウンロード"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ವೆಬ್‌ಸೈಟ್ ಐಕಾನ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "웹사이트 아이콘 다운로드"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "വെബ്‌സൈറ്റ് ഐക്കണുകൾ ഡൗൺലോഡ് ചെയ്യുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेबसाइटचे आयकॉन डाउनलोड करा"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muat turun ikon laman web"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last ned nettstedsikoner"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Websitesymbolen downloaden"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ୱେବସାଇଟ୍ ଆଇକନ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੈੱਬਸਾਈਟਾਂ ਦੇ ਆਈਕਨ ਡਾਊਨਲੋਡ ਕਰੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pobieraj ikony witryn"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baixar ícones dos sites"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarregar ícones dos sites"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descarcă pictogramele site-urilor"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружать значки сайтов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahovať ikony webov"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenesi ikone spletnih mest"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hämta webbplatssymboler"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இணையதள ஐகான்களைப் பதிவிறக்கு"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "వెబ్‌సైట్ చిహ్నాలను డౌన్‌లోడ్ చేయండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ดาวน์โหลดไอคอนเว็บไซต์"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web sitesi simgelerini indir"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантажувати значки сайтів"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویب سائٹس کے آئیکن ڈاؤن لوڈ کریں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải biểu tượng trang web"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下載網站圖示"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在线加载网站图标"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下載網站圖示"
+          }
+        }
+      }
+    },
     "Download for iOS" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -166569,6 +166904,341 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "會員權益"
+          }
+        }
+      }
+    },
+    "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عند التفعيل، يطلب PassLock الأيقونات الناقصة من المواقع مباشرةً. يمكن لهذه المواقع رؤية عنوان IP الخاص بك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "চালু করলে PassLock সরাসরি সাইট থেকে প্রয়োজনীয় আইকন নেবে। সাইটটি আপনার IP ঠিকানা দেখতে পাবে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si ho actives, PassLock demana les icones que falten directament a cada lloc web. El lloc pot veure la teva adreça IP."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zapnutí si PassLock vyžádá chybějící ikony přímo z webů. Weby uvidí vaši IP adresu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når funktionen er slået til, henter PassLock manglende symboler direkte fra webstederne. De kan se din IP-adresse."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn diese Option aktiviert ist, lädt PassLock fehlende Symbole direkt von der jeweiligen Website. Dabei ist deine IP-Adresse für die Website sichtbar."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν ενεργοποιηθεί, το PassLock ζητά τα εικονίδια που λείπουν απευθείας από τους ιστοτόπους. Οι ιστότοποι μπορούν να δουν τη διεύθυνση IP σας."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activas esta opción, PassLock solicita los iconos que faltan directamente a cada sitio. El sitio puede ver tu dirección IP."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activas esta opción, PassLock solicita los iconos que faltan directamente a cada sitio. El sitio puede ver tu dirección IP."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activas esta opción, PassLock solicita los iconos que faltan directamente a cada sitio. El sitio puede ver tu dirección IP."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si activas esta opción, PassLock solicita los iconos que faltan directamente a cada sitio. El sitio puede ver tu dirección IP."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun asetus on käytössä, PassLock hakee puuttuvat kuvakkeet suoraan sivustoilta. Sivustot näkevät IP-osoitteesi."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cette option est activée, PassLock demande les icônes manquantes directement aux sites. Ils peuvent voir votre adresse IP."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cette option est activée, PassLock demande les icônes manquantes directement aux sites. Ils peuvent voir votre adresse IP."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ચાલુ કરવાથી PassLock ખૂટતાં આઇકન સીધા જ વેબસાઇટ પરથી મેળવે છે. વેબસાઇટ તમારું IP સરનામું જોઈ શકે છે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כשהאפשרות מופעלת, PassLock מבקש סמלים חסרים ישירות מהאתרים. האתרים יכולים לראות את כתובת ה-IP שלך."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "चालू करने पर PassLock उपलब्ध न होने वाले आइकन सीधे वेबसाइट से माँगता है। वेबसाइट आपका IP पता देख सकती है।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako uključite ovu opciju, PassLock traži ikone koje nedostaju izravno od web-mjesta. Ona mogu vidjeti vašu IP adresu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ha bekapcsolod, a PassLock közvetlenül a webhelyekről kéri le a hiányzó ikonokat. A webhelyek láthatják az IP-címedet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika diaktifkan, PassLock meminta ikon yang belum tersedia langsung dari situs terkait. Situs tersebut dapat melihat alamat IP Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se attivi questa opzione, PassLock richiede le icone mancanti direttamente ai siti. I siti possono vedere il tuo indirizzo IP."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると、未取得のアイコンを各サイトから直接ダウンロードします。その際、サイトにIPアドレスが伝わります。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಆನ್ ಮಾಡಿದಾಗ, PassLock ಲಭ್ಯವಿಲ್ಲದ ಐಕಾನ್‌ಗಳನ್ನು ನೇರವಾಗಿ ವೆಬ್‌ಸೈಟ್‌ಗಳಿಂದ ಪಡೆಯುತ್ತದೆ. ಆ ಸೈಟ್‌ಗಳು ನಿಮ್ಮ IP ವಿಳಾಸವನ್ನು ನೋಡಬಹುದು."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 PassLock이 없는 아이콘을 해당 사이트에 직접 요청합니다. 사이트에서 사용자의 IP 주소를 볼 수 있습니다."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ഓണാക്കിയാൽ ലഭ്യമല്ലാത്ത ഐക്കണുകൾ PassLock സൈറ്റുകളിൽ നിന്ന് നേരിട്ട് നേടും. സൈറ്റുകൾക്ക് നിങ്ങളുടെ IP വിലാസം കാണാനാകും."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "हे सुरू केल्यावर PassLock उपलब्ध नसलेले आयकॉन थेट वेबसाइटवरून मिळवते. वेबसाइटला तुमचा IP पत्ता दिसू शकतो."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apabila diaktifkan, PassLock meminta ikon yang tiada terus daripada laman web berkenaan. Laman tersebut boleh melihat alamat IP anda."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når dette er slått på, henter PassLock manglende ikoner direkte fra nettstedene. De kan se IP-adressen din."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je dit inschakelt, vraagt PassLock ontbrekende symbolen rechtstreeks op bij websites. Die kunnen je IP-adres zien."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ଚାଲୁ କଲେ PassLock ଉପଲବ୍ଧ ନଥିବା ଆଇକନ୍ ସିଧାସଳଖ ୱେବସାଇଟ୍‌ରୁ ଆଣେ। ୱେବସାଇଟ୍ ଆପଣଙ୍କ IP ଠିକଣା ଦେଖିପାରିବ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਚਾਲੂ ਕਰਨ ’ਤੇ PassLock ਗੁੰਮ ਆਈਕਨ ਸਿੱਧੇ ਵੈੱਬਸਾਈਟਾਂ ਤੋਂ ਲੈਂਦਾ ਹੈ। ਇਹ ਸਾਈਟਾਂ ਤੁਹਾਡਾ IP ਪਤਾ ਦੇਖ ਸਕਦੀਆਂ ਹਨ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy ta opcja jest włączona, PassLock pobiera brakujące ikony bezpośrednio z witryn. Witryny widzą Twój adres IP."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você ativar esta opção, o PassLock solicitará os ícones que faltam diretamente aos sites. Eles poderão ver seu endereço IP."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ativar esta opção, o PassLock pede os ícones em falta diretamente aos sites. Estes podem ver o seu endereço IP."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dacă activezi opțiunea, PassLock solicită pictogramele lipsă direct de la site-uri. Acestea pot vedea adresa ta IP."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если включить эту функцию, PassLock запросит недостающие значки напрямую у сайтов. Сайты смогут видеть ваш IP-адрес."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po zapnutí si PassLock vyžiada chýbajúce ikony priamo z webov. Weby uvidia vašu IP adresu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Če možnost vklopite, PassLock manjkajoče ikone pridobi neposredno s spletnih mest. Ta lahko vidijo vaš naslov IP."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "När funktionen är på hämtar PassLock saknade symboler direkt från webbplatserna. De kan se din IP-adress."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "இயக்கினால், விடுபட்ட ஐகான்களை PassLock நேரடியாக இணையதளங்களிலிருந்து பெறும். அந்தத் தளங்கள் உங்கள் IP முகவரியைக் காண முடியும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ఆన్ చేస్తే, అందుబాటులో లేని చిహ్నాలను PassLock నేరుగా వెబ్‌సైట్‌ల నుంచి పొందుతుంది. ఆ సైట్‌లు మీ IP చిరునామాను చూడగలవు."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เมื่อเปิดใช้ PassLock จะขอไอคอนที่ขาดไปจากเว็บไซต์โดยตรง เว็บไซต์จะเห็นที่อยู่ IP ของคุณ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açıldığında PassLock eksik simgeleri doğrudan sitelerden ister. Siteler IP adresinizi görebilir."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо ввімкнути цю функцію, PassLock запитуватиме відсутні значки безпосередньо в сайтів. Сайти бачитимуть вашу IP-адресу."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فعال ہونے پر PassLock غیر دستیاب آئیکن براہ راست ویب سائٹس سے حاصل کرتا ہے۔ یہ سائٹس آپ کا IP پتہ دیکھ سکتی ہیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, PassLock sẽ yêu cầu biểu tượng còn thiếu trực tiếp từ từng trang web. Trang web có thể thấy địa chỉ IP của bạn."
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後，PassLock 會直接向相關網站取得缺少的圖示。網站會看到你的 IP 地址。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启后，密码卫士会向相应网站请求缺少的图标。网站能看到你的 IP 地址。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟後，PassLock 會直接向各網站取得缺少的圖示。網站會看到你的 IP 位址。"
           }
         }
       }

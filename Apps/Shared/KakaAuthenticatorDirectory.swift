@@ -188,44 +188,6 @@ private struct KakaServiceTile: View {
     }
 }
 
-struct KakaServiceLogo: View {
-    let id: String
-    let size: CGFloat
-
-    init(service: KakaAuthenticatorService, size: CGFloat) {
-        self.init(id: service.id, size: size)
-    }
-
-    init(id: String, size: CGFloat) {
-        self.id = id
-        self.size = size
-    }
-
-    private var logo: Image { Image("Authenticator-" + id) }
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
-        ZStack {
-            if id == "apple" {
-                Color.white
-                Image(systemName: "applelogo").resizable().scaledToFit()
-                    .foregroundColor(.black).padding(size * 0.18)
-            } else if id == "instagram" {
-                RadialGradient(colors: [.yellow, .orange, .pink, .purple],
-                               center: .bottomLeading, startRadius: 0, endRadius: size * 1.1)
-                logo.renderingMode(.template).resizable().scaledToFit()
-                    .foregroundColor(.white).padding(size * 0.13)
-            } else {
-                Color.white
-                logo.renderingMode(.original).resizable().scaledToFit().padding(size * 0.16)
-            }
-        }
-        .frame(width: size, height: size)
-        .clipShape(shape).overlay(shape.strokeBorder(.black.opacity(0.08), lineWidth: 0.6))
-        .accessibilityHidden(true)
-    }
-}
-
 private struct KakaCodeDial: View {
     var body: some View {
         ZStack {

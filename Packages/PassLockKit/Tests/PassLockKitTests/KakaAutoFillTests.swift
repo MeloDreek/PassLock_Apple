@@ -203,6 +203,28 @@ final class KakaAutoFillTests: XCTestCase {
         XCTAssertThrowsError(try reader.authorizationID())
     }
 
+    func testWebsiteThumbnailsAreOptionalAndBoundToThePublication() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = KakaFillStore(directory: directory, keys: MemoryKeys())
+        let snapshot = KakaFillSnapshot(vaultID: UUID(), entries: [])
+        let icons = ["private.example": Data("image".utf8)]
+        try store.replace(snapshot)
+        try store.publishThumbnails(icons, for: snapshot.generation)
+        let file = directory.appendingPathComponent("thumbnails.bin")
+        XCTAssertNil(try Data(contentsOf: file).range(of: Data("private.example".utf8)))
+        XCTAssertEqual(store.thumbnails(for: snapshot.generation), icons)
+        XCTAssertTrue(store.thumbnails(for: UUID()).isEmpty)
+        try Data("broken".utf8).write(to: file)
+        XCTAssertTrue(store.thumbnails(for: snapshot.generation).isEmpty)
+        XCTAssertEqual(try store.read()?.generation, snapshot.generation)
+        try store.publishThumbnails(icons, for: snapshot.generation)
+        try store.replace(KakaFillSnapshot(vaultID: UUID(), entries: []))
+        XCTAssertTrue(store.thumbnails(for: snapshot.generation).isEmpty)
+        try store.invalidate()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+    }
+
     func testSharedDirectoryAliasCannotRedirectReadsOrDeleteAnotherFile() throws {
         let files = FileManager.default
         let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)

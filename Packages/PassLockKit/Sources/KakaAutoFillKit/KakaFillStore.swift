@@ -8,6 +8,8 @@ public struct KakaFillStore: Sendable {
     private static let context = Data("PassLock.AutoFill/1".utf8)
     private static let fileName = "credentials.bin"
     private static let epochName = "authorization"
+    private static let iconFile = "thumbnails.bin"
+    private static let iconLimit = 1024 * 1024
     // Bound allocations when reading shared files in a memory-constrained extension.
     private static let maxBytes = 8 * 1024 * 1024
     private let directory: URL?
@@ -126,6 +128,43 @@ public struct KakaFillStore: Sendable {
         }
     }
 
+    /// Optional, bounded thumbnails share the publication's key and lifetime. A
+    /// cache miss or a corrupt image must never prevent a credential request.
+    public func thumbnails(for generation: UUID) -> [String: Data] {
+        guard let data = try? readFile(Self.iconFile, maxBytes: Self.iconLimit),
+              let key = try? keys.read(), let box = try? AES.GCM.SealedBox(combined: data),
+              let payload = try? AES.GCM.open(box, using: key, authenticating: Data(generation.uuidString.utf8)),
+              let cache = try? PropertyListDecoder().decode(ThumbnailCache.self, from: payload),
+              cache.expiry > Date() else { return [:] }
+        return cache.images
+    }
+
+    private struct ThumbnailCache: Codable {
+        let expiry: Date
+        let images: [String: Data]
+    }
+
+    public func publishThumbnails(_ images: [String: Data], for generation: UUID) throws {
+        guard !images.isEmpty, let key = try keys.read() else { return }
+        let cache = ThumbnailCache(expiry: Date().addingTimeInterval(7 * 86400), images: images)
+        let payload = try PropertyListEncoder().encode(cache)
+        guard payload.count <= Self.iconLimit - 28,
+              let data = try AES.GCM.seal(payload, using: key, authenticating: Data(generation.uuidString.utf8)).combined
+        else { return }
+        let url = try prepareDirectory().appendingPathComponent(Self.iconFile)
+        #if os(iOS)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: url, options: .atomic)
+        #endif
+    }
+
+    public func clearThumbnails() {
+        guard let parent = try? openDirectory() else { return }
+        defer { close(parent) }
+        unlinkat(parent, Self.iconFile, 0)
+    }
+
     public func invalidate() throws {
         // Always attempt all three, even if one storage layer is temporarily unavailable.
         let revocation = Result { try keys.remove() }
@@ -133,6 +172,7 @@ public struct KakaFillStore: Sendable {
         defer { close(parent) }
         let epochRemoved = unlinkat(parent, Self.epochName, 0) == 0 || errno == ENOENT
         let fileRemoved = unlinkat(parent, Self.fileName, 0) == 0 || errno == ENOENT
+        unlinkat(parent, Self.iconFile, 0)
         guard fileRemoved, epochRemoved else { throw KakaFillError.unavailable }
         try revocation.get()
     }

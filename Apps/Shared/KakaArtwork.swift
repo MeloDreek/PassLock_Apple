@@ -1,12 +1,32 @@
 import PassLockKit
 import SwiftUI
 
-/// Local initials keep login tiles recognizable without sending domains to an icon service.
 struct KakaItemIcon: View {
     let item: KakaItem
     let size: CGFloat
 
+    @AppStorage(KakaWebsiteIcons.preference) private var online = false
+    @State private var downloaded: (host: String, data: Data)?
+
     var body: some View {
+        if let host = item.websiteHosts.first {
+            let remote = online && KakaAuthenticatorService.logoID(for: host) == nil
+            KakaWebsiteLogo(host: host, thumbnail: remote && downloaded?.host == host ? downloaded?.data : nil,
+                            size: size) { fallback }
+                .task(id: remote ? host : nil) {
+                    guard remote else { downloaded = nil; return }
+                    // Scrolling past a row should not initiate a network request.
+                    try? await Task.sleep(nanoseconds: 250_000_000)
+                    guard !Task.isCancelled, let data = await KakaWebsiteIcons.shared.thumbnail(for: host),
+                          !Task.isCancelled else { return }
+                    downloaded = (host, data)
+                }
+        } else {
+            fallback
+        }
+    }
+
+    @ViewBuilder private var fallback: some View {
         if item.kind == .login, let initial = item.title.first, initial.isLetter || initial.isNumber {
             Text(verbatim: String(initial).uppercased())
                 .font(.system(size: size * 0.50, weight: .semibold, design: .rounded))

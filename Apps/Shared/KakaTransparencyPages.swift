@@ -365,6 +365,8 @@ struct KakaPrivacyNotice: View {
             KakaRow(KakaPage.downloadIOS.title, icon: "iphone", color: accent, detail: KakaL("此页面从 Apple 加载应用信息和图片，保险库内容留在本机。", "This page loads app information and images from Apple. Your vault stays on this device."))
             KakaDivider()
             #endif
+            KakaRow(KakaWebsiteIconText.title, icon: "globe", color: accent, detail: KakaWebsiteIconText.detail)
+            KakaDivider()
             KakaRow(KakaL("导入旧版资料", "Importing legacy data"), icon: "icloud.and.arrow.down", color: accent,
                     detail: KakaL("经你确认才读取旧版 iCloud 资料，不修改原件。", "Reading legacy iCloud data requires your confirmation. The originals stay intact."))
             KakaDivider()

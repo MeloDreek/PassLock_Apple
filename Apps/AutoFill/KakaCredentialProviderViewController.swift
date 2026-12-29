@@ -26,6 +26,7 @@ private struct KakaFillChoice: Identifiable, Sendable {
     let title: String
     let hosts: [String]
     let suggested: Bool
+    var thumbnail: Data?
 
     init?(identity: ASPasswordCredentialIdentity) {
         guard let record = identity.recordIdentifier, let host = identity.serviceIdentifier.websiteHost else { return nil }
@@ -257,7 +258,12 @@ final class KakaCredentialProviderViewController: ASCredentialProviderViewContro
                                                host: choice.host) else { return nil }
             return .credential(username: entry.username, password: entry.password)
         case .list(let services):
-            var choices = snapshot.entries.compactMap { KakaFillChoice(entry: $0, snapshot: snapshot, services: services) }
+            let icons = store.thumbnails(for: snapshot.generation)
+            var choices = snapshot.entries.compactMap { entry -> KakaFillChoice? in
+                guard var choice = KakaFillChoice(entry: entry, snapshot: snapshot, services: services) else { return nil }
+                choice.thumbnail = icons[choice.host]
+                return choice
+            }
             // Apple orders service identifiers from most to least specific.
             if services.count > 1 {
                 choices.sort { (services.firstIndex(of: $0.host) ?? .max) < (services.firstIndex(of: $1.host) ?? .max) }
@@ -357,7 +363,8 @@ private struct KakaFillPicker: View {
                 Spacer()
                 if !configuring { closeButton }
             }
-            .padding()
+            .padding([.horizontal, .top], 18)
+            .padding(.bottom, 14)
             content
         }
         .background(backdrop)
@@ -509,11 +516,11 @@ private struct KakaLoginList: View {
             .textInputAutocapitalization(.never)
             .disableAutocorrection(true)
         #else
-        // The extension has no window toolbar for SwiftUI's Mac search field.
-        VStack(spacing: 10) {
+        // The extension has no window toolbar. Keep search outside the scrolling list.
+        VStack(spacing: 8) {
             KakaFillSearchField(text: $query)
-                .frame(height: 28)
-                .padding(.horizontal)
+                .frame(maxWidth: .infinity).frame(height: 30)
+                .padding(.horizontal, 18)
             list.listStyle(.inset)
         }
         #endif
@@ -548,10 +555,46 @@ private struct KakaLoginList: View {
         }
     }
 
+    private func rowColor(_ suggested: Bool) -> Color {
+        suggested ? accent.opacity(scheme == .dark ? 0.18 : 0.12)
+                  : Color.white.opacity(scheme == .dark ? 0.075 : 0.9)
+    }
+
+    #if os(macOS)
+    // macOS has no insetGrouped list style. Round the outside edges of each
+    // native section while keeping individual rows interactive and lazy.
+    private func macBackground(_ suggested: Bool, first: Bool, last: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return shape.fill(rowColor(suggested))
+            .overlay(shape.strokeBorder(Color.primary.opacity(0.10)))
+            .padding(.top, first ? 0 : -16)
+            .padding(.bottom, last ? 0 : -16)
+            .clipped()
+            .padding(.horizontal, 18)
+    }
+    #endif
+
     @ViewBuilder private func group(_ title: LocalizedStringKey, _ rows: [KakaFillChoice],
                                     suggested: Bool) -> some View {
         if !rows.isEmpty {
+            let heading = HStack(spacing: 6) {
+                if suggested {
+                    Image(systemName: "checkmark.shield.fill").accessibilityHidden(true)
+                }
+                Text(title)
+                Text(rows.count, format: .number).monospacedDigit()
+            }
+            .foregroundStyle(suggested ? accent : Color.secondary)
+            .accessibilityElement(children: .combine)
             Section {
+                #if os(macOS)
+                // Scroll headings with their cards so a pinned, transparent
+                // table header can never overlap a login underneath it.
+                heading.font(.subheadline.bold())
+                    .padding(.top, 8).padding(.bottom, 4)
+                    .accessibilityAddTraits(.isHeader)
+                    .modifier(KakaInsetSeparator(last: true))
+                #endif
                 ForEach(rows) { choice in
                     Button {
                         if choice.suggested { choose(choice) } else { pending = choice }
@@ -560,23 +603,39 @@ private struct KakaLoginList: View {
                     }
                     .buttonStyle(.plain)
                     .privacySensitive()
-                    .listRowBackground(suggested ? accent.opacity(scheme == .dark ? 0.18 : 0.12) :
-                                       Color.white.opacity(scheme == .dark ? 0.075 : 0.9))
+                    #if os(macOS)
+                    .modifier(KakaInsetSeparator(last: choice.id == rows.last?.id))
+                    .listRowBackground(macBackground(suggested, first: choice.id == rows.first?.id,
+                                                     last: choice.id == rows.last?.id))
+                    #else
+                    .listRowBackground(rowColor(suggested))
+                    #endif
                 }
             } header: {
-                HStack(spacing: 6) {
-                    if suggested {
-                        Image(systemName: "checkmark.shield.fill").accessibilityHidden(true)
-                    }
-                    Text(title)
-                    Text(rows.count, format: .number).monospacedDigit()
-                }
-                .foregroundStyle(suggested ? accent : Color.secondary)
-                .accessibilityElement(children: .combine)
+                #if os(iOS)
+                heading
+                #endif
             }
         }
     }
 }
+
+#if os(macOS)
+private struct KakaInsetSeparator: ViewModifier {
+    let last: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(macOS 13, *) {
+            content.listRowSeparator(.hidden)
+                .overlay(alignment: .bottom) {
+                    if !last { Divider().padding(.leading, 70).padding(.trailing, 12) }
+                }
+        } else {
+            content
+        }
+    }
+}
+#endif
 
 private struct KakaFillListSurface: ViewModifier {
     @ViewBuilder func body(content: Content) -> some View {
@@ -597,7 +656,7 @@ private struct KakaFillRow: View {
     @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 40
     private var iconSize: CGFloat { min(scaledSize, 48) }
 
-    // Keep identities local. The same domain gets the same mark without a favicon request.
+    // Keep the fallback color stable across logins for the same host.
     private var color: Color {
         let palette: [Color] = [.indigo, .blue, .teal, .purple, .pink, .orange]
         let index = choice.host.utf8.reduce(0) { ($0 * 31 + Int($1)) % palette.count }
@@ -607,17 +666,19 @@ private struct KakaFillRow: View {
     var body: some View {
         let title = choice.title.isEmpty ? choice.host : choice.title
         HStack(spacing: 12) {
-            Text(verbatim: String(title.prefix(1)).uppercased())
-                .font(.system(size: iconSize * 0.48, weight: .bold, design: .rounded))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(width: iconSize, height: iconSize)
-                .background(
-                    LinearGradient(colors: [color, color.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: RoundedRectangle(cornerRadius: iconSize * 0.28, style: .continuous)
-                )
-                .accessibilityHidden(true)
+            KakaWebsiteLogo(host: choice.host, thumbnail: choice.thumbnail, size: iconSize) {
+                Text(verbatim: String(title.prefix(1)).uppercased())
+                    .font(.system(size: iconSize * 0.48, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(width: iconSize, height: iconSize)
+                    .background(
+                        LinearGradient(colors: [color, color.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                        in: RoundedRectangle(cornerRadius: iconSize * 0.28, style: .continuous)
+                    )
+                    .accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: title).font(.body.weight(.semibold))
                 Text(verbatim: choice.username).font(.subheadline).foregroundStyle(Color.primary.opacity(0.9))
@@ -633,7 +694,11 @@ private struct KakaFillRow: View {
                 .foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
         }
+        #if os(macOS)
+        .padding(.horizontal, 16).padding(.vertical, 10)
+        #else
         .padding(.vertical, 5)
+        #endif
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }

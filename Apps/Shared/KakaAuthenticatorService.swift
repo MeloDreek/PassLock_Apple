@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Local discovery only. A service suggests a label, never an enrollment key,
 /// a destination URL, or overrides for the parameters inside a QR code.
@@ -193,4 +193,96 @@ struct KakaAuthenticatorService: Identifiable {
         .init("zoho", "Zoho", "zoho.com"),
         .init("zoom", "Zoom", "zoom.us")
     ]
+}
+
+extension KakaAuthenticatorService {
+    // Presentation only. Never use a logo match to decide whether to fill a password.
+    private static let marks: [String: String] = {
+        var marks = Dictionary(uniqueKeysWithValues: (popular + more).map { ($0.domain, $0.id) })
+        for domain in ["apple.com", "icloud.com", "account.apple.com", "appleid.apple.com", "idmsa.apple.com"] {
+            marks[domain] = "apple"
+        }
+        for domain in ["accounts.google.com", "gmail.com", "mail.google.com"] {
+            marks[domain] = "google"
+        }
+        for domain in ["login.live.com", "login.microsoftonline.com", "account.microsoft.com", "outlook.com"] {
+            marks[domain] = "microsoft"
+        }
+        marks["openai.com"] = "chatgpt"
+        marks["auth.openai.com"] = "chatgpt"
+        marks["twitter.com"] = "x"
+        return marks
+    }()
+
+    static func logoID(for host: String) -> String? {
+        marks[host] ?? (host.hasPrefix("www.") ? marks[String(host.dropFirst(4))] : nil)
+    }
+}
+
+struct KakaServiceLogo: View {
+    let id: String
+    let size: CGFloat
+
+    init(service: KakaAuthenticatorService, size: CGFloat) {
+        self.init(id: service.id, size: size)
+    }
+
+    init(id: String, size: CGFloat) {
+        self.id = id
+        self.size = size
+    }
+
+    private var logo: Image { Image("Authenticator-" + id) }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
+        ZStack {
+            if id == "apple" {
+                Color.white
+                Image(systemName: "applelogo").resizable().scaledToFit()
+                    .foregroundColor(.black).padding(size * 0.18)
+            } else if id == "instagram" {
+                RadialGradient(colors: [.yellow, .orange, .pink, .purple],
+                               center: .bottomLeading, startRadius: 0, endRadius: size * 1.1)
+                logo.renderingMode(.template).resizable().scaledToFit()
+                    .foregroundColor(.white).padding(size * 0.13)
+            } else {
+                Color.white
+                logo.renderingMode(.original).resizable().scaledToFit().padding(size * 0.16)
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(shape).overlay(shape.strokeBorder(.black.opacity(0.08), lineWidth: 0.6))
+        .accessibilityHidden(true)
+    }
+}
+
+struct KakaWebsiteLogo<Fallback: View>: View {
+    let host: String
+    let thumbnail: Data?
+    let size: CGFloat
+    @ViewBuilder let fallback: () -> Fallback
+
+    var body: some View {
+        if let id = KakaAuthenticatorService.logoID(for: host) {
+            KakaServiceLogo(id: id, size: size)
+        } else if let thumbnail, let image = Self.decode(thumbnail) {
+            let shape = RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
+            image.resizable().scaledToFit().padding(size * 0.09)
+                .frame(width: size, height: size)
+                .background(.white).clipShape(shape)
+                .overlay(shape.strokeBorder(.black.opacity(0.08), lineWidth: 0.6))
+                .accessibilityHidden(true)
+        } else {
+            fallback()
+        }
+    }
+
+    private static func decode(_ data: Data) -> Image? {
+        #if os(macOS)
+        NSImage(data: data).map { Image(nsImage: $0) }
+        #else
+        UIImage(data: data).map { Image(uiImage: $0) }
+        #endif
+    }
 }

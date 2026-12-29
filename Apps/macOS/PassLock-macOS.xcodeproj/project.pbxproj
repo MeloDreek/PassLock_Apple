@@ -30,6 +30,7 @@
 		2178CACD298D480D8F5855BB /* KakaAuthenticator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1BAD1AA963B4ECDA4BB00A9 /* KakaAuthenticator.swift */; };
 		49CC012022CB45DFA88B72D9 /* KakaAuthenticatorDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16494F0B708D4DFBB2EDF8B4 /* KakaAuthenticatorDirectory.swift */; };
 		0EC38AE5A57448B7A2AEC515 /* KakaAuthenticatorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB464A9CCD6642ADA3005D03 /* KakaAuthenticatorService.swift */; };
+		93AE9E0191DE4F93800B2543 /* KakaAuthenticatorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB464A9CCD6642ADA3005D03 /* KakaAuthenticatorService.swift */; };
 		9E0DFC87EF2E43C498FD7471 /* KakaAuthenticatorScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E163605D7A94DA6A664CD4E /* KakaAuthenticatorScanner.swift */; };
 		028BBF736B2C4289ADA20AF7 /* KakaAuthenticatorEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B77B222276543CE9E980DF4 /* KakaAuthenticatorEditor.swift */; };
 		6FACC25691004640BD6DAADA /* KakaAuthenticatorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3001E59F4914FAF906F7463 /* KakaAuthenticatorStore.swift */; };
@@ -481,6 +482,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E6FE0E6222344DC8A796E0A2 /* KakaFillIllustration.swift in Sources */,
+				93AE9E0191DE4F93800B2543 /* KakaAuthenticatorService.swift in Sources */,
 				12DF1DBE4F390B1CA155E026 /* KakaCredentialProviderViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

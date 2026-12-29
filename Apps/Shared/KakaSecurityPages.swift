@@ -295,12 +295,18 @@ private struct KakaHealthDial: View {
 
 // MARK: - Device protection
 
+enum KakaWebsiteIconText {
+    static let title = KakaL("在线加载网站图标", "Download website icons")
+    static let detail = KakaL("开启后，密码卫士会向相应网站请求缺少的图标。网站能看到你的 IP 地址。", "When enabled, PassLock requests missing icons directly from each site. The site can see your IP address.")
+}
+
 private struct KakaPrivacyOptions: View {
     @EnvironmentObject private var nav: KakaNavigator
     #if os(iOS)
     @ObservedObject private var session = KakaLockSession.shared
     @AppStorage("PassLock.v3.privacyCover") private var cover = true
     #endif
+    @AppStorage(KakaWebsiteIcons.preference) private var onlineIcons = false
     @AppStorage("PassLock.v3.clipboardDelay") private var clear = 0
 
     var body: some View {
@@ -316,6 +322,14 @@ private struct KakaPrivacyOptions: View {
                     .disabled(session.enabled)
                 KakaDivider()
                 #endif
+                KakaToggle(KakaWebsiteIconText.title, icon: "globe", color: nav.theme.accent, isOn: $onlineIcons)
+                    .accessibilityIdentifier("privacy.websiteIcons")
+                    .onChange(of: onlineIcons) { enabled in
+                        if enabled { KakaFillPublisher.shared.refresh() }
+                        else { Task { await KakaWebsiteIcons.shared.disable() } }
+                    }
+                KakaHint(KakaWebsiteIconText.detail).padding(.horizontal, 11).padding(.bottom, 12)
+                KakaDivider()
                 KakaMenuRow(identifier: "privacy.clipboard",
                             title: KakaL("清理剪贴板", "Clear clipboard"), icon: "doc.on.clipboard",
                             selection: $clear, options: Array(intervals.indices), label: { intervals[$0] })

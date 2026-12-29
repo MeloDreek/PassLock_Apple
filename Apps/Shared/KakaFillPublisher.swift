@@ -203,6 +203,10 @@ final class KakaFillPublisher: ObservableObject {
                 try store.replace(snapshot)
                 current = snapshot
             }
+            if UserDefaults.standard.bool(forKey: KakaWebsiteIcons.preference) {
+                await KakaWebsiteIcons.shared.attach(to: current.generation, hosts: Set(current.entries.flatMap(\.hosts)))
+                guard token == revision else { return .checking }
+            }
             guard enabled else { return .manual(current.entries.count) }
             let index = current.entries.flatMap { entry in
                 entry.hosts.map { host in

@@ -54,6 +54,8 @@ This version supports time-based codes (RFC 6238). It does not approve Duo Push 
 
 Some devices allow manual selection while the system suggestion store is unavailable. If needed, turn on **Keep a copy for manual selection** in PassLock. This opt-in keeps the encrypted local copy even when suggestions are off. To remove it, turn off the option and disable the system provider, then return to PassLock.
 
+PassLock includes offline icons for common websites. To fetch missing icons, enable **Settings → Security & Privacy → Download website icons**. This is off by default. Websites can see your IP address when the app requests their icons. PassLock uses the website host only, without the saved path, query, or login details. AutoFill uses local images and never requests icons while you search.
+
 The host gives the system domains, usernames and opaque record identifiers for suggestions. The [provider](Apps/AutoFill/KakaCredentialProviderViewController.swift) can work offline after the host closes. Each request requires device authentication. **Lock Now** pauses filling until you unlock PassLock. An automatic background lock expires any open picker and permits a fresh authenticated request.
 
 The [shared module](Packages/PassLockKit/Sources/KakaAutoFillKit) stores a minimal encrypted copy under `group.sharepassword.PassLock` using a separate device-only key in the data protection Keychain. The two host apps and both extensions need matching AutoFill, App Group and Keychain Sharing entitlements. The extensions do not bundle the vault key or read the UIKit cache. See [the specification](Docs/Technical-Specification.md#6-password-autofill) for limits and device testing.
