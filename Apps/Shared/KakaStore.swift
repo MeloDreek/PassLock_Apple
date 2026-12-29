@@ -323,13 +323,32 @@ final class KakaStore: ObservableObject {
         }
     }
 
-    private func deliver(_ transaction: Transaction) async {
+    @discardableResult private func deliver(_ transaction: Transaction) async -> Outcome {
         let unverified = await refreshAccess()
-        guard !unverified || hasProAccess else { return }
-        if hasProAccess || transaction.revocationDate != nil || transaction.isUpgraded ||
+        if hasProAccess {
+            await transaction.finish()
+            return .success
+        }
+        if unverified { return .unverified }
+        if transaction.revocationDate != nil || transaction.isUpgraded ||
             transaction.expirationDate.map({ $0 <= Date() }) == true {
             await transaction.finish()
+            return .unavailable
         }
+        return .failed
+    }
+
+    // A verified checkout can arrive before currentEntitlements reflects it.
+    // Retry only delivery. Never repeat checkout or finish an undelivered purchase.
+    static func confirmPurchase(_ deliver: () async -> Outcome) async -> Outcome {
+        var result = await deliver()
+        for delay in [100_000_000, 250_000_000, 500_000_000] as [UInt64] {
+            guard result == .failed else { return result }
+            do { try await Task.sleep(nanoseconds: delay) }
+            catch { return .cancelled }
+            result = await deliver()
+        }
+        return result
     }
 
     // MARK: - Explicit user actions
@@ -355,8 +374,7 @@ final class KakaStore: ObservableObject {
             case .success(let result):
                 guard case .verified(let transaction) = result, transaction.productID == plan.productID,
                       Self.recognizes(transaction) else { return .unverified }
-                await deliver(transaction)
-                return hasProAccess ? .success : .failed
+                return await Self.confirmPurchase { await deliver(transaction) }
             case .pending: return .pending
             case .userCancelled: return .cancelled
             @unknown default: return .failed

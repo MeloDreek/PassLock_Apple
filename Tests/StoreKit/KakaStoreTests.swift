@@ -1,12 +1,50 @@
-#if targetEnvironment(simulator)
+#if targetEnvironment(simulator) || os(macOS)
 import StoreKit
 import StoreKitTest
 import XCTest
 @testable import PassLock
 
 /// Uses local StoreKit catalogs. No App Store account is required.
-@available(iOS 17, *)
+@available(iOS 17, macOS 14, *)
 final class KakaStoreTests: XCTestCase {
+    @MainActor
+    func testDelayedEntitlementDelivery() async {
+        var scans = 0
+        let eventual = await KakaStore.confirmPurchase {
+            scans += 1
+            return scans < 3 ? .failed : .success
+        }
+        XCTAssertEqual(eventual, .success)
+        XCTAssertEqual(scans, 3)
+
+        scans = 0
+        let missing = await KakaStore.confirmPurchase {
+            scans += 1
+            return .failed
+        }
+        XCTAssertEqual(missing, .failed)
+        XCTAssertEqual(scans, 4)
+
+        scans = 0
+        let unverifiable = await KakaStore.confirmPurchase {
+            scans += 1
+            return .unverified
+        }
+        XCTAssertEqual(unverifiable, .unverified)
+        XCTAssertEqual(scans, 1)
+
+        scans = 0
+        let cancelled = await Task { @MainActor in
+            await KakaStore.confirmPurchase {
+                scans += 1
+                withUnsafeCurrentTask { $0?.cancel() }
+                return .failed
+            }
+        }.value
+        XCTAssertEqual(cancelled, .cancelled)
+        XCTAssertEqual(scans, 1)
+    }
+
     @MainActor
     func testCatalogAndEntitlementLifecycle() async throws {
         let session = try SKTestSession(configurationFileNamed: "PassLock")
@@ -60,6 +98,11 @@ final class KakaStoreTests: XCTestCase {
         await store.load(force: true)
         XCTAssertEqual(store.trialDays, 3)
 
+        try await session.setSimulatedError(.generic(.userCancelled), forAPI: .appStoreSync)
+        let restoreCancelled = await store.restore()
+        XCTAssertEqual(restoreCancelled, .cancelled)
+        XCTAssertFalse(store.hasProAccess)
+        try await session.setSimulatedError(nil, forAPI: .appStoreSync)
         let emptyRestore = await store.restore()
         XCTAssertEqual(emptyRestore, .nothingToRestore)
         let trial = await store.purchase(.annual)
@@ -75,6 +118,11 @@ final class KakaStoreTests: XCTestCase {
         let restored = await store.restore()
         XCTAssertEqual(restored, .success)
         try session.expireSubscription(productIdentifier: annual.id)
+        #if os(macOS)
+        // The macOS test service can retain pre-expiry entitlements until sync.
+        let expired = await store.restore()
+        XCTAssertEqual(expired, .nothingToRestore)
+        #endif
         try await waitFor { !store.hasProAccess }
         await store.load(force: true)
         XCTAssertNotNil(store.product(.annual)?.subscription?.introductoryOffer)
@@ -96,16 +144,15 @@ final class KakaStoreTests: XCTestCase {
         let purchase = try XCTUnwrap(session.allTransactions().first {
             $0.productIdentifier == KakaProPlan.lifetime.productID
         })
+        XCTAssertEqual(session.allTransactions().filter {
+            $0.productIdentifier == individual.id && $0.state == .purchased
+        }.count, 1)
         try session.refundTransaction(identifier: purchase.identifier)
+        #if os(macOS)
+        let refunded = await store.restore()
+        XCTAssertEqual(refunded, .nothingToRestore)
+        #endif
         try await waitFor { !store.hasProAccess }
-
-        session.askToBuyEnabled = true
-        let pending = await store.purchase(.annual)
-        XCTAssertEqual(pending, .pending)
-        XCTAssertFalse(store.hasProAccess)
-        let request = try XCTUnwrap(session.allTransactions().first { $0.state == .deferred })
-        try session.declineAskToBuyTransaction(identifier: request.identifier)
-        session.askToBuyEnabled = false
 
         let shared = await store.purchase(.familyLifetime)
         XCTAssertEqual(shared, .success)
@@ -115,6 +162,43 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertTrue(session.allTransactions().contains { $0.productIdentifier == family.id })
         let familyRestore = await store.restore()
         XCTAssertEqual(familyRestore, .success)
+    }
+
+    @MainActor
+    func testPendingApproval() async throws {
+        let session = try SKTestSession(configurationFileNamed: "PassLock")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        defer {
+            session.clearTransactions()
+            session.resetToDefaultState()
+        }
+
+        let store = KakaStore.shared
+        await store.load()
+        try await waitFor { store.entitlementsReady && !store.isLoading }
+        session.askToBuyEnabled = true
+        let pending = await store.purchase(.familyLifetime)
+        XCTAssertEqual(pending, .pending)
+        XCTAssertFalse(store.hasProAccess)
+        let request = try XCTUnwrap(session.allTransactions().first { $0.state == .deferred })
+        try session.declineAskToBuyTransaction(identifier: request.identifier)
+        XCTAssertFalse(store.hasProAccess)
+
+        let pendingApproval = await store.purchase(.lifetime)
+        XCTAssertEqual(pendingApproval, .pending)
+        XCTAssertFalse(store.hasProAccess)
+        let approval = try XCTUnwrap(session.allTransactions().first {
+            $0.productIdentifier == KakaProPlan.lifetime.productID && $0.state == .deferred
+        })
+        try session.approveAskToBuyTransaction(identifier: approval.identifier)
+        #if os(macOS)
+        let approvalRestored = await store.restore()
+        XCTAssertEqual(approvalRestored, .success)
+        #endif
+        try await waitFor { store.hasProAccess }
+        XCTAssertFalse(store.hasSubscription)
     }
 
     @MainActor
@@ -137,10 +221,77 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertEqual(unavailable, .unavailable)
 
         // Existing owners must keep Pro even if the product can't be sold as a family plan.
+        #if os(macOS)
+        // Use a verified local purchase to seed ownership. This host does not
+        // support the simulated off-device purchase used on iOS.
+        let historicalPlans = try await Product.products(for: [KakaProPlan.familyLifetime.productID])
+        let historical = try XCTUnwrap(historicalPlans.first)
+        guard historical.displayPrice == "$16.49", !historical.isFamilyShareable, session.disableDialogs else {
+            return XCTFail("Missing local test configuration")
+        }
+        guard case .success(.verified(let transaction)) = try await historical.purchase() else {
+            return XCTFail("Missing purchase")
+        }
+        XCTAssertEqual(transaction.environment, .xcode)
+        await transaction.finish()
+        #else
         _ = try await session.buyProduct(identifier: KakaProPlan.familyLifetime.productID)
         try await waitFor { store.hasProAccess }
+        #endif
         let restored = await store.restore()
         XCTAssertEqual(restored, .success)
+        XCTAssertTrue(store.hasProAccess)
+    }
+
+    @MainActor
+    func testLegacyMonthly() async throws {
+        try await checkLegacySubscription("monthly")
+    }
+
+    @MainActor
+    func testLegacyQuarterly() async throws {
+        try await checkLegacySubscription("seasonly")
+    }
+
+    @MainActor
+    private func checkLegacySubscription(_ sku: String) async throws {
+        let session = try SKTestSession(configurationFileNamed: "PassLock-\(sku)")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        defer {
+            session.clearTransactions()
+            session.resetToDefaultState()
+        }
+
+        // Seed a paid term with renewal disabled before starting the new app.
+        let id = "com.SecretVault.www.\(sku)"
+        let products = try await Product.products(for: [id])
+        let product = try XCTUnwrap(products.first)
+        guard product.displayPrice == "$8.49", session.disableDialogs else {
+            return XCTFail("Missing local test configuration")
+        }
+        guard case .success(.verified(let transaction)) = try await product.purchase() else {
+            return XCTFail("Missing legacy purchase")
+        }
+        XCTAssertEqual(transaction.environment, .xcode)
+        await transaction.finish()
+        let purchase = try XCTUnwrap(session.allTransactions().first { $0.productIdentifier == id })
+        try session.disableAutoRenewForTransaction(identifier: purchase.identifier)
+
+        let store = KakaStore.shared
+        await store.load()
+        try await waitFor { store.entitlementsReady && !store.isLoading }
+        XCTAssertTrue(store.hasProAccess)
+        XCTAssertTrue(store.hasSubscription)
+        XCTAssertFalse(store.canPurchase(.lifetime))
+        let restored = await store.restore()
+        XCTAssertEqual(restored, .success)
+        try session.expireSubscription(productIdentifier: id)
+        let expired = await store.restore()
+        XCTAssertEqual(expired, .nothingToRestore)
+        XCTAssertFalse(store.hasProAccess)
+        XCTAssertFalse(store.hasSubscription)
     }
 
     @MainActor
@@ -175,7 +326,7 @@ final class KakaStoreTests: XCTestCase {
             return XCTFail("Expected a verified annual purchase")
         }
         XCTAssertEqual(transaction.environment, .xcode)
-        if #available(iOS 17.2, *) { XCTAssertNil(transaction.offer) }
+        if #available(iOS 17.2, macOS 14.2, *) { XCTAssertNil(transaction.offer) }
     }
 
     @MainActor
