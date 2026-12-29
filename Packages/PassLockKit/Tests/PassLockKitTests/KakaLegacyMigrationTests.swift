@@ -207,6 +207,46 @@ final class KakaLegacyMigrationTests: XCTestCase {
         XCTAssertEqual(next.skipped, 2)
     }
 
+    func testCloudBookmarkWithoutPayloadIDUsesServerNameAndRemainsOptIn() throws {
+        let record = try KakaLegacyRecord(vault: "website", id: "server-bookmark",
+            data: encrypted(["websiteUrl": "https://example.test/path", "webName": "Example"]))
+        let source = KakaLegacySource(owner: "owner", records: [record])
+        let flow = try migration()
+        let preview = try flow.preview(local: [], cloud: source, names: names)
+        XCTAssertEqual(preview.failures, 0)
+        XCTAssertEqual(preview.groups.count, 1)
+        let group = try XCTUnwrap(preview.groups.first)
+        XCTAssertTrue(group.auxiliary)
+        let row = try XCTUnwrap(group.rows.first)
+        XCTAssertTrue(row.fromCloud)
+        let output = try flow.commit(preview, selecting: [row.id])
+        let bytes = try store.exportData(for: XCTUnwrap(output.first))
+        let document = try KakaVaultArchive.open(bytes, keyData: key).document
+        XCTAssertEqual(document.items.first?.websites.first?.url, "https://example.test/path")
+        XCTAssertTrue(document.autoFillEntries.isEmpty)
+        let retry = try migration().preview(local: [], cloud: source, names: names)
+        XCTAssertEqual(retry.skipped, 1)
+        XCTAssertTrue(retry.groups.isEmpty)
+    }
+
+    func testCloudBookmarkFallbackRejectsLocalInvalidAndForeignRecords() throws {
+        func bookmark(_ id: String, _ fields: [String: Any]) throws -> KakaLegacyRecord {
+            try KakaLegacyRecord(vault: "website", id: id, data: encrypted(fields))
+        }
+        let local = try KakaLegacySource(owner: "owner", records: [
+            bookmark("local-file", ["host": "example.test"])
+        ])
+        let remote = try KakaLegacySource(owner: "owner", records: [
+            bookmark("mismatched", ["recordWebId": "other-full-id", "host": "example.test"]),
+            bookmark("malformed", ["recordWebId": 123, "host": "example.test"]),
+            bookmark("foreign", ["userID": "other", "host": "example.test"]),
+            bookmark("empty", ["webName": "No URL"])
+        ])
+        let preview = try migration().preview(local: [local], cloud: remote, names: names)
+        XCTAssertTrue(preview.groups.isEmpty)
+        XCTAssertEqual(preview.failures, 5)
+    }
+
     func testVerifiedCloudOwnerRecoversOnlyMatchingOrphansAsOptIn() throws {
         let local = try KakaLegacySource(owner: "other", records: [
             note("saved"), note("orphan"), note("foreign", owner: "other"), note("offline", owner: "")

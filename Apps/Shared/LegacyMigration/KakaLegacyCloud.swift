@@ -189,13 +189,12 @@ struct KakaLegacyCloud: Sendable {
                   let header = try? JSONDecoder().decode(Header.self, from: json),
                   header.userID?.isEmpty != false || header.userID == owner else { failures += 1; return }
             switch type {
-            // UIKit wrote no owner fields for auxiliary records. Their
-            // authenticated IDs must agree with the verified private zone.
+            // UIKit wrote no owner fields for auxiliary records.
             case "website":
-                // UIKit serialized the bookmark before assigning a new CKRecord
-                // name to a short placeholder ID.
-                guard let original = header.recordWebId,
-                      original == name || original.count <= 8 else { failures += 1; return }
+                // Some versions omitted the bookmark ID or serialized a short
+                // placeholder before CloudKit assigned the final record name.
+                let original = header.recordWebId ?? ""
+                guard original == name || original.count <= 8 else { failures += 1; return }
             case "CopiedPasswords":
                 guard header.passwordID == name else { failures += 1; return }
             default:

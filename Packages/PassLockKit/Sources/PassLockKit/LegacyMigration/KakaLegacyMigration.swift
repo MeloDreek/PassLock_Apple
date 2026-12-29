@@ -186,8 +186,10 @@ public struct KakaLegacyMigration: Sendable {
                     var fallback = false
                     var fileIDs: [String] = []
                     if auxiliary {
+                        // Only verified private CloudKit bookmarks have an
+                        // authoritative server ID when the old payload lacks one.
                         if remote, record.vault == "website",
-                           let original = fields["recordWebId"] as? String, original.count <= 8 {
+                           fields["recordWebId"] == nil || (fields["recordWebId"] as? String).map({ $0.count <= 8 }) == true {
                             fields["recordWebId"] = record.id
                         }
                         fallback = record.vault == "CopiedPasswords" || !["customTitle", "webName", "host"].contains {
