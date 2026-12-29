@@ -5,7 +5,6 @@ import PassLockKit
 enum KakaPage: String, CaseIterable, Identifiable {
     case vault
     case search
-    case vaults
     case manageVaults
     case createVault
     case renameVault
@@ -41,7 +40,6 @@ enum KakaPage: String, CaseIterable, Identifiable {
         switch self {
         case .vault: return KakaL("保险库", "Vault")
         case .search: return KakaL("搜索", "Search")
-        case .vaults: return KakaL("切换保险库", "Switch Vault")
         case .manageVaults: return KakaL("管理保险库", "Manage Vaults")
         case .createVault: return KakaL("新建保险库", "New Vault")
         case .renameVault: return KakaL("编辑保险库", "Edit Vault")
@@ -102,7 +100,7 @@ final class KakaNavigator: ObservableObject {
     var readyForAppReview: Bool {
         !saving && !hasEditor && !inFlow && !creatingFromWelcome && !presentingReview &&
             addPath.isEmpty && documents.isEmpty && message == nil &&
-            [.vault, .record, .vaults, .manageVaults, .backup, .settings].contains(page)
+            [.vault, .record, .manageVaults, .backup, .settings].contains(page)
     }
 
     private static let introPreference = "PassLock.preview.v3.completedIntroduction"
@@ -486,7 +484,7 @@ final class KakaNavigator: ObservableObject {
     }
 
     func go(_ next: KakaPage) {
-        if [.add, .search, .vaults, .createVault, .manageVaults].contains(next), !canReplaceDraft() { return }
+        if [.add, .search, .createVault, .manageVaults].contains(next), !canReplaceDraft() { return }
         if next == .add {
             guard addPath.isEmpty else { return }
             addPath = [.add]

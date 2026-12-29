@@ -526,13 +526,17 @@ struct KakaScreen: View {
                 #if os(iOS)
                 .navigationBarHidden(true)
                 #endif
+        } else if route == .manageVaults {
+            page.toolbar {
+                ToolbarItem(placement: .primaryAction) { KakaNewVaultButton() }
+            }
         } else if route == .transparency {
             page.toolbar {
                 ToolbarItem(placement: .primaryAction) { KakaTransparencyHelp() }
             }
         } else if route == .vault {
             // The middle column's principal item would anchor Save next to the split divider.
-            page.modifier(KakaVaultToolbar(visible: !nav.page.isEditor))
+            page.modifier(KakaVaultToolbar(visible: !nav.page.isEditor && nav.page != .manageVaults))
         } else {
             #if os(iOS)
             if #available(iOS 16, *), route.isEditor {
@@ -660,7 +664,7 @@ struct KakaScreen: View {
 
     @ViewBuilder private func content(_ route: KakaPage, column: Bool) -> some View {
         switch route {
-        case .vault,.search,.vaults,.manageVaults,.createVault,.renameVault:
+        case .vault,.search,.manageVaults,.createVault,.renameVault:
             KakaVaultPages(page: route, column: column)
         case .record,.history,.newItem,.editItem:
             KakaDetailPages(page: route).id(route.isEditor ? nav.draft.id : nav.selected?.id)

@@ -43,7 +43,7 @@ private struct KakaVaultSwitch: View {
     var body: some View {
         let file = nav.vaultName.isEmpty ? KakaPage.vault.title : nav.vaultName + KakaVaultStore.suffix
         Button {
-            nav.go(.vaults)
+            nav.go(.manageVaults)
         } label: {
             HStack(spacing: 6) {
                 Text(verbatim: file).font(.headline).lineLimit(1).truncationMode(.middle)
@@ -56,7 +56,7 @@ private struct KakaVaultSwitch: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: file))
-        .accessibilityHint(Text(KakaPage.vaults.title))
+        .accessibilityHint(Text(KakaPage.manageVaults.title))
         .accessibilityIdentifier("vault.switch")
         .help(Text(verbatim: file))
     }

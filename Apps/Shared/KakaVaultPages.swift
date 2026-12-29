@@ -52,8 +52,8 @@ struct KakaVaultPages: View {
             case .search:
                 searchBox.onAppear { searching = true }
                 itemList(scopedItems, filter: nil)
-            case .vaults, .manageVaults:
-                KakaVaultDirectory(managing: page == .manageVaults)
+            case .manageVaults:
+                KakaVaultDirectory()
             case .createVault, .renameVault:
                 KakaVaultNameForm(editing: page == .renameVault)
             default:
@@ -322,16 +322,7 @@ struct KakaVaultPages: View {
             .buttonStyle(KakaPressStyle())
             .accessibilityIdentifier("vault.empty.add")
             .padding(.top, 30)
-            Button { nav.chooseVaultFile() } label: {
-                Label(KakaL("打开已有保险库", "Open existing vault"), systemImage: "folder")
-                    .font(.body.weight(.medium)).frame(maxWidth: .infinity, minHeight: 48)
-                    .contentShape(Rectangle())
-            }
-            .foregroundColor(KakaTheme.tint)
-            .buttonStyle(KakaPressStyle())
-            .accessibilityIdentifier("vault.open")
-            .padding(.top, 10)
-            KakaLegacyLink()
+            KakaLegacyLink().padding(.top, 10)
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, 20)
@@ -403,8 +394,6 @@ private struct KakaEmptyVaultArt: View {
 
 /// A small file wallet identifies the vault directory, even before a file is selected.
 private struct KakaDirectoryArt: View {
-    let managing: Bool
-
     var body: some View {
         let face = RoundedRectangle(cornerRadius: 14, style: .continuous)
         ZStack {
@@ -419,7 +408,7 @@ private struct KakaDirectoryArt: View {
                     .foregroundColor(.white))
                 .frame(width: 112, height: 60)
                 .offset(y: 10)
-            Image(systemName: managing ? "slider.horizontal.3" : "arrow.left.arrow.right")
+            Image(systemName: "arrow.left.arrow.right")
                 .font(.system(size: 15, weight: .bold))
                 .foregroundColor(KakaTheme.tint)
                 .frame(width: 34, height: 34)
@@ -443,12 +432,22 @@ private struct KakaDirectoryArt: View {
     }
 }
 
-/// Switching, managing and choosing an export source are independent actions.
+struct KakaNewVaultButton: View {
+    @EnvironmentObject private var nav: KakaNavigator
+
+    var body: some View {
+        Button { nav.beginVaultCreation() } label: {
+            Label(KakaPage.createVault.title, systemImage: "plus")
+                .labelStyle(.iconOnly)
+                .foregroundStyle(KakaTheme.tint)
+        }
+        .help(KakaPage.createVault.title)
+        .accessibilityIdentifier("vault.create")
+    }
+}
 private struct KakaVaultDirectory: View {
     @EnvironmentObject private var nav: KakaNavigator
-    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var exportSelection: String?
-    let managing: Bool
 
     private var names: [String] {
         let all = nav.vaultNames
@@ -458,113 +457,75 @@ private struct KakaVaultDirectory: View {
 
     var body: some View {
         let files = names
-        VStack(spacing: 16) {
-            KakaDirectoryArt(managing: managing)
-            VStack(spacing: 6) {
-                heading(files.count)
-                if !files.isEmpty {
-                    KakaPanel {
-                        ForEach(files, id: \.self) { name in
-                            if name != files.first { KakaDivider() }
-                            fileRow(name)
-                        }
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                }
-            }
-            actions
-            if !files.isEmpty {
-                backup(files).padding(.top, 6)
-            }
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private func heading(_ count: Int) -> some View {
-        HStack {
-            if managing {
-                KakaHint(KakaL("选择一个保险库以更改名称或置顶。", "Select a vault to rename or pin it."))
+        VStack(spacing: 22) {
+            KakaDirectoryArt()
+            if files.isEmpty {
+                KakaHint(KakaL("新建或打开的保险库会显示在这里。", "Vaults you create or open will appear here."))
             } else {
-                Text(KakaPage.vault.title).font(.headline).accessibilityAddTraits(.isHeader)
-                Text(String(count)).font(.subheadline.monospacedDigit().weight(.semibold))
-                    .foregroundColor(KakaTheme.tint)
-                    .padding(.horizontal, 8).padding(.vertical, 2)
-                    .background(KakaTheme.tint.opacity(0.13), in: Capsule())
-                Spacer(minLength: 0)
-                Button { nav.go(.manageVaults) } label: {
-                    Label(KakaPage.manageVaults.title, systemImage: "slider.horizontal.3")
-                        .font(.subheadline.weight(.medium))
-                        .multilineTextAlignment(.trailing)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44).contentShape(Rectangle())
+                KakaPanel {
+                    ForEach(files, id: \.self) { name in
+                        if name != files.first { KakaDivider() }
+                        fileRow(name)
+                    }
                 }
-                .foregroundColor(KakaTheme.tint)
-                .accessibilityIdentifier("vault.manage")
-            }
-        }
-        .padding(.horizontal, 3)
-    }
-
-    private var actions: some View {
-        let single = typeSize.isAccessibilitySize || managing
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: single ? 1 : 2), spacing: 10) {
-            KakaAction(KakaPage.createVault.title, icon: "plus", primary: false) { nav.beginVaultCreation() }
-                .accessibilityIdentifier("vault.create")
-            if !managing {
-                KakaAction(KakaL("打开已有保险库", "Open existing vault"), icon: "folder", primary: false) {
-                    nav.chooseVaultFile()
-                }.accessibilityIdentifier("vault.open")
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                backup(files)
             }
         }
     }
 
     private func fileRow(_ name: String) -> some View {
         let active = nav.vaultName == name
-        return Button {
-            if managing {
+        let filename = name + KakaVaultStore.suffix
+        return HStack(spacing: 0) {
+            Button { nav.openVault(name) } label: {
+                HStack(spacing: 12) {
+                    KakaGlyph(active ? "lock.shield.fill" : "lock.shield", color: KakaTheme.tint)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Text(verbatim: filename)
+                                .font(.body.weight(.semibold)).lineLimit(1).truncationMode(.middle)
+                            if nav.library.pinned == name {
+                                Image(systemName: "pin.fill").font(.caption).foregroundColor(KakaTheme.tint)
+                                    .accessibilityLabel(Text(KakaL("置顶保险库", "Pin vault")))
+                            }
+                        }
+                        #if os(macOS)
+                        Text(verbatim: nav.library.folderLabel(for: name))
+                            .font(.subheadline).lineLimit(1).truncationMode(.middle)
+                            .foregroundColor(KakaTheme.secondary)
+                        #endif
+                    }
+                    Spacer(minLength: 0)
+                    if active {
+                        Image(systemName: "checkmark.circle.fill").font(.title3)
+                            .foregroundColor(KakaTheme.tint).accessibilityLabel(Text(KakaL("当前使用", "Current")))
+                    }
+                }
+                .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 14)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(KakaPressStyle(pressedScale: 0.99))
+            .accessibilityAddTraits(active ? .isSelected : [])
+            .accessibilityHint(Text(KakaL("切换保险库", "Switch Vault")))
+            .help(Text(verbatim: nav.library.location(name)))
+            Button {
                 nav.editingVault = name
                 nav.go(.renameVault)
-            } else {
-                nav.openVault(name)
+            } label: {
+                Image(systemName: "pencil").font(.body.weight(.semibold))
+                    .foregroundColor(KakaTheme.tint)
+                    .frame(width: 32, height: 32)
+                    .background(KakaTheme.tint.opacity(0.12), in: Circle())
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
             }
-        } label: {
-            HStack(spacing: 12) {
-                KakaGlyph(active ? "lock.shield.fill" : "lock.shield", color: KakaTheme.tint)
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Text(verbatim: name + KakaVaultStore.suffix)
-                            .font(.body.weight(.semibold)).lineLimit(1).truncationMode(.middle)
-                        if nav.library.pinned == name {
-                            Image(systemName: "pin.fill").font(.caption).foregroundColor(KakaTheme.secondary)
-                                .accessibilityLabel(Text(KakaL("置顶保险库", "Pin vault")))
-                        }
-                    }
-                    #if os(macOS)
-                    Text(verbatim: nav.library.folderLabel(for: name))
-                        .font(.subheadline).lineLimit(1).truncationMode(.middle)
-                        .foregroundColor(KakaTheme.secondary)
-                    #endif
-                }
-                Spacer(minLength: 0)
-                if active {
-                    Image(systemName: "checkmark.circle.fill").font(.title3)
-                        .foregroundColor(KakaTheme.tint).accessibilityLabel(Text(KakaL("当前使用", "Current")))
-                }
-                if managing {
-                    Image(systemName: "chevron.forward").font(.caption.bold())
-                        .foregroundColor(KakaTheme.muted).accessibilityHidden(true)
-                } else if !active {
-                    Image(systemName: "circle").font(.title3).foregroundColor(KakaTheme.muted)
-                        .accessibilityHidden(true)
-                }
-            }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(active ? KakaTheme.tint.opacity(0.08) : .clear)
-            .contentShape(Rectangle())
+            .padding(.trailing, 8)
+            .accessibilityLabel(Text(verbatim: KakaPage.renameVault.title + " · " + filename))
+            .help(KakaPage.renameVault.title)
+            .accessibilityIdentifier("vault.edit")
         }
-        .buttonStyle(KakaPressStyle(pressedScale: 0.99))
-        .accessibilityAddTraits(active ? .isSelected : [])
-        .help(Text(verbatim: nav.library.location(name)))
+        .background(active ? KakaTheme.tint.opacity(0.08) : .clear)
     }
 
     private func backup(_ files: [String]) -> some View {
@@ -577,30 +538,13 @@ private struct KakaVaultDirectory: View {
             set: { exportSelection = $0 }
         )
         return VStack(spacing: 10) {
-            KakaPanel {
-                HStack(spacing: 14) {
-                    Image(systemName: "icloud.and.arrow.up.fill")
-                        .font(.system(size: 24, weight: .medium))
-                        .frame(width: 48, height: 48)
-                        .foregroundColor(.white)
-                        .background(KakaTheme.brandGradient, in: Circle())
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(KakaPage.introBackup.title).font(.headline).accessibilityAddTraits(.isHeader)
-                        Text(KakaL("将 .passlock 副本保存到私人网盘，或传到新设备。",
-                                   "Save a .passlock copy to private cloud storage or transfer it to a new device."))
-                            .font(.subheadline).foregroundColor(KakaTheme.secondary)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(16)
-                KakaDivider()
+            KakaSection(KakaPage.introBackup.title) {
                 if files.count > 1 {
                     KakaMenuRow(identifier: "vault.export.source", title: KakaPage.vault.title, icon: "lock.shield",
                                 selection: source, options: files, label: { $0 + KakaVaultStore.suffix })
-                } else {
-                    KakaRow(source.wrappedValue + KakaVaultStore.suffix, icon: "lock.shield", color: KakaTheme.tint)
+                    KakaDivider()
                 }
+                KakaCloudBackupHint().padding(16)
                 KakaExportVaultButton(vault: source.wrappedValue)
                     .id(source.wrappedValue)
                     .padding([.horizontal, .bottom], 16)
@@ -639,6 +583,16 @@ struct KakaVaultCopy: FileDocument {
     }
 }
 
+struct KakaCloudBackupHint: View {
+    var body: some View {
+        Text(KakaL("建议在保存窗口中选择 iCloud 云盘。内容更改后，请重新备份。",
+                   "Choose iCloud Drive in the save dialog. Back up again after making changes."))
+            .font(.subheadline).foregroundColor(KakaTheme.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct KakaExportVaultButton: View {
     @EnvironmentObject private var nav: KakaNavigator
     var vault: String?
@@ -646,21 +600,15 @@ struct KakaExportVaultButton: View {
     @State private var copy: KakaVaultCopy?
     @State private var filename = ""
     @State private var presenting = false
-    private var label: String {
-        #if os(macOS)
-        return KakaL("导出保险库副本…", "Export Vault Copy…")
-        #else
-        return KakaL("将副本存储到“文件”…", "Save a Copy to Files…")
-        #endif
-    }
+    private var label: String { KakaL("备份副本到 iCloud", "Back Up a Copy to iCloud") }
 
     var body: some View {
         Group {
             if let vault {
-                KakaAction(label, icon: "square.and.arrow.up") { preparing = vault }
+                KakaAction(label, icon: "icloud.and.arrow.up") { preparing = vault }
             } else {
                 Button { preparing = nav.vaultName } label: {
-                    Label(label, systemImage: "square.and.arrow.up")
+                    Label(label, systemImage: "icloud.and.arrow.up")
                         .font(.subheadline.weight(.medium)).frame(minHeight: 44).contentShape(Rectangle())
                 }
                 .foregroundColor(KakaTheme.tint)

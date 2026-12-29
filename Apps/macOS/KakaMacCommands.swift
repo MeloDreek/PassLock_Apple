@@ -153,7 +153,7 @@ struct KakaMacCommands: Commands {
                 .keyboardShortcut("n", modifiers: [.command, .shift]).disabled(browsing == nil)
             Button(KakaL("打开已有保险库…", "Open Existing Vault…")) { browsing?.chooseVaultFile() }
                 .keyboardShortcut("o").disabled(browsing == nil)
-            Button(KakaPage.vaults.title) { showInVault(.vaults) }
+            Button(KakaPage.manageVaults.title) { showInVault(.manageVaults) }
                 .keyboardShortcut("o", modifiers: [.command, .option]).disabled(vault == nil)
         }
         CommandGroup(replacing: .saveItem) {

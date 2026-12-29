@@ -24,6 +24,7 @@ struct KakaTransferPages: View {
                         detail: KakaL("副本包含已保存的项目、附件和历史密码。之后的修改需要重新备份。",
                                       "The copy includes saved items, attachments and password history. Make a new copy after changes."))
                 KakaDivider()
+                KakaCloudBackupHint().padding([.horizontal, .top], 16)
                 KakaExportVaultButton().frame(maxWidth: .infinity)
                 #if os(macOS)
                 KakaDivider()

@@ -16767,6 +16767,342 @@
         }
       }
     },
+    "Back Up a Copy to iCloud" : {
+      "comment" : "Manual backup button. Opens the system file exporter so the user can choose iCloud Drive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "حفظ نسخة احتياطية إلى iCloud"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-এ ব্যাকআপ রাখুন"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desa una còpia a l’iCloud"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovat na iCloud"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhedskopiér til iCloud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopie in iCloud sichern"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αντίγραφο ασφαλείας στο iCloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back Up a Copy to iCloud"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar una copia en iCloud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar una copia en iCloud"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar una copia en iCloud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar una copia en iCloud"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varmuuskopioi iCloudiin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder une copie sur iCloud"
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauvegarder une copie sur iCloud"
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud પર બૅકઅપ લો"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גיבוי עותק ב‑iCloud"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud में बैकअप लें"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izradi sigurnosnu kopiju na iCloudu"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biztonsági mentés az iCloudba"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cadangkan ke iCloud"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva una copia su iCloud"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud にバックアップ"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡಿ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud에 복사본 백업"
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-ലേക്ക് ബാക്കപ്പ് ചെയ്യുക"
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud वर बॅकअप घ्या"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sandarkan salinan ke iCloud"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sikkerhetskopier til iCloud"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bewaar een reservekopie in iCloud"
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ରେ ବ୍ୟାକଅପ୍ ରଖନ୍ତୁ"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud ਵਿੱਚ ਬੈਕਅੱਪ ਰੱਖੋ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowaj kopię w iCloud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fazer backup no iCloud"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar uma cópia em iCloud"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvează o copie în iCloud"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить копию в iCloud"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zálohovať do iCloudu"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varnostno kopiraj v iCloud"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säkerhetskopiera till iCloud"
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud-இல் காப்புப் பிரதி எடுக்கவும்"
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloudలో బ్యాకప్ చేయండి"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สำรองข้อมูลไปยัง iCloud"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud’a yedekle"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зберегти копію в iCloud"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud میں بیک اپ رکھیں"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao lưu vào iCloud"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "备份副本到 iCloud"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將副本備份到 iCloud"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將副本備份到 iCloud"
+          }
+        }
+      }
+    },
     "Backup & Restore" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26146,6 +26482,342 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "從「照片」選取"
+          }
+        }
+      }
+    },
+    "Choose iCloud Drive in the save dialog. Back up again after making changes." : {
+      "comment" : "Shown before saving a separate copy. Changes are not synced automatically.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر iCloud Drive في نافذة الحفظ. أنشئ نسخة احتياطية جديدة بعد إجراء أي تغييرات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সেভ করার সময় iCloud Drive বেছে নিন। কোনও পরিবর্তন করলে আবার ব্যাকআপ রাখুন।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tria l’iCloud Drive quan desis el fitxer. Després de fer canvis, torna a fer una còpia de seguretat."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Při ukládání vyberte iCloud Drive. Po provedení změn vytvořte novou zálohu."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vælg iCloud Drive, når du gemmer. Lav en ny sikkerhedskopi efter ændringer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle beim Sichern iCloud Drive aus. Erstelle nach Änderungen ein neues Backup."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Επιλέξτε iCloud Drive στο παράθυρο αποθήκευσης. Δημιουργήστε νέο αντίγραφο μετά από κάθε αλλαγή."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose iCloud Drive in the save dialog. Back up again after making changes."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige iCloud Drive al guardar el archivo. Haz otra copia de seguridad después de hacer cambios."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige iCloud Drive al guardar el archivo. Haz otra copia de seguridad después de hacer cambios."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige iCloud Drive al guardar el archivo. Haz otra copia de seguridad después de hacer cambios."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige iCloud Drive al guardar el archivo. Haz otra copia de seguridad después de hacer cambios."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valitse tallennuspaikaksi iCloud Drive. Tee uusi varmuuskopio muutosten jälkeen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez iCloud Drive lors de l’enregistrement. Après toute modification, faites une nouvelle sauvegarde."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez iCloud Drive lors de l’enregistrement. Après toute modification, faites une nouvelle sauvegarde."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "સાચવતી વખતે iCloud Drive પસંદ કરો. ફેરફારો કર્યા પછી ફરી બૅકઅપ લો."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחלון השמירה יש לבחור ב‑iCloud Drive. לאחר עריכת שינויים יש לגבות שוב."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "फ़ाइल सेव करते समय iCloud Drive चुनें। बदलाव करने के बाद फिर से बैकअप लें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri spremanju odaberite iCloud Drive. Nakon izmjena izradite novu sigurnosnu kopiju."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentéskor válaszd az iCloud Drive-ot. A módosítások után készíts új biztonsági mentést."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih iCloud Drive saat menyimpan file. Buat cadangan baru setiap kali ada perubahan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli iCloud Drive quando salvi il file. Dopo aver apportato modifiche, esegui di nuovo il backup."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存先に iCloud Drive を選んでください。内容を変更したら、もう一度バックアップしてください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಉಳಿಸುವಾಗ iCloud Drive ಆಯ್ಕೆಮಾಡಿ. ಬದಲಾವಣೆ ಮಾಡಿದ ನಂತರ ಮತ್ತೆ ಬ್ಯಾಕಪ್ ಮಾಡಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장할 위치로 iCloud Drive를 선택하세요. 내용을 변경한 후에는 다시 백업하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "സേവ് ചെയ്യുമ്പോൾ iCloud Drive തിരഞ്ഞെടുക്കുക. മാറ്റങ്ങൾ വരുത്തിയ ശേഷം വീണ്ടും ബാക്കപ്പ് ചെയ്യുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेव्ह करताना iCloud Drive निवडा. बदल केल्यानंतर पुन्हा बॅकअप घ्या."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pilih iCloud Drive semasa menyimpan fail. Buat sandaran baharu selepas membuat perubahan."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velg iCloud Drive når du lagrer. Ta en ny sikkerhetskopi etter at du har gjort endringer."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kies iCloud Drive bij het bewaren. Maak na wijzigingen opnieuw een reservekopie."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ସେଭ୍ କରିବା ସମୟରେ iCloud Drive ବାଛନ୍ତୁ। ପରିବର୍ତ୍ତନ କରିବା ପରେ ପୁଣି ବ୍ୟାକଅପ୍ ନିଅନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਸੇਵ ਕਰਨ ਵੇਲੇ iCloud Drive ਚੁਣੋ। ਤਬਦੀਲੀਆਂ ਕਰਨ ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਬੈਕਅੱਪ ਲਓ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podczas zachowywania pliku wybierz iCloud Drive. Po wprowadzeniu zmian utwórz nową kopię zapasową."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecione o iCloud Drive ao salvar o arquivo. Faça um novo backup após qualquer alteração."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha iCloud Drive ao guardar o ficheiro. Após fazer alterações, crie uma nova cópia de segurança."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alege iCloud Drive în fereastra de salvare. Creează o nouă copie de siguranță după modificări."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В окне сохранения выберите iCloud Drive. После изменений создайте новую резервную копию."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri ukladaní vyberte iCloud Drive. Po úpravách vytvorte novú zálohu."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri shranjevanju izberite iCloud Drive. Po spremembah ustvarite novo varnostno kopijo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Välj iCloud Drive när du sparar. Skapa en ny säkerhetskopia efter ändringar."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "சேமிக்கும்போது iCloud Drive-ஐத் தேர்ந்தெடுக்கவும். மாற்றங்கள் செய்த பிறகு மீண்டும் காப்புப் பிரதி எடுக்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "సేవ్ చేసేటప్పుడు iCloud Drive ఎంచుకోండి. మార్పులు చేసిన తర్వాత మళ్లీ బ్యాకప్ చేయండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เลือก iCloud Drive ในหน้าต่างบันทึก แล้วสำรองข้อมูลอีกครั้งเมื่อมีการเปลี่ยนแปลง"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydederken iCloud Drive’ı seçin. Değişiklik yaptıktan sonra yeniden yedekleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У вікні збереження виберіть iCloud Drive. Після внесення змін створіть нову резервну копію."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "محفوظ کرتے وقت iCloud Drive منتخب کریں۔ تبدیلیوں کے بعد دوبارہ بیک اپ بنائیں۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn iCloud Drive khi lưu tệp. Hãy sao lưu lại sau khi thay đổi nội dung."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建议在保存窗口中选择 iCloud 云盘。内容更改后，请重新备份。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議在儲存視窗中選擇「iCloud 雲碟」。變更內容後，請重新備份。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議在儲存視窗中選擇「iCloud 雲碟」。更改內容後，請重新備份。"
           }
         }
       }
@@ -51619,341 +52291,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請分批匯出密碼，再重新匯入。"
-          }
-        }
-      }
-    },
-    "Export Vault Copy…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تصدير نسخة من الخزنة…"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ভল্টের একটি কপি এক্সপোর্ট করুন…"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporta una còpia de la caixa forta…"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportovat kopii trezoru…"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter en kopi af boksen…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopie des Tresors exportieren…"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Εξαγωγή αντιγράφου θησαυροφυλακίου…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Export Vault Copy…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar una copia de la caja fuerte…"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar una copia de la caja fuerte…"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar una copia de la caja fuerte…"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar una copia de la caja fuerte…"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vie holvin kopio…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporter une copie du coffre…"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporter une copie du coffre…"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "તિજોરીની કૉપિ એક્સપોર્ટ કરો…"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ייצוא עותק של הכספת…"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "तिजोरी की कॉपी एक्सपोर्ट करें…"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvezi kopiju sefa…"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Széf másolatának exportálása…"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekspor salinan brankas…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esporta una copia della cassaforte…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "保管庫のコピーを書き出す…"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ವಾಲ್ಟ್‌ನ ಪ್ರತಿಯನ್ನು ರಫ್ತು ಮಾಡಿ…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "금고 사본 내보내기…"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "വോൾട്ടിന്റെ പകർപ്പ് എക്സ്പോർട്ട് ചെയ്യുക…"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "तिजोरीची प्रत एक्सपोर्ट करा…"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksport salinan peti besi…"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksporter en kopi av hvelvet…"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exporteer kopie van kluis…"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଭଲ୍ଟର ଏକ କପି ଏକ୍ସପୋର୍ଟ କରନ୍ତୁ…"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਤਿਜੌਰੀ ਦੀ ਕਾਪੀ ਐਕਸਪੋਰਟ ਕਰੋ…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksportuj kopię sejfu…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar uma cópia do cofre…"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportar uma cópia do cofre…"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportă o copie a seifului…"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Экспортировать копию хранилища…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportovať kópiu trezoru…"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvozi kopijo sefa…"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exportera en kopia av valvet…"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "பெட்டகத்தின் நகலை ஏற்றுமதி செய்…"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "వాల్ట్ కాపీని ఎగుమతి చేయండి…"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ส่งออกสำเนาตู้นิรภัย…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kasanın Kopyasını Dışa Aktar…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Експортувати копію сховища…"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تجوری کی کاپی ایکسپورٹ کریں…"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Xuất bản sao của két…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "导出保险库副本…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "匯出保險庫副本…"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "輸出保險庫副本…"
           }
         }
       }
@@ -122328,676 +122665,6 @@
         }
       }
     },
-    "Save a Copy to Files…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "حفظ نسخة في «الملفات»…"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ফাইল অ্যাপে একটি কপি সেভ করুন…"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desa una còpia a l’app Arxius…"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uložit kopii do Souborů…"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gem en kopi i Arkiver…"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopie in „Dateien“ sichern…"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αποθήκευση αντιγράφου στα Αρχεία…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a Copy to Files…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar una copia en Archivos…"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar una copia en Archivos…"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar una copia en Archivos…"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar una copia en Archivos…"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tallenna kopio Tiedostoihin…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer une copie dans Fichiers…"
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer une copie dans Fichiers…"
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ફાઇલ્સમાં કૉપિ સેવ કરો…"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "שמירת עותק ב״קבצים״…"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फ़ाइलें ऐप में कॉपी सहेजें…"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spremi kopiju u Datoteke…"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Másolat mentése a Fájlokba…"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan Salinan di File…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salva una copia in File…"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コピーを「ファイル」に保存…"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಫೈಲ್ಸ್‌ನಲ್ಲಿ ಪ್ರತಿಯನ್ನು ಉಳಿಸಿ…"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "파일 앱에 복사본 저장…"
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ഫയൽസ് ആപ്പിൽ ഒരു പകർപ്പ് സേവ് ചെയ്യുക…"
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "फाइल्समध्ये प्रत सेव्ह करा…"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan Salinan dalam Fail…"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arkiver en kopi i Filer…"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bewaar een kopie in Bestanden…"
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ଫାଇଲ୍ସରେ ଏକ କପି ସେଭ୍ କରନ୍ତୁ…"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਇੱਕ ਕਾਪੀ ਸੇਵ ਕਰੋ…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zachowaj kopię w Plikach…"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvar uma Cópia em Arquivos…"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guardar uma cópia em Ficheiros…"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvați o copie în Fișiere…"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохранить копию в «Файлы»…"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uložiť kópiu do Súborov…"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shrani kopijo v Datoteke…"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spara en kopia i Filer…"
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "கோப்புகள் செயலியில் நகலைச் சேமி…"
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ఫైల్స్ యాప్‌లో కాపీని సేవ్ చేయి…"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "บันทึกสำเนาไปยังแอปไฟล์…"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir Kopyasını Dosyalar’a Kaydet…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зберегти копію у «Файли»…"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "فائلز میں ایک کاپی محفوظ کریں…"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lưu bản sao vào Tệp…"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将副本存储到“文件”…"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將拷貝儲存至「檔案」⋯"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將副本儲存至「檔案」⋯"
-          }
-        }
-      }
-    },
-    "Save a .passlock copy to private cloud storage or transfer it to a new device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احفظ نسخة من ملف ‎.passlock في مساحتك السحابية الخاصة أو انقلها إلى جهاز جديد."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ফাইলের একটি কপি আপনার ব্যক্তিগত ক্লাউড স্টোরেজে রাখুন বা নতুন ডিভাইসে পাঠান।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desa una còpia del fitxer .passlock al teu espai privat al núvol o transfereix-la a un dispositiu nou."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uložte si kopii souboru .passlock do soukromého cloudového úložiště nebo ji přeneste do nového zařízení."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gem en kopi af .passlock-filen i dit private skylager, eller overfør den til en ny enhed."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speichere eine Kopie der .passlock-Datei in deinem privaten Cloudspeicher oder übertrage sie auf ein neues Gerät."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αποθηκεύστε ένα αντίγραφο του αρχείου .passlock στον ιδιωτικό σας χώρο στο cloud ή μεταφέρετέ το σε νέα συσκευή."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save a .passlock copy to private cloud storage or transfer it to a new device."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda una copia del archivo .passlock en tu espacio privado en la nube o transfiérela a un dispositivo nuevo."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda una copia del archivo .passlock en tu espacio privado en la nube o transfiérela a un dispositivo nuevo."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda una copia del archivo .passlock en tu espacio privado en la nube o transfiérela a un dispositivo nuevo."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarda una copia del archivo .passlock en tu espacio privado en la nube o transfiérela a un dispositivo nuevo."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tallenna .passlock-tiedoston kopio yksityiseen pilvitallennustilaasi tai siirrä se uudelle laitteelle."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez une copie du fichier .passlock dans votre espace cloud privé ou transférez-la sur un nouvel appareil."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrez une copie du fichier .passlock dans votre espace de stockage infonuagique privé ou transférez-la sur un nouvel appareil."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ફાઇલની કૉપિ તમારા ખાનગી ક્લાઉડ સ્ટોરેજમાં સાચવો અથવા નવા ડિવાઇસમાં મોકલો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אפשר לשמור עותק של קובץ ‎.passlock באחסון הענן הפרטי שלך או להעביר אותו למכשיר חדש."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock फ़ाइल की कॉपी अपने निजी क्लाउड स्टोरेज में सहेजें या नए डिवाइस पर भेजें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spremite kopiju datoteke .passlock u svoj privatni prostor u oblaku ili je prenesite na novi uređaj."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mentsd a .passlock fájl másolatát a saját felhőtárhelyedre, vagy vidd át egy új eszközre."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan salinan file .passlock di penyimpanan cloud pribadi atau pindahkan ke perangkat baru."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salva una copia del file .passlock nel tuo spazio cloud privato o trasferiscila su un nuovo dispositivo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ファイルのコピーを個人用のクラウドストレージに保存するか、新しいデバイスに転送できます。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ಫೈಲ್‌ನ ಪ್ರತಿಯನ್ನು ನಿಮ್ಮ ಖಾಸಗಿ ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಉಳಿಸಿ ಅಥವಾ ಹೊಸ ಸಾಧನಕ್ಕೆ ವರ್ಗಾಯಿಸಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock 파일의 사본을 개인 클라우드 저장 공간에 저장하거나 새 기기로 전송하세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ഫയലിന്റെ പകർപ്പ് നിങ്ങളുടെ സ്വകാര്യ ക്ലൗഡ് സ്റ്റോറേജിൽ സൂക്ഷിക്കുകയോ പുതിയ ഉപകരണത്തിലേക്ക് മാറ്റുകയോ ചെയ്യുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock फाइलची प्रत तुमच्या खाजगी क्लाउड स्टोरेजमध्ये जतन करा किंवा नवीन डिव्हाइसवर पाठवा."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simpan salinan fail .passlock dalam storan awan peribadi anda atau pindahkannya ke peranti baharu."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lagre en kopi av .passlock-filen i din private nettsky, eller overfør den til en ny enhet."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bewaar een kopie van het .passlock-bestand in je persoonlijke cloudopslag of zet die over naar een nieuw apparaat."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ଫାଇଲ୍‌ର ଏକ କପି ଆପଣଙ୍କ ବ୍ୟକ୍ତିଗତ କ୍ଲାଉଡ୍ ଷ୍ଟୋରେଜ୍‌ରେ ରଖନ୍ତୁ କିମ୍ବା ନୂଆ ଡିଭାଇସ୍‌କୁ ପଠାନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ਫ਼ਾਈਲ ਦੀ ਕਾਪੀ ਆਪਣੀ ਨਿੱਜੀ ਕਲਾਊਡ ਸਟੋਰੇਜ ਵਿੱਚ ਸੰਭਾਲੋ ਜਾਂ ਨਵੇਂ ਡਿਵਾਈਸ ’ਤੇ ਭੇਜੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapisz kopię pliku .passlock w prywatnej chmurze lub przenieś ją na nowe urządzenie."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salve uma cópia do arquivo .passlock no seu espaço privado na nuvem ou transfira-a para um novo dispositivo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Guarde uma cópia do ficheiro .passlock no seu espaço privado na nuvem ou transfira-a para um novo dispositivo."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salvează o copie a fișierului .passlock în spațiul tău privat din cloud sau transfer-o pe un dispozitiv nou."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сохраните копию файла .passlock в личном облачном хранилище или перенесите её на новое устройство."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uložte si kópiu súboru .passlock do súkromného cloudového úložiska alebo ju preneste do nového zariadenia."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopijo datoteke .passlock shranite v zasebno shrambo v oblaku ali jo prenesite v novo napravo."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spara en kopia av .passlock-filen i din privata molnlagring eller för över den till en ny enhet."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock கோப்பின் நகலை உங்கள் தனிப்பட்ட கிளவுட் சேமிப்பகத்தில் சேமிக்கவும் அல்லது புதிய சாதனத்திற்கு மாற்றவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock ఫైల్ కాపీని మీ వ్యక్తిగత క్లౌడ్ స్టోరేజ్‌లో సేవ్ చేయండి లేదా కొత్త పరికరానికి బదిలీ చేయండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "บันทึกสำเนาไฟล์ .passlock ไว้ในพื้นที่เก็บข้อมูลบนคลาวด์ส่วนตัว หรือถ่ายโอนไปยังอุปกรณ์เครื่องใหม่"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ".passlock dosyasının bir kopyasını kişisel bulut depolama alanına kaydet veya yeni bir cihaza aktar."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Збережіть копію файлу .passlock в особистому хмарному сховищі або перенесіть її на новий пристрій."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "‎.passlock فائل کی ایک کاپی اپنے نجی کلاؤڈ اسٹوریج میں محفوظ کریں یا نئے آلے پر منتقل کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lưu bản sao tệp .passlock vào bộ nhớ đám mây riêng của bạn hoặc chuyển sang thiết bị mới."
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將 .passlock 副本儲存到私人雲端硬碟，或傳送到新裝置。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "将 .passlock 副本保存到私人网盘，或传到新设备。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "將 .passlock 副本儲存到私人雲端硬碟，或傳送到新裝置。"
-          }
-        }
-      }
-    },
     "Save a login with a website, username and password in PassLock." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -127685,341 +127352,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保安模式"
-          }
-        }
-      }
-    },
-    "Select a vault to rename or pin it." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اختر خزنة لتغيير اسمها أو تثبيتها."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "নাম বদলাতে বা পিন করতে একটি ভল্ট বেছে নিন।"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tria una caixa forta per canviar-li el nom o fixar-la."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyberte trezor, který chcete přejmenovat nebo připnout."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vælg en boks for at omdøbe eller fastgøre den."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle einen Tresor aus, um ihn umzubenennen oder anzuheften."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Επιλέξτε ένα θησαυροφυλάκιο για να το μετονομάσετε ή να το καρφιτσώσετε."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "en-AU" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "en-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "en-IN" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "en-US" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a vault to rename or pin it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una caja fuerte para cambiarle el nombre o fijarla."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una caja fuerte para cambiarle el nombre o fijarla."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una caja fuerte para cambiarle el nombre o fijarla."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige una caja fuerte para cambiarle el nombre o fijarla."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valitse holvi, jonka haluat nimetä uudelleen tai kiinnittää."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sélectionnez un coffre pour le renommer ou l’épingler."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sélectionnez un coffre pour le renommer ou l’épingler."
-          }
-        },
-        "gu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "નામ બદલવા કે પિન કરવા માટે તિજોરી પસંદ કરો."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יש לבחור כספת כדי לשנות את שמה או להצמיד אותה."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "नाम बदलने या पिन करने के लिए तिजोरी चुनें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odaberite sef kojem želite promijeniti naziv ili koji želite prikvačiti."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Válaszd ki az átnevezni vagy rögzíteni kívánt széfet."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih brankas untuk mengubah nama atau menyematkannya."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seleziona una cassaforte per rinominarla o fissarla in alto."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "名前を変更するか、ピン留めする保管庫を選んでください。"
-          }
-        },
-        "kn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ಹೆಸರು ಬದಲಿಸಲು ಅಥವಾ ಪಿನ್ ಮಾಡಲು ವಾಲ್ಟ್ ಆಯ್ಕೆಮಾಡಿ."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이름을 변경하거나 상단에 고정할 금고를 선택하세요."
-          }
-        },
-        "ml" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "പേര് മാറ്റാനോ പിൻ ചെയ്യാനോ ഒരു വോൾട്ട് തിരഞ്ഞെടുക്കുക."
-          }
-        },
-        "mr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "नाव बदलण्यासाठी किंवा पिन करण्यासाठी तिजोरी निवडा."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pilih peti besi untuk menukar nama atau mengepinkannya."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Velg et hvelv for å endre navnet eller feste det."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kies een kluis om de naam te wijzigen of de kluis vast te zetten."
-          }
-        },
-        "or" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ନାମ ବଦଳାଇବା କିମ୍ବା ପିନ୍ କରିବା ପାଇଁ ଏକ ଭଲ୍ଟ ବାଛନ୍ତୁ।"
-          }
-        },
-        "pa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ਨਾਂ ਬਦਲਣ ਜਾਂ ਪਿੰਨ ਕਰਨ ਲਈ ਤਿਜੌਰੀ ਚੁਣੋ।"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wybierz sejf, aby zmienić jego nazwę lub go przypiąć."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecione um cofre para renomeá-lo ou fixá-lo."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecione um cofre para lhe mudar o nome ou para o afixar."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selectează un seif pentru a-l redenumi sau fixa."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите хранилище, чтобы переименовать или закрепить его."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vyberte trezor, ktorý chcete premenovať alebo pripnúť."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izberite sef, ki ga želite preimenovati ali pripeti."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Välj ett valv för att byta namn på det eller fästa det."
-          }
-        },
-        "ta" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "பெயரை மாற்ற அல்லது மேலே பொருத்த ஒரு பெட்டகத்தைத் தேர்ந்தெடுக்கவும்."
-          }
-        },
-        "te" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "పేరు మార్చడానికి లేదా పిన్ చేయడానికి వాల్ట్‌ను ఎంచుకోండి."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เลือกตู้นิรภัยเพื่อเปลี่ยนชื่อหรือปักหมุด"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adını değiştirmek veya sabitlemek istediğin kasayı seç."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Виберіть сховище, щоб перейменувати або закріпити його."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "نام بدلنے یا پن کرنے کے لیے تجوری منتخب کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn một két để đổi tên hoặc ghim."
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇保險庫以重新命名或置頂。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择一个保险库以更改名称或置顶。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選取要重新命名或置頂的保險庫。"
           }
         }
       }

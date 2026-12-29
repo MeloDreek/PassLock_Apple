@@ -125,7 +125,7 @@ The [local scanner](Packages/PassLockKit/Sources/PassLockKit/KakaPasswordCheck.s
 
 ### Export, import and merge
 
-1. Select the filename in the toolbar or open **Settings → Manage Vaults**. In **Backups & New Devices**, choose the vault to export. Use the system save panel to store the copy in a private folder or on a private cloud drive. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. Export again after changes.
+1. Select the filename in the toolbar or open **Settings → Manage Vaults**. Select a row to switch vaults, the pencil to rename or pin one, or **+** to create a vault. To export without switching, choose the source under **Backups & New Devices**. Select **Back Up a Copy to iCloud** and choose a private folder in iCloud Drive in the system save panel. You can also choose another location. Check that the file appears on your other device before removing the original. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. Export again after changes.
 2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+** and select **Import from .passlock** under **Import Passwords**. Changing the destination recalculates matches and clears previous decisions.
 3. Review new items, conflicts and duplicates. New items start selected. Exact duplicates are skipped. Conflicts start skipped. Keep both copies or merge when one matching record of the same type exists.
 4. Confirm any merges. Nonempty incoming fields take precedence. Notes, photos and password histories from both records are preserved. A replaced local password goes into history. Only the destination changes.
@@ -148,7 +148,7 @@ The Mac menu bar acts on the current window. The File menu also offers Show in F
 
 | Action | Shortcut |
 | --- | --- |
-| New vault / Open vault / Switch vault | ⇧⌘N / ⌘O / ⌥⌘O |
+| New vault / Open vault / Manage vaults | ⇧⌘N / ⌘O / ⌥⌘O |
 | Add item / Save | ⌥⌘N / ⌘S |
 | Search / Settings | ⌘F / ⌘, |
 | Vault / Authenticator / Password Generator / Security Check | ⌘1 / ⌘2 / ⌘3 / ⌘4 |

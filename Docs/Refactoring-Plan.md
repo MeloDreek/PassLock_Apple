@@ -62,7 +62,7 @@ swift KakaVerify.swift
 - [x] Build four swipeable onboarding pages, a standalone paywall and a native Transparency page with inline third-party notices. Give the legacy import chooser priority on upgrades with local traces and no current vaults.
 - [x] Use native navigation and tab bars. The iPhone simulator passed interactive back gestures, back buttons, tab changes and subpage restoration. Check the system split layout and child screens on wide iPad and native Mac.
 - [x] Keep progress, Continue and the legal links stationary across the first three pages. Show the annual purchase action and Restore purchases on the last page. Close to proceed to setup for free.
-- [x] Keep the icon and brand static above the Mac sidebar. Tools contains Vault, Authenticator, Password Generator and Transparency. Other contains Download for iOS and Settings. The download page loads the live Apple listing, including iPhone and iPad screenshots, and generates the App Store QR code locally. The toolbar filename opens Switch Vault, with file management and export actions. Only free users see Upgrade to Pro below the sidebar.
+- [x] Keep the icon and brand static above the Mac sidebar. Tools contains Vault, Authenticator, Password Generator and Transparency. Other contains Download for iOS and Settings. The download page loads the live Apple listing, including iPhone and iPad screenshots, and generates the App Store QR code locally. The toolbar filename opens Manage Vaults for switching, editing and exporting. Only free users see Upgrade to Pro below the sidebar.
 - [ ] Retest transitions on minimum OS versions and physical devices. Check Split View, narrow windows, accessibility and keyboard use.
 - [x] Keep legacy cloud import capabilities in host apps. Give extensions no cloud entitlements.
 - [x] Configure all four targets with [ASC locales](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/) and string catalogs from the first screen. Track the 50 entries in the specification and document each string’s screen and action.
@@ -127,7 +127,7 @@ swift KakaVerify.swift
 
 ## Step 6. Backups, recovery and onboarding
 
-- [x] Use system file pickers on iOS and Mac to save a full copy of a selected vault from Switch Vault or Manage Vaults. Backup & Restore exports the current vault. Include saved attachments and password history. Mac can also reveal the original in Finder. Copies do not update automatically.
+- [x] Use system file pickers on iOS and Mac to save a full copy of a selected vault from Manage Vaults. Backup & Restore exports the current vault. Include saved attachments and password history. Mac can also reveal the original in Finder. Copies do not update automatically.
 - [x] Show a [preview](../Apps/Shared/KakaImportPreview.swift) before opening an external `.passlock` file. Open it separately or select individual items for an existing vault. Preselect only new items. Skip duplicates automatically. For conflicts, keep both or confirm a merge on an unambiguous match.
 - [ ] Add single-item and multi-item export. Explain the scope and sensitive fields and test recovery from an off-device backup.
 - [ ] Show the last successful export, outstanding changes and optional reminders in Settings. Distinguish a successful local export from a successful cloud upload. Preserve prior status on cancellation or failure.
