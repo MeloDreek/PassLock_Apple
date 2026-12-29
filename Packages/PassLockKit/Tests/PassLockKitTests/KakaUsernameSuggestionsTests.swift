@@ -62,4 +62,44 @@ final class KakaUsernameSuggestionsTests: XCTestCase {
         XCTAssertEqual(suggestions.matches("caf").count, 2)
         XCTAssertEqual(suggestions.matches("first"), [" first last "])
     }
+
+    func testEmailSuggestionsOnlyReadDeclaredAddressesAndUsernames() {
+        let items = KakaKind.allCases.map { kind in
+            var record = item("\(kind.rawValue)@example.org", kind: kind)
+            if kind != .email { record[.email] = "contact-\(kind.rawValue)@example.org" }
+            record.note = "note@example.org"
+            record.password = "secret@example.org"
+            return record
+        }
+        let suggestions = KakaUsernameSuggestions(items: items, emailOnly: true)
+        XCTAssertEqual(suggestions.matches("", limit: 100).sorted(), [
+            "api@example.org", "contact-identity@example.org", "contact-license@example.org",
+            "email@example.org", "login@example.org", "server@example.org"
+        ])
+    }
+
+    func testEmailFilteringPrecedesRankingAndLimit() {
+        let repeated = "Alex+home@example.co.uk"
+        let current = item("editing@example.net")
+        let frequentNames = ["Alex", "123456", "Alex_dev"].flatMap { name in (0..<4).map { _ in item(name) } }
+        let items = frequentNames + [item("work@example.org"), item(repeated), item(repeated, kind: .email), current]
+        let emails = KakaUsernameSuggestions(items: items, excluding: current.id, emailOnly: true)
+        XCTAssertEqual(emails.matches("", limit: 1), [repeated])
+        XCTAssertEqual(emails.matches("EXAMPLE"), [repeated, "work@example.org"])
+        XCTAssertEqual(emails.matches("al"), [repeated])
+        XCTAssertTrue(emails.matches(repeated).isEmpty)
+        XCTAssertEqual(Set(KakaUsernameSuggestions(items: items).matches("", limit: 3)),
+                       ["Alex", "123456", "Alex_dev"])
+    }
+
+    func testEmailSuggestionsRespectInternationalAddressesAndRejectMalformedNames() {
+        let valid = ["用户@示例.中国", "a.b@my-domain.test", "o'connor@example.com", "mail@xn--fsq.xn--fiqs8s"]
+        let invalid = ["@example.org", "bad@", "a@@example.org", "a@localhost", "a b@example.org",
+                       "bad@x.123", "bad@example.c", "name@example.org/path", "name@example.org:80",
+                       "a..b@example.org", "a.@example.org", ".b@example.org", "a@a..com", "a@example.org.",
+                       "bad@-example.org", "bad@my_site.org", "bad@example-.org", "bad@example.org\n"]
+        let items = (valid + invalid).map { item($0, kind: .email) }
+        let emails = KakaUsernameSuggestions(items: items, emailOnly: true)
+        XCTAssertEqual(Set(emails.matches("", limit: items.count)), Set(valid))
+    }
 }

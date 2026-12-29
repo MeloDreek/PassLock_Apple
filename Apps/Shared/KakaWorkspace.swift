@@ -622,10 +622,10 @@ struct KakaScreen: View {
                     VStack(spacing: 0) {
                         ScrollViewReader { proxy in
                             ScrollView { scrollBody }
-                                .onPreferenceChange(KakaUsernameMenu.self) { visible in
-                                    guard visible else { return }
+                                .onPreferenceChange(KakaSuggestionAnchor.self) { field in
+                                    guard let field else { return }
                                     withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
-                                        proxy.scrollTo(KakaField.username, anchor: .top)
+                                        proxy.scrollTo(field, anchor: .top)
                                     }
                                 }
                         }

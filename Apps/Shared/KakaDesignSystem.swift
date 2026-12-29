@@ -264,10 +264,33 @@ struct KakaRow<Leading: View>: View {
             Button(action: action) { label }.buttonStyle(KakaPressStyle(pressedScale: 0.99))
         } else { label }
     }
-    // Let List supply the hit area, row insets and separators.
-    var listRow: some View {
-        Button(action: { action?() }) { content.foregroundColor(KakaTheme.primary) }
-            .listRowBackground(KakaTheme.surface)
+    @ViewBuilder func listRow(first: Bool = false, last: Bool = false) -> some View {
+        let row = Button(action: { action?() }) {
+            content.foregroundColor(KakaTheme.primary)
+                #if os(macOS)
+                .padding(8)
+                #endif
+                .contentShape(Rectangle())
+        }
+        #if os(macOS)
+        // InsetListStyle on Mac still paints a custom row background edge to edge.
+        let inset = row.listRowBackground(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(KakaTheme.surface)
+                .padding(.top, first ? 0 : -14)
+                .padding(.bottom, last ? 0 : -14)
+                .clipped()
+                .padding(.horizontal, 12)
+        )
+        if #available(macOS 13, *) {
+            inset.listRowSeparator(first ? .hidden : .automatic, edges: .top)
+                .listRowSeparator(last ? .hidden : .automatic, edges: .bottom)
+        } else {
+            inset
+        }
+        #else
+        row.listRowBackground(KakaTheme.surface)
+        #endif
     }
     private var content: some View {
         HStack(spacing: 12) {

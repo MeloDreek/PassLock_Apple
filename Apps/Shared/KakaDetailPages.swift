@@ -111,19 +111,23 @@ struct KakaAddItemList: View {
             templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
             Section(KakaPage.passwordImport.title) {
                 KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"),
-                        icon: "square.and.arrow.down.fill", color: nav.theme.accent,
-                        action: nav.chooseVaultFile)
-                    .listRow
+                        leading: KakaMark(size: 31), action: nav.chooseVaultFile)
+                    .listRow(first: true)
                     .accessibilityIdentifier("item.import.passlock")
                 ForEach(KakaImportSource.allCases) { source in
                     KakaRow(source.title, leading: KakaServiceLogo(id: source.logoID, size: 31)) {
                         source.open(in: nav)
                     }
-                    .listRow
+                    .listRow(last: source == KakaImportSource.allCases.last)
                     .accessibilityIdentifier("item.import." + source.rawValue)
                 }
             }
         }
+        #if os(iOS)
+        .listStyle(.insetGrouped)
+        #else
+        .listStyle(.inset)
+        #endif
         .tint(KakaTheme.tint)
     }
 
@@ -133,7 +137,7 @@ struct KakaAddItemList: View {
                 KakaRow(kind.title, icon: kind.symbol, color: kind.tint, detail: kind.summary) {
                     nav.beginNew(kind)
                 }
-                .listRow
+                .listRow(first: kind == kinds.first, last: kind == kinds.last)
                 .accessibilityIdentifier("item.new." + kind.rawValue)
             }
         }
@@ -489,8 +493,8 @@ struct KakaDetailPages: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
                 Group {
-                    if field == .username {
-                        KakaUsernameField(prompt: prompt, text: text)
+                    if let field, field == .username || field == .email {
+                        KakaAccountField(source: field, prompt: prompt, text: text)
                             .id(nav.draft.id)
                     } else {
                         Group {
@@ -505,7 +509,7 @@ struct KakaDetailPages: View {
                     }
                 }
                 .textFieldStyle(.plain).disableAutocorrection(true)
-                .privacySensitive(secret || field == .username)
+                .privacySensitive(secret || field == .username || field == .email)
                 .font(field == nil ? .title3.weight(.semibold) : .body)
                 #if os(iOS)
                 .textInputAutocapitalization(field == nil ? .sentences : .never)
@@ -531,13 +535,14 @@ struct KakaDetailPages: View {
 
 #if os(iOS)
 // Keep the field and its suggestions above the keyboard and the pinned Save button.
-struct KakaUsernameMenu: PreferenceKey {
-    static let defaultValue = false
-    static func reduce(value: inout Bool, nextValue: () -> Bool) { value = value || nextValue() }
+struct KakaSuggestionAnchor: PreferenceKey {
+    static let defaultValue: KakaField? = nil
+    static func reduce(value: inout KakaField?, nextValue: () -> KakaField?) { value = value ?? nextValue() }
 }
 #endif
 
-private struct KakaUsernameField: View {
+private struct KakaAccountField: View {
+    let source: KakaField
     let prompt: String
     @Binding var text: String
     @EnvironmentObject private var nav: KakaNavigator
@@ -546,8 +551,8 @@ private struct KakaUsernameField: View {
 
     private var field: some View {
         TextField(prompt, text: $text)
-            .accessibilityLabel(Text(KakaField.username.title))
-            .accessibilityIdentifier("item.field.username")
+            .accessibilityLabel(Text(source.title))
+            .accessibilityIdentifier("item.field." + source.rawValue)
     }
 
     var body: some View {
@@ -564,11 +569,12 @@ private struct KakaUsernameField: View {
             }
             #else
             inlineField(matches)
-                .preference(key: KakaUsernameMenu.self, value: focused && !matches.isEmpty)
+                .preference(key: KakaSuggestionAnchor.self, value: focused && !matches.isEmpty ? source : nil)
             #endif
         }
         .onAppear {
-            suggestions = KakaUsernameSuggestions(items: nav.items, excluding: nav.draft.id)
+            suggestions = KakaUsernameSuggestions(items: nav.items, excluding: nav.draft.id,
+                                                   emailOnly: source == .email)
         }
         .onDisappear { suggestions = nil }
     }
@@ -585,8 +591,8 @@ private struct KakaUsernameField: View {
                         focused = false
                     } label: {
                         HStack {
-                            Image(systemName: "person.crop.circle").foregroundColor(KakaTheme.tint)
-                                .accessibilityHidden(true)
+                            Image(systemName: source == .email ? "envelope" : "person.crop.circle")
+                                .foregroundColor(KakaTheme.tint).accessibilityHidden(true)
                             Text(verbatim: name).lineLimit(1).truncationMode(.middle)
                         }
                         .padding(.horizontal, 12)
@@ -595,7 +601,7 @@ private struct KakaUsernameField: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(Text(verbatim: name))
-                    .accessibilityIdentifier("item.username.suggestion.\(index)")
+                    .accessibilityIdentifier("item.\(source.rawValue).suggestion.\(index)")
                 }
             }
             .background(KakaTheme.subtle, in: RoundedRectangle(cornerRadius: 12, style: .continuous))

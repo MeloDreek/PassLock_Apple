@@ -18,6 +18,9 @@ def make_host
   annual.delete('introductoryOffer')
   annual['introductoryOffers'] = []
   File.write('PassLockNoTrial.storekit', JSON.pretty_generate(catalog))
+  no_sharing = JSON.parse(File.read('PassLock.storekit'))
+  no_sharing.fetch('products').each { |product| product['familyShareable'] = false }
+  File.write('PassLockNoSharing.storekit', JSON.pretty_generate(no_sharing))
   File.write('Host.swift', <<~SWIFT)
     import SwiftUI
     @main struct Host: App {
@@ -48,7 +51,7 @@ def make_host
   tests.add_dependency(app)
   tests.add_file_references([project.new_file('KakaStoreTests.swift')])
   app.add_file_references(%w[Host.swift KakaStore.swift].map { |file| project.new_file(file) })
-  %w[PassLock.storekit PassLockNoTrial.storekit].each do |file|
+  %w[PassLock.storekit PassLockNoTrial.storekit PassLockNoSharing.storekit].each do |file|
     app.resources_build_phase.add_file_reference(project.new_file(file))
   end
   scheme = Xcodeproj::XCScheme.new
@@ -70,7 +73,7 @@ Dir.mktmpdir('PassLockStoreTests') do |dir|
     begin
       # Start a fresh test host for each catalog. Resetting a StoreKit session
       # cannot reset the app's in-memory products and transaction observers.
-      %w[testCatalogAndEntitlementLifecycle testAnnualWithoutIntroductoryOffer].each do |test|
+      %w[testCatalogAndEntitlementLifecycle testAnnualWithoutIntroductoryOffer testFamilySharingUnavailable].each do |test|
         puts "Running #{test}"
         system('xcodebuild', '-quiet', '-project', 'StoreTests.xcodeproj', '-scheme', 'StoreTests',
                '-configuration', 'Debug', '-destination', "platform=iOS Simulator,id=#{id}",

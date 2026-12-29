@@ -21,12 +21,12 @@ The script creates and removes its own iPhone simulator and temporary Xcode proj
 
 ## Coverage
 
-The runner creates a second local catalog by removing the annual plan's introductory offer from a temporary copy of the original fixture. Each catalog runs in a separate host process on the disposable simulator, so the previous session's products and transaction listeners cannot carry over.
+The runner tests the original catalog and two temporary variants. One removes the annual introductory offer. The other disables Family Sharing on the family lifetime product. Each catalog runs in a separate host process on the disposable simulator, so the previous session's products and transaction listeners cannot carry over.
 
 - Fetch localized titles and prices, reuse cached products, then simulate an offline refresh. Cached labels stay visible while checkout is disabled.
 - Restore with no purchases, start an eligible three-day trial, verify the Xcode transaction and restore access. Expire the subscription and confirm the trial cannot be claimed again.
 - Load the annual plan with no introductory offer configured. Check its title and price, confirm the store reports no trial, and verify a successful annual purchase without an offer.
-- Cancel checkout, purchase lifetime access, issue a refund, and decline an Ask to Buy request.
-- Restore the retired lifetime offer without adding it to the sale catalog.
+- Cancel checkout, purchase each lifetime plan, check the product IDs, issue refunds and decline an Ask to Buy request.
+- With sharing disabled, verify that the family plan cannot be purchased through the app and that an existing purchase still restores access.
 
 This covers the local StoreKit transaction lifecycle. App Store Connect availability, real-world prices and sandbox account behavior require separate checks.

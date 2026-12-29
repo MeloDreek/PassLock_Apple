@@ -4,22 +4,22 @@
   "products": [
     {
       "displayPrice": "16.49",
-      "familyShareable": false,
+      "familyShareable": true,
       "internalID": "DDD3C9E9",
       "localizations": [
         {
-          "description": "Unlock Pro with a single purchase.",
-          "displayName": "Lifetime Pro",
+          "description": "A one-time purchase for your family.",
+          "displayName": "Lifetime Pro for Families",
           "locale": "en_US"
         },
         {
-          "description": "一次购买，长期使用。",
-          "displayName": "终身高级版",
+          "description": "一次购买，可与家人共享。",
+          "displayName": "终身会员（家庭版）",
           "locale": "zh_Hans"
         }
       ],
       "productID": "com.SecretVault.www.lifetimePremium",
-      "referenceName": "Lifetime Pro",
+      "referenceName": "Family lifetime",
       "type": "NonConsumable"
     },
     {
@@ -29,17 +29,17 @@
       "localizations": [
         {
           "description": "Unlock Pro with a single purchase.",
-          "displayName": "Legacy Pro",
+          "displayName": "Lifetime Pro",
           "locale": "en_US"
         },
         {
           "description": "一次购买，长期使用。",
-          "displayName": "旧版终身会员",
+          "displayName": "终身会员",
           "locale": "zh_Hans"
         }
       ],
       "productID": "com.SecretVault.www.lifetimeOffer",
-      "referenceName": "Legacy lifetime offer",
+      "referenceName": "Individual lifetime offer",
       "type": "NonConsumable"
     }
   ],

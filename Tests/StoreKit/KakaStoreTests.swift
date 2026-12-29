@@ -30,8 +30,16 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertEqual(annual.displayPrice, "$8.49")
         XCTAssertEqual(store.title(.annual), annual.displayName)
         XCTAssertEqual(store.price(.annual), annual.displayPrice)
-        XCTAssertEqual(store.product(.lifetime)?.displayName, "Lifetime Pro")
-        XCTAssertEqual(store.product(.lifetime)?.displayPrice, "$16.49")
+        let individual = try XCTUnwrap(store.product(.lifetime))
+        XCTAssertEqual(individual.id, "com.SecretVault.www.lifetimeOffer")
+        XCTAssertEqual(individual.displayName, "Lifetime Pro")
+        XCTAssertEqual(individual.displayPrice, "$9.49")
+        XCTAssertFalse(individual.isFamilyShareable)
+        let family = try XCTUnwrap(store.product(.familyLifetime))
+        XCTAssertEqual(family.id, "com.SecretVault.www.lifetimePremium")
+        XCTAssertEqual(family.displayName, "Lifetime Pro for Families")
+        XCTAssertEqual(family.displayPrice, "$16.49")
+        XCTAssertTrue(family.isFamilyShareable)
 
         // A second presentation must reuse the catalog even when the API is offline.
         try await session.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .loadProducts)
@@ -44,6 +52,10 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertNil(store.trialDays)
         XCTAssertEqual(store.title(.annual), annual.displayName)
         XCTAssertEqual(store.price(.annual), annual.displayPrice)
+        XCTAssertEqual(store.price(.lifetime), individual.displayPrice)
+        XCTAssertEqual(store.price(.familyLifetime), family.displayPrice)
+        XCTAssertFalse(store.canPurchase(.lifetime))
+        XCTAssertFalse(store.canPurchase(.familyLifetime))
         try await session.setSimulatedError(nil, forAPI: .loadProducts)
         await store.load(force: true)
         XCTAssertEqual(store.trialDays, 3)
@@ -78,6 +90,9 @@ final class KakaStoreTests: XCTestCase {
         XCTAssertEqual(lifetime, .success)
         XCTAssertTrue(store.hasProAccess)
         XCTAssertFalse(store.hasSubscription)
+        XCTAssertFalse(store.canPurchase(.familyLifetime))
+        let individualRestore = await store.restore()
+        XCTAssertEqual(individualRestore, .success)
         let purchase = try XCTUnwrap(session.allTransactions().first {
             $0.productIdentifier == KakaProPlan.lifetime.productID
         })
@@ -92,13 +107,40 @@ final class KakaStoreTests: XCTestCase {
         try session.declineAskToBuyTransaction(identifier: request.identifier)
         session.askToBuyEnabled = false
 
-        // A retired plan is restorable but must not appear in the catalog.
-        let legacy = "com.SecretVault.www.lifetimeOffer"
-        XCTAssertFalse(KakaProPlan.allCases.contains { $0.productID == legacy })
-        _ = try await session.buyProduct(identifier: legacy)
+        let shared = await store.purchase(.familyLifetime)
+        XCTAssertEqual(shared, .success)
+        XCTAssertTrue(store.hasProAccess)
+        XCTAssertFalse(store.hasSubscription)
+        XCTAssertFalse(store.canPurchase(.lifetime))
+        XCTAssertTrue(session.allTransactions().contains { $0.productIdentifier == family.id })
+        let familyRestore = await store.restore()
+        XCTAssertEqual(familyRestore, .success)
+    }
+
+    @MainActor
+    func testFamilySharingUnavailable() async throws {
+        let session = try SKTestSession(configurationFileNamed: "PassLockNoSharing")
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        defer {
+            session.clearTransactions()
+            session.resetToDefaultState()
+        }
+
+        let store = KakaStore.shared
+        await store.load()
+        try await waitFor { store.entitlementsReady && !store.isLoading }
+        XCTAssertTrue(store.canPurchase(.lifetime))
+        XCTAssertNil(store.product(.familyLifetime))
+        let unavailable = await store.purchase(.familyLifetime)
+        XCTAssertEqual(unavailable, .unavailable)
+
+        // Existing owners must keep Pro even if the product can't be sold as a family plan.
+        _ = try await session.buyProduct(identifier: KakaProPlan.familyLifetime.productID)
         try await waitFor { store.hasProAccess }
-        let legacyRestore = await store.restore()
-        XCTAssertEqual(legacyRestore, .success)
+        let restored = await store.restore()
+        XCTAssertEqual(restored, .success)
     }
 
     @MainActor

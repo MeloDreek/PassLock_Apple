@@ -3,14 +3,16 @@ import Foundation
 import StoreKit
 
 enum KakaProPlan: String, CaseIterable, Identifiable, Sendable {
-    case annual, lifetime
+    case annual, lifetime, familyLifetime
 
     var id: String { rawValue }
+    var isLifetime: Bool { self != .annual }
 
     var productID: String {
         switch self {
         case .annual: return "com.SecretVault.www.yearly"
-        case .lifetime: return "com.SecretVault.www.lifetimePremium"
+        case .lifetime: return "com.SecretVault.www.lifetimeOffer"
+        case .familyLifetime: return "com.SecretVault.www.lifetimePremium"
         }
     }
 
@@ -22,6 +24,8 @@ enum KakaProPlan: String, CaseIterable, Identifiable, Sendable {
             return (period.unit == .year && period.value == 1) || (period.unit == .month && period.value == 12)
         case .lifetime:
             return product.type == .nonConsumable
+        case .familyLifetime:
+            return product.type == .nonConsumable && product.isFamilyShareable
         }
     }
 }
@@ -254,11 +258,11 @@ final class KakaStore: ObservableObject {
     // MARK: - Ownership
 
     private static func recognizes(_ transaction: Transaction) -> Bool {
-        // Retired UIKit plans remain restorable without being offered for sale.
+        // Honor existing purchases even when a product is no longer available for sale.
         switch transaction.productID {
         case KakaProPlan.annual.productID, "com.SecretVault.www.monthly", "com.SecretVault.www.seasonly":
             return transaction.productType == .autoRenewable
-        case KakaProPlan.lifetime.productID, "com.SecretVault.www.lifetimeOffer":
+        case KakaProPlan.lifetime.productID, KakaProPlan.familyLifetime.productID:
             return transaction.productType == .nonConsumable
         default:
             return false

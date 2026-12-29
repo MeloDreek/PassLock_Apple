@@ -14,7 +14,7 @@ The [technical specification](Technical-Specification.md) defines constraints, t
 | 2 → 3. Documents and migration | Transfer a login with photos in both directions and verify the four imported legacy vaults item by item. |
 | 4. First demo | After the host closes, AutoFill on both platforms can supply the updated password. |
 | 5 → 6. Everyday use | Add, search, copy, change passwords, lock and back up a whole vault. Restore after reinstalling. |
-| 7. Purchases | Restore prior purchases. Offer an annual subscription or individual lifetime purchase to new users. Preserve data retrieval offline and after refunds. |
+| 7. Purchases | Restore prior purchases. Offer annual, individual lifetime and eligible family lifetime plans. Preserve data retrieval offline and after refunds. |
 | 8 → 9. Release | Complete device, localization, open-source and store reviews. Track upgrade quality and actual proceeds. |
 
 **Simulator and Mac results.** An isolated iOS simulator and a native Mac test app each exported and exchanged full vaults containing fictional records for 14 item types. Both opened the files independently and identified five new items, five duplicates and four conflicts. After merging all conflicts, each reopened vault contained 19 items. The login retained five past passwords and two photos. Repeating the import skipped all 14 items.
@@ -150,7 +150,7 @@ swift KakaVerify.swift
 | Multiple products, grants or inconsistent records | Lifetime access takes precedence. Reconcile RevenueCat `premium`, special grants and store discrepancies. Treat the legacy VIP cache as a clue only and offer a support contact. |
 
 - [ ] Old paywalls explicitly offered cloud sync. **Manual backup cannot reproduce automatic synchronization.** Before launch, verify outstanding commitments and active subscriber numbers. Decide transition benefits, notification methods and future renewal arrangements. Explain feature changes, migration and backup risks. Hold updates affecting those users until these issues are resolved. Removing the purchase button leaves existing subscriptions active.
-- [x] Add [isolated StoreKit tests](../Tests/StoreKit/KakaStoreTests.swift) for product metadata, cache reuse, network failures, trial eligibility, cancellation, pending approvals, restoration, expiry, refunds and a retired lifetime product.
+- [x] Add [isolated StoreKit tests](../Tests/StoreKit/KakaStoreTests.swift) for product metadata, cache reuse, network failures, trial eligibility, cancellation, pending approvals, restoration, expiry, refunds, both lifetime plans and restoration when sharing is unavailable.
 - [ ] Verify localized products, introductory offer settings and prices in App Store Connect. Exercise purchases and cross-device restoration in sandbox and TestFlight. Check production purchase records and legacy product mappings independently, including accounts with separate RevenueCat grants. Confirm the restore entry point and review notes before submission. See [Apple’s in-app purchase guidelines](https://developer.apple.com/app-store/review/guidelines/#in-app-purchase).
 
 **Acceptance.** Record results for every customer group. Do not double-charge existing customers. Transaction logic must never invoke old refund code that deletes cloud records. Keep purchase UI out of extensions, unlock, migration and export.
