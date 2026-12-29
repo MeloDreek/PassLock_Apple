@@ -361,11 +361,13 @@ struct KakaLegacyPage: View {
 
     private func close() {
         guard !writing else { return }
+        let imported = !output.isEmpty
         if nav.requiresName, nav.vaultName.isEmpty, let first = output.first {
             nav.openVault(first)
         }
         clear()
         nav.showingLegacy = false
+        if imported { nav.reviewMilestone.send() }
     }
 
     private func load(_ route: KakaLegacyStep) {

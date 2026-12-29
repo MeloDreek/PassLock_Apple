@@ -63,7 +63,8 @@ private final class KakaMacLifecycle: NSObject, NSApplicationDelegate {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1140, height: 820),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                               backing: .buffered, defer: false)
-        window.contentView = NSHostingView(rootView: KakaWindow())
+        // Give the restoration fallback a controller for window-scoped StoreKit presentations.
+        window.contentViewController = NSHostingController(rootView: KakaWindow())
         window.minSize = NSSize(width: 510, height: 520)
         window.title = KakaBrand.name
         window.isReleasedWhenClosed = false
@@ -109,6 +110,7 @@ private struct KakaWindow: View {
                 .onDisappear { nav.returnToWelcome() }
             #else
             KakaRootView()
+                .modifier(KakaWebLinks())
             #endif
         }.environmentObject(nav).environmentObject(session)
             .kakaAppearance(session.screen == .open ? nav.windowAppearance : .dark)

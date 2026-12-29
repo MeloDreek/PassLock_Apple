@@ -683,8 +683,11 @@ struct KakaExportVaultButton: View {
         }
         .fileExporter(isPresented: $presenting, document: copy, contentType: KakaVaultCopy.type,
                       defaultFilename: filename) { result in
-            if case .failure(let error) = result, (error as NSError).code != NSUserCancelledError {
-                nav.toast(error.localizedDescription)
+            switch result {
+            case .success:
+                nav.reviewMilestone.send()
+            case .failure(let error):
+                if (error as NSError).code != NSUserCancelledError { nav.toast(error.localizedDescription) }
             }
         }
         .onChange(of: presenting) { visible in

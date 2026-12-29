@@ -9,6 +9,7 @@ enum KakaBrand {
     static let subscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let iOSStoreID = 1669178334
     static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)")!
+    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)?action=write-review")!
 
     static let repository = "MeloDreek/PassLock_Apple"
     static let sourceURL = URL(string: "https://github.com/\(repository)")!

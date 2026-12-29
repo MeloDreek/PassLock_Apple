@@ -75,6 +75,7 @@ struct KakaWorkspace: View {
         }
         .modifier(KakaOfferPresenter(active: !nav.showingAdd && !nav.creatingFromWelcome))
         .modifier(KakaVaultPrompts(inAddSheet: false))
+        .modifier(KakaReviewPrompt())
         .tint(nav.theme.accent)
         .overlay(alignment: .bottom) {
             ZStack {

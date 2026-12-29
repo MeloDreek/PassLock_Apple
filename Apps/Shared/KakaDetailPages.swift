@@ -105,84 +105,65 @@ struct KakaAddItemList: View {
 
     private var items: some View {
         List {
-            Section {
-                Button(action: nav.chooseVaultFile) {
-                    Label {
-                        Text(KakaL("从 .passlock 导入", "Import from .passlock"))
-                    } icon: {
-                        KakaGlyph("square.and.arrow.down.fill", color: nav.theme.accent, size: 30)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("item.import.passlock")
-                .listRowBackground(KakaTheme.surface)
+            group {
+                KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"),
+                        icon: "square.and.arrow.down.fill", color: nav.theme.accent,
+                        action: nav.chooseVaultFile)
+                    .accessibilityIdentifier("item.import.passlock")
             }
             // Older password-only items remain editable. New logins can omit the username.
             templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
             templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
             templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
-            Section {
+            group(KakaPage.passwordImport.title) {
                 ForEach(KakaImportSource.allCases) { source in
-                    Button { source.open(in: nav) } label: {
-                        Label {
-                            Text(source.title)
-                        } icon: {
-                            KakaServiceLogo(id: source.logoID, size: 30)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+                    if source != KakaImportSource.allCases.first { KakaDivider() }
+                    KakaRow(source.title, leading: KakaServiceLogo(id: source.logoID, size: 31)) {
+                        source.open(in: nav)
                     }
                     .accessibilityIdentifier("item.import." + source.rawValue)
-                    .listRowBackground(KakaTheme.surface)
                 }
-            } header: {
-                Text(KakaPage.passwordImport.title).foregroundColor(KakaTheme.secondary)
             }
         }
         #if os(iOS)
-        .listStyle(.insetGrouped)
+        .listStyle(.grouped)
         #else
         .listStyle(.inset)
-        .labelStyle(TemplateLabelStyle())
         #endif
         .foregroundColor(KakaTheme.primary)
         .tint(KakaTheme.tint)
-        .buttonStyle(.plain)
     }
 
-    #if os(macOS)
-    // The standard Mac label reserves only a small symbol slot next to the first baseline.
-    private struct TemplateLabelStyle: LabelStyle {
-        func makeBody(configuration: Configuration) -> some View {
-            HStack {
-                configuration.icon
-                configuration.title
-            }
-        }
-    }
-    #endif
-
-    private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
-        Section {
-            ForEach(kinds) { kind in
-                Button { nav.beginNew(kind) } label: {
-                    Label {
-                        VStack(alignment: .leading) {
-                            Text(kind.title)
-                            Text(kind.summary).font(.subheadline).foregroundColor(KakaTheme.secondary)
-                        }
-                    } icon: {
-                        KakaGlyph(kind.symbol, color: kind.tint, size: 30)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier("item.new." + kind.rawValue)
-                .listRowBackground(KakaTheme.surface)
+    @ViewBuilder private func group<Content: View>(_ title: String? = nil,
+                                                  @ViewBuilder content: @escaping () -> Content) -> some View {
+        let panel = KakaPanel(content: content)
+            .accessibilityElement(children: .contain)
+            .listRowBackground(Color.clear)
+        let section = Section {
+            if #available(iOS 15, macOS 13, *) {
+                panel.listRowSeparator(.hidden)
+            } else {
+                panel
             }
         } header: {
-            Text(title).foregroundColor(KakaTheme.secondary)
+            if let title { Text(title).foregroundColor(KakaTheme.secondary) }
+        }
+        if #available(iOS 15, macOS 13, *) {
+            section.listSectionSeparator(.hidden)
+        } else {
+            section
+        }
+    }
+
+    private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
+        group(title) {
+            ForEach(kinds) { kind in
+                if kind != kinds.first { KakaDivider() }
+                KakaRow(kind.title, icon: kind.symbol, color: kind.tint, detail: kind.summary) {
+                    nav.beginNew(kind)
+                }
+                .accessibilityIdentifier("item.new." + kind.rawValue)
+            }
         }
     }
 }

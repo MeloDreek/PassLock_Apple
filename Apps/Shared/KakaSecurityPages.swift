@@ -2,6 +2,7 @@ import SwiftUI
 import PassLockKit
 
 struct KakaSecurityPages: View {
+    @Environment(\.openURL) private var openURL
     let page: KakaPage
     @ObservedObject private var store = KakaStore.shared
     @AppStorage(KakaAppearance.key) private var mode: KakaAppearance = .defaultMode
@@ -150,6 +151,12 @@ struct KakaSecurityPages: View {
                 KakaRow(KakaPage.help.title, icon: "questionmark.circle",
                         color: nav.theme.accent) { nav.go(.help) }
                     .accessibilityIdentifier("settings.help")
+                KakaDivider()
+                KakaRow(KakaReviewPrompt.title, icon: "star", color: nav.theme.accent,
+                        indicator: "arrow.up.right") {
+                    KakaReviewPrompt.writeReview(using: openURL)
+                }
+                .accessibilityIdentifier("settings.rate")
                 KakaDivider()
                 KakaRow(KakaPage.about.title, icon: "info.circle",
                         color: nav.theme.accent, value: KakaBrand.version) { nav.go(.about) }

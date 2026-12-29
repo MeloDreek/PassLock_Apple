@@ -94,6 +94,17 @@ enum KakaPage: String, CaseIterable, Identifiable {
 }
 
 final class KakaNavigator: ObservableObject {
+    #if os(iOS)
+    weak var hostWindow: UIWindow?
+    #endif
+    let reviewMilestone = PassthroughSubject<Void, Never>()
+
+    var readyForAppReview: Bool {
+        !saving && !hasEditor && !inFlow && !creatingFromWelcome && !presentingReview &&
+            addPath.isEmpty && documents.isEmpty && message == nil &&
+            [.vault, .record, .vaults, .manageVaults, .backup, .settings].contains(page)
+    }
+
     private static let introPreference = "PassLock.preview.v3.completedIntroduction"
     private let endModal: (() -> Void)?
     private var firstRun = false
@@ -385,6 +396,9 @@ final class KakaNavigator: ObservableObject {
             try library.save(next, for: destination.name, replacing: destination.bytes)
             try displayVault(destination.name, archive: next, original: next.bytes)
             toast(KakaL("已导入所选项目", "Selected items imported"))
+            if plan.rows.contains(where: { (decisions[$0.id] ?? $0.defaultAction) != .skip }) {
+                reviewMilestone.send()
+            }
         } else {
             guard case .vault(let source) = review.source else { throw KakaVaultError.unavailable }
             let knownVaults = vaultNames
@@ -591,6 +605,7 @@ final class KakaNavigator: ObservableObject {
         guard !editing || selected?.id == item.id else { return }
         guard item.attachments.count <= draftPhotoLimit else { presentedFlow = .premium; return }
         let recordPasswordChange = !onFreePlan
+        let changed = !editing || selected != item
         commit({ try $0.save(item, recordPasswordChange: recordPasswordChange) }) { [weak self] in
             guard let self = self else { return }
             if editing {
@@ -599,6 +614,7 @@ final class KakaNavigator: ObservableObject {
             } else {
                 self.showingAdd = false
             }
+            if changed { self.reviewMilestone.send() }
         }
     }
 

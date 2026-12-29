@@ -234,20 +234,24 @@ struct KakaPressStyle: ButtonStyle {
     }
 }
 
-struct KakaRow: View {
+struct KakaRow<Leading: View>: View {
     let title: String
-    let icon: String
-    let color: Color
+    let leading: Leading
     let value: String
     let detail: String
     let indicator: String?
     let action: (() -> Void)?
     @Environment(\.dynamicTypeSize) private var dynamicType
     init(_ title: String, icon: String, color: Color, value: String = "", detail: String = "",
+         indicator: String? = nil, action: (() -> Void)? = nil) where Leading == KakaGlyph {
+        self.init(title, leading: KakaGlyph(icon, color: color, size: 31), value: value,
+                  detail: detail, indicator: indicator, action: action)
+    }
+
+    init(_ title: String, leading: Leading, value: String = "", detail: String = "",
          indicator: String? = nil, action: (() -> Void)? = nil) {
         self.title = title
-        self.icon = icon
-        self.color = color
+        self.leading = leading
         self.value = value
         self.detail = detail
         self.indicator = indicator ?? (action == nil ? nil : "chevron.forward")
@@ -260,7 +264,7 @@ struct KakaRow: View {
     }
     private var label: some View {
         HStack(spacing: 12) {
-            KakaGlyph(icon, color: color, size: 31)
+            leading
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.body.weight(.medium))
                 if !detail.isEmpty { Text(detail).font(.subheadline).foregroundColor(KakaTheme.secondary) }

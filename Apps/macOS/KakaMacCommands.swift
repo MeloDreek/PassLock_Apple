@@ -2,7 +2,7 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// The restoration fallback uses NSHostingView without a SwiftUI scene. Bind
+/// The restoration fallback uses a hosting controller without a SwiftUI scene. Bind
 /// both window types to AppKit's key window and never retain a closed vault.
 @MainActor
 private final class KakaMenuFocus: ObservableObject {
@@ -96,6 +96,10 @@ private final class KakaMenuFocus: ObservableObject {
 struct KakaMenuAnchor: NSViewRepresentable {
     let navigator: KakaNavigator
 
+    static func activeWindow(for navigator: KakaNavigator) -> NSWindow? {
+        KakaMenuFocus.shared.browsing === navigator ? NSApp.keyWindow : nil
+    }
+
     final class KakaWindowView: NSView {
         weak var navigator: KakaNavigator?
 
@@ -125,6 +129,7 @@ struct KakaMenuAnchor: NSViewRepresentable {
 
 @MainActor
 struct KakaMacCommands: Commands {
+    @Environment(\.openURL) private var openURL
     @ObservedObject private var focus = KakaMenuFocus.shared
     @ObservedObject private var session = KakaLockSession.shared
 
@@ -189,6 +194,8 @@ struct KakaMacCommands: Commands {
             Button(KakaPage.help.title) { vault?.go(.help) }.disabled(vault == nil)
             Button(KakaPage.transparency.title) { vault?.switchTab(.transparency) }.disabled(vault == nil)
             Button(KakaPage.downloadIOS.title) { vault?.switchTab(.downloadIOS) }.disabled(vault == nil)
+            Button(KakaReviewPrompt.title) { KakaReviewPrompt.writeReview(using: openURL) }
+                .disabled(unlocked == nil)
             if let address = KakaBrand.supportURL {
                 Divider()
                 Link(KakaBrand.supportEmail, destination: address)
