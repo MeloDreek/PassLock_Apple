@@ -154,7 +154,11 @@ The [local preference store](Packages/PassLockKit/Sources/PassLockKit/KakaAppLoc
 
 ### Appearance and navigation
 
-Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks. Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, swipe right with two fingers on the trackpad, press **⌘[** or click the back button to return to the previous page. Trackpad navigation follows the system’s **Swipe between pages** setting.
+Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks.
+
+**Recently generated** shows up to five previous passwords, masked by default. Reveal one, copy it or choose it from the item editor. Leaving the generator, locking PassLock or clearing the list removes these entries. They stay in memory and never become part of a vault’s password history.
+
+Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, swipe right with two fingers on the trackpad, press **⌘[** or click the back button to return to the previous page. Trackpad navigation follows the system’s **Swipe between pages** setting.
 
 The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 

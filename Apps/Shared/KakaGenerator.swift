@@ -62,16 +62,63 @@ private struct KakaGeneratorOptions: Equatable {
     }
 }
 
+/// Lives only in the open generator. Vault password revisions are independent.
+private struct KakaGenerationSession {
+    struct Entry: Identifiable {
+        let id = UUID()
+        let createdAt = Date()
+        let kind: KakaGeneratorOptions.Kind
+        let value: String
+    }
+
+    private(set) var current: Entry?
+    private(set) var recent: [Entry] = []
+    private var beforeDrag: Entry?
+    var revealed: UUID?
+
+    mutating func generate(_ options: KakaGeneratorOptions) {
+        let previous = current
+        current = Entry(kind: options.kind, value: options.generate())
+        revealed = nil
+        if beforeDrag == nil { remember(previous) }
+    }
+
+    // Show a live preview at every slider step, but keep only the original result.
+    mutating func adjustLength(_ editing: Bool) {
+        if editing {
+            beforeDrag = current
+        } else {
+            remember(beforeDrag)
+            beforeDrag = nil
+        }
+    }
+
+    private mutating func remember(_ previous: Entry?) {
+        guard let previous, previous.id != current?.id else { return }
+        recent.removeAll { $0.value == previous.value || $0.value == current?.value }
+        if previous.value != current?.value { recent.insert(previous, at: 0) }
+        if recent.count > 5 { recent.removeLast() }
+    }
+
+    mutating func clearHistory() {
+        revealed = nil
+        beforeDrag = nil
+        recent.removeAll()
+    }
+}
+
 struct KakaGenerator: View {
     @EnvironmentObject private var nav: KakaNavigator
+    @ObservedObject private var lock = KakaLockSession.shared
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .title2) private var pointSize: CGFloat = 26
     @State private var options = KakaGeneratorOptions()
-    @State private var password = ""
+    @State private var results = KakaGenerationSession()
     @State private var rolls = 0
 
+    private var password: String { results.current?.value ?? "" }
     private var inEditor: Bool { nav.previous == .editItem || nav.previous == .newItem }
     private var digits: Color { KakaTheme.rgb(scheme == .dark ? 0x62E5C4 : 0x007464) }
     private var symbols: Color { KakaTheme.rgb(scheme == .dark ? 0xFF98AB : 0xBA2956) }
@@ -80,8 +127,8 @@ struct KakaGenerator: View {
     var body: some View {
         GeometryReader { viewport in
             let width = max(1, viewport.size.width - 36)
-            let compact = viewport.size.height < 650
-            let artworkHeight = min(190, width * 0.57, max(110, viewport.size.height * 0.24))
+            let compact = viewport.size.height < (width < 500 ? 840 : 650)
+            let artworkHeight = min(190, width * 0.57, max(110, viewport.size.height * (compact ? 0.18 : 0.24)))
             ScrollView {
                 VStack(spacing: compact ? 14 : 22) {
                     VStack(spacing: compact ? 10 : 16) {
@@ -96,18 +143,20 @@ struct KakaGenerator: View {
                         #if os(macOS)
                         .tint(KakaTheme.tint)
                         #endif
+                    recentPasswords
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 18).padding(.top, compact ? 6 : 14).padding(.bottom, 22)
-                #if os(iOS)
-                .frame(minHeight: viewport.size.height, alignment: .center)
-                #endif
             }
         }
         .buttonStyle(.plain)
         .foregroundColor(KakaTheme.primary)
-        .onAppear { if password.isEmpty { password = options.generate() } }
-        .onChange(of: options) { password = $0.generate() }
+        .onAppear { if password.isEmpty { results.generate(options) } }
+        .onChange(of: options) { results.generate($0) }
+        .onChange(of: lock.hidden) { if $0 { results.revealed = nil } }
+        .onChange(of: lock.screen) { if $0 != .open { results.clearHistory() } }
+        .onChange(of: nav.page) { if $0 != .generator { results.clearHistory() } }
+        .onDisappear { results = KakaGenerationSession() }
     }
 
     /// Layout breaks are separate views. Copy, VoiceOver and editor insertion all
@@ -146,18 +195,25 @@ struct KakaGenerator: View {
         return result
     }
 
+    private var applyTitle: String {
+        inEditor ? KakaL("使用此密码", "Use this password") : KakaL("复制密码", "Copy password")
+    }
+
+    private func apply(_ value: String) {
+        if inEditor {
+            nav.generated = value
+            nav.back()
+        } else {
+            nav.toast(KakaClipboard.copy(value) ? KakaL("已复制", "Copied") : KakaL("复制失败", "Couldn’t copy"))
+        }
+    }
+
     private var actions: some View {
         HStack(spacing: 12) {
             Button {
-                if inEditor {
-                    nav.generated = password
-                    nav.back()
-                } else {
-                    nav.toast(KakaClipboard.copy(password) ? KakaL("已复制", "Copied") : KakaL("复制失败", "Couldn’t copy"))
-                }
+                apply(password)
             } label: {
-                Label(inEditor ? KakaL("使用此密码", "Use this password") : KakaL("复制密码", "Copy password"),
-                      systemImage: inEditor ? "checkmark" : "doc.on.doc.fill")
+                Label(applyTitle, systemImage: inEditor ? "checkmark" : "doc.on.doc.fill")
                     .font(.headline)
                     .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
                     .multilineTextAlignment(.center)
@@ -173,7 +229,7 @@ struct KakaGenerator: View {
             .accessibilityIdentifier("generator.apply")
             .disabled(password.isEmpty)
             Button {
-                password = options.generate()
+                results.generate(options)
                 rolls += 1
             } label: {
                 Image(systemName: "arrow.clockwise")
@@ -190,6 +246,65 @@ struct KakaGenerator: View {
             .accessibilityIdentifier("generator.refresh")
             .buttonStyle(KakaPressStyle(pressedScale: 0.9))
         }.frame(maxWidth: 300)
+    }
+
+    private var recentPasswords: some View {
+        KakaPanel {
+            HStack(spacing: 12) {
+                KakaGlyph("clock.arrow.circlepath", color: KakaTheme.tint)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(KakaL("最近生成", "Recently generated"))
+                        .font(.headline).accessibilityAddTraits(.isHeader)
+                    Text(KakaL("最多保留 5 条记录，离开此页后自动清空。",
+                               "Up to 5 passwords are kept here until you leave this page."))
+                        .font(.subheadline).foregroundColor(KakaTheme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if !results.recent.isEmpty {
+                    KakaCircleButton("trash", KakaL("清空记录", "Clear history"), KakaTheme.red) {
+                        results.clearHistory()
+                    }
+                    .accessibilityIdentifier("generator.history.clear")
+                }
+            }
+            .padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 12)
+            ForEach(results.recent) { entry in
+                KakaDivider()
+                recentPassword(entry)
+            }
+        }
+    }
+
+    private func recentPassword(_ entry: KakaGenerationSession.Entry) -> some View {
+        let visible = results.revealed == entry.id
+        return HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(entry.kind.title + " · " + entry.createdAt.formatted(date: .omitted, time: .standard))
+                    .font(.subheadline.monospacedDigit()).foregroundColor(KakaTheme.secondary)
+                if visible {
+                    Text(highlighted(entry.value))
+                        .font(.system(.body, design: .monospaced).weight(.medium))
+                        .environment(\.layoutDirection, .leftToRight)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(verbatim: entry.value).speechSpellsOutCharacters())
+                        .privacySensitive()
+                } else {
+                    Text(verbatim: "••••••••••").tracking(2).accessibilityHidden(true)
+                }
+            }
+            Spacer(minLength: 0)
+            KakaCircleButton(visible ? "eye.slash" : "eye", visible ? KakaL("隐藏", "Hide") : KakaL("显示", "Reveal")) {
+                results.revealed = visible ? nil : entry.id
+            }
+            .accessibilityIdentifier("generator.history.reveal")
+            KakaCircleButton(inEditor ? "checkmark" : "doc.on.doc", applyTitle) {
+                apply(entry.value)
+            }
+            .accessibilityIdentifier("generator.history.apply")
+        }
+        .padding(.leading, 16).padding(.trailing, 10).padding(.vertical, 10)
+        .accessibilityElement(children: .contain)
     }
 
     private func needsMenu(width: CGFloat) -> Bool {
@@ -241,7 +356,11 @@ struct KakaGenerator: View {
                     Text(length.formatted()).font(.system(.title2, design: .rounded).bold().monospacedDigit())
                         .foregroundColor(KakaTheme.tint)
                 }
-                Slider(value: $options.lengths[index], in: options.range, step: 1) { Text(label) }
+                Slider(value: $options.lengths[index], in: options.range, step: 1) {
+                    Text(label)
+                } onEditingChanged: { editing in
+                    results.adjustLength(editing)
+                }
                     .id(options.kind).labelsHidden().tint(KakaTheme.tint)
                     .accessibilityValue(length.formatted())
                     .accessibilityIdentifier("generator.length")
