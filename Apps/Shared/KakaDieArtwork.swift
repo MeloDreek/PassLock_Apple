@@ -9,11 +9,10 @@ struct KakaDieArtwork: View {
     var body: some View {
         ZStack {
             GeometryReader { bounds in
-                let scale = min(bounds.size.width / 386, bounds.size.height / 210)
                 let glow = KakaTheme.rgb(0x7441FF)
                 RadialGradient(colors: [glow.opacity(scheme == .dark ? 0.48 : 0.18), .clear],
-                               center: .center, startRadius: 0, endRadius: max(1, 148 * scale))
-                    .padding(.vertical, -44 * scale)
+                               center: .center, startRadius: 0, endRadius: max(1, bounds.size.height / 2))
+                    .scaleEffect(x: 1.35, y: 1)
             }
             Canvas { context, size in
                 let scale = min(size.width / 386, size.height / 210)

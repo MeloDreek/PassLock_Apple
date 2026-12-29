@@ -147,7 +147,7 @@ private struct KakaAddItemSheet: View {
             VStack(spacing: 0) {
                 header
                 Divider()
-                KakaMacDetail(routes: nav.addPath)
+                KakaMacDetail(routes: nav.addPath, onBack: nav.back)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(minWidth: min(500, width), idealWidth: width, maxWidth: width,
@@ -287,12 +287,11 @@ private struct KakaSplitWorkspace: View {
     @Environment(\.kakaWindowScheme) private var windowScheme
     #endif
     @EnvironmentObject private var nav: KakaNavigator
-    private var showsItems: Bool { nav.section == .vault && !nav.items.isEmpty }
-    private var selectedInList: Bool { nav.path.dropFirst().first?.isRecord == true }
 
     var body: some View {
-        if #available(iOS 16, macOS 13, *) {
-            if showsItems {
+        #if os(iOS)
+        if nav.section == .vault && !nav.items.isEmpty {
+            if #available(iOS 16, *) {
                 NavigationSplitView {
                     KakaSidebar().navigationSplitViewColumnWidth(min: 170, ideal: 210, max: 280)
                 } content: {
@@ -301,42 +300,46 @@ private struct KakaSplitWorkspace: View {
                     record
                 }.navigationSplitViewStyle(.balanced)
             } else {
-                NavigationSplitView {
-                    KakaSidebar().navigationSplitViewColumnWidth(min: 170, ideal: 210, max: 280)
-                } detail: {
-                    section
-                }.navigationSplitViewStyle(.balanced)
-            }
-        } else {
-            if showsItems {
                 NavigationView {
                     KakaSidebar()
                     vaultList
                     record
                 }
-            } else {
-                NavigationView {
-                    KakaSidebar()
-                    section
-                }
+            }
+        } else {
+            twoColumns
+        }
+        #else
+        twoColumns
+        #endif
+    }
+
+    @ViewBuilder private var twoColumns: some View {
+        if #available(iOS 16, macOS 13, *) {
+            NavigationSplitView {
+                KakaSidebar().navigationSplitViewColumnWidth(min: 170, ideal: 210, max: 280)
+            } detail: {
+                section
+            }.navigationSplitViewStyle(.balanced)
+        } else {
+            NavigationView {
+                KakaSidebar()
+                section
             }
         }
     }
 
+    #if os(iOS)
     private var vaultList: some View {
         KakaScreen(route: .vault, root: true, column: true)
-            #if os(macOS)
-            .frame(minWidth: 290, idealWidth: 350)
-            .environment(\.colorScheme, windowScheme)
-            #endif
     }
     private var record: some View {
-        KakaStack(root: .record, path: nav.stack(for: .vault, skipping: selectedInList ? 2 : 1),
-                  embedded: true)
-            #if os(macOS)
-            .environment(\.colorScheme, windowScheme)
-            #endif
+        let selectedInList = nav.path.dropFirst().first?.isRecord == true
+        return KakaStack(root: .record, path: nav.stack(for: .vault, skipping: selectedInList ? 2 : 1),
+                         embedded: true)
     }
+    #endif
+
     private var section: some View {
         KakaStack(root: nav.section, path: nav.stack(for: nav.section), embedded: true)
             .id(nav.section)
@@ -639,7 +642,11 @@ struct KakaScreen: View {
                     ScrollView { scrollBody }
                 }
                 #else
-                ScrollView { scrollBody }
+                if route == .help {
+                    KakaHelpPage()
+                } else {
+                    ScrollView { scrollBody }
+                }
                 #endif
             }
         }

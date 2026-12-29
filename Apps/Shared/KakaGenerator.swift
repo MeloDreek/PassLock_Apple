@@ -80,26 +80,28 @@ struct KakaGenerator: View {
     var body: some View {
         GeometryReader { viewport in
             let width = max(1, viewport.size.width - 36)
-            let wide = width >= 710 && !typeSize.isAccessibilitySize
             let compact = viewport.size.height < 650
-            let height = min(width * 0.57, max(145, min(300, viewport.size.height * (wide ? 0.37 : 0.28))))
+            let artworkHeight = min(190, width * 0.57, max(110, viewport.size.height * 0.24))
             ScrollView {
                 VStack(spacing: compact ? 14 : 22) {
                     VStack(spacing: compact ? 10 : 16) {
                         KakaDieArtwork(rolls: rolls)
-                            .frame(height: height)
+                            .frame(maxWidth: 350)
+                            .frame(height: artworkHeight)
                         output(width: width)
                         actions
                     }
                     .padding(.bottom, compact ? 2 : 8)
-                    rules(width: width, wide: wide)
+                    rules(width: width)
                         #if os(macOS)
                         .tint(KakaTheme.tint)
                         #endif
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 18).padding(.top, compact ? 6 : 14).padding(.bottom, 22)
+                #if os(iOS)
                 .frame(minHeight: viewport.size.height, alignment: .center)
+                #endif
             }
         }
         .buttonStyle(.plain)
@@ -226,7 +228,7 @@ struct KakaGenerator: View {
         }
     }
 
-    private func rules(width: CGFloat, wide: Bool) -> some View {
+    private func rules(width: CGFloat) -> some View {
         let label = options.kind == .memorable ? KakaL("音节组数", "Groups") : KakaL("长度", "Length")
         let index = options.kind.rawValue
         let length = Int(options.lengths[index])
@@ -247,23 +249,11 @@ struct KakaGenerator: View {
             .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 16)
             if options.kind == .random {
                 KakaDivider()
-                if wide {
-                    HStack(spacing: 0) {
-                        uppercaseToggle
-                        Divider().padding(.vertical, 14)
-                        digitToggle
-                        Divider().padding(.vertical, 14)
-                        symbolToggle
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.vertical, 5)
-                } else {
-                    uppercaseToggle
-                    KakaDivider()
-                    digitToggle
-                    KakaDivider()
-                    symbolToggle
-                }
+                uppercaseToggle
+                KakaDivider()
+                digitToggle
+                KakaDivider()
+                symbolToggle
             } else if options.kind == .memorable {
                 KakaDivider()
                 HStack {

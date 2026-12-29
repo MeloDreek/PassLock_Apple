@@ -5,14 +5,25 @@ struct KakaHelpPage: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var expanded: Topic?
+    #if os(macOS)
+    @State private var expanded = Set(Topic.allCases)
+    #else
+    @State private var expanded = Set<Topic>()
+    #endif
     @State private var mailUnavailable = false
 
     private var copyLabel: String { KakaL("复制邮箱地址", "Copy email address") }
 
     var body: some View {
         Group {
-            if #available(iOS 16, macOS 13, *), !typeSize.isAccessibilitySize {
+            #if os(macOS)
+            helpList
+                .listStyle(.inset)
+                .foregroundColor(KakaTheme.primary)
+                .tint(KakaTheme.tint)
+                .buttonStyle(.plain)
+            #else
+            if #available(iOS 16, *), !typeSize.isAccessibilitySize {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .top, spacing: 26) {
                         VStack(spacing: 22) {
@@ -28,6 +39,7 @@ struct KakaHelpPage: View {
             } else {
                 compact
             }
+            #endif
         }
         .alert(KakaL("无法打开邮件应用。", "Couldn’t open your email app."), isPresented: $mailUnavailable) {
             Button(copyLabel, action: copyEmail)
@@ -37,6 +49,27 @@ struct KakaHelpPage: View {
         }
     }
 
+    #if os(macOS)
+    @ViewBuilder private var helpList: some View {
+        if #available(macOS 13, *) {
+            List { rows.listRowSeparator(.hidden) }
+                .scrollContentBackground(.hidden)
+        } else {
+            List { rows }
+        }
+    }
+
+    @ViewBuilder private var rows: some View {
+        introduction.padding(.vertical, 12)
+        contact.padding(.bottom, 12)
+        Section(KakaL("常见问题", "Common questions")) {
+            ForEach(Topic.allCases, id: \.self) { topic in
+                KakaPanel { question(topic) }
+                    .padding(.vertical, 4)
+            }
+        }
+    }
+    #else
     private var compact: some View {
         VStack(spacing: 22) {
             introduction
@@ -44,6 +77,16 @@ struct KakaHelpPage: View {
             questions
         }
     }
+
+    private var questions: some View {
+        KakaSection(KakaL("常见问题", "Common questions")) {
+            ForEach(Topic.allCases, id: \.self) { topic in
+                if topic != Topic.allCases.first { KakaDivider() }
+                question(topic)
+            }
+        }
+    }
+    #endif
 
     private var introduction: some View {
         VStack(spacing: 8) {
@@ -57,23 +100,22 @@ struct KakaHelpPage: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var questions: some View {
-        KakaSection(KakaL("常见问题", "Common questions")) {
-            ForEach(Topic.allCases, id: \.self) { topic in
-                if topic != Topic.allCases.first { KakaDivider() }
-                let selected = expanded == topic
-                KakaRow(topic.question, icon: topic.icon, color: KakaTheme.tint,
-                        indicator: selected ? "chevron.up" : "chevron.down") {
-                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
-                        expanded = selected ? nil : topic
-                    }
-                }
-                .accessibilityIdentifier("help.topic." + topic.rawValue)
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                if selected {
-                    answer(topic)
-                }
+    @ViewBuilder private func question(_ topic: Topic) -> some View {
+        let selected = expanded.contains(topic)
+        KakaRow(topic.question, icon: topic.icon, color: KakaTheme.tint,
+                indicator: selected ? "chevron.up" : "chevron.down") {
+            withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.18)) {
+                #if os(macOS)
+                expanded.formSymmetricDifference([topic])
+                #else
+                expanded = selected ? [] : [topic]
+                #endif
             }
+        }
+        .accessibilityIdentifier("help.topic." + topic.rawValue)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        if selected {
+            answer(topic)
         }
     }
 

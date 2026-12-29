@@ -102,7 +102,7 @@ struct KakaLegacyPage: View {
             .padding(.horizontal, 16).padding(.vertical, 10)
             Divider()
             KakaLegacySlide(step: step, content: AnyView(screen(step).environmentObject(nav)
-                .environmentObject(session).tint(accent)))
+                .environmentObject(session).tint(accent)), onBack: writing || !output.isEmpty ? nil : back)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(KakaBackdrop())
@@ -431,12 +431,14 @@ struct KakaLegacyPage: View {
 private struct KakaLegacySlide: NSViewControllerRepresentable {
     let step: KakaLegacyStep
     let content: AnyView
+    let onBack: (() -> Void)?
 
     func makeNSViewController(context: Context) -> KakaMacDetailController<KakaLegacyStep> {
         KakaMacDetailController()
     }
 
     func updateNSViewController(_ controller: KakaMacDetailController<KakaLegacyStep>, context: Context) {
+        controller.onBack = onBack
         let routes: [KakaLegacyStep] = step == .sources ? [.sources] : [.sources, step]
         let screen = content.environment(\.colorScheme, context.environment.kakaWindowScheme)
             .foregroundColor(KakaTheme.primary)

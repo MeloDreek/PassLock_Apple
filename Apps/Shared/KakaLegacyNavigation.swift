@@ -64,7 +64,7 @@ struct KakaMacDetailStack: View {
 
     var body: some View {
         let current = path.last ?? root
-        KakaMacDetail(routes: [root] + path)
+        KakaMacDetail(routes: [root] + path, onBack: back)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             // Keep the sky under the native title bar and stationary during a push.
             .background(KakaBackdrop())
@@ -83,9 +83,7 @@ struct KakaMacDetailStack: View {
                 }
                 ToolbarItem(placement: .navigation) {
                     if !path.isEmpty {
-                        Button {
-                            if !path.isEmpty { path.removeLast() }
-                        } label: {
+                        Button(action: back) {
                             Label(KakaL("返回", "Back"), systemImage: "chevron.backward")
                         }
                         .keyboardShortcut("[", modifiers: .command)
@@ -95,17 +93,23 @@ struct KakaMacDetailStack: View {
                 }
             }
     }
+
+    private func back() {
+        if !path.isEmpty { path.removeLast() }
+    }
 }
 
 struct KakaMacDetail: NSViewControllerRepresentable {
     @EnvironmentObject private var nav: KakaNavigator
     let routes: [KakaPage]
+    let onBack: () -> Void
 
     func makeNSViewController(context: Context) -> KakaMacDetailController<KakaPage> {
         KakaMacDetailController()
     }
 
     func updateNSViewController(_ controller: KakaMacDetailController<KakaPage>, context: Context) {
+        controller.onBack = context.environment.isEnabled && !nav.saving ? onBack : nil
         guard let page = routes.last else { return }
         let scheme = context.environment.kakaWindowScheme
         let appearance = NSAppearance(named: scheme == .dark ? .darkAqua : .aqua)
@@ -123,6 +127,7 @@ struct KakaMacDetail: NSViewControllerRepresentable {
 }
 
 final class KakaMacDetailController<Route: Hashable>: NSViewController {
+    var onBack: (() -> Void)?
     private var current: [Route] = []
     private var screens: [[Route]: NSHostingController<AnyView>] = [:]
     private var transitioning = false
@@ -132,6 +137,38 @@ final class KakaMacDetailController<Route: Hashable>: NSViewController {
         view = NSView()
         view.wantsLayer = true
         view.layer?.masksToBounds = true
+    }
+
+    private var canSwipeBack: Bool {
+        current.count > 1 && onBack != nil && !transitioning &&
+        view.window?.isKeyWindow == true && view.window?.attachedSheet == nil
+    }
+
+    // Let nested scroll views handle their own content until they reach an edge.
+    override func wantsScrollEventsForSwipeTracking(on axis: NSEvent.GestureAxis) -> Bool {
+        axis == .horizontal && NSEvent.isSwipeTrackingFromScrollEventsEnabled && canSwipeBack
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        let direction: CGFloat = view.userInterfaceLayoutDirection == .rightToLeft ? -1 : 1
+        guard wantsScrollEventsForSwipeTracking(on: .horizontal),
+              event.phase == .began || event.phase == .changed,
+              event.momentumPhase.isEmpty, event.hasPreciseScrollingDeltas,
+              event.scrollingDeltaX * direction > abs(event.scrollingDeltaY) * 1.5 else {
+            super.scrollWheel(with: event)
+            return
+        }
+        let origin = current
+        event.trackSwipeEvent(options: [.lockDirection, .clampGestureAmount],
+                              dampenAmountThresholdMin: -1, max: 1) { [weak self] _, phase, _, stop in
+            guard let self, self.canSwipeBack, self.current == origin else {
+                stop.pointee = true
+                return
+            }
+            // AppKit resolves reversals and short gestures as cancelled. Reuse
+            // the toolbar action and slide animation only after a committed swipe.
+            if phase == .ended { self.onBack?() }
+        }
     }
 
     func show(_ routes: [Route], content: AnyView, reduceMotion: Bool) {
