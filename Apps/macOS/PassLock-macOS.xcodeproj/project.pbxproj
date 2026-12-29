@@ -55,6 +55,8 @@
 		89338EC57E235EFD9ACCEAB4 /* KakaTransferPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF189DF793F7834532E3A19 /* KakaTransferPages.swift */; };
 		8EC2DA85BA070E288508577B /* KakaNavigator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43725D06E32EBE8EDB126165 /* KakaNavigator.swift */; };
 		9B72FEAA3381CE376B1E03FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 38E8B8344BD4735438971922 /* Assets.xcassets */; };
+		08D6F229AEEB4EBB8C4B6BE3 /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D41AF136DA194FCAA3B88C0F /* Brand.xcassets */; };
+		611EA04EABBC40CAB56D51EA /* Brand.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D41AF136DA194FCAA3B88C0F /* Brand.xcassets */; };
 		9DABB24D266147D322C625E7 /* PassLockKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8C4160202ED3D27051907D91 /* PassLockKit */; };
 		A707D7C09E103F93D950242D /* KakaVaultKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444C1AB43DE00F13740DEA66 /* KakaVaultKey.swift */; };
 		A77FE100F5BCCA479320BA2A /* legacy-aes256.key in Resources */ = {isa = PBXBuildFile; fileRef = 4BC52D5F5C8D53BA34704DDF /* legacy-aes256.key */; };
@@ -111,6 +113,7 @@
 		3298AB5A91EEE2450A15B34D /* KakaIntroduction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaIntroduction.swift; sourceTree = "<group>"; };
 		36EBEB96F52D86B519BBA078 /* KakaBrand.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaBrand.swift; sourceTree = "<group>"; };
 		38E8B8344BD4735438971922 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D41AF136DA194FCAA3B88C0F /* Brand.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Brand.xcassets; sourceTree = "<group>"; };
 		39DA484C51BC0B1544B8FEFB /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		43725D06E32EBE8EDB126165 /* KakaNavigator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaNavigator.swift; sourceTree = "<group>"; };
 		444C1AB43DE00F13740DEA66 /* KakaVaultKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KakaVaultKey.swift; sourceTree = "<group>"; };
@@ -198,6 +201,7 @@
 				A695D2555040421685457560 /* PrivacyInfo.xcprivacy */,
 				E878203247844407B772F276 /* AuthenticatorNotices.txt */,
 				38E8B8344BD4735438971922 /* Assets.xcassets */,
+				D41AF136DA194FCAA3B88C0F /* Brand.xcassets */,
 				36EBEB96F52D86B519BBA078 /* KakaBrand.swift */,
 				6FF2BB944F1E23253C92ACA2 /* KakaArtwork.swift */,
 				575C0F280F655EF74AC97205 /* KakaDesignSystem.swift */,
@@ -452,6 +456,7 @@
 				048AA49EE690939B9D012E66 /* InfoPlist.xcstrings in Resources */,
 				EFB61CBF6BC03BA9556C5B0F /* Localizable.xcstrings in Resources */,
 				9B72FEAA3381CE376B1E03FA /* Assets.xcassets in Resources */,
+				08D6F229AEEB4EBB8C4B6BE3 /* Brand.xcassets in Resources */,
 				D686819614A9400988FE8259 /* PrivacyInfo.xcprivacy in Resources */,
 				818FC7A2056C4CA388E7BE58 /* AuthenticatorNotices.txt in Resources */,
 				A77FE100F5BCCA479320BA2A /* legacy-aes256.key in Resources */,
@@ -464,6 +469,7 @@
 			files = (
 				236CBFCE5E7AC9DABA1D7301 /* InfoPlist.xcstrings in Resources */,
 				03D90467E4CAB0A647C2B400 /* Localizable.xcstrings in Resources */,
+				611EA04EABBC40CAB56D51EA /* Brand.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

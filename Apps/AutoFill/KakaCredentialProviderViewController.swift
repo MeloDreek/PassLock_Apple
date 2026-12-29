@@ -85,7 +85,7 @@ final class KakaCredentialProviderViewController: ASCredentialProviderViewContro
                                     choose: { [weak self] in self?.choose($0) })
         #if os(macOS)
         let child = NSHostingController(rootView: picker)
-        preferredContentSize = NSSize(width: 480, height: 520)
+        preferredContentSize = NSSize(width: 490, height: 560)
         view = NSView(frame: NSRect(origin: .zero, size: preferredContentSize))
         #else
         let child = UIHostingController(rootView: picker)
@@ -315,48 +315,136 @@ private struct KakaFillPicker: View {
     let choose: (KakaFillChoice) -> Void
     @Environment(\.colorScheme) private var scheme
 
+    private var accent: Color {
+        scheme == .dark ? Color(red: 0.72, green: 0.61, blue: 1) : Color(red: 0.40, green: 0.22, blue: 0.80)
+    }
+
     var body: some View {
-        let accent = scheme == .dark ? Color(red: 0.70, green: 0.56, blue: 1) : Color(red: 0.45, green: 0.25, blue: 0.84)
-        VStack(spacing: 16) {
-            HStack(spacing: 10) {
-                Image(systemName: "key.fill")
-                    .foregroundStyle(.white)
-                    .frame(width: 34, height: 34)
-                    .background(LinearGradient(colors: [.indigo, .purple], startPoint: .topLeading, endPoint: .bottomTrailing),
-                                in: RoundedRectangle(cornerRadius: 10))
-                    .accessibilityHidden(true)
-                Text("Password AutoFill").font(.headline).accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 0)
-                if case .configuration = model.phase {
-                    EmptyView()
-                } else {
-                    Button("Cancel", action: cancel).keyboardShortcut(.cancelAction)
+        container
+            .tint(accent)
+    }
+
+    @ViewBuilder private var container: some View {
+        #if os(iOS)
+        if #available(iOS 16, *) {
+            NavigationStack {
+                page.toolbar {
+                    if #available(iOS 26, *) {
+                        ToolbarItem(placement: .navigationBarLeading) { brand }
+                            .sharedBackgroundVisibility(.hidden)
+                    } else {
+                        ToolbarItem(placement: .navigationBarLeading) { brand }
+                    }
+                    if !configuring {
+                        ToolbarItem(placement: .navigationBarTrailing) { closeButton }
+                    }
                 }
             }
-            .padding([.horizontal, .top])
-
-            switch model.phase {
-            case .configuration:
-                message(.enabled, "AutoFill is on", "Open your vault in PassLock to refresh AutoFill.")
-            case .busy:
-                ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .locked:
-                message(.locked, "Verify your identity to fill passwords.")
-            case .unavailable:
-                message(.empty, "No logins to fill", "Open your vault in PassLock to refresh AutoFill.")
-            case .empty:
-                message(.empty, "No logins to fill", "Save a login with a website, username and password in PassLock.")
-            case .ready(let choices, let services):
-                KakaLoginList(choices: choices, services: services, accent: accent, choose: choose)
-            }
+        } else {
+            NavigationView {
+                page.toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) { brand }
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        if !configuring { closeButton }
+                    }
+                }
+            }.navigationViewStyle(.stack)
         }
-        .background(
-            LinearGradient(colors: scheme == .dark
-                           ? [Color(red: 0.13, green: 0.10, blue: 0.29), Color(red: 0.06, green: 0.06, blue: 0.12)]
-                           : [Color(red: 0.94, green: 0.92, blue: 1), .white],
-                           startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-        )
-        .tint(accent)
+        #else
+        VStack(spacing: 0) {
+            HStack {
+                brand
+                Spacer()
+                if !configuring { closeButton }
+            }
+            .padding()
+            content
+        }
+        .background(backdrop)
+        #endif
+    }
+
+    #if os(iOS)
+    private var page: some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(backdrop)
+            .navigationBarTitleDisplayMode(.inline)
+    }
+    #endif
+
+    private var configuring: Bool {
+        if case .configuration = model.phase { return true }
+        return false
+    }
+
+    private var backdrop: some View {
+        LinearGradient(colors: scheme == .dark
+                       ? [Color(red: 0.13, green: 0.10, blue: 0.28), Color(red: 0.06, green: 0.06, blue: 0.12)]
+                       : [Color(red: 0.94, green: 0.92, blue: 1), Color(red: 0.98, green: 0.98, blue: 1)],
+                       startPoint: .top, endPoint: .bottom)
+            .ignoresSafeArea()
+    }
+
+    private var brand: some View {
+        HStack(spacing: 10) {
+            Image("BrandMark")
+                .resizable()
+                .frame(width: 36, height: 36)
+                .clipShape(RoundedRectangle(cornerRadius: 8.5, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 8.5, style: .continuous).strokeBorder(.white.opacity(0.16)))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "PassLock")
+                    .font(.headline).foregroundStyle(Color.primary)
+                if case .ready(_, let services) = model.phase, let host = services.first {
+                    Text(verbatim: host).truncationMode(.middle).privacySensitive()
+                } else {
+                    Text("Password AutoFill")
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(Color.primary.opacity(0.72))
+            .lineLimit(1)
+            .frame(maxWidth: 195, alignment: .leading)
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .dynamicTypeSize(...DynamicTypeSize.large)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    private var closeButton: some View {
+        Button(action: cancel) {
+            Image(systemName: "xmark")
+                .font(.body.weight(.semibold))
+                .frame(minWidth: 24, minHeight: 24)
+                .contentShape(Circle())
+        }
+        #if os(macOS)
+        .buttonStyle(.plain)
+        .background(.secondary.opacity(0.12), in: Circle())
+        #endif
+        .accessibilityLabel("Cancel")
+        .accessibilityIdentifier("autofill.cancel")
+        .keyboardShortcut(.cancelAction)
+    }
+
+    @ViewBuilder private var content: some View {
+        switch model.phase {
+        case .configuration:
+            message(.enabled, "AutoFill is on", "Open your vault in PassLock to refresh AutoFill.")
+        case .busy:
+            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .locked:
+            message(.locked, "Verify your identity to fill passwords.")
+        case .unavailable:
+            message(.empty, "No logins to fill", "Open your vault in PassLock to refresh AutoFill.")
+        case .empty:
+            message(.empty, "No logins to fill", "Save a login with a website, username and password in PassLock.")
+        case .ready(let choices, let services):
+            KakaLoginList(choices: choices, services: services, accent: accent, choose: choose)
+        }
     }
 
     private func message(_ state: KakaFillIllustration.State, _ title: LocalizedStringKey,
@@ -398,88 +486,186 @@ private struct KakaLoginList: View {
     let choose: (KakaFillChoice) -> Void
     @State private var query = ""
     @State private var pending: KakaFillChoice?
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let matches = choices.filter { choice in
-            term.isEmpty || choice.title.localizedCaseInsensitiveContains(term)
-                || choice.username.localizedCaseInsensitiveContains(term)
-                || choice.hosts.contains { $0.localizedCaseInsensitiveContains(term) }
+        searchableList
+            .alert("This login doesn’t match the current site or app. Fill anyway?",
+                   isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+                   presenting: pending) { choice in
+                Button("Use this password", role: .destructive) { choose(choice) }
+                Button("Cancel", role: .cancel) { }
+            } message: { choice in
+                Text(verbatim: choice.username + "\n" + choice.host +
+                     (services.isEmpty ? "" : "\n→ " + services.joined(separator: " · ")))
+            }
+    }
+
+    @ViewBuilder private var searchableList: some View {
+        #if os(iOS)
+        list
+            .listStyle(.insetGrouped)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search"))
+            .textInputAutocapitalization(.never)
+            .disableAutocorrection(true)
+        #else
+        // The extension has no window toolbar for SwiftUI's Mac search field.
+        VStack(spacing: 10) {
+            KakaFillSearchField(text: $query)
+                .frame(height: 28)
+                .padding(.horizontal)
+            list.listStyle(.inset)
         }
-        VStack(spacing: 12) {
-            if !services.isEmpty {
-                Text(verbatim: services.joined(separator: " · "))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+        #endif
+    }
+
+    private var list: some View {
+        let terms = query.split(whereSeparator: \.isWhitespace).map(String.init)
+        let matches = terms.isEmpty ? choices : choices.filter { choice in
+            terms.allSatisfy { term in
+                choice.title.localizedStandardContains(term) || choice.username.localizedStandardContains(term)
+                    || choice.hosts.contains { $0.localizedStandardContains(term) }
             }
-            HStack {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search", text: $query).textFieldStyle(.plain).disableAutocorrection(true)
-                    #if os(iOS)
-                    .textInputAutocapitalization(.never)
-                    #endif
-                if !query.isEmpty {
-                    Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }
-                        .buttonStyle(.plain).accessibilityLabel("Clear search")
-                }
-            }
-            .padding(12)
-            .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        }
+        return List {
+            group("Suggested logins", matches.filter(\.suggested), suggested: true)
+            group(services.isEmpty ? "All Items" : "Other", matches.filter { !$0.suggested }, suggested: false)
+        }
+        .modifier(KakaFillListSurface())
+        .overlay {
             if matches.isEmpty {
-                Text("No matches").foregroundStyle(.secondary).frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 8) {
-                        group("Suggested logins", matches.filter(\.suggested))
-                        group(services.isEmpty ? "All Items" : "Other", matches.filter { !$0.suggested })
-                    }
-                    .padding(.bottom)
+                VStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.largeTitle.weight(.medium))
+                        .foregroundStyle(accent)
+                    Text("No matches").font(.headline)
+                    Text("Try another search in this vault.").font(.subheadline).foregroundStyle(.secondary)
                 }
+                .multilineTextAlignment(.center)
+                .padding()
+                .allowsHitTesting(false)
             }
-        }
-        .padding(.horizontal)
-        .alert("This login doesn’t match the current site or app. Fill anyway?",
-               isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
-               presenting: pending) { choice in
-            Button("Use this password", role: .destructive) { choose(choice) }
-            Button("Cancel", role: .cancel) { }
-        } message: { choice in
-            Text(verbatim: choice.username + "\n" + choice.host +
-                 (services.isEmpty ? "" : "\n→ " + services.joined(separator: " · ")))
         }
     }
 
-    @ViewBuilder
-    private func group(_ title: LocalizedStringKey, _ rows: [KakaFillChoice]) -> some View {
+    @ViewBuilder private func group(_ title: LocalizedStringKey, _ rows: [KakaFillChoice],
+                                    suggested: Bool) -> some View {
         if !rows.isEmpty {
-            Text(title).font(.subheadline.weight(.semibold)).padding(.vertical, 4)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(rows) { choice in
-                Button {
-                    if choice.suggested { choose(choice) } else { pending = choice }
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: choice.suggested ? "checkmark.shield.fill" : "globe")
-                            .font(.title3).foregroundStyle(accent)
-                            .frame(width: 34, height: 34)
-                            .background(accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 10))
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: choice.title.isEmpty ? choice.host : choice.title)
-                                .font(.body.weight(.semibold))
-                            Text(verbatim: choice.username).font(.subheadline)
-                            Text(verbatim: choice.host).font(.caption).foregroundStyle(.secondary)
-                        }
-                        .lineLimit(1).truncationMode(.middle)
-                        Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
+            Section {
+                ForEach(rows) { choice in
+                    Button {
+                        if choice.suggested { choose(choice) } else { pending = choice }
+                    } label: {
+                        KakaFillRow(choice: choice)
                     }
-                    .padding(12)
-                    .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 14))
-                    .contentShape(Rectangle())
+                    .buttonStyle(.plain)
+                    .privacySensitive()
+                    .listRowBackground(suggested ? accent.opacity(scheme == .dark ? 0.18 : 0.12) :
+                                       Color.white.opacity(scheme == .dark ? 0.075 : 0.9))
                 }
-                .buttonStyle(.plain)
-                .privacySensitive()
+            } header: {
+                HStack(spacing: 6) {
+                    if suggested {
+                        Image(systemName: "checkmark.shield.fill").accessibilityHidden(true)
+                    }
+                    Text(title)
+                    Text(rows.count, format: .number).monospacedDigit()
+                }
+                .foregroundStyle(suggested ? accent : Color.secondary)
+                .accessibilityElement(children: .combine)
             }
         }
     }
 }
+
+private struct KakaFillListSurface: ViewModifier {
+    @ViewBuilder func body(content: Content) -> some View {
+        if #available(iOS 16, macOS 13, *) {
+            #if os(iOS)
+            content.scrollContentBackground(.hidden).scrollDismissesKeyboard(.interactively)
+            #else
+            content.scrollContentBackground(.hidden)
+            #endif
+        } else {
+            content
+        }
+    }
+}
+
+private struct KakaFillRow: View {
+    let choice: KakaFillChoice
+    @ScaledMetric(relativeTo: .body) private var scaledSize: CGFloat = 40
+    private var iconSize: CGFloat { min(scaledSize, 48) }
+
+    // Keep identities local. The same domain gets the same mark without a favicon request.
+    private var color: Color {
+        let palette: [Color] = [.indigo, .blue, .teal, .purple, .pink, .orange]
+        let index = choice.host.utf8.reduce(0) { ($0 * 31 + Int($1)) % palette.count }
+        return palette[index]
+    }
+
+    var body: some View {
+        let title = choice.title.isEmpty ? choice.host : choice.title
+        HStack(spacing: 12) {
+            Text(verbatim: String(title.prefix(1)).uppercased())
+                .font(.system(size: iconSize * 0.48, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(width: iconSize, height: iconSize)
+                .background(
+                    LinearGradient(colors: [color, color.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: RoundedRectangle(cornerRadius: iconSize * 0.28, style: .continuous)
+                )
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: title).font(.body.weight(.semibold))
+                Text(verbatim: choice.username).font(.subheadline).foregroundStyle(Color.primary.opacity(0.9))
+                if title.caseInsensitiveCompare(choice.host) != .orderedSame {
+                    Text(verbatim: choice.host).font(.caption).foregroundStyle(Color.primary.opacity(0.68))
+                }
+            }
+            .lineLimit(1)
+            .truncationMode(.middle)
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.forward")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+                .accessibilityHidden(true)
+        }
+        .padding(.vertical, 5)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+#if os(macOS)
+private struct KakaFillSearchField: NSViewRepresentable {
+    @Binding var text: String
+
+    func makeNSView(context: Context) -> NSSearchField {
+        let search = NSSearchField()
+        search.placeholderString = String(localized: "Search")
+        search.controlSize = .large
+        search.sendsSearchStringImmediately = true
+        search.delegate = context.coordinator
+        search.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        return search
+    }
+
+    func updateNSView(_ search: NSSearchField, context: Context) {
+        if search.stringValue != text { search.stringValue = text }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(text: $text) }
+
+    final class Coordinator: NSObject, NSSearchFieldDelegate {
+        let text: Binding<String>
+        init(text: Binding<String>) { self.text = text }
+        func controlTextDidChange(_ notification: Notification) {
+            guard let search = notification.object as? NSSearchField else { return }
+            text.wrappedValue = search.stringValue
+        }
+    }
+}
+#endif
