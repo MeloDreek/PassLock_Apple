@@ -244,7 +244,6 @@ private struct KakaPresentedFlow: View {
 }
 
 private struct KakaStack: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let root: KakaPage
     @Binding var path: [KakaPage]
     var embedded = false
@@ -258,14 +257,14 @@ private struct KakaStack: View {
                     }
             }
             #if os(macOS)
-            // Keep the native stack in charge of the transition, including system Back.
-            .animation(reduceMotion ? nil : .default, value: path)
+            .background(KakaMacPush(depth: path.count).allowsHitTesting(false))
             #endif
         } else {
             #if os(iOS)
             KakaLegacyNavigation(root: root, path: $path, embedded: embedded)
             #else
             KakaMacDetailStack(root: root, path: $path)
+                .background(KakaMacPush(depth: path.count).allowsHitTesting(false))
             #endif
         }
     }

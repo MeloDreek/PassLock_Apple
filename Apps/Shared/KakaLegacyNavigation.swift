@@ -65,6 +65,57 @@ private struct KakaLegacyLevel: View {
     }
 }
 #elseif os(macOS)
+import AppKit
+import QuartzCore
+
+/// NavigationStack owns destination state, toolbar items and Back. Animate only
+/// the AppKit pane that contains this stack, never its sidebar or parent window.
+struct KakaMacPush: NSViewRepresentable {
+    let depth: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var direction
+
+    final class Coordinator {
+        var depth: Int?
+        weak var content: CALayer?
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+    func makeNSView(context: Context) -> NSView { NSView() }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        defer { context.coordinator.depth = depth }
+        // During a native pop SwiftUI can temporarily detach the marker before
+        // replacing the page. Keep only a weak reference to this stack's pane.
+        if let layer = pane(for: view)?.layer { context.coordinator.content = layer }
+        guard let previous = context.coordinator.depth, previous != depth,
+              !reduceMotion, let layer = context.coordinator.content else { return }
+        let push = CATransition()
+        // A full-width detail pane can extend behind the sidebar. Sliding both
+        // layers then exposes the hidden inset as an empty strip between pages.
+        if layer.bounds.width > view.bounds.width + 1 {
+            push.type = depth > previous ? .moveIn : .reveal
+        } else {
+            push.type = .push
+        }
+        push.subtype = (depth > previous) == (direction == .leftToRight) ? .fromRight : .fromLeft
+        push.duration = 0.30
+        push.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        layer.add(push, forKey: "PassLock.navigation")
+    }
+
+    private func pane(for view: NSView) -> NSView? {
+        guard let window = view.window else { return nil }
+        if window.isSheet { return window.contentView }
+        var pane = view
+        while let parent = pane.superview {
+            if parent is NSSplitView { return pane }
+            pane = parent
+        }
+        return nil
+    }
+}
+
 /// Monterey has no NavigationStack. Keep one detail column and use the
 /// same path binding as the native stack when the user goes back.
 struct KakaMacDetailStack: View {

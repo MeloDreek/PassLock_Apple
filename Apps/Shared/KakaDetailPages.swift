@@ -231,7 +231,7 @@ struct KakaDetailPages: View {
 
     private func detailHeader(_ item: KakaItem) -> some View {
         VStack(spacing: 9) {
-            if item.kind == .login {
+            if item.kind == .login || !item.websiteHosts.isEmpty {
                 KakaItemIcon(item: item, size: 62)
             } else {
                 badge(item.kind, size: 62)

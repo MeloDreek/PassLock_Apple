@@ -12,7 +12,7 @@ struct KakaItemIcon: View {
         if let host = item.websiteHosts.first {
             let remote = online && KakaAuthenticatorService.logoID(for: host) == nil
             KakaWebsiteLogo(host: host, thumbnail: remote && downloaded?.host == host ? downloaded?.data : nil,
-                            size: size) { fallback }
+                            size: size, fullBleed: true) { fallback }
                 .task(id: remote ? host : nil) {
                     guard remote else { downloaded = nil; return }
                     // Scrolling past a row should not initiate a network request.

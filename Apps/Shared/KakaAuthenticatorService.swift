@@ -261,18 +261,32 @@ struct KakaWebsiteLogo<Fallback: View>: View {
     let host: String
     let thumbnail: Data?
     let size: CGFloat
+    var fullBleed = false
     @ViewBuilder let fallback: () -> Fallback
 
     var body: some View {
         if let id = KakaAuthenticatorService.logoID(for: host) {
-            KakaServiceLogo(id: id, size: size)
+            if fullBleed {
+                KakaVaultBrand(id: id)
+                    .frame(width: size, height: size)
+                    .accessibilityHidden(true)
+            } else {
+                KakaServiceLogo(id: id, size: size)
+            }
         } else if let thumbnail, let image = Self.decode(thumbnail) {
             let shape = RoundedRectangle(cornerRadius: size * 0.26, style: .continuous)
-            image.resizable().scaledToFit().padding(size * 0.09)
-                .frame(width: size, height: size)
-                .background(.white).clipShape(shape)
-                .overlay(shape.strokeBorder(.black.opacity(0.08), lineWidth: 0.6))
-                .accessibilityHidden(true)
+            if fullBleed {
+                image.resizable().scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(shape)
+                    .accessibilityHidden(true)
+            } else {
+                image.resizable().scaledToFit().padding(size * 0.09)
+                    .frame(width: size, height: size)
+                    .background(.white).clipShape(shape)
+                    .overlay(shape.strokeBorder(.black.opacity(0.08), lineWidth: 0.6))
+                    .accessibilityHidden(true)
+            }
         } else {
             fallback()
         }
@@ -284,5 +298,32 @@ struct KakaWebsiteLogo<Fallback: View>: View {
         #else
         UIImage(data: data).map { Image(uiImage: $0) }
         #endif
+    }
+}
+
+/// Unpadded vector artwork. Keep the entire mark visible for non-square brands.
+private struct KakaVaultBrand: View {
+    let id: String
+    @Environment(\.colorScheme) private var scheme
+
+    // These single-color assets have dark ink and no intrinsic background.
+    private static let darkMarks: Set<String> = [
+        "500px", "activision", "amazon", "asus", "autodesk", "aws", "basecamp", "buffer",
+        "buymeacoffee", "chatgpt", "dashlane", "deepl", "discogs", "ea", "epicgames", "expo",
+        "filen", "github", "jetbrains", "keeper", "kick", "letterboxd", "lichess", "linktree",
+        "mailchimp", "mozilla", "ngrok", "okx", "patreon", "paddle", "railway", "razer",
+        "render", "roblox", "snapchat", "square", "squarespace", "teamviewer", "tradingview",
+        "uber", "ubisoft", "unity", "wikipedia", "wise", "wordpresscom", "x", "zendesk"
+    ]
+
+    var body: some View {
+        if id == "apple" {
+            Image(systemName: "applelogo").resizable().scaledToFit().foregroundStyle(.primary)
+        } else {
+            let template = scheme == .dark && Self.darkMarks.contains(id)
+            Image("Authenticator-" + id)
+                .renderingMode(template ? .template : .original)
+                .resizable().scaledToFit().foregroundStyle(.primary)
+        }
     }
 }
