@@ -6710,6 +6710,342 @@
         }
       }
     },
+    "Add a website so Password AutoFill can match this login." : {
+      "comment" : "Website footer in the login and email editors. A website is optional for saving and needed for Password AutoFill.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف عنوان الموقع لتتمكن ميزة تعبئة كلمات السر تلقائيًا من اقتراح بيانات الدخول هذه."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ওয়েবসাইটের ঠিকানা যোগ করুন, যাতে পাসওয়ার্ড অটোফিল এই লগইন তথ্য দেখাতে পারে।"
+          }
+        },
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afegeix l’adreça del lloc web perquè l’emplenament automàtic et suggereixi aquestes dades d’accés."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadejte adresu webu, aby vám automatické vyplňování hesel mohlo nabídnout tyto přihlašovací údaje."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angiv webadressen, så Autoudfyld kan foreslå disse loginoplysninger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib die Webadresse an, damit diese Anmeldedaten beim automatischen Ausfüllen vorgeschlagen werden."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Προσθέστε τη διεύθυνση του ιστότοπου για να μπορεί η αυτόματη συμπλήρωση να προτείνει αυτά τα στοιχεία σύνδεσης."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "en-AU" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "en-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "en-IN" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "en-US" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a website so Password AutoFill can match this login."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade la dirección del sitio web para que el autorrelleno te sugiera estos datos de acceso."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega la dirección del sitio web para que el autorrelleno te sugiera estos datos de inicio de sesión."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade la dirección del sitio web para que el autorrelleno te sugiera estos datos de acceso."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrega la dirección del sitio web para que el autorrelleno te sugiera estos datos de inicio de sesión."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää sivuston osoite, jotta salasanojen automaattinen täyttö voi ehdottaa näitä kirjautumistietoja."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez l’adresse du site web pour que le remplissage automatique vous propose ces identifiants."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoutez l’adresse du site Web pour que le remplissage automatique vous propose ces identifiants de connexion."
+          }
+        },
+        "gu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "વેબસાઇટનું સરનામું ઉમેરો જેથી પાસવર્ડ ઑટોફિલ આ લૉગિન વિગતો સૂચવી શકે."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כדי שמילוי סיסמאות אוטומטי יוכל להציע את פרטי ההתחברות האלה, יש להוסיף את כתובת האתר."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वेबसाइट का पता जोड़ें ताकि पासवर्ड ऑटोफ़िल इन लॉगिन विवरणों का सुझाव दे सके।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesite adresu web stranice kako bi vam automatsko ispunjavanje lozinki moglo predložiti ove podatke za prijavu."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adja meg a webhely címét, hogy az automatikus kitöltés felajánlhassa ezeket a bejelentkezési adatokat."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambahkan alamat situs web agar Isi-Auto Kata Sandi dapat menyarankan info masuk ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi l’indirizzo del sito web così l’inserimento automatico potrà suggerirti queste credenziali."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パスワードの自動入力でこのログイン情報を候補に表示するには、Webサイトのアドレスを入力してください。"
+          }
+        },
+        "kn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ಪಾಸ್‌ವರ್ಡ್ ಆಟೋಫಿಲ್ ಈ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ಸೂಚಿಸಲು ವೆಬ್‌ಸೈಟ್ ವಿಳಾಸವನ್ನು ಸೇರಿಸಿ."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "암호 자동 완성에서 이 로그인 정보를 추천할 수 있도록 웹사이트 주소를 입력하세요."
+          }
+        },
+        "ml" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "പാസ്‌വേഡ് ഓട്ടോഫിൽ ഈ ലോഗിൻ വിവരങ്ങൾ നിർദേശിക്കാൻ വെബ്‌സൈറ്റ് വിലാസം ചേർക്കുക."
+          }
+        },
+        "mr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पासवर्ड ऑटोफिलला हे लॉगिन तपशील सुचवता यावेत यासाठी वेबसाइटचा पत्ता जोडा."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tambahkan alamat laman web supaya Isi Auto Kata Laluan boleh mencadangkan butiran log masuk ini."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legg til nettadressen slik at Autoutfylling av passord kan foreslå denne påloggingsinformasjonen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voeg het webadres toe om deze inloggegevens als suggestie te zien bij het automatisch invullen."
+          }
+        },
+        "or" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ପାସୱାର୍ଡ ଅଟୋଫିଲ୍ ଏହି ଲଗ୍‌ଇନ୍ ବିବରଣୀ ସୁପାରିସ କରିବା ପାଇଁ ୱେବସାଇଟ୍‌ର ଠିକଣା ଯୋଡ଼ନ୍ତୁ।"
+          }
+        },
+        "pa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ਵੈੱਬਸਾਈਟ ਦਾ ਪਤਾ ਜੋੜੋ ਤਾਂ ਜੋ ਪਾਸਵਰਡ ਆਟੋਫ਼ਿਲ ਇਹ ਲੌਗਇਨ ਵੇਰਵੇ ਸੁਝਾ ਸਕੇ।"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaj adres witryny, aby autowypełnianie haseł mogło zaproponować te dane logowania."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione o endereço do site para que o preenchimento automático sugira estes dados de login."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione o endereço do site para que o preenchimento automático sugira estes dados de acesso."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaugă adresa site-ului pentru ca funcția de completare automată să îți sugereze aceste date de autentificare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите адрес сайта, чтобы автозаполнение паролей могло предложить эти данные для входа."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadajte adresu webovej stránky, aby vám automatické vypĺňanie hesiel mohlo ponúknuť tieto prihlasovacie údaje."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vnesite naslov spletnega mesta, da vam bo samodejno izpolnjevanje gesel lahko predlagalo te podatke za prijavo."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ange webbadressen så att Autofyll kan föreslå de här inloggningsuppgifterna."
+          }
+        },
+        "ta" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "கடவுச்சொல் தானியங்கு நிரப்பல் இந்த உள்நுழைவு விவரங்களைப் பரிந்துரைக்க, இணையதள முகவரியைச் சேர்க்கவும்."
+          }
+        },
+        "te" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "పాస్‌వర్డ్ ఆటోఫిల్ ఈ లాగిన్ వివరాలను సూచించడానికి వెబ్‌సైట్ చిరునామాను జోడించండి."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระบุที่อยู่เว็บไซต์เพื่อให้ระบบป้อนรหัสผ่านอัตโนมัติแนะนำข้อมูลเข้าสู่ระบบนี้ได้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otomatik doldurmanın bu giriş bilgilerini önerebilmesi için web sitesinin adresini ekleyin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажіть адресу сайту, щоб автозаповнення паролів могло запропонувати ці дані для входу."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ویب سائٹ کا پتہ شامل کریں تاکہ پاس ورڈ آٹو فل یہ لاگ اِن تفصیلات تجویز کر سکے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm địa chỉ trang web để tính năng Tự động điền mật khẩu có thể đề xuất thông tin đăng nhập này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建议填写网址。密码自动填充需要网址来匹配登录项。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議填寫網址，讓「自動填寫密碼」在相符的網站顯示這組登入資料。"
+          }
+        },
+        "zh-HK" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "建議填寫網址，讓「自動填寫密碼」在相符的網站顯示這組登入資料。"
+          }
+        }
+      }
+    },
     "Add account" : {
       "extractionState" : "manual",
       "localizations" : {

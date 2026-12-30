@@ -95,28 +95,28 @@ Keep `.passlock` fixed on the right of the field. If the user pastes a valid ful
 
 ### Item model and interface
 
-The item model draws on 1Password’s [item categories](https://support.1password.com/item-categories/) and [password history](https://support.1password.com/item-history/). Add Item offers 13 templates. The template groups appear in one column. The import section starts with the PassLock icon and .passlock import, followed by the five external password sources. Lists expand to fit the detail pane. Login allows an empty username. Standalone Password stays available for existing items only. Private Photos groups related images and retains the stored identifier `photos`. [KakaVaultDocument](../Packages/PassLockKit/Sources/PassLockKit/KakaVaultDocument.swift) defines the data model. [KakaItemPresentation](../Apps/Shared/KakaItemPresentation.swift) supplies localized labels, icons, and list summaries. Each vault, item, attachment, website and password version has its own UUID. Persist types and fields using stable English identifiers so a locale change leaves user data intact.
+The item model draws on 1Password’s [item categories](https://support.1password.com/item-categories/) and [password history](https://support.1password.com/item-history/). Add Item offers 13 templates. The template groups appear in one column. The import section starts with the PassLock icon and .passlock import, followed by the five external password sources. Lists expand to fit the detail pane. Standalone Password stays available for existing items only. Private Photos groups related images and retains the stored identifier `photos`. [KakaVaultDocument](../Packages/PassLockKit/Sources/PassLockKit/KakaVaultDocument.swift) defines the data model. [KakaItemPresentation](../Apps/Shared/KakaItemPresentation.swift) supplies localized labels, icons, and list summaries. Each vault, item, attachment, website and password version has its own UUID. Persist types and fields using stable English identifiers so a locale change leaves user data intact.
 
-| Category | Specific fields | Password history |
+| Category | Template fields (required in bold) | Password history |
 | --- | --- | --- |
-| Login | Username, password, websites | Yes |
-| Standalone Password (existing items only) | Password, websites | Yes |
-| Secure Note | Note text | — |
-| Credit or Debit Card | Name on card, card number, expiration date, security code, bank name | — |
-| Wi-Fi | Network name, password, security mode | Yes |
-| Private Photos | Ordered images | — |
-| Identity Document | Name, ID number, date of birth, expiration date, phone, email, address | — |
-| Passport | Name, passport number, issuing country or region, date of birth, expiration date | — |
-| Bank Account | Bank name, account holder, account number, branch, websites | — |
-| Membership | Organization, member name, membership number, expiration date, websites | — |
-| Email Account | Email address, password, websites, host, port | Yes |
-| Software License | Product name, license key, registered email, websites | — |
-| Server | Host, port, username, password | Yes |
-| API Credential | Organization, host, username, access token, expiration date | — |
+| Login | **Username**, **password**, websites | Yes |
+| Standalone Password (existing items only) | **Password**, websites | Yes |
+| Secure Note | **Note text** | — |
+| Credit or Debit Card | Name on card, **card number**, expiration date, security code, bank name | — |
+| Wi-Fi | **Network name**, **password**, security mode | Yes |
+| Private Photos | **At least one image** | — |
+| Identity Document | Name, **ID number**, date of birth, expiration date, phone, email, address | — |
+| Passport | Name, **passport number**, issuing country or region, date of birth, expiration date | — |
+| Bank Account | Bank name, account holder, **account number**, branch, websites | — |
+| Membership | Organization, member name, **membership number**, expiration date, websites | — |
+| Email Account | **Email address**, **password**, websites, host, port | Yes |
+| Software License | Product name, **license key**, registered email, websites | — |
+| Server | **Host**, port, username, password | Yes |
+| API Credential | Organization, host, username, **access token**, expiration date | — |
 
-**Viewing and editing.** The [item detail page](../Apps/Shared/KakaDetailPages.swift) shows the title, category and full vault filename at the top. Place Edit in the trailing toolbar and keep the favorite action in the vault row’s context menu. Group populated fields, password history where supported, notes or body text, and photos below. Editing creates a draft of the original item. Saving updates that same item. Center the category symbol above the template name and vault filename. Place Save in the navigation bar or at the top right of the Mac sheet, beside the system navigation title. Support ⌘S on Mac. Disable saving during photo import. Every item requires a title. Existing Standalone Password items require a password. Private Photos requires at least one image.
+**Viewing and editing.** The [item detail page](../Apps/Shared/KakaDetailPages.swift) shows the title, category and full vault filename at the top. Place Edit in the trailing toolbar and keep the favorite action in the vault row’s context menu. Group populated fields, password history where supported, notes or body text, and photos below. Editing creates a draft of the original item. Saving updates that same item. Center the category symbol above the template name and vault filename. Place Save in the navigation bar or at the top right of the Mac sheet, beside the system navigation title. Support ⌘S on Mac. Disable saving during photo import. Mark the title and required template fields with an asterisk. Disable Save if any are empty or contain only whitespace. Apply these checks when creating or editing an item. Continue to open and import older records with missing fields.
 
-**Websites.** Store each supported item's ordered addresses as `websites: [KakaWebsite]`. Each object has `id`, `url`, `createdAt`, `updatedAt` and `createdAtIsEstimated`. Use the record ID for field focus and selection. On save, trim surrounding whitespace, discard blank rows and keep the first occurrence of each exact UTF-8 address. Retain distinct paths and queries. Editing an address preserves its ID and creation date. Reordering leaves timestamps intact. Open valid web addresses using the saved HTTP or HTTPS scheme, defaulting to HTTPS for bare hosts. Keep Copy available separately. Search only normalized hostnames. The first-address accessor is a convenience for existing callers.
+**Websites.** Below the website fields for Login and Email Account, explain that Password AutoFill needs a website to match the account. Store each supported item's ordered addresses as `websites: [KakaWebsite]`. Each object has `id`, `url`, `createdAt`, `updatedAt` and `createdAtIsEstimated`. Use the record ID for field focus and selection. On save, trim surrounding whitespace, discard blank rows and keep the first occurrence of each exact UTF-8 address. Retain distinct paths and queries. Editing an address preserves its ID and creation date. Reordering leaves timestamps intact. Open valid web addresses using the saved HTTP or HTTPS scheme, defaulting to HTTPS for bare hosts. Keep Copy available separately. Search only normalized hostnames. The first-address accessor is a convenience for existing callers.
 
 **Attachments.** Use a single full-width Photos menu with Choose from Files and Choose from Photos. Both sources are available on iPhone, iPad, and macOS 13 or later. Use the file picker on macOS 12. Tap to preview a square thumbnail. Hold and drag within the editor to reorder images. Releasing outside the grid cancels the move. Keep image data out of system drag sessions. Use a small corner button for removal and offer equivalent move actions to VoiceOver. Offer Pro when a free user taps the attachment control. Pro allows up to 12 photos per item. Each photo may be up to 8 MiB. The entire archive, including serialization and encryption overhead, must fit within 64 MiB.
 
@@ -172,7 +172,7 @@ Use trailing switches for binary preferences. The [App Lock controls](../Apps/Sh
 
 The [Help & Feedback page](../Apps/Shared/KakaHelpPage.swift) opens from Settings and Transparency. On Mac, show contact options above a single list of questions. All answers start expanded and can be collapsed individually. On iPad, support and questions may appear side by side when space permits. On smaller screens, show contact options first. Questions expand in place with direct links to relevant settings. The email action opens a draft with the app name, version and localized subject. Keep the body empty and offer the support address for copying even without a configured mail app.
 
-[Web links](../Apps/Shared/KakaWebLinks.swift) open in the current window’s Safari view controller on iPhone and iPad, including links inside sheets. Close the browser when the scene becomes inactive or locks. Mac uses the system browser. Leave email, App Store and subscription links to their system handlers.
+[Web links](../Apps/Shared/KakaWebLinks.swift) open in the current window’s Safari view controller on iPhone and iPad, including links inside sheets. Close the browser when the scene enters the background or the app locks. Mac uses the system browser. Leave email, App Store and subscription links to their system handlers.
 
 ### App Store ratings
 
@@ -188,7 +188,7 @@ All windows share one [lock session](../Apps/Shared/KakaLockSession.swift). When
 
 Once enabled, require authentication on a cold launch, after manual locking, and when the background timeout expires. The default delay after leaving the app is five minutes. Available options are Immediately, 5 minutes, 10 minutes, 30 minutes, 1 hour, and Never. Never disables only the background timer. Retain the prototype’s one- and 15-minute settings until the user changes them.
 
-On iOS and iPadOS, obscure the app switcher preview when the privacy cover or App Lock is enabled. On Mac, omit the branded overlay when the app loses focus. Keep the timer running and lock all windows when it expires. Pass URLs from Finder or Files to the document handler only after successful authentication. Authenticate before changing the passcode, disabling protection, changing the timeout, or toggling biometrics in Settings.
+On iOS and iPadOS, show the privacy cover when the scene enters the background if the cover or App Lock is enabled. Keep the foreground visible during temporary interruptions such as Face ID, a purchase or Notification Center. On Mac, omit the branded overlay when the app loses focus. Keep the timer running and lock all windows when it expires. Pass URLs from Finder or Files to the document handler only after successful authentication. Authenticate before changing the passcode, disabling protection, changing the timeout, or toggling biometrics in Settings.
 
 Use the [numeric keypad](../Apps/Shared/KakaLockScreen.swift) to set, confirm, enter, and reset the app passcode. Retain the UIKit app’s digits 0–9, backspace, and passcode dots. Accept mouse, touch, hardware number keys, and backspace. Advance automatically to confirmation or verification after the final digit. On the iOS unlock keypad, always show a biometric button beside zero, including on simulators. Use the Touch ID symbol on devices reporting a fingerprint sensor and Face ID otherwise. If unavailable or disabled, explain how to proceed after a tap and keep the keypad active. Only show passcode recovery after enrollment.
 

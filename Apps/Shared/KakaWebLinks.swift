@@ -15,7 +15,7 @@ struct KakaWebLinks: ViewModifier {
             .environment(\.openURL, OpenURLAction { url in
                 browser.open(url, in: nav.hostWindow)
             })
-            .onChange(of: phase != .active || session.hidden || session.screen != .open) { hidden in
+            .onChange(of: phase == .background || session.hidden || session.screen != .open) { hidden in
                 // Safari sits above the SwiftUI privacy cover. Reveal that cover before the snapshot.
                 if hidden { browser.close() }
             }

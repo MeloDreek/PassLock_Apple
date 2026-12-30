@@ -184,7 +184,9 @@ struct KakaPrivacyCover: View {
     @Environment(\.scenePhase) private var phase
     @AppStorage("PassLock.v3.privacyCover") private var privacyCover = true
     var body: some View {
-        if (phase != .active || session.hidden) && (privacyCover || session.enabled) {
+        // Face ID, purchases and Notification Center can all make a foreground scene inactive.
+        // After a real background transition, keep the cover until resume() checks App Lock.
+        if (phase == .background || session.hidden) && (privacyCover || session.enabled) {
             // Present the complete launch artwork immediately for the app switcher snapshot.
             GeometryReader { area in
                 KakaLaunchArtwork(side: min(312, area.size.width, area.size.height))

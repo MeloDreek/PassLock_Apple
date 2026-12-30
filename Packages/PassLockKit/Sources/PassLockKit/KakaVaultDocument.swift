@@ -24,6 +24,22 @@ public enum KakaKind: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
     public var hasPassword: Bool { fields.contains(.password) }
+    public var supportsPasswordAutoFill: Bool { self == .login || self == .email }
+
+    /// Template fields in addition to the title. Notes and photos have dedicated controls.
+    public var requiredEditorFields: [KakaField] {
+        switch self {
+        case .login: return [.username, .password]
+        case .password: return [.password]
+        case .note, .photos: return []
+        case .card, .identity, .bank, .passport, .membership: return [.number]
+        case .wifi: return [.ssid, .password]
+        case .email: return [.email, .password]
+        case .license: return [.licenseKey]
+        case .server: return [.host]
+        case .api: return [.token]
+        }
+    }
 }
 
 public enum KakaField: String, Codable, Identifiable, Sendable {
@@ -152,6 +168,17 @@ public struct KakaItem: Identifiable, Codable, Equatable, Sendable {
         }
     }
 
+    /// Apply only to user edits. Older vaults and imports can contain incomplete records.
+    public var hasRequiredEditorContent: Bool {
+        func hasContent(_ value: String) -> Bool { value.contains { !$0.isWhitespace } }
+        guard hasContent(title) else { return false }
+        switch kind {
+        case .note: return hasContent(note)
+        case .photos: return !attachments.isEmpty
+        default: return kind.requiredEditorFields.allSatisfy { hasContent(self[$0]) }
+        }
+    }
+
     public var account: String { self[kind == .email ? .email : .username] }
     public var site: String { websites.first?.url ?? "" }
     public var currentPassword: KakaPassword? {
@@ -265,7 +292,7 @@ public struct KakaVaultDocument: Codable, Equatable, Sendable {
     /// The provider can only access the current, website-scoped credentials in this projection.
     public var autoFillEntries: [KakaFillEntry] {
         items.compactMap { item in
-            guard item.kind == .login || item.kind == .email,
+            guard item.kind.supportsPasswordAutoFill,
                   !item.account.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                   let current = item.currentPassword, !current.password.isEmpty else { return nil }
             let hosts = item.websiteHosts

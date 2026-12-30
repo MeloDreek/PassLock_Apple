@@ -590,13 +590,8 @@ final class KakaNavigator: ObservableObject {
     }
 
     var canSaveItem: Bool {
-        guard page.isEditor, (page != .newItem || showingAdd), !saving, attachmentImportID == nil,
-              !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
-        switch draft.kind {
-        case .photos: return !draft.attachments.isEmpty
-        case .password: return !draft.password.isEmpty
-        default: return true
-        }
+        page.isEditor && (page != .newItem || showingAdd) && !saving &&
+            attachmentImportID == nil && draft.hasRequiredEditorContent
     }
 
     func saveItem() {

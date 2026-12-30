@@ -81,7 +81,9 @@ Select the vault filename or open **Settings → Manage Vaults**. Switch vaults,
 
 ### Save and edit items
 
-Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and enter a title. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. To save a password or PIN by itself, choose **Login** and leave the username blank. Existing **Standalone Password** items remain editable. Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes. Adding photos requires Pro, with up to 12 photos per item. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
+Choose **Add Item** in an empty vault or **+** in the vault toolbar. Select a template and fill in the fields marked with an asterisk. **Login** requires a title, username and password. Add a website if you want Password AutoFill to suggest the login. Choose **Back** to discard the draft and pick another template. Saving closes the sheet and returns you to the page you started from. You can still edit existing **Standalone Password** items.
+
+Choose **Private Photos** for one or more related images, such as scans of a contract. The vault stores a copy of each image and leaves the original in place. Every item can include notes. Adding photos requires Pro, with up to 12 photos per item. Each photo may be up to 8 MiB. The complete file, including format overhead, must fit within 64 MiB. Choose photos from Photos or Files. On macOS 12, use the file picker.
 
 Select **Username** or **Email address** to see up to three [frequently used entries](Packages/PassLockKit/Sources/PassLockKit/KakaUsernameSuggestions.swift) from the current vault. Email fields suggest saved addresses, including usernames that look like email addresses. Type to narrow the list, then choose an entry to fill the field. PassLock keeps these suggestions in memory while you edit.
 

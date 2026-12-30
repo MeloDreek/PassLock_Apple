@@ -175,6 +175,21 @@ private struct KakaPasswordHistoryArt: View {
     }
 }
 
+private struct KakaEditorLabel: View {
+    let title: String
+    let required: Bool
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(title)
+            if required {
+                Text(verbatim: "*").fontWeight(.bold).foregroundColor(KakaTheme.red)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+}
+
 struct KakaDetailPages: View {
     @Environment(\.kakaSpacious) private var spacious
     let page: KakaPage
@@ -512,13 +527,24 @@ struct KakaDetailPages: View {
             }
         }
         if kind.fields.contains(.website) {
-            KakaWebsiteEditor(websites: $nav.draft.websites)
+            VStack(alignment: .leading, spacing: 6) {
+                KakaWebsiteEditor(websites: $nav.draft.websites)
+                if kind.supportsPasswordAutoFill {
+                    Text(KakaL("建议填写网址。密码自动填充需要网址来匹配登录项。",
+                               "Add a website so Password AutoFill can match this login."))
+                        .font(.footnote).foregroundColor(KakaTheme.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 16)
+                        .accessibilityIdentifier("item.website.footer")
+                }
+            }
         }
         if kind == .photos { photoEditor }
         KakaPanel {
             VStack(alignment: .leading, spacing: 8) {
                 let label = kind == .note ? KakaL("正文", "Note text") : KakaL("备注", "Notes")
-                Text(label).font(.subheadline).foregroundColor(KakaTheme.secondary)
+                KakaEditorLabel(title: label, required: kind == .note)
+                    .font(.subheadline).foregroundColor(KakaTheme.secondary)
                 Group {
                     if #available(iOS 16, macOS 13, *) {
                         TextEditor(text: $nav.draft.note).scrollContentBackground(.hidden)
@@ -527,6 +553,7 @@ struct KakaDetailPages: View {
                 .disableAutocorrection(true)
                 .font(.body).frame(minHeight: kind == .note ? 160 : 44)
                 .accessibilityLabel(Text(label)).accessibilityIdentifier("item.note")
+                .accessibilityHint(Text(kind == .note ? KakaL("必填", "Required") : ""))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             }.padding(.horizontal, 16).padding(.vertical, 10)
         }
@@ -540,11 +567,12 @@ struct KakaDetailPages: View {
 
     private func entry(_ label: String, text: Binding<String>, field: KakaField? = nil) -> some View {
         let secret = field?.isSecret == true
-        let required = field == nil || (field == .password && nav.draft.kind == .password)
+        let required = field.map { nav.draft.kind.requiredEditorFields.contains($0) } ?? true
         let prompt = required ? KakaL("必填", "Required") : KakaL("选填", "Optional")
         return HStack(spacing: 4) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(label).font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
+                KakaEditorLabel(title: label, required: required)
+                    .font(.subheadline.weight(.medium)).foregroundColor(KakaTheme.secondary)
                 Group {
                     if let field, field == .username || field == .email {
                         KakaAccountField(source: field, prompt: prompt, text: text)
@@ -558,6 +586,7 @@ struct KakaDetailPages: View {
                             }
                         }
                         .accessibilityLabel(Text(label))
+                        .accessibilityHint(Text(prompt))
                         .accessibilityIdentifier(field.map { "item.field." + $0.rawValue } ?? "item.title")
                     }
                 }
@@ -605,6 +634,7 @@ private struct KakaAccountField: View {
     private var field: some View {
         TextField(prompt, text: $text)
             .accessibilityLabel(Text(source.title))
+            .accessibilityHint(Text(prompt))
             .accessibilityIdentifier("item.field." + source.rawValue)
     }
 
@@ -891,20 +921,23 @@ private struct KakaPhotosPanel: View {
                 #endif
         }
         .onChange(of: scene) { phase in
-            if phase != .active {
-                preview = nil
-                #if os(iOS)
-                lift = nil
-                #endif
-            }
+            #if os(iOS)
+            if phase == .background { preview = nil }
+            if phase != .active { lift = nil }
+            #else
+            if phase != .active { preview = nil }
+            #endif
         }
     }
+
+    private var photosRequired: Bool { editable && nav.draft.kind == .photos }
 
     private var heading: some View {
         HStack(spacing: 10) {
             KakaGlyph("photo.on.rectangle", color: KakaKind.photos.tint, size: 34)
             VStack(alignment: .leading, spacing: 4) {
-                Text(KakaL("图片附件", "Photos")).font(.body.weight(.medium))
+                KakaEditorLabel(title: KakaL("图片附件", "Photos"), required: photosRequired)
+                    .font(.body.weight(.medium))
                 if editable {
                     Text(limitHint).font(.footnote).foregroundColor(KakaTheme.secondary)
                 }
@@ -1066,11 +1099,15 @@ private struct KakaPhotosPanel: View {
         return KakaL("最多 12 张，每张不超过 8 MB。", "Up to 12 photos, 8 MB each.")
     }
 
+    private var attachmentHint: String {
+        photosRequired ? KakaL("必填", "Required") + ". " + limitHint : limitHint
+    }
+
     @ViewBuilder private var pickerMenu: some View {
         #if os(macOS)
         // A native menu label would collapse the entire attachment row to one line.
         heading.accessibilityHidden(true).overlay {
-            KakaAttachmentMenu(count: attachments.count, maximum: limit, limit: limitHint,
+            KakaAttachmentMenu(count: attachments.count, maximum: limit, limit: attachmentHint,
                                photos: { pickingPhotos = true }, files: { pickingFiles = true })
         }
         #else
@@ -1094,7 +1131,7 @@ private struct KakaPhotosPanel: View {
     private var menu: some View {
         pickerMenu
         .disabled(importing || remaining <= 0)
-        .accessibilityHint(Text(limitHint))
+        .accessibilityHint(Text(attachmentHint))
         .fileImporter(isPresented: $pickingFiles, allowedContentTypes: [.image], allowsMultipleSelection: remaining > 1) { result in
             switch result {
             case .success(let urls):
