@@ -305,11 +305,9 @@ private struct KakaComponents: View {
                 KakaDivider()
                 component("RevenueCat", "5.91.0", "RevenueCat/purchases-ios", "bag.fill", .pink,
                           KakaL("购买与恢复", "Purchases and restores"), "Copyright (c) 2024 RevenueCat, Inc.")
-                #if os(macOS)
                 KakaDivider()
                 component("Kingfisher", "8.17.1", "onevcat/Kingfisher", "photo.fill", .blue,
-                          KakaL("图片加载", "Image loading"), "Copyright (c) 2019 Wei Wang")
-                #endif
+                          "macOS · " + KakaL("图片加载", "Image loading"), "Copyright (c) 2019 Wei Wang")
                 #if os(iOS)
                 Group {
                     KakaDivider()

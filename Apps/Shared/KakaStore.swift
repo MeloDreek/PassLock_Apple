@@ -117,7 +117,6 @@ final class KakaStore: ObservableObject {
                      ]))
     }
     #endif
-    private var requestedCatalog = false
     private var loadTask: Task<Void, Never>?
     private var nextRefresh = Date.distantPast
     private var expirationTask: Task<Void, Never>?
@@ -187,24 +186,27 @@ final class KakaStore: ObservableObject {
         }
         Task {
             for await _ in NotificationCenter.default.notifications(named: NSLocale.currentLocaleDidChangeNotification) {
-                if requestedCatalog { await invalidateCatalog() }
+                if locale != Self.currentLocale { await invalidateCatalog() }
             }
         }
         Task { await refreshAccess() }
+        // Start the request before any onboarding, lock or paywall view takes ownership
+        // of the screen. Every window and presentation shares the same task.
+        requestCatalog()
     }
 
     func resume() {
         guard started else { start(); return }
         Task {
             await refreshAccess()
-            guard requestedCatalog else { return }
-            if let loadTask { await loadTask.value }
+            let pending = loadTask
+            await pending?.value
             let current = await Storefront.current?.id
             if storefrontID != current || locale != Self.currentLocale {
                 await invalidateCatalog()
             } else if nextRefresh <= Date() {
                 await load()
-            } else {
+            } else if pending == nil {
                 await refreshEligibility()
             }
         }
@@ -217,7 +219,7 @@ final class KakaStore: ObservableObject {
     }
 
     private func storefrontChanged(to id: String) async {
-        if requestedCatalog && (id != storefrontID || locale != Self.currentLocale) {
+        if id != storefrontID || locale != Self.currentLocale {
             await invalidateCatalog()
         }
         await refreshAccess()
@@ -235,12 +237,12 @@ final class KakaStore: ObservableObject {
 
     func load(force: Bool = false) async {
         start()
-        requestedCatalog = true
-        if let loadTask {
-            await loadTask.value
-            return
-        }
-        if !force && locale == Self.currentLocale && nextRefresh > Date() { return }
+        await requestCatalog(force: force)?.value
+    }
+
+    @discardableResult private func requestCatalog(force: Bool = false) -> Task<Void, Never>? {
+        if let loadTask { return loadTask }
+        if !force && locale == Self.currentLocale && nextRefresh > Date() { return nil }
 
         // A refreshed catalog may no longer include the old introductory offer.
         // Never carry trial messaging over to a replacement Product.
@@ -279,7 +281,7 @@ final class KakaStore: ObservableObject {
             loadTask = nil
         }
         loadTask = request
-        await request.value
+        return request
     }
 
     private func readLabels() {

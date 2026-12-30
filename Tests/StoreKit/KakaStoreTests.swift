@@ -76,8 +76,11 @@ final class KakaStoreTests: XCTestCase {
         }
 
         let store = KakaStore.shared
+        // Startup alone must prepare all three products and the trial, even before
+        // onboarding or a paywall has appeared. A second window shares this work.
         store.start()
-        await store.load()
+        XCTAssertTrue(store.isLoading)
+        store.start()
         try await waitFor { store.entitlementsReady && !store.isLoading }
         XCTAssertFalse(store.hasProAccess)
         XCTAssertEqual(store.trialDays, 3)
