@@ -2,6 +2,9 @@ import SwiftUI
 import PassLockKit
 #if os(macOS)
 import AppKit
+#elseif os(iOS)
+import IQKeyboardManagerSwift
+import IQKeyboardToolbarManager
 #endif
 
 @main
@@ -9,6 +12,12 @@ struct KakaPassLockApp: App {
     @Environment(\.scenePhase) private var phase
     #if os(macOS)
     @NSApplicationDelegateAdaptor(KakaMacLifecycle.self) private var lifecycle
+    #elseif os(iOS)
+    init() {
+        IQKeyboardManager.shared.isEnabled = true
+        IQKeyboardManager.shared.resignOnTouchOutside = true
+        IQKeyboardToolbarManager.shared.isEnabled = true
+    }
     #endif
     var body: some Scene {
         WindowGroup {

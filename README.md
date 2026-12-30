@@ -166,7 +166,7 @@ Compact layouts have four tabs. The vault’s dice button opens the [password ge
 
 Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list. macOS handles navigation gestures.
 
-The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
+On Mac, click a vault’s full path to select its file in Finder without switching vaults. The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 
 | Action | Shortcut |
 | --- | --- |
@@ -191,7 +191,7 @@ Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product name
 - [Shared UI](Apps/Shared/KakaPassLockApp.swift) contains the app entry point. Project-owned Swift types and source files use the `Kaka` prefix. The Swift package manifest keeps its required name, `Package.swift`.
 - [PassLockKit](Packages/PassLockKit/Sources/PassLockKit) contains the [file store](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift), [AES-256-GCM archive](Packages/PassLockKit/Sources/PassLockKit/KakaVaultArchive.swift), import logic and legacy reader. The filename, format version, vault identifier and length remain visible. Saving the first item upgrades an older 3.0 empty vault while preserving its UUID.
 - [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The [host adapters and preview](Apps/Shared/LegacyMigration) call the [isolated migration code](Packages/PassLockKit/Sources/PassLockKit/LegacyMigration). The credential provider has no cloud entitlement. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
-- The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Each host starts a StoreKit transaction listener at launch. RevenueCat remains uninitialized.
+- The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The iOS app also links IQKeyboardManagerSwift 8.0.3 and IQKeyboardToolbarManager 1.1.6. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Each host starts a StoreKit transaction listener at launch. RevenueCat remains uninitialized.
 - The apps and AutoFill extensions share a [string catalog](Apps/Shared/Localizable.xcstrings) covering 55 language and region variants. The [localized app name](Apps/Shared/InfoPlist.xcstrings) is 密码卫士 in Simplified Chinese and PassLock elsewhere. Store metadata is maintained separately.
 
 ## Documentation and support

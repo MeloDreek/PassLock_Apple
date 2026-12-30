@@ -147,6 +147,7 @@ private struct KakaAddItemSheet: View {
             .frame(minWidth: min(500, width), idealWidth: width, maxWidth: width,
                    minHeight: 460, idealHeight: 660)
             .background(KakaMenuAnchor(navigator: nav).frame(width: 0, height: 0))
+            .modifier(KakaAddSheetActions())
             #endif
             .tint(nav.theme.accent)
             .disabled(nav.saving)
@@ -160,6 +161,51 @@ private struct KakaAddItemSheet: View {
             .kakaAppearance()
     }
 }
+
+#if os(macOS)
+/// A sheet has a native stack title and Back button, but no window toolbar.
+/// Keep the actions beside the title instead of in the dialog button row.
+private struct KakaAddSheetActions: ViewModifier {
+    @EnvironmentObject private var nav: KakaNavigator
+
+    func body(content: Content) -> some View {
+        if #available(macOS 13, *) {
+            content.overlay(alignment: .top) { actions }
+        } else {
+            content.safeAreaInset(edge: .top, spacing: 0) {
+                actions.overlay(Text(nav.page.title).font(.headline))
+            }
+        }
+    }
+
+    private var actions: some View {
+        HStack {
+            if nav.page == .add {
+                Button(action: nav.back) {
+                    Label(KakaL("关闭", "Close"), systemImage: "xmark")
+                        .labelStyle(.iconOnly)
+                        .frame(width: 28, height: 28)
+                        .background(.primary.opacity(0.09), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .keyboardShortcut(.cancelAction)
+                .help(KakaL("关闭", "Close"))
+                .accessibilityIdentifier("document.cancel")
+            } else if #unavailable(macOS 13) {
+                Button(action: nav.back) {
+                    Label(KakaL("返回", "Back"), systemImage: "chevron.backward").labelStyle(.iconOnly)
+                }
+            }
+            Spacer()
+            if nav.page == .newItem {
+                KakaSaveItemButton().buttonStyle(.borderedProminent)
+            }
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 48)
+    }
+}
+#endif
 
 /// Present from the topmost sheet so trying Pro never closes an unsaved draft.
 private struct KakaOfferPresenter: ViewModifier {
@@ -198,6 +244,7 @@ private struct KakaPresentedFlow: View {
 }
 
 private struct KakaStack: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let root: KakaPage
     @Binding var path: [KakaPage]
     var embedded = false
@@ -210,6 +257,10 @@ private struct KakaStack: View {
                         KakaScreen(route: route, root: false)
                     }
             }
+            #if os(macOS)
+            // Keep the native stack in charge of the transition, including system Back.
+            .animation(reduceMotion ? nil : .default, value: path)
+            #endif
         } else {
             #if os(iOS)
             KakaLegacyNavigation(root: root, path: $path, embedded: embedded)
@@ -499,14 +550,21 @@ struct KakaScreen: View {
         }
     }
 
-    private var editor: some View {
-        page.kakaNavigationBackButtonHidden(nav.saving)
-            .toolbar {
-                // macOS sheets render confirmation actions in their native button row.
-                ToolbarItem(placement: route == .newItem ? .confirmationAction : .primaryAction) {
-                    KakaSaveItemButton()
-                }
+    @ViewBuilder private var editor: some View {
+        let editor = page.kakaNavigationBackButtonHidden(nav.saving)
+        #if os(macOS)
+        if route == .newItem {
+            editor
+        } else {
+            editor.toolbar { ToolbarItem(placement: .primaryAction) { KakaSaveItemButton() } }
+        }
+        #else
+        editor.toolbar {
+            ToolbarItem(placement: route == .newItem ? .confirmationAction : .primaryAction) {
+                KakaSaveItemButton()
             }
+        }
+        #endif
     }
 
     private var scrollBody: some View {
@@ -532,22 +590,14 @@ struct KakaScreen: View {
         Group {
             if route == .add {
                 KakaAddItemList()
+                    #if os(iOS)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            #if os(macOS)
-                            Button(action: nav.back) {
-                                Label(KakaL("关闭", "Close"), systemImage: "xmark")
-                                    .labelStyle(.iconOnly)
-                            }
-                            .keyboardShortcut(.cancelAction)
-                            .help(KakaL("关闭", "Close"))
-                            .accessibilityIdentifier("document.cancel")
-                            #else
                             Button(KakaL("取消", "Cancel"), action: nav.back)
                                 .accessibilityIdentifier("document.cancel")
-                            #endif
                         }
                     }
+                    #endif
             } else if route == .passwordImport {
                 KakaPasswordImport()
             } else if route == .generator {

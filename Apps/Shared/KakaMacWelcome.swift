@@ -154,18 +154,20 @@ struct KakaMacWelcome: View {
         let list = List(nav.recentVaults, id: \.self, selection: $selection) { name in
             let location = nav.library.location(name)
             let filename = name + KakaVaultStore.suffix
-            let folder = (location as NSString).deletingLastPathComponent
             HStack {
                 Image(nsImage: Self.documentIcon)
                     .resizable().scaledToFit().frame(width: 44, height: 44)
                     .accessibilityHidden(true)
-                VStack(alignment: .leading) {
+                    .onTapGesture(count: 2) { nav.openVault(name) }
+                VStack(alignment: .leading, spacing: 3) {
                     Text(verbatim: filename).font(.headline)
-                    Text(verbatim: folder)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .lineLimit(1).truncationMode(.middle)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture(count: 2) { nav.openVault(name) }
+                    KakaVaultPath(name: name)
                 }
-                .lineLimit(1).truncationMode(.middle)
+                .padding(.vertical, 6)
                 Spacer(minLength: 0)
                 Button { nav.openVault(name) } label: {
                     Image(systemName: "arrow.right.circle").font(.title3)
@@ -176,7 +178,6 @@ struct KakaMacWelcome: View {
             .frame(minHeight: 58)
             .contentShape(Rectangle())
             .help(Text(verbatim: location))
-            .simultaneousGesture(TapGesture(count: 2).onEnded { nav.openVault(name) })
             .contextMenu { recentActions(for: name) }
             .tag(name)
         }

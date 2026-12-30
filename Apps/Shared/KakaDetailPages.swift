@@ -63,16 +63,16 @@ struct KakaAddItemList: View {
             templates(KakaL("常用", "Essentials"), [.login, .note, .card, .wifi, .photos])
             templates(KakaL("身份与财务", "Identity & finances"), [.identity, .passport, .bank, .membership])
             templates(KakaL("账户与技术", "Accounts & technology"), [.email, .license, .server, .api])
-            Section(KakaPage.passwordImport.title) {
+            group(KakaPage.passwordImport.title) {
                 KakaRow(KakaL("从 .passlock 导入", "Import from .passlock"),
                         leading: KakaMark(size: 31), action: nav.chooseVaultFile)
-                    .listRow(first: true)
+                    .listRow()
                     .accessibilityIdentifier("item.import.passlock")
                 ForEach(KakaImportSource.allCases) { source in
                     KakaRow(source.title, leading: KakaServiceLogo(id: source.logoID, size: 31)) {
                         source.open(in: nav)
                     }
-                    .listRow(last: source == KakaImportSource.allCases.last)
+                    .listRow(divider: true)
                     .accessibilityIdentifier("item.import." + source.rawValue)
                 }
             }
@@ -81,14 +81,27 @@ struct KakaAddItemList: View {
         .tint(KakaTheme.tint)
     }
 
-    private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
+    private func group<Rows: View>(_ title: String, @ViewBuilder rows: @escaping () -> Rows) -> some View {
         Section(title) {
+            #if os(macOS)
+            KakaPanel(content: rows)
+                .foregroundColor(KakaTheme.primary)
+                .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 10, trailing: 12))
+                .kakaPlainListRow()
+            #else
+            rows()
+            #endif
+        }
+    }
+
+    private func templates(_ title: String, _ kinds: [KakaKind]) -> some View {
+        group(title) {
             ForEach(kinds) { kind in
                 KakaRow(kind.title, icon: kind.symbol, color: kind.tint,
                         value: nav.requiresProToCreate(kind) ? "Pro" : "", detail: kind.summary) {
                     nav.beginNew(kind)
                 }
-                .listRow(first: kind == kinds.first, last: kind == kinds.last)
+                .listRow(divider: kind != kinds.first)
                 .accessibilityIdentifier("item.new." + kind.rawValue)
             }
         }

@@ -302,6 +302,12 @@ private struct KakaComponents: View {
                 component("SwiftCSV", "0.10.0", "tablecells", .teal,
                           KakaL("CSV 文件解析", "CSV parsing"),
                           "Copyright (c) 2014 Naoto Kaneko.\nCopyright (c) 2019 SwiftCSV Contributors.")
+                #if os(iOS)
+                KakaDivider()
+                component("IQKeyboardManagerSwift", "8.0.3", "keyboard", .indigo,
+                          "IQKeyboardToolbarManager · IQKeyboardToolbar · IQKeyboardReturnManager · IQKeyboardCore · IQKeyboardNotification · IQTextInputViewNotification · IQTextView",
+                          "Copyright (c) 2013-2023 Iftekhar Qurashi\nCopyright (c) 2024 Mohd Iftekhar Qurashi\nCopyright (c) 2024 hackiftekhar <ideviftekhar@gmail.com>")
+                #endif
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text(verbatim: "MIT License").font(.footnote.bold())

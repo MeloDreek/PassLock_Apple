@@ -307,15 +307,16 @@ struct KakaRow<Leading: View>: View {
             Button(action: action) { label }.buttonStyle(KakaPressStyle(pressedScale: 0.99))
         } else { label }
     }
-    @ViewBuilder func listRow(first: Bool = false, last: Bool = false) -> some View {
-        let row = Button(action: { action?() }) {
-            content.foregroundColor(KakaTheme.primary)
-                #if os(macOS)
-                .padding(8)
-                #endif
-                .contentShape(Rectangle())
+    @ViewBuilder func listRow(divider: Bool = false) -> some View {
+        #if os(macOS)
+        if divider { KakaDivider() }
+        self
+        #else
+        Button(action: { action?() }) {
+            content.foregroundColor(KakaTheme.primary).contentShape(Rectangle())
         }
-        row.kakaGroupedRow(first: first, last: last)
+        .kakaGroupedRow()
+        #endif
     }
     private var content: some View {
         HStack(spacing: 12) {

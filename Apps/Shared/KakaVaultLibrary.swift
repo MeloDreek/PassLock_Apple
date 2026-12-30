@@ -83,11 +83,6 @@ final class KakaVaultLibrary {
     }
 
     #if os(macOS)
-    func folderLabel(for name: String) -> String {
-        guard let url = external.url(for: name) else { return KakaL("本地存储", "On device") }
-        return url.deletingLastPathComponent().path
-    }
-
     private func recentID(_ name: String) -> String {
         external.bookmarkID(for: name) ?? name + KakaVaultStore.suffix
     }
@@ -98,7 +93,9 @@ final class KakaVaultLibrary {
     }
 
     @MainActor func showInFinder(_ name: String) throws {
-        try checkRecent(name)
+        try checkStorage()
+        // Removing a vault from Recents doesn't remove it from Manage Vaults.
+        guard names.contains(name) else { throw KakaVaultError.unavailable }
         try external.showInFinder(name, legacyDirectory: directory)
     }
 

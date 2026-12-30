@@ -50,6 +50,8 @@
 		6AEE6E0E50A4BADCB3B20392 /* KakaDesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA132106FC30F52A9C6E6AE1 /* KakaDesignSystem.swift */; };
 		6FF81E3FBAD84029C1139E19 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 510C94B0773B09AE1ED6C654 /* Foundation.framework */; };
 		7F350BB3B0741CE537F38B55 /* SwiftCSV in Frameworks */ = {isa = PBXBuildFile; productRef = 7D53EAD7DC506BB5E85331D9 /* SwiftCSV */; };
+		74A32D1BAF29362928144411 /* IQKeyboardToolbarManager in Frameworks */ = {isa = PBXBuildFile; productRef = 74A32D1BAF29362928144412 /* IQKeyboardToolbarManager */; };
+		74A32D1BAF29362928144401 /* IQKeyboardManagerSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 74A32D1BAF29362928144402 /* IQKeyboardManagerSwift */; };
 		83CFCE0EA2E326990D91AA96 /* legacy-aes256.key in Resources */ = {isa = PBXBuildFile; fileRef = A48C7D871CBFA4CC2151FD82 /* legacy-aes256.key */; };
 		86897518ABEFF046995635D0 /* KakaMacWelcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E49985C71307BB0A1ADCCEC /* KakaMacWelcome.swift */; };
 		8FE6A4AAA0F3B3D261877AF7 /* KakaPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7577E34879EB1188E15FEEB2 /* KakaPaywall.swift */; };
@@ -181,6 +183,8 @@
 				98FB959FB795AF2045151ADC /* RevenueCat in Frameworks */,
 				17E2073112774AFFE7E7B3E7 /* Kingfisher in Frameworks */,
 				7F350BB3B0741CE537F38B55 /* SwiftCSV in Frameworks */,
+				74A32D1BAF29362928144411 /* IQKeyboardToolbarManager in Frameworks */,
+				74A32D1BAF29362928144401 /* IQKeyboardManagerSwift in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,6 +346,8 @@
 				6B0016F1F7545D63EE61F185 /* RevenueCat */,
 				014A8C39CA500859DD6871B9 /* Kingfisher */,
 				7D53EAD7DC506BB5E85331D9 /* SwiftCSV */,
+				74A32D1BAF29362928144412 /* IQKeyboardToolbarManager */,
+				74A32D1BAF29362928144402 /* IQKeyboardManagerSwift */,
 			);
 			productName = PassLock;
 			productReference = B10BFA716B984950132C9D57 /* PassLock.app */;
@@ -445,6 +451,8 @@
 				C04502EDF91D0A2CC5132BA2 /* XCRemoteSwiftPackageReference "purchases-ios" */,
 				667638AC152D8F2048FAF1A5 /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */,
+				74A32D1BAF29362928144413 /* XCRemoteSwiftPackageReference "IQKeyboardToolbarManager" */,
+				74A32D1BAF29362928144403 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */,
 			);
 			productRefGroup = C5E986A8F8CD3384B20EB109 /* Products */;
 			projectDirPath = "";
@@ -853,6 +861,22 @@
 				version = 0.10.0;
 			};
 		};
+		74A32D1BAF29362928144413 /* XCRemoteSwiftPackageReference "IQKeyboardToolbarManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardToolbarManager.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.1.6;
+			};
+		};
+		74A32D1BAF29362928144403 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hackiftekhar/IQKeyboardManager.git";
+			requirement = {
+				kind = exactVersion;
+				version = 8.0.3;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -885,6 +909,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E16546BDF15FB62ED9EC56A3 /* XCRemoteSwiftPackageReference "SwiftCSV" */;
 			productName = SwiftCSV;
+		};
+		74A32D1BAF29362928144412 /* IQKeyboardToolbarManager */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74A32D1BAF29362928144413 /* XCRemoteSwiftPackageReference "IQKeyboardToolbarManager" */;
+			productName = IQKeyboardToolbarManager;
+		};
+		74A32D1BAF29362928144402 /* IQKeyboardManagerSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 74A32D1BAF29362928144403 /* XCRemoteSwiftPackageReference "IQKeyboardManager" */;
+			productName = IQKeyboardManagerSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

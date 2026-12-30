@@ -3,6 +3,36 @@ import PassLockKit
 import UniformTypeIdentifiers
 #if os(macOS)
 import AppKit
+
+struct KakaVaultPath: View {
+    @EnvironmentObject private var nav: KakaNavigator
+    let name: String
+    @State private var hovered = false
+
+    var body: some View {
+        let path = nav.library.location(name)
+        let reveal = KakaL("在访达中显示", "Show in Finder")
+        Button {
+            do { try nav.library.showInFinder(name) }
+            catch { nav.fileError = KakaVaultLibrary.explanation(error) }
+        } label: {
+            Text(verbatim: path)
+                .underline(hovered)
+                .font(.subheadline)
+                .multilineTextAlignment(.leading)
+                .lineLimit(nil).fixedSize(horizontal: false, vertical: true)
+                .environment(\.layoutDirection, .leftToRight)
+                .foregroundColor(hovered ? KakaTheme.tint : KakaTheme.secondary)
+                .padding(.vertical, 2)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovered = $0 }
+        .help(reveal)
+        .accessibilityLabel(Text(verbatim: reveal + " · " + path))
+        .accessibilityIdentifier("vault.showInFinder")
+    }
+}
 #endif
 
 struct KakaVaultPages: View {
@@ -97,6 +127,9 @@ struct KakaVaultPages: View {
             .accessibilityIdentifier("vault.empty.add")
             .padding(.top, 30)
             KakaLegacyLink().padding(.top, 10)
+            #if os(macOS)
+            if !nav.vaultName.isEmpty { KakaVaultPath(name: nav.vaultName).padding(.top, 12) }
+            #endif
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, 20)
@@ -174,6 +207,13 @@ private struct KakaVaultList: View {
                 controls(count: items.count)
             }
             if !searching {
+                #if os(macOS)
+                if !nav.vaultName.isEmpty {
+                    KakaVaultPath(name: nav.vaultName)
+                        .frame(maxWidth: .infinity)
+                        .kakaPlainListRow()
+                }
+                #endif
                 KakaLegacyLink()
                     .frame(maxWidth: .infinity)
                     .background(clearFilterArea)
@@ -568,11 +608,11 @@ private struct KakaVaultDirectory: View {
         let active = nav.vaultName == name
         let filename = name + KakaVaultStore.suffix
         return HStack(spacing: 0) {
-            Button { nav.openVault(name) } label: {
-                HStack(spacing: 12) {
-                    KakaGlyph(active ? "lock.shield.fill" : "lock.shield", color: KakaTheme.tint)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 0) {
+                Button { nav.openVault(name) } label: {
+                    HStack(spacing: 12) {
+                        KakaGlyph(active ? "lock.shield.fill" : "lock.shield", color: KakaTheme.tint)
+                            .accessibilityHidden(true)
                         HStack(spacing: 6) {
                             Text(verbatim: filename)
                                 .font(.body.weight(.semibold)).lineLimit(1).truncationMode(.middle)
@@ -581,25 +621,27 @@ private struct KakaVaultDirectory: View {
                                     .accessibilityLabel(Text(KakaL("置顶保险库", "Pin vault")))
                             }
                         }
-                        #if os(macOS)
-                        Text(verbatim: nav.library.folderLabel(for: name))
-                            .font(.subheadline).lineLimit(1).truncationMode(.middle)
-                            .foregroundColor(KakaTheme.secondary)
-                        #endif
+                        Spacer(minLength: 0)
+                        if active {
+                            Image(systemName: "checkmark.circle.fill").font(.title3)
+                                .foregroundColor(KakaTheme.tint).accessibilityLabel(Text(KakaL("当前使用", "Current")))
+                        }
                     }
-                    Spacer(minLength: 0)
-                    if active {
-                        Image(systemName: "checkmark.circle.fill").font(.title3)
-                            .foregroundColor(KakaTheme.tint).accessibilityLabel(Text(KakaL("当前使用", "Current")))
-                    }
+                    .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 8)
+                    #if os(iOS)
+                    .padding(.vertical, 6)
+                    #endif
+                    .contentShape(Rectangle())
                 }
-                .padding(.leading, 16).padding(.trailing, 8).padding(.vertical, 14)
-                .contentShape(Rectangle())
+                .buttonStyle(KakaPressStyle(pressedScale: 0.99))
+                .accessibilityAddTraits(active ? .isSelected : [])
+                .accessibilityHint(Text(KakaL("切换保险库", "Switch Vault")))
+                .help(Text(verbatim: nav.library.location(name)))
+                #if os(macOS)
+                KakaVaultPath(name: name)
+                    .padding(.leading, 64).padding(.bottom, 12)
+                #endif
             }
-            .buttonStyle(KakaPressStyle(pressedScale: 0.99))
-            .accessibilityAddTraits(active ? .isSelected : [])
-            .accessibilityHint(Text(KakaL("切换保险库", "Switch Vault")))
-            .help(Text(verbatim: nav.library.location(name)))
             Button {
                 nav.editingVault = name
                 nav.go(.renameVault)

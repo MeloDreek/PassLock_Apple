@@ -25,6 +25,7 @@ struct KakaLegacyPage: View {
     @State private var output: [String] = []
     @State private var message: String?
     @State private var pin = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step = KakaLegacyStep.sources
     @State private var operation: Task<Void, Never>?
     @State private var writing = false
@@ -39,6 +40,9 @@ struct KakaLegacyPage: View {
 
     var body: some View {
         navigation
+            #if os(macOS)
+            .animation(reduceMotion ? nil : .default, value: step)
+            #endif
             .tint(accent)
             .foregroundColor(KakaTheme.primary)
             .interactiveDismissDisabled(writing || (!output.isEmpty && nav.requiresName))

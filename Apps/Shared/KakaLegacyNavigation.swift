@@ -76,8 +76,8 @@ struct KakaMacDetailStack: View {
         KakaScreen(route: current, root: path.isEmpty)
             .id(current)
             .toolbar {
-                ToolbarItem(placement: root == .add ? .cancellationAction : .navigation) {
-                    if !path.isEmpty {
+                ToolbarItem(placement: .navigation) {
+                    if root != .add && !path.isEmpty {
                         Button {
                             if !path.isEmpty { path.removeLast() }
                         } label: {
