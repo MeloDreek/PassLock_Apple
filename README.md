@@ -114,7 +114,7 @@ The [local scanner](Packages/PassLockKit/Sources/PassLockKit/KakaPasswordCheck.s
 
 ### Export, import and merge
 
-1. Select the filename in the toolbar or open **Settings → Manage Vaults**. Select a row to switch vaults, the pencil to rename or pin one, or **+** to create a vault. To export without switching, choose the source under **Backups & New Devices**. Select **Back Up a Copy to iCloud** and choose a private folder in iCloud Drive in the system save panel. You can also choose another location. Check that the file appears on your other device before removing the original. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. The suggested filename includes the date and time so you can open the backup alongside the original. Export again after changes.
+1. Select the filename in the toolbar or open **Settings → Manage Vaults**. Select a row to switch vaults, the pencil to rename or pin one, or **+** to create a vault. To export without switching, choose the source under **Backups & New Devices**. Select **Back Up a Copy to iCloud** and choose a private folder in iCloud Drive in the system save panel. You can also choose another location. Check that the file appears on your other device before removing the original. The Mac menu bar also offers **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. The suggested filename includes the date and time so you can open the backup alongside the original. Export again after changes.
 2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+** and select **Import from .passlock** under **Import Passwords**. Changing the destination recalculates matches and clears previous decisions.
 3. Review new items, conflicts and duplicates. New items start selected. Exact duplicates are skipped. Conflicts start skipped. Keep both copies or merge when one matching record of the same type exists.
 4. Confirm any merges. Nonempty incoming fields take precedence. Notes, photos and password histories from both records are preserved. A replaced local password goes into history. Only the destination changes.
@@ -131,11 +131,11 @@ The [local preference store](Packages/PassLockKit/Sources/PassLockKit/KakaAppLoc
 
 ### Appearance and navigation
 
-Compact layouts have four tabs. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks.
+iPhone and iPad share four tabs. Each tab remembers its place as you switch tabs or resize the window. The vault’s dice button opens the [password generator](Apps/Shared/KakaGenerator.swift). Choose Random, Memorable or PIN. Numbers and symbols use different colors. Copying a password or inserting it in an item preserves the exact characters across line breaks.
 
 **Recently generated** lists only passwords you copied or used in the editor. PassLock masks them by default and keeps them in the device keychain for up to one month from their last use. You can clear the list at any time. Vault backups and AutoFill exclude this list.
 
-Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list.
+Mac uses a [two-column split view](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list.
 
 On Mac, click a vault’s full path to select its file in Finder without switching vaults. The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 

@@ -4,6 +4,7 @@ import AppKit
 #endif
 
 struct KakaIntroductionPager: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     @ObservedObject private var store = KakaStore.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -30,7 +31,7 @@ struct KakaIntroductionPager: View {
                     }
                 }
             footer
-                .frame(maxWidth: 410)
+                .frame(maxWidth: spacious ? 540 : 410)
                 .padding(.horizontal, 18).padding(.bottom, 10)
         }
         .background(KakaBackdrop())
@@ -114,6 +115,7 @@ extension KakaNavigator {
 /// Each slide scrolls vertically on small displays. Horizontal paging is owned
 /// by the platform's page container, including at the first and last page.
 private struct KakaIntroductionSlide: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     let page: KakaPage
 
@@ -124,7 +126,7 @@ private struct KakaIntroductionSlide: View {
             GeometryReader { geometry in
                 ScrollView {
                     KakaIntroduction(page: page)
-                        .frame(maxWidth: 490, minHeight: geometry.size.height)
+                        .frame(maxWidth: spacious ? 640 : 490, minHeight: geometry.size.height)
                         .padding(.horizontal, 18)
                         .frame(maxWidth: .infinity)
                         .foregroundColor(KakaTheme.primary)

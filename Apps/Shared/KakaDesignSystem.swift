@@ -106,8 +106,18 @@ struct KakaTheme {
     let accent = Self.tint
 }
 
+extension EnvironmentValues {
+    /// Use the available window size, including iPad multitasking and sheet presentations.
+    var kakaSpacious: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .regular && verticalSizeClass == .regular
+        #else
+        false
+        #endif
+    }
+}
+
 struct KakaBackdrop: View {
-    var column = false
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -115,14 +125,8 @@ struct KakaBackdrop: View {
         ZStack {
             KakaTheme.base
             #if os(macOS)
-            if column {
-                // The middle pane picks up only the faint edge of the light from the right.
-                LinearGradient(colors: [KakaTheme.tint.opacity(dark ? 0.055 : 0.025), .clear],
-                               startPoint: .top, endPoint: .bottom)
-            } else {
-                LinearGradient(colors: [dark ? KakaTheme.rgb(0x21184D) : KakaTheme.tint.opacity(0.075), .clear],
-                               startPoint: .topTrailing, endPoint: UnitPoint(x: 0.40, y: 0.66))
-            }
+            LinearGradient(colors: [dark ? KakaTheme.rgb(0x21184D) : KakaTheme.tint.opacity(0.075), .clear],
+                           startPoint: .topTrailing, endPoint: UnitPoint(x: 0.40, y: 0.66))
             #else
             LinearGradient(colors: dark
                            ? [KakaTheme.rgb(0x21194A), KakaTheme.rgb(0x181433), KakaTheme.base]

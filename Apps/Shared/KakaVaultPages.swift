@@ -38,7 +38,7 @@ struct KakaVaultPath: View {
 struct KakaVaultPages: View {
     @EnvironmentObject private var nav: KakaNavigator
     let page: KakaPage
-    var column = false
+    @Environment(\.kakaSpacious) private var spacious
     #if os(macOS)
     @FocusState private var searchFocused: Bool
     #else
@@ -69,7 +69,7 @@ struct KakaVaultPages: View {
 
     @ViewBuilder private var searchableList: some View {
         let prompt = Text(KakaL("搜索名称、类型或网站", "Search titles, categories or sites"))
-        let list = KakaVaultList(page: page, column: column)
+        let list = KakaVaultList(page: page)
         #if os(macOS)
         let searchable = list.searchable(text: $nav.query, placement: .toolbar, prompt: prompt)
         if #available(macOS 15, *) {
@@ -90,7 +90,6 @@ struct KakaVaultPages: View {
         #else
         let placement = SearchFieldPlacement.navigationBarDrawer(displayMode: .always)
         if #available(iOS 17, *), page == .search {
-            // The iPad sidebar also provides a direct entry into search.
             list.searchable(text: $nav.query, isPresented: $showingSearch, placement: placement, prompt: prompt)
                 .onAppear { if nav.query.isEmpty { showingSearch = true } }
         } else {
@@ -102,6 +101,8 @@ struct KakaVaultPages: View {
     private var empty: some View {
         VStack(spacing: 0) {
             KakaEmptyVaultArt()
+                .scaleEffect(spacious ? 1.32 : 1)
+                .padding(.vertical, spacious ? 34 : 0)
             Text(KakaL("还没有项目", "No items yet"))
                 .font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
@@ -110,7 +111,7 @@ struct KakaVaultPages: View {
                 .foregroundColor(KakaTheme.secondary)
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 350)
+                .frame(maxWidth: spacious ? 470 : 350)
                 .padding(.top, 10)
             Button { nav.go(.add) } label: {
                 Label(KakaPage.add.title, systemImage: "plus")
@@ -133,7 +134,7 @@ struct KakaVaultPages: View {
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, 20)
-        .frame(maxWidth: 460)
+        .frame(maxWidth: spacious ? 560 : 460)
         .frame(maxWidth: .infinity)
     }
 }
@@ -154,7 +155,7 @@ private struct KakaVaultList: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isSearching) private var isSearching
     let page: KakaPage
-    let column: Bool
+    @Environment(\.kakaSpacious) private var spacious
     @State private var sorting: KakaVaultOrder = .updated
 
     private var accent: Color { nav.theme.accent }
@@ -225,15 +226,6 @@ private struct KakaVaultList: View {
         .foregroundColor(KakaTheme.primary)
         .tint(accent)
         .background(clearFilterArea)
-        .onChange(of: column ? items.map(\.id) : []) { ids in
-            if column { nav.alignColumnSelection(with: ids) }
-        }
-        .onChange(of: nav.addPath.isEmpty) { closed in
-            if column && closed { nav.alignColumnSelection(with: items.map(\.id)) }
-        }
-        .onAppear {
-            if column { nav.alignColumnSelection(with: items.map(\.id)) }
-        }
     }
 
     private var recentSearches: some View {
@@ -394,14 +386,13 @@ private struct KakaVaultList: View {
     }
 
     private func row(_ item: KakaItem) -> some View {
-        let selected = column && nav.selected?.id == item.id
         let favorite = item.favorite ? KakaL("取消收藏", "Remove from Favorites") : KakaL("添加到收藏", "Add to Favorites")
         return Button {
             nav.rememberVaultSearch()
-            if column { nav.selectInColumn(item) } else { nav.select(item) }
+            nav.select(item)
         } label: {
             HStack(spacing: 12) {
-                KakaItemIcon(item: item, size: 41)
+                KakaItemIcon(item: item, size: 34)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 6) {
                         Text(verbatim: item.title).font(.body.weight(.semibold)).lineLimit(1)
@@ -425,14 +416,12 @@ private struct KakaVaultList: View {
                 Image(systemName: "chevron.forward").font(.caption.weight(.bold))
                     .foregroundColor(KakaTheme.muted).accessibilityHidden(true)
             }
-            .frame(minHeight: 50)
+            .frame(minHeight: spacious ? 58 : 50)
             #if os(macOS)
             .padding(.horizontal, 8).padding(.vertical, 6)
             #endif
             .contentShape(Rectangle())
-            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(selected ? accent.opacity(0.18) : .clear))
         }
-        .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("vault.item." + item.id.uuidString)
         .contextMenu {
             if !item.password.isEmpty {

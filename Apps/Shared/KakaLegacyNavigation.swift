@@ -16,19 +16,12 @@ extension View {
 struct KakaLegacyNavigation: View {
     let root: KakaPage
     @Binding var path: [KakaPage]
-    let embedded: Bool
 
     var body: some View {
-        if embedded {
-            firstScreen
-        } else {
-            NavigationView { firstScreen }
-                .navigationViewStyle(.stack)
+        NavigationView {
+            KakaLegacyLevel(route: root, prefix: [], path: $path).id(root)
         }
-    }
-
-    private var firstScreen: some View {
-        KakaLegacyLevel(route: root, prefix: [], path: $path).id(root)
+        .navigationViewStyle(.stack)
     }
 }
 

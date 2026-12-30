@@ -62,6 +62,7 @@ struct KakaProBenefit: Identifiable {
 }
 
 struct KakaPaywall: View {
+    @Environment(\.kakaSpacious) private var spacious
     let onboarding: Bool
     let dismiss: () -> Void
     @ObservedObject private var store = KakaStore.shared
@@ -122,7 +123,7 @@ struct KakaPaywall: View {
             ScrollView {
                 VStack(spacing: compact ? 20 : 26) {
                     VStack(spacing: 9) {
-                        KakaProIllustration(height: compact ? 112 : 148)
+                        KakaProIllustration(height: compact ? 112 : (spacious ? 204 : 148))
                             .padding(.bottom, compact ? 4 : 8)
                         Text(store.hasProAccess ? KakaL("已开通专业版", "PassLock Pro is active") : KakaPage.premium.title)
                             .font(.title.bold()).accessibilityAddTraits(.isHeader)
@@ -138,7 +139,7 @@ struct KakaPaywall: View {
                     information
                     links.foregroundColor(KakaTheme.secondary)
                 }
-                .frame(maxWidth: 560).padding(.horizontal, 16).padding(.bottom, 10)
+                .frame(maxWidth: spacious ? 680 : 560).padding(.horizontal, 16).padding(.bottom, 10)
                 .frame(maxWidth: .infinity)
             }
             .overlay(alignment: .top) { tools }
@@ -319,7 +320,7 @@ struct KakaPaywall: View {
                         .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .frame(maxWidth: 560).padding(.horizontal, 20).padding(.vertical, 12)
+            .frame(maxWidth: spacious ? 680 : 560).padding(.horizontal, 20).padding(.vertical, 12)
         }
         .background(KakaTheme.base.ignoresSafeArea(edges: .bottom))
     }

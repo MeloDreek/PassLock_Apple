@@ -136,15 +136,14 @@ final class KakaNavigator: ObservableObject {
     @Published var creatingFromWelcome = false
     var requiresName: Bool { section == .createVault }
     @Published private(set) var path: [KakaPage] = [.vault]
-    private var savedPaths: [KakaPage: [KakaPage]] = [:]
+    private var savedTabs: [KakaPage: (path: [KakaPage], selectedID: UUID?)] = [:]
     var section: KakaPage { path.first ?? .vault }
-    var tab: KakaPage { KakaPage.tabs.contains(section) ? section : .vault }
     private var hasEditor: Bool {
         addPath.contains(where: \.isEditor) || path.contains(where: \.isEditor)
-            || savedPaths.values.contains { $0.contains(where: \.isEditor) }
+            || savedTabs.values.contains { $0.path.contains(where: \.isEditor) }
     }
 
-    /// A window owns one draft. Switching iPhone tabs may hide its stack without closing it.
+    /// A window owns one draft. Switching tabs may hide its stack without closing it.
     private func canReplaceDraft() -> Bool {
         guard !saving else { return false }
         if hasEditor {
@@ -153,19 +152,19 @@ final class KakaNavigator: ObservableObject {
         }
         return true
     }
-    /// System stacks own Back, interactive pop and split-view restoration.
+    /// System stacks own Back and interactive pop. Each path includes its root.
     /// An inactive tab must never write its pop event into the visible tab.
-    func stack(for target: KakaPage, skipping count: Int = 1) -> Binding<[KakaPage]> {
+    func stack(for target: KakaPage) -> Binding<[KakaPage]> {
         Binding(get: {
-            let current = target == self.section ? self.path : self.savedPaths[target] ?? []
-            return Array(current.dropFirst(count))
+            let current = target == self.section ? self.path : self.savedTabs[target]?.path ?? []
+            return Array(current.dropFirst())
         }, set: { screens in
-            guard !self.saving, target == self.section, count <= self.path.count else { return }
-            let updated = Array(self.path.prefix(count)) + screens
+            guard !self.saving, target == self.section else { return }
+            let updated = [target] + screens
             if updated != self.path {
                 let leavingEditor = self.path.contains(where: \.isEditor) && !updated.contains(where: \.isEditor)
                 self.message = nil
-                self.path = updated.isEmpty ? [.vault] : updated
+                self.path = updated
                 if leavingEditor { self.clearDraft() }
             }
         })
@@ -186,9 +185,11 @@ final class KakaNavigator: ObservableObject {
 
     func activateTab(_ target: KakaPage) {
         guard !saving, target != section else { return }
-        savedPaths[section] = path
+        savedTabs[section] = (path, selectedID)
+        let returning = savedTabs.removeValue(forKey: target)
         message = nil
-        path = savedPaths.removeValue(forKey: target) ?? [target]
+        selectedID = returning?.selectedID
+        path = returning?.path ?? [target]
     }
 
     var page: KakaPage { addPath.last ?? path.last ?? .vault }
@@ -479,7 +480,7 @@ final class KakaNavigator: ObservableObject {
         presentedFlow = nil
         addPath.removeAll()
         showingAdd = false
-        savedPaths.removeAll()
+        savedTabs.removeAll()
         clearVaultSearch()
         filter = nil
         favoritesOnly = false
@@ -536,20 +537,6 @@ final class KakaNavigator: ObservableObject {
         guard canReplaceDraft() else { return }
         selectedID = item.id
         go(.record)
-    }
-
-    // Do not replace a visible editor or a password history page while filtering.
-    func alignColumnSelection(with ids: [UUID]) {
-        guard section == .vault, page == .vault || page == .record, !hasEditor, !saving else { return }
-        if let selectedID, ids.contains(selectedID) { return }
-        if selectedID != ids.first { selectedID = ids.first }
-    }
-
-    func selectInColumn(_ item: KakaItem) {
-        guard canReplaceDraft() else { return }
-        clearDraft()
-        selectedID = item.id
-        path = [.vault, .record]
     }
 
     func beginNew(_ kind: KakaKind) {
@@ -659,12 +646,12 @@ final class KakaNavigator: ObservableObject {
     }
 
     func deleteSelected() {
-        guard let id = selectedID else { return }
+        guard canReplaceDraft(), let id = selectedID else { return }
         commit({ try $0.remove(id) }) { [weak self] in
             guard let self = self else { return }
             self.selectedID = self.items.max { $0.updatedAt < $1.updatedAt }?.id
             self.clearDraft()
-            self.savedPaths.removeAll()
+            self.savedTabs.removeAll()
             self.path = [.vault]
         }
     }
@@ -673,7 +660,7 @@ final class KakaNavigator: ObservableObject {
         guard canReplaceDraft() else { return }
         message = nil
         query = ""
-        savedPaths.removeValue(forKey: target)
+        savedTabs.removeValue(forKey: target)
         path = [target]
     }
 

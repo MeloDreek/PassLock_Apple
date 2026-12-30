@@ -176,6 +176,7 @@ private struct KakaPasswordHistoryArt: View {
 }
 
 struct KakaDetailPages: View {
+    @Environment(\.kakaSpacious) private var spacious
     let page: KakaPage
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.scenePhase) private var scenePhase
@@ -243,13 +244,14 @@ struct KakaDetailPages: View {
     }
 
     private func detailHeader(_ item: KakaItem) -> some View {
-        VStack(spacing: 9) {
+        let size: CGFloat = spacious ? 84 : 62
+        return VStack(spacing: spacious ? 13 : 9) {
             if item.kind == .login || !item.websiteHosts.isEmpty {
-                KakaItemIcon(item: item, size: 62)
+                KakaItemIcon(item: item, size: size)
             } else {
-                badge(item.kind, size: 62)
+                badge(item.kind, size: size)
             }
-            Text(verbatim: item.title).font(.title2.bold())
+            Text(verbatim: item.title).font(spacious ? .title.bold() : .title2.bold())
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text(item.kind.title + "  ·  " + nav.vaultName + KakaVaultStore.suffix)
@@ -257,7 +259,7 @@ struct KakaDetailPages: View {
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 6)
+        .padding(.vertical, spacious ? 18 : 6)
     }
 
     private func detail(_ item: KakaItem) -> some View {

@@ -2,9 +2,10 @@ import SwiftUI
 import PassLockKit
 
 struct KakaVaultNameForm: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     var editing = false
-    private let formWidth: CGFloat = 410
+    private var formWidth: CGFloat { spacious ? 560 : 410 }
     @State private var raw = ""
     @State private var pinned = false
     @State private var saveError: String?
@@ -52,7 +53,7 @@ struct KakaVaultNameForm: View {
         VStack(spacing: 0) {
             Spacer(minLength: 10).frame(maxHeight: 80)
             KakaSafeIllustration(ready: valid)
-                .frame(height: compact ? (editing ? 108 : 138) : (editing ? 158 : 208))
+                .frame(height: compact ? (editing ? 108 : 138) : (editing ? 158 : (spacious ? 256 : 208)))
             Text(editing ? KakaL("修改保险库名称", "Rename your vault") :
                     KakaL("给保险库取个名字", "Name your vault"))
                 .font(.title.bold())

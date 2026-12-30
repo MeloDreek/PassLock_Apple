@@ -217,6 +217,26 @@ extension KakaAuthenticatorService {
     static func logoID(for host: String) -> String? {
         marks[host] ?? (host.hasPrefix("www.") ? marks[String(host.dropFirst(4))] : nil)
     }
+
+    // Directory search includes partial and shared terms such as “meta”.
+    // Only exact issuer labels or known hosts can identify an account's logo.
+    private static let issuerMarks: [String: String] = {
+        var labels = [
+            "amazon web services": "aws", "gmail": "google", "google accounts": "google",
+            "microsoft account": "microsoft", "openai": "chatgpt", "protonmail": "proton",
+            "twitter": "x", "notion.com": "notion"
+        ]
+        for service in popular + more {
+            labels[service.name.lowercased()] = service.id
+            labels[service.id] = service.id
+        }
+        return labels
+    }()
+
+    static func logoID(forIssuer issuer: String) -> String? {
+        let label = issuer.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ").lowercased()
+        return issuerMarks[label] ?? logoID(for: label)
+    }
 }
 
 struct KakaServiceLogo: View {

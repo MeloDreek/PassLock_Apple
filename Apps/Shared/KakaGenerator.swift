@@ -64,6 +64,7 @@ private struct KakaGeneratorOptions: Equatable {
 }
 
 struct KakaGenerator: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     @ObservedObject private var lock = KakaLockSession.shared
     @Environment(\.colorScheme) private var scheme
@@ -85,14 +86,15 @@ struct KakaGenerator: View {
 
     var body: some View {
         GeometryReader { viewport in
-            let width = max(1, viewport.size.width - 36)
+            let margin: CGFloat = spacious ? 32 : 18
+            let width = max(1, viewport.size.width - 2 * margin)
             let compact = viewport.size.height < (width < 500 ? 840 : 650)
-            let artworkHeight = min(190, width * 0.57, max(110, viewport.size.height * (compact ? 0.18 : 0.24)))
+            let artworkHeight = min(spacious ? 240 : 190, width * 0.57, max(110, viewport.size.height * (compact ? 0.18 : 0.24)))
             ScrollView {
                 VStack(spacing: compact ? 14 : 22) {
                     VStack(spacing: compact ? 10 : 16) {
                         KakaDieArtwork(rolls: rolls)
-                            .frame(maxWidth: 350)
+                            .frame(maxWidth: spacious ? 440 : 350)
                             .frame(height: artworkHeight)
                         output(width: width)
                         actions
@@ -105,7 +107,7 @@ struct KakaGenerator: View {
                     recentPasswords
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, 18).padding(.top, compact ? 6 : 14).padding(.bottom, 22)
+                .padding(.horizontal, margin).padding(.top, compact ? 6 : 14).padding(.bottom, 22)
             }
         }
         .buttonStyle(.plain)
@@ -251,7 +253,7 @@ struct KakaGenerator: View {
             .accessibilityLabel(Text(regenerate)).help(regenerate)
             .accessibilityIdentifier("generator.refresh")
             .buttonStyle(KakaPressStyle(pressedScale: 0.9))
-        }.frame(maxWidth: 300)
+        }.frame(maxWidth: spacious ? 380 : 300)
     }
 
     private var recentPasswords: some View {

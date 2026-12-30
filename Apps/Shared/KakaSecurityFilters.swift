@@ -52,6 +52,7 @@ extension KakaPasswordCheck.Filter {
 }
 
 struct KakaSecurityFilters: View {
+    @Environment(\.kakaSpacious) private var spacious
     private typealias Filter = KakaPasswordCheck.Filter
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -66,8 +67,8 @@ struct KakaSecurityFilters: View {
                 pie
                 legend
             } else {
-                HStack(spacing: 12) {
-                    pie.padding(.leading, 6)
+                HStack(spacing: spacious ? 32 : 12) {
+                    pie.padding(.leading, spacious ? 20 : 6)
                     legend
                 }
             }
@@ -107,7 +108,9 @@ struct KakaSecurityFilters: View {
 
     private var pie: some View {
         KakaPasswordPie(check: check, selection: nav.passwordFilter, select: { choose($0) })
-            .frame(width: 104, height: 104).padding(4)
+            .frame(width: 104, height: 104)
+            .scaleEffect(spacious ? 1.4 : 1)
+            .padding(spacious ? 26 : 4)
     }
 
     private var legend: some View {

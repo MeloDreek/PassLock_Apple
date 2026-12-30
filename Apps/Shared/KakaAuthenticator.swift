@@ -178,6 +178,7 @@ struct KakaAuthenticator: View {
 }
 
 private struct KakaCodeCard: View {
+    @Environment(\.kakaSpacious) private var spacious
     let token: KakaTOTP
     let edit: () -> Void
     let remove: () -> Void
@@ -185,15 +186,19 @@ private struct KakaCodeCard: View {
     @ScaledMetric(relativeTo: .title) private var fontSize: CGFloat = 32
 
     var body: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: spacious ? 20 : 14) {
             HStack(spacing: 11) {
                 let name = token.issuer.isEmpty ? token.account : token.issuer
-                Text(verbatim: String(name.prefix(1)).uppercased())
-                    .font(.system(.title3, design: .rounded).bold())
-                    .foregroundColor(KakaTheme.tint)
-                    .frame(width: 40, height: 40)
-                    .background(KakaTheme.tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
-                    .accessibilityHidden(true)
+                if let id = KakaAuthenticatorService.logoID(forIssuer: token.issuer) {
+                    KakaServiceLogo(id: id, size: 40)
+                } else {
+                    Text(verbatim: String(name.prefix(1)).uppercased())
+                        .font(.system(.title3, design: .rounded).bold())
+                        .foregroundColor(KakaTheme.tint)
+                        .frame(width: 40, height: 40)
+                        .background(KakaTheme.tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: name).font(.headline)
                     if !token.issuer.isEmpty {
@@ -226,7 +231,7 @@ private struct KakaCodeCard: View {
                     HStack(spacing: 12) {
                         let half = code.count / 2
                         Text(verbatim: String(code.prefix(half)) + " " + String(code.suffix(half)))
-                            .font(.system(size: fontSize, weight: .semibold, design: .rounded).monospacedDigit())
+                            .font(.system(size: spacious ? fontSize * 1.125 : fontSize, weight: .semibold, design: .rounded).monospacedDigit())
                             .tracking(1.2).lineLimit(1).minimumScaleFactor(0.42)
                             .environment(\.layoutDirection, .leftToRight)
                         Image(systemName: "doc.on.doc").foregroundColor(KakaTheme.tint).font(.body)

@@ -3,6 +3,7 @@ import SwiftUI
 /// The last page always offers the annual plan. Only its billing terms and
 /// call to action change when StoreKit confirms an introductory trial.
 struct KakaTrialOffer: View {
+    @Environment(\.kakaSpacious) private var spacious
     @ObservedObject var store: KakaStore
     let dismiss: () -> Void
     @State private var showingPlans = false
@@ -14,7 +15,7 @@ struct KakaTrialOffer: View {
     var body: some View {
         GeometryReader { viewport in
             let compact = viewport.size.height < 560
-            let artworkHeight = min(144, max(74, viewport.size.height - 364))
+            let artworkHeight = min(spacious ? 212 : 144, max(74, viewport.size.height - 364))
             ScrollView {
                 VStack(spacing: 0) {
                     Spacer(minLength: 8)
@@ -37,7 +38,7 @@ struct KakaTrialOffer: View {
                     }
                     Spacer(minLength: compact ? 3 : 10)
                 }
-                .frame(maxWidth: 410, minHeight: max(0, viewport.size.height - 14))
+                .frame(maxWidth: spacious ? 540 : 410, minHeight: max(0, viewport.size.height - 14))
                 .padding(.horizontal, 18).padding(.vertical, 7)
                 .frame(maxWidth: .infinity)
             }

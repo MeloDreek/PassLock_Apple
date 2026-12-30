@@ -42,6 +42,7 @@ struct KakaIntroductionProgress: View {
 }
 
 struct KakaIntroduction: View {
+    @Environment(\.kakaSpacious) private var spacious
     let page: KakaPage
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -60,8 +61,8 @@ struct KakaIntroduction: View {
             Spacer(minLength: compact ? 8 : 15)
             illustration
                 .frame(height: 270)
-                .scaleEffect(compact ? 0.72 : 1)
-                .frame(height: compact ? 185 : 270)
+                .scaleEffect(compact ? 0.72 : (spacious ? 1.3 : 1))
+                .frame(height: compact ? 185 : (spacious ? 351 : 270))
                 .frame(maxWidth: .infinity)
                 .onAppear { revealed = true }
                 .onDisappear { revealed = false }
@@ -71,9 +72,9 @@ struct KakaIntroduction: View {
                     .font((compact ? Font.title : .largeTitle).bold())
                     .accessibilityAddTraits(.isHeader)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(detail).foregroundColor(KakaTheme.secondary).lineSpacing(4)
+                Text(detail).font(spacious ? .title3 : .body).foregroundColor(KakaTheme.secondary).lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: 370)
+                    .frame(maxWidth: spacious ? 520 : 370)
             }.multilineTextAlignment(.center).padding(.horizontal, 6)
             Spacer(minLength: compact ? 6 : 22)
         }

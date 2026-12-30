@@ -37,6 +37,7 @@ struct KakaVaultToolbar: ViewModifier {
 }
 
 private struct KakaVaultSwitch: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     var body: some View {
         let file = nav.vaultName.isEmpty ? KakaPage.vault.title : nav.vaultName + KakaVaultStore.suffix
@@ -49,7 +50,7 @@ private struct KakaVaultSwitch: View {
                 Image(systemName: "chevron.forward").font(.caption2.bold())
                     .foregroundStyle(KakaTheme.secondary)
             }
-            .frame(maxWidth: 212, minHeight: 32)
+            .frame(maxWidth: spacious ? 320 : 212, minHeight: 32)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

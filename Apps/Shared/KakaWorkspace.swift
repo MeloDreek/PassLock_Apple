@@ -4,9 +4,6 @@ import UniformTypeIdentifiers
 
 struct KakaWorkspace: View {
     @EnvironmentObject private var nav: KakaNavigator
-    #if os(iOS)
-    @Environment(\.horizontalSizeClass) private var widthClass
-    #endif
     @State private var addSheetWidth: CGFloat = 580
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -67,7 +64,16 @@ struct KakaWorkspace: View {
             KakaLegacyPage()
         }
         .sheet(isPresented: $nav.showingAdd, onDismiss: nav.didCloseAdd) {
-            KakaAddItemSheet(width: addSheetWidth)
+            let sheet = KakaAddItemSheet(width: addSheetWidth)
+            #if os(iOS)
+            if #available(iOS 18, *), UIDevice.current.userInterfaceIdiom == .pad {
+                sheet.presentationSizing(.page)
+            } else {
+                sheet
+            }
+            #else
+            sheet
+            #endif
         }
         .sheet(item: $nav.reviewing, onDismiss: { nav.didCloseReview() }) { file in
             KakaDocumentSheet(title: KakaL("导入预览", "Import Preview")) {
@@ -86,25 +92,20 @@ struct KakaWorkspace: View {
     }
 
     private var mainWorkspace: some View {
-        Group {
-            #if os(iOS)
-            if widthClass == .compact || UIDevice.current.userInterfaceIdiom == .phone {
-                TabView(selection: Binding(get: { nav.tab }, set: nav.activateTab)) {
-                    ForEach(KakaPage.tabs) { tab in
-                        let sidebarRoot = tab == .vault && !KakaPage.tabs.contains(nav.section)
-                        KakaStack(root: tab, path: nav.stack(for: sidebarRoot ? nav.section : tab,
-                                                           skipping: sidebarRoot ? 0 : 1))
-                            .tabItem {
-                                Label(tab == .authenticator ? KakaL("验证器", "Authenticator tab") : tab.title,
-                                      systemImage: tab.tabIcon)
-                            }.tag(tab)
-                    }
-                }
-            } else { KakaSplitWorkspace() }
-            #else
-            KakaSplitWorkspace()
-            #endif
+        #if os(iOS)
+        // Resizing an iPad window must not replace the active stack or its draft.
+        TabView(selection: Binding(get: { nav.section }, set: nav.activateTab)) {
+            ForEach(KakaPage.tabs) { tab in
+                KakaStack(root: tab, path: nav.stack(for: tab))
+                    .tabItem {
+                        Label(tab == .authenticator ? KakaL("验证器", "Authenticator tab") : tab.title,
+                              systemImage: tab.tabIcon)
+                    }.tag(tab)
+            }
         }
+        #else
+        KakaSplitWorkspace()
+        #endif
     }
 
     @ViewBuilder private var notification: some View {
@@ -246,7 +247,6 @@ private struct KakaPresentedFlow: View {
 private struct KakaStack: View {
     let root: KakaPage
     @Binding var path: [KakaPage]
-    var embedded = false
 
     var body: some View {
         if #available(iOS 16, macOS 13, *) {
@@ -261,7 +261,7 @@ private struct KakaStack: View {
             #endif
         } else {
             #if os(iOS)
-            KakaLegacyNavigation(root: root, path: $path, embedded: embedded)
+            KakaLegacyNavigation(root: root, path: $path)
             #else
             KakaMacDetailStack(root: root, path: $path)
                 .background(KakaMacPush(depth: path.count).allowsHitTesting(false))
@@ -270,40 +270,13 @@ private struct KakaStack: View {
     }
 }
 
+#if os(macOS)
 private struct KakaSplitWorkspace: View {
-    #if os(macOS)
     @Environment(\.kakaWindowScheme) private var windowScheme
-    #endif
     @EnvironmentObject private var nav: KakaNavigator
 
     var body: some View {
-        #if os(iOS)
-        if nav.section == .vault && !nav.items.isEmpty {
-            if #available(iOS 16, *) {
-                NavigationSplitView {
-                    KakaSidebar().navigationSplitViewColumnWidth(min: 170, ideal: 210, max: 280)
-                } content: {
-                    vaultList.navigationSplitViewColumnWidth(min: 290, ideal: 350)
-                } detail: {
-                    record
-                }.navigationSplitViewStyle(.balanced)
-            } else {
-                NavigationView {
-                    KakaSidebar()
-                    vaultList
-                    record
-                }
-            }
-        } else {
-            twoColumns
-        }
-        #else
-        twoColumns
-        #endif
-    }
-
-    @ViewBuilder private var twoColumns: some View {
-        if #available(iOS 16, macOS 13, *) {
+        if #available(macOS 13, *) {
             NavigationSplitView {
                 KakaSidebar().navigationSplitViewColumnWidth(min: 170, ideal: 210, max: 280)
             } detail: {
@@ -317,34 +290,18 @@ private struct KakaSplitWorkspace: View {
         }
     }
 
-    #if os(iOS)
-    private var vaultList: some View {
-        KakaScreen(route: .vault, root: true, column: true)
-    }
-    private var record: some View {
-        let selectedInList = nav.path.dropFirst().first?.isRecord == true
-        return KakaStack(root: .record, path: nav.stack(for: .vault, skipping: selectedInList ? 2 : 1),
-                         embedded: true)
-    }
-    #endif
-
     private var section: some View {
-        KakaStack(root: nav.section, path: nav.stack(for: nav.section), embedded: true)
+        KakaStack(root: nav.section, path: nav.stack(for: nav.section))
             .id(nav.section)
-            #if os(macOS)
             .environment(\.colorScheme, windowScheme)
-            #endif
     }
 }
 
 private struct KakaSidebar: View {
     @EnvironmentObject private var nav: KakaNavigator
-    #if os(macOS)
     @Environment(\.kakaWindowScheme) private var windowScheme
-    #endif
 
     var body: some View {
-        #if os(macOS)
         sidebarList
             .safeAreaInset(edge: .top, spacing: 0) {
                 HStack(spacing: 10) {
@@ -364,24 +321,12 @@ private struct KakaSidebar: View {
             .frame(minWidth: 170, idealWidth: 210, maxWidth: 280)
             .background((windowScheme == .dark ? KakaTheme.rgb(0x201E36) : KakaTheme.rgb(0xEFEDF8)).ignoresSafeArea())
             .environment(\.colorScheme, windowScheme)
-        #else
-        tabletList
-            .tint(KakaTheme.tint)
-            .navigationTitle(KakaBrand.name)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                Button { nav.go(.lock) } label: {
-                    Label(KakaL("立即锁定", "Lock now"), systemImage: "lock.fill")
-                        .frame(maxWidth: .infinity, minHeight: 42).contentShape(Rectangle())
-                }.buttonStyle(.plain).foregroundColor(nav.theme.accent).padding(.bottom, 9)
-            }
-        #endif
     }
 
     private var items: some View {
         List(selection: Binding<KakaPage?>(get: { nav.section }, set: { route in
             if let route = route, route != nav.section { nav.switchTab(route) }
         })) {
-            #if os(macOS)
             Section(header: Text(KakaL("工具", "Tools"))) {
                 row(.vault, "lock.shield")
                 row(.authenticator, "checkmark.shield")
@@ -392,28 +337,10 @@ private struct KakaSidebar: View {
                 row(.downloadIOS, "iphone")
                 row(.settings, "gearshape")
             }
-            #else
-            Section(header: Text(KakaL("我的资料", "My data"))) {
-                row(.vault, "lock.shield")
-                row(.authenticator, "checkmark.shield")
-                row(.search, "magnifyingglass")
-                row(.manageVaults, "folder.fill")
-            }
-            Section(header: Text(KakaL("工具", "Tools"))) {
-                row(.health, "heart.text.square.fill")
-                row(.autofill, "keyboard")
-                row(.backup, "externaldrive.fill")
-            }
-            Section(header: Text(KakaL("其他", "Other"))) {
-                row(.transparency, "eye")
-                row(.settings, "gearshape")
-            }
-            #endif
         }
         .listStyle(.sidebar)
     }
 
-    #if os(macOS)
     @ViewBuilder private var sidebarList: some View {
         let list = items.tint(KakaTheme.tint)
         if #available(macOS 13, *) {
@@ -442,10 +369,8 @@ private struct KakaSidebar: View {
         .padding(12)
         .accessibilityIdentifier("sidebar.upgrade")
     }
-    #endif
 
     private func row(_ item: KakaPage, _ icon: String) -> some View {
-        #if os(macOS)
         let selected = nav.section == item
         return Label {
             Text(verbatim: item.title).foregroundColor(selected ? .white : KakaTheme.primary)
@@ -460,37 +385,10 @@ private struct KakaSidebar: View {
             .padding(.horizontal, 10))
         .tag(item)
         .accessibilityIdentifier(item == .downloadIOS ? "sidebar.ios" : "sidebar." + item.rawValue)
-        #else
-        Label {
-            Text(item.title).lineLimit(1).minimumScaleFactor(0.8)
-                .foregroundStyle(sidebarInk(for: item))
-        } icon: {
-            Image(systemName: icon).symbolRenderingMode(.monochrome)
-                .foregroundStyle(sidebarInk(for: item))
-        }
-        .tag(item)
-        .accessibilityIdentifier("sidebar." + item.rawValue)
-        .contentShape(Rectangle())
-        .onTapGesture { nav.switchTab(item) }
-        #endif
     }
-
-    #if os(iOS)
-    @ViewBuilder private var tabletList: some View {
-        if #available(iOS 16, *) {
-            items.scrollContentBackground(.hidden).background(KakaBackdrop())
-        } else {
-            items
-        }
-    }
-
-    private func sidebarInk(for item: KakaPage) -> Color {
-        // iOS 15 doesn't draw List selection outside edit mode.
-        if #available(iOS 16, *), nav.section == item { return KakaTheme.onBrand }
-        return nav.theme.accent
-    }
-    #endif
 }
+
+#endif
 
 struct KakaScreen: View {
     @EnvironmentObject private var nav: KakaNavigator
@@ -499,7 +397,7 @@ struct KakaScreen: View {
     #if os(iOS)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #endif
-    var column = false
+    @Environment(\.kakaSpacious) private var spacious
 
     var body: some View {
         if route == .createVault && nav.creatingFromWelcome {
@@ -567,10 +465,10 @@ struct KakaScreen: View {
     }
 
     private var scrollBody: some View {
-        content(route, column: column)
+        content(route)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, column ? 14 : 18)
-            .padding(.top, column ? 5 : (route.isEditor ? 8 : 13))
+            .padding(.horizontal, spacious ? 32 : 18)
+            .padding(.top, route.isEditor ? 8 : (spacious ? 22 : 13))
             #if os(macOS)
             .padding(.bottom, 28)
             #else
@@ -606,7 +504,7 @@ struct KakaScreen: View {
             } else if route == .premium {
                 KakaPaywall(onboarding: false, dismiss: nav.home)
             } else if route == .record || route == .history || route == .search || (route == .vault && !emptyVault) {
-                content(route, column: column)
+                content(route)
                     .foregroundColor(KakaTheme.primary)
                     .buttonStyle(.plain)
             } else if route.isIntroduction || route == .createVault || emptyVault {
@@ -643,7 +541,7 @@ struct KakaScreen: View {
             if route == .lock {
                 KakaLockBackdrop()
             } else {
-                KakaBackdrop(column: column)
+                KakaBackdrop()
             }
         }
     }
@@ -655,10 +553,10 @@ struct KakaScreen: View {
         #endif
     }
 
-    @ViewBuilder private func content(_ route: KakaPage, column: Bool) -> some View {
+    @ViewBuilder private func content(_ route: KakaPage) -> some View {
         switch route {
         case .vault,.search,.manageVaults,.createVault,.renameVault:
-            KakaVaultPages(page: route, column: column)
+            KakaVaultPages(page: route)
         case .record,.history,.newItem,.editItem:
             KakaDetailPages(page: route).id(route.isEditor ? nav.draft.id : nav.selected?.id)
         #if os(macOS)

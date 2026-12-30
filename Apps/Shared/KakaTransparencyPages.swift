@@ -13,6 +13,7 @@ struct KakaTransparencyHelp: View {
 }
 
 struct KakaTransparencyPage: View {
+    @Environment(\.kakaSpacious) private var spacious
     @EnvironmentObject private var nav: KakaNavigator
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -37,6 +38,8 @@ struct KakaTransparencyPage: View {
     private var source: some View {
         VStack(spacing: 12) {
             KakaSourceArtwork()
+                .scaleEffect(spacious ? 1.3 : 1)
+                .padding(.vertical, spacious ? 28 : 0)
             Text(KakaL("开源代码", "Open source"))
                 .font(.largeTitle.bold())
                 .accessibilityAddTraits(.isHeader)
