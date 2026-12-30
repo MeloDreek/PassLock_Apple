@@ -33,6 +33,22 @@ final class KakaVaultStoreTests: XCTestCase {
         XCTAssertNotEqual(try Data(contentsOf: directory.appendingPathComponent("Work.passlock")), bytes)
     }
 
+    func testDatedBackupCanOpenAlongsideOriginal() throws {
+        let name = try store.create("旅行 📷")
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        let backup = try KakaVaultStore.backupName(for: name + ".passlock", at: date)
+        XCTAssertTrue(backup.hasPrefix(name + " "))
+        XCTAssertNotEqual(backup, try KakaVaultStore.backupName(for: name, at: date.addingTimeInterval(1)))
+        let url = root.appendingPathComponent(backup + KakaVaultStore.suffix)
+        let bytes = try store.exportData(for: name)
+        try bytes.write(to: url)
+        XCTAssertEqual(try store.importVault(from: url), backup)
+        XCTAssertEqual(try store.exportData(for: name), bytes)
+        XCTAssertEqual(try store.exportData(for: backup), bytes)
+        let long = try KakaVaultStore.backupName(for: String(repeating: "库", count: 82))
+        XCTAssertLessThanOrEqual((long + KakaVaultStore.suffix).utf8.count, 255)
+    }
+
     func testRejectedNamesDoNotWriteFiles() throws {
         for name in ["", "  \n\t", ".", "..", ".passlock", ".hidden", "\u{200B}", "/test", "a/b", "a\\b",
                      "a:b", "a\0b", "a\tb", "a\nb", "a\u{202E}b", "bad.", "a.passlock.PASSLOCK",

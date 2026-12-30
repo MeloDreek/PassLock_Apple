@@ -354,7 +354,7 @@ struct KakaLegacyPage: View {
         }
         clear()
         nav.showingLegacy = false
-        if imported { nav.reviewMilestone.send() }
+        if imported { nav.reviewMilestone.send(.routine) }
     }
 
     private func load(_ route: KakaLegacyStep) {

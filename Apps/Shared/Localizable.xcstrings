@@ -163890,337 +163890,337 @@
         }
       }
     },
-    "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault." : {
+    "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتطلب التحقق من المشتريات اتصالًا بالإنترنت ولا يتطلب أسماء المستخدمين أو كلمات السر أو الصور في خزنتك."
+            "value" : "تتحقق RevenueCat من الميزات التي تتيحها مشترياتك وتستخدم Apple AdServices لمعرفة عدد مرات تثبيت التطبيق بفضل الإعلانات. لا نشارك محتويات خزنتك."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "কেনাকাটা যাচাই করতে ইন্টারনেট লাগে। ভল্টের ব্যবহারকারীর নাম, পাসওয়ার্ড বা ছবি লাগে না।"
+            "value" : "RevenueCat আপনার কেনাকাটার ভিত্তিতে কোন ফিচারগুলো ব্যবহার করতে পারবেন তা যাচাই করে। বিজ্ঞাপন থেকে কতবার অ্যাপ ইনস্টল হয়েছে তা জানতে এটি Apple AdServices ব্যবহার করে। আমরা আপনার ভল্টের কোনো তথ্য শেয়ার করি না।"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cal connexió a internet per verificar les compres. No calen noms d’usuari, contrasenyes ni fotos de la caixa forta."
+            "value" : "RevenueCat comprova quines funcions has desbloquejat amb les compres i utilitza Apple AdServices per comptar les instal·lacions que provenen d’anuncis. No compartim el contingut de la teva caixa forta."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ověření nákupů vyžaduje připojení k internetu. Uživatelská jména, hesla ani fotky z trezoru nejsou potřeba."
+            "value" : "RevenueCat ověřuje, ke kterým funkcím máte díky nákupům přístup, a pomocí Apple AdServices zjišťuje počet instalací z reklam. Obsah vašeho trezoru nesdílíme."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bekræftelse af køb kræver internetforbindelse. Der kræves ingen brugernavne, adgangskoder eller fotos fra din boks."
+            "value" : "RevenueCat tjekker, hvilke funktioner dine køb giver dig adgang til, og bruger Apple AdServices til at tælle installationer fra annoncer. Vi deler ikke indholdet af din boks."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für die Kaufprüfung ist eine Internetverbindung erforderlich. Benutzernamen, Passwörter oder Fotos aus deinem Tresor werden nicht benötigt."
+            "value" : "RevenueCat prüft, welche Funktionen deine Käufe freischalten, und ermittelt mit Apple AdServices, wie viele Installationen auf Anzeigen zurückgehen. Wir geben den Inhalt deines Tresors nicht weiter."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η επαλήθευση αγορών απαιτεί σύνδεση στο διαδίκτυο. Δεν χρειάζεται ονόματα χρηστών, συνθηματικά ή φωτογραφίες από το θησαυροφυλάκιό σας."
+            "value" : "Το RevenueCat ελέγχει ποιες λειτουργίες ξεκλειδώνουν οι αγορές σας και χρησιμοποιεί το Apple AdServices για να μετρά τις εγκαταστάσεις που προέρχονται από διαφημίσεις. Δεν κοινοποιούμε το περιεχόμενο του θησαυροφυλακίου σας."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "en-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "en-IN" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "en-US" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."
+            "value" : "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para verificar las compras se necesita conexión a internet. No se solicitan nombres de usuario, contraseñas ni fotos de la caja fuerte."
+            "value" : "RevenueCat comprueba qué funciones desbloquean tus compras y utiliza Apple AdServices para medir cuántas instalaciones provienen de anuncios. No compartimos el contenido de tu caja fuerte."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para verificar las compras se necesita conexión a internet. No se solicitan nombres de usuario, contraseñas ni fotos de la caja fuerte."
+            "value" : "RevenueCat verifica qué funciones desbloquean tus compras y usa Apple AdServices para contar las instalaciones que provienen de anuncios. No compartimos el contenido de tu caja fuerte."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para verificar las compras se necesita conexión a internet. No se solicitan nombres de usuario, contraseñas ni fotos de la caja fuerte."
+            "value" : "RevenueCat comprueba qué funciones desbloquean tus compras y utiliza Apple AdServices para medir cuántas instalaciones provienen de anuncios. No compartimos el contenido de tu caja fuerte."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para verificar las compras se necesita conexión a internet. No se solicitan nombres de usuario, contraseñas ni fotos de la caja fuerte."
+            "value" : "RevenueCat verifica qué funciones desbloquean tus compras y usa Apple AdServices para contar las instalaciones que provienen de anuncios. No compartimos el contenido de tu caja fuerte."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostojen vahvistamiseen tarvitaan internetyhteys. Holvin käyttäjätunnuksia, salasanoja tai kuvia ei tarvita."
+            "value" : "RevenueCat tarkistaa, mitä ominaisuuksia olet saanut käyttöösi ostoksillasi, ja laskee Apple AdServicesin avulla, kuinka monta asennusta mainokset ovat tuoneet. Emme jaa holvisi sisältöä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La vérification des achats nécessite une connexion Internet, mais aucun nom d’utilisateur, mot de passe ou photo de votre coffre."
+            "value" : "RevenueCat vérifie les fonctionnalités auxquelles vos achats vous donnent accès et utilise Apple AdServices pour compter les installations issues de publicités. Nous ne partageons pas le contenu de votre coffre."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La vérification des achats nécessite une connexion Internet, mais aucun nom d’utilisateur, mot de passe ou photo de votre coffre."
+            "value" : "RevenueCat vérifie les fonctionnalités auxquelles vos achats vous donnent accès et utilise Apple AdServices pour compter les installations attribuables aux publicités. Nous ne partageons pas le contenu de votre coffre."
           }
         },
         "gu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ખરીદી તપાસવા ઇન્ટરનેટ જોઈએ. તિજોરીનાં યુઝરનેમ, પાસવર્ડ કે ફોટા જરૂરી નથી."
+            "value" : "RevenueCat તમારી ખરીદીથી કઈ સુવિધાઓનો ઉપયોગ કરી શકો છો તે તપાસે છે અને જાહેરાતો દ્વારા કેટલી વાર ઍપ ઇન્સ્ટૉલ થઈ તે ગણવા માટે Apple AdServices વાપરે છે. અમે તમારી તિજોરીની માહિતી શેર કરતા નથી."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אימות רכישות דורש חיבור לאינטרנט. הוא לא דורש שמות משתמש, סיסמאות או תמונות מהכספת."
+            "value" : "RevenueCat בודקת אילו תכונות זמינות לך בעקבות הרכישות שלך ומשתמשת ב־Apple AdServices כדי לספור התקנות שמקורן בפרסומות. תוכן הכספת שלך לא משותף עם אחרים."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खरीदारी की पुष्टि के लिए इंटरनेट चाहिए। इसके लिए तिजोरी में रखे यूज़रनेम, पासवर्ड या फ़ोटो की ज़रूरत नहीं है।"
+            "value" : "RevenueCat जाँचता है कि आपकी खरीदारी से कौन-कौन सी सुविधाएँ उपलब्ध हुई हैं। विज्ञापनों से हुए इंस्टॉल की गिनती के लिए यह Apple AdServices का इस्तेमाल करता है। हम आपकी तिजोरी की सामग्री साझा नहीं करते।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za provjeru kupnji potrebna je internetska veza. Nisu potrebna korisnička imena, lozinke ni fotografije iz vašeg sefa."
+            "value" : "RevenueCat provjerava koje su vam značajke dostupne na temelju kupnji i putem usluge Apple AdServices mjeri koliko je instalacija proizašlo iz oglasa. Ne dijelimo sadržaj vašeg sefa."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A vásárlások ellenőrzéséhez internetkapcsolat szükséges. A széfben tárolt felhasználónevekre, jelszavakra és fotókra nincs szükség."
+            "value" : "A RevenueCat ellenőrzi, mely funkciókhoz fér hozzá a vásárlásai alapján, és az Apple AdServices segítségével méri a hirdetésekből származó telepítések számát. A széfje tartalmát nem osztjuk meg."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verifikasi pembelian memerlukan koneksi internet. Nama pengguna, kata sandi, dan foto dari brankas Anda tidak diperlukan."
+            "value" : "RevenueCat memeriksa fitur yang bisa Anda akses setelah pembelian dan menggunakan Apple AdServices untuk menghitung instalasi yang berasal dari iklan. Kami tidak membagikan isi brankas Anda."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La verifica degli acquisti richiede una connessione a internet. Non occorrono nomi utente, password o foto della cassaforte."
+            "value" : "RevenueCat verifica quali funzioni hai sbloccato con i tuoi acquisti e usa Apple AdServices per contare le installazioni generate dagli annunci. Non condividiamo il contenuto della tua cassaforte."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "購入の確認にはインターネット接続が必要です。保管庫のユーザ名、パスワード、写真は必要ありません。"
+            "value" : "RevenueCat は購入によって利用可能になった機能を確認し、Apple AdServices を使って広告経由のインストール数を計測します。保管庫の内容を共有することはありません。"
           }
         },
         "kn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ಖರೀದಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಬೇಕು. ವಾಲ್ಟ್‌ನಲ್ಲಿರುವ ಬಳಕೆದಾರ ಹೆಸರುಗಳು, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಅಥವಾ ಫೋಟೋಗಳು ಬೇಕಾಗಿಲ್ಲ."
+            "value" : "ನಿಮ್ಮ ಖರೀದಿಗಳಿಂದ ಯಾವ ಸೌಲಭ್ಯಗಳು ಲಭ್ಯವಾಗಿವೆ ಎಂಬುದನ್ನು RevenueCat ಪರಿಶೀಲಿಸುತ್ತದೆ. ಜಾಹೀರಾತುಗಳ ಮೂಲಕ ಆ್ಯಪ್ ಎಷ್ಟು ಬಾರಿ ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ ಎಂದು ಲೆಕ್ಕಹಾಕಲು ಇದು Apple AdServices ಬಳಸುತ್ತದೆ. ನಿಮ್ಮ ವಾಲ್ಟ್‌ನಲ್ಲಿರುವ ಮಾಹಿತಿಯನ್ನು ನಾವು ಹಂಚಿಕೊಳ್ಳುವುದಿಲ್ಲ."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매 확인에는 인터넷 연결이 필요합니다. 금고의 사용자 이름, 암호 또는 사진은 필요하지 않습니다."
+            "value" : "RevenueCat은 구매 내역을 바탕으로 이용 가능한 기능을 확인하고 Apple AdServices를 통해 광고로 인한 앱 설치 횟수를 집계합니다. 금고의 내용은 공유하지 않습니다."
           }
         },
         "ml" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "വാങ്ങലുകൾ സ്ഥിരീകരിക്കാൻ ഇന്റർനെറ്റ് കണക്ഷൻ ആവശ്യമാണ്. വോൾട്ടിലെ ഉപയോക്തൃനാമങ്ങളോ പാസ്‌വേഡുകളോ ഫോട്ടോകളോ ആവശ്യമില്ല."
+            "value" : "നിങ്ങളുടെ വാങ്ങലുകൾ വഴി ലഭ്യമായ ഫീച്ചറുകൾ RevenueCat പരിശോധിക്കുന്നു. പരസ്യങ്ങളിലൂടെ എത്ര തവണ ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്‌തെന്ന് കണക്കാക്കാൻ Apple AdServices ഉപയോഗിക്കുന്നു. നിങ്ങളുടെ വോൾട്ടിലെ വിവരങ്ങൾ ഞങ്ങൾ പങ്കിടുന്നില്ല."
           }
         },
         "mr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खरेदी तपासण्यासाठी इंटरनेट लागते. तिजोरीतील वापरकर्तानावे, पासवर्ड किंवा फोटो लागत नाहीत."
+            "value" : "तुमच्या खरेदीमुळे कोणत्या सुविधा उपलब्ध झाल्या आहेत हे RevenueCat तपासते. जाहिरातींमधून किती वेळा ॲप इन्स्टॉल झाले हे मोजण्यासाठी ते Apple AdServices वापरते. तुमच्या तिजोरीतील माहिती आम्ही शेअर करत नाही."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pengesahan pembelian memerlukan sambungan internet. Nama pengguna, kata laluan dan foto dalam peti besi anda tidak diperlukan."
+            "value" : "RevenueCat menyemak ciri yang boleh anda akses berdasarkan pembelian anda dan menggunakan Apple AdServices untuk mengira bilangan pemasangan melalui iklan. Kami tidak berkongsi kandungan peti besi anda."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du må være på nett for å bekrefte kjøp. Det kreves ingen brukernavn, passord eller bilder fra hvelvet."
+            "value" : "RevenueCat sjekker hvilke funksjoner kjøpene dine gir deg tilgang til, og bruker Apple AdServices til å telle installasjoner som kommer fra annonser. Vi deler ikke innholdet i hvelvet ditt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Om aankopen te verifiëren is een internetverbinding nodig. Gebruikersnamen, wachtwoorden en foto’s uit je kluis zijn hiervoor niet nodig."
+            "value" : "RevenueCat controleert welke functies je met je aankopen hebt ontgrendeld en gebruikt Apple AdServices om te tellen hoeveel installaties via advertenties tot stand komen. We delen de inhoud van je kluis niet."
           }
         },
         "or" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "କ୍ରୟ ଯାଞ୍ଚ ପାଇଁ ଇଣ୍ଟରନେଟ୍ ଲୋଡ଼ା। ଭଲ୍ଟର ୟୁଜରନେମ୍, ପାସୱାର୍ଡ କିମ୍ବା ଫଟୋ ଦରକାର ନାହିଁ।"
+            "value" : "ଆପଣଙ୍କ କ୍ରୟ ଅନୁସାରେ କେଉଁ ସୁବିଧାଗୁଡ଼ିକ ଉପଲବ୍ଧ ଅଛି ତାହା RevenueCat ଯାଞ୍ଚ କରେ। ବିଜ୍ଞାପନ ମାଧ୍ୟମରେ କେତେ ଥର ଆପ୍ ଇନଷ୍ଟଲ୍ ହୋଇଛି ତାହା ଗଣିବାକୁ ଏହା Apple AdServices ବ୍ୟବହାର କରେ। ଆମେ ଆପଣଙ୍କ ଭଲ୍ଟର ତଥ୍ୟ ସେୟାର କରୁନାହୁଁ।"
           }
         },
         "pa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ਖ਼ਰੀਦ ਜਾਂਚਣ ਲਈ ਇੰਟਰਨੈੱਟ ਚਾਹੀਦਾ ਹੈ। ਤਿਜੌਰੀ ਦੇ ਵਰਤੋਂਕਾਰ ਨਾਂ, ਪਾਸਵਰਡ ਜਾਂ ਫ਼ੋਟੋਆਂ ਦੀ ਲੋੜ ਨਹੀਂ।"
+            "value" : "RevenueCat ਜਾਂਚਦਾ ਹੈ ਕਿ ਤੁਹਾਡੀਆਂ ਖ਼ਰੀਦਾਂ ਨਾਲ ਕਿਹੜੀਆਂ ਸੁਵਿਧਾਵਾਂ ਉਪਲਬਧ ਹੋਈਆਂ ਹਨ। ਇਸ਼ਤਿਹਾਰਾਂ ਰਾਹੀਂ ਐਪ ਕਿੰਨੀ ਵਾਰ ਇੰਸਟਾਲ ਹੋਈ ਹੈ, ਇਹ ਗਿਣਨ ਲਈ ਇਹ Apple AdServices ਵਰਤਦਾ ਹੈ। ਅਸੀਂ ਤੁਹਾਡੀ ਤਿਜੌਰੀ ਦੀ ਸਮੱਗਰੀ ਸਾਂਝੀ ਨਹੀਂ ਕਰਦੇ।"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Weryfikacja zakupów wymaga połączenia z internetem. Nazwy użytkowników, hasła i zdjęcia z sejfu nie są do tego potrzebne."
+            "value" : "RevenueCat sprawdza, do których funkcji masz dostęp na podstawie zakupów, i za pomocą Apple AdServices zlicza instalacje pochodzące z reklam. Nie udostępniamy zawartości Twojego sejfu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A verificação de compras requer uma conexão com a internet. Não são necessários nomes de usuário, senhas ou fotos do cofre."
+            "value" : "A RevenueCat verifica quais recursos suas compras liberam e usa o Apple AdServices para contar as instalações geradas por anúncios. Não compartilhamos o conteúdo do seu cofre."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A verificação de compras requer ligação à internet. Não são necessários nomes de utilizador, palavras-passe nem fotografias do cofre."
+            "value" : "A RevenueCat verifica a que funcionalidades as suas compras dão acesso e usa o Apple AdServices para contabilizar as instalações resultantes de anúncios. Não partilhamos o conteúdo do seu cofre."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verificarea achizițiilor necesită o conexiune la internet. Nu este nevoie de numele de utilizator, parolele sau pozele din seif."
+            "value" : "RevenueCat verifică ce funcții ai deblocat prin achiziții și folosește Apple AdServices pentru a măsura numărul de instalări generate de reclame. Nu partajăm conținutul seifului tău."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для проверки покупок нужен интернет. Имена пользователей, пароли и фото из хранилища не нужны."
+            "value" : "RevenueCat проверяет, какие функции доступны вам после покупки, и с помощью Apple AdServices подсчитывает установки по рекламе. Мы не передаём содержимое вашего хранилища третьим лицам."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na overenie nákupov sa vyžaduje internetové pripojenie. Užívateľské mená, heslá ani fotky z trezora nie sú potrebné."
+            "value" : "RevenueCat overuje, ku ktorým funkciám máte vďaka nákupom prístup, a pomocou Apple AdServices zisťuje počet inštalácií z reklám. Obsah vášho trezora nezdieľame."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za preverjanje nakupov potrebujete internetno povezavo. Uporabniška imena, gesla in fotografije iz vašega trezorja niso potrebni."
+            "value" : "RevenueCat preveri, do katerih funkcij imate dostop na podlagi nakupov, in s storitvijo Apple AdServices šteje namestitve, ki izvirajo iz oglasov. Vsebine vašega trezorja ne delimo z drugimi."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En internetanslutning krävs för att verifiera köp. Inga användarnamn, lösenord eller bilder från valvet behövs."
+            "value" : "RevenueCat kontrollerar vilka funktioner dina köp ger dig tillgång till och använder Apple AdServices för att räkna installationer som kommer från annonser. Vi delar inte innehållet i ditt valv."
           }
         },
         "ta" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "கொள்முதல்களைச் சரிபார்க்க இணைய இணைப்பு தேவை. பெட்டகத்திலுள்ள பயனர் பெயர்கள், கடவுச்சொற்கள் அல்லது படங்கள் தேவையில்லை."
+            "value" : "நீங்கள் வாங்கியதன் மூலம் கிடைக்கும் அம்சங்களை RevenueCat சரிபார்க்கிறது. விளம்பரங்கள் மூலம் எத்தனை முறை ஆப் நிறுவப்பட்டது என்பதைக் கணக்கிட Apple AdServices ஐப் பயன்படுத்துகிறது. உங்கள் பெட்டகத்தின் உள்ளடக்கத்தை நாங்கள் பகிர்வதில்லை."
           }
         },
         "te" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "కొనుగోళ్లను ధ్రువీకరించడానికి ఇంటర్నెట్ కనెక్షన్ అవసరం. మీ వాల్ట్‌లోని యూజర్‌నేమ్‌లు, పాస్‌వర్డ్‌లు, ఫోటోలు అవసరం లేదు."
+            "value" : "మీ కొనుగోళ్లతో ఏ ఫీచర్‌లు అందుబాటులోకి వచ్చాయో RevenueCat తనిఖీ చేస్తుంది. ప్రకటనల ద్వారా యాప్ ఎన్ని సార్లు ఇన్‌స్టాల్ అయిందో లెక్కించడానికి Apple AdServices ఉపయోగిస్తుంది. మీ వాల్ట్‌లోని సమాచారాన్ని మేము పంచుకోము."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "การตรวจสอบรายการซื้อต้องเชื่อมต่ออินเทอร์เน็ต แต่ไม่จำเป็นต้องใช้ชื่อผู้ใช้ รหัสผ่าน หรือรูปในตู้นิรภัย"
+            "value" : "RevenueCat ตรวจสอบว่าคุณใช้ฟีเจอร์ใดได้บ้างจากรายการที่ซื้อ และใช้ Apple AdServices เพื่อนับจำนวนการติดตั้งแอปที่มาจากโฆษณา เราไม่แชร์ข้อมูลในตู้นิรภัยของคุณ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Satın alımları doğrulamak için internet bağlantısı gerekir. Kasanızdaki kullanıcı adları, parolalar veya fotoğraflar gerekmez."
+            "value" : "RevenueCat, satın alımlarınızla hangi özelliklerin açıldığını kontrol eder ve reklamlardan gelen yüklemeleri saymak için Apple AdServices kullanır. Kasanızın içeriğini paylaşmayız."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для перевірки покупок потрібен інтернет. Імена користувачів, паролі й фото зі сховища не потрібні."
+            "value" : "RevenueCat перевіряє, які функції доступні вам після покупки, і за допомогою Apple AdServices підраховує кількість установлень застосунку завдяки рекламі. Ми не передаємо вміст вашого сховища іншим."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "خریداریوں کی تصدیق کے لیے انٹرنیٹ کنکشن درکار ہے۔ اس کے لیے آپ کی تجوری سے صارف نام، پاس ورڈ یا تصاویر درکار نہیں ہیں۔"
+            "value" : "RevenueCat تصدیق کرتا ہے کہ آپ کی خریداریوں سے کون سی خصوصیات دستیاب ہوئی ہیں اور اشتہارات کے ذریعے ہونے والی انسٹالیشنز کی تعداد معلوم کرنے کے لیے Apple AdServices استعمال کرتا ہے۔ ہم آپ کی تجوری کا مواد شیئر نہیں کرتے۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Việc xác minh giao dịch mua cần kết nối mạng. Bạn không cần cung cấp tên người dùng, mật khẩu hay ảnh trong két."
+            "value" : "RevenueCat kiểm tra những tính năng bạn đã mở khóa qua các giao dịch mua và dùng Apple AdServices để đếm số lượt cài đặt từ quảng cáo. Chúng tôi không chia sẻ nội dung trong két của bạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "核对购买权益需要联网，无需提交保险库里的账号、密码或图片。"
+            "value" : "RevenueCat 核对您的购买权益，并通过 Apple AdServices 统计广告带来的安装次数。我们不会共享您的保险库内容。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "確認購買項目需要連接網路，無須提供保險庫中的使用者名稱、密碼或照片。"
+            "value" : "RevenueCat 會確認您購買後可使用的功能，並透過 Apple AdServices 統計廣告帶來的安裝次數。我們不會分享您的保險庫內容。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "確認購買項目需要連接網絡，無須提供保險庫中的用戶名稱、密碼或照片。"
+            "value" : "RevenueCat 會核對你購買後可使用的功能，並透過 Apple AdServices 統計經廣告安裝 App 的次數。我們不會分享你保險庫內的資料。"
           }
         }
       }

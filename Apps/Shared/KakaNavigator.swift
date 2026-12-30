@@ -95,12 +95,13 @@ final class KakaNavigator: ObservableObject {
     #if os(iOS)
     weak var hostWindow: UIWindow?
     #endif
-    let reviewMilestone = PassthroughSubject<Void, Never>()
+    // Send nil when a new interaction should cancel a pending request.
+    let reviewMilestone = PassthroughSubject<KakaReviewPolicy.Milestone?, Never>()
 
     var readyForAppReview: Bool {
         !saving && !hasEditor && !inFlow && !creatingFromWelcome && !presentingReview &&
             addPath.isEmpty && documents.isEmpty && message == nil &&
-            [.vault, .record, .manageVaults, .backup, .settings].contains(page)
+            [.vault, .record, .manageVaults, .backup, .settings, .authenticator].contains(page)
     }
 
     private static let introPreference = "PassLock.preview.v3.completedIntroduction"
@@ -129,6 +130,7 @@ final class KakaNavigator: ObservableObject {
     private var pickerDestination = ""
     private(set) var pickerCSVFormat: KakaCSVImport.Source?
     private var offerLockAfterReview = false
+    private var completedImport: KakaReviewPolicy.Milestone?
     @Published var fileError: String?
     @Published var showingWelcome = false
     @Published var creatingFromWelcome = false
@@ -352,6 +354,10 @@ final class KakaNavigator: ObservableObject {
         if offerLockAfterReview { KakaLockSession.shared.beginSetup() }
         offerLockAfterReview = false
         presentingReview = false
+        if let milestone = completedImport {
+            completedImport = nil
+            reviewMilestone.send(milestone)
+        }
     }
 
     func exportCurrentVault() throws -> Data {
@@ -402,7 +408,8 @@ final class KakaNavigator: ObservableObject {
             try displayVault(destination.name, archive: next, original: next.bytes)
             toast(KakaL("已导入所选项目", "Selected items imported"))
             if plan.rows.contains(where: { (decisions[$0.id] ?? $0.defaultAction) != .skip }) {
-                reviewMilestone.send()
+                // Wait for the document sheet to finish dismissing before scheduling StoreKit.
+                completedImport = review.file.csvFormat == nil ? .routine : .passwordImport
             }
         } else {
             guard case .vault(let source) = review.source else { throw KakaVaultError.unavailable }
@@ -485,6 +492,7 @@ final class KakaNavigator: ObservableObject {
         resetVault()
         reviewing = nil
         presentingReview = false
+        completedImport = nil
         message = nil
         path = [.vault]
         showingWelcome = true
@@ -629,7 +637,7 @@ final class KakaNavigator: ObservableObject {
             } else {
                 self.showingAdd = false
             }
-            if changed { self.reviewMilestone.send() }
+            if changed { self.reviewMilestone.send(.routine) }
         }
     }
 

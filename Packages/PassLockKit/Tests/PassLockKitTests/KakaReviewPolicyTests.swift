@@ -16,6 +16,32 @@ final class KakaReviewPolicyTests: XCTestCase {
         XCTAssertFalse(policy.isEligible(version: "", at: start + day))
     }
 
+    func testPasswordImportAndAuthenticatorAreEligibleAfterOneSuccessOnlyForThatEvent() {
+        for event in [KakaReviewPolicy.Milestone.passwordImport, .authenticatorAccount] {
+            var policy = KakaReviewPolicy()
+            XCTAssertFalse(policy.isEligible(for: event, version: "3", at: start))
+            policy.recordCompletion(at: start)
+            XCTAssertFalse(policy.isEligible(for: event, version: "", at: start))
+            XCTAssertTrue(policy.isEligible(for: event, version: "3", at: start))
+            XCTAssertTrue(policy.isEligible(for: event, version: "3", at: start + 2.5))
+            // A cancelled opportunity must not bypass the ordinary gate on a later save.
+            XCTAssertFalse(policy.isEligible(version: "3", at: start + day))
+        }
+    }
+
+    func testMajorCompletionsShareTheSameVersionAndTimeLimits() throws {
+        var policy = KakaReviewPolicy()
+        policy.recordCompletion(at: start)
+        XCTAssertTrue(policy.isEligible(for: .passwordImport, version: "3", at: start))
+        policy.recordRequest(version: "3", at: start)
+        let stored = try JSONEncoder().encode(policy)
+        var restored = try JSONDecoder().decode(KakaReviewPolicy.self, from: stored)
+        restored.recordCompletion(at: start + day)
+        XCTAssertFalse(restored.isEligible(for: .authenticatorAccount, version: "3", at: start + 200 * day))
+        XCTAssertFalse(restored.isEligible(for: .authenticatorAccount, version: "4", at: start + 125 * day - 1))
+        XCTAssertTrue(restored.isEligible(for: .authenticatorAccount, version: "4", at: start + 125 * day))
+    }
+
     func testEligibilityChecksDoNotSpendAnOpportunityAndRequestsSurviveRelaunch() throws {
         var policy = KakaReviewPolicy()
         for _ in 0..<4 { policy.recordCompletion(at: start) }

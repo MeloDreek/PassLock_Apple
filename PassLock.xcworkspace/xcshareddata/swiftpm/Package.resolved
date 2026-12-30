@@ -1,5 +1,5 @@
 {
-  "originHash" : "8393449fecb3ba030bb3f67821957889c115a3794bad9bd6699d33cbaf422659",
+  "originHash" : "0c65c9a7674226c719f500488a1ea0b7b9731d2ae5e4ad8e63041b522729d7d8",
   "pins" : [
     {
       "identity" : "iqkeyboardcore",
@@ -98,15 +98,6 @@
       "state" : {
         "revision" : "bc1522f6b635128ea992331867fe65f231492dc0",
         "version" : "7.0.1"
-      }
-    },
-    {
-      "identity" : "swiftcsv",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftcsv/SwiftCSV",
-      "state" : {
-        "revision" : "6ab5d0fe9b6ef3c79d717eefa70862df389e74d9",
-        "version" : "0.10.0"
       }
     }
   ],

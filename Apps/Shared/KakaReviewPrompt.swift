@@ -13,6 +13,7 @@ struct KakaReviewPrompt: ViewModifier {
     private struct Opportunity: Equatable {
         let id = UUID()
         let path: [KakaPage]
+        let milestone: KakaReviewPolicy.Milestone
     }
 
     private static let key = "PassLock.v3.reviewPolicy"
@@ -47,14 +48,17 @@ struct KakaReviewPrompt: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onReceive(nav.reviewMilestone) {
+            .onReceive(nav.reviewMilestone) { event in
+                pending = nil
+                guard let milestone = event else { return }
                 let now = Date()
                 Self.policy.recordCompletion(at: now)
-                if phase == .active, Self.policy.isEligible(version: KakaBrand.version, at: now) {
-                    pending = Opportunity(path: nav.path)
+                if phase == .active, Self.policy.isEligible(for: milestone, version: KakaBrand.version, at: now) {
+                    pending = Opportunity(path: nav.path, milestone: milestone)
                 }
             }
             .onChange(of: nav.path) { if pending?.path != $0 { pending = nil } }
+            .onChange(of: nav.query) { if !$0.isEmpty { pending = nil } }
             .onChange(of: interrupted) { if $0 { pending = nil } }
             .onDisappear { pending = nil }
             .task(id: pending) {
@@ -64,14 +68,14 @@ struct KakaReviewPrompt: ViewModifier {
                 guard !Task.isCancelled, pending == opportunity else { return }
                 pending = nil
                 guard nav.path == opportunity.path, !interrupted, nav.readyForAppReview else { return }
-                requestIfEligible()
+                requestIfEligible(for: opportunity.milestone)
             }
     }
 
-    private func requestIfEligible() {
+    private func requestIfEligible(for milestone: KakaReviewPolicy.Milestone) {
         // Another window or a manual review may have used the opportunity during the delay.
         let now = Date()
-        guard Self.policy.isEligible(version: KakaBrand.version, at: now) else { return }
+        guard Self.policy.isEligible(for: milestone, version: KakaBrand.version, at: now) else { return }
         #if os(iOS)
         guard let window = nav.hostWindow, window.isKeyWindow,
               let scene = window.windowScene, scene.activationState == .foregroundActive,

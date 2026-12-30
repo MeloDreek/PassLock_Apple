@@ -18,6 +18,19 @@ public final class KakaVaultStore {
         self.directory = directory
     }
 
+    /// A backup can be opened alongside its source without overwriting it.
+    /// The system exporter adds the file extension.
+    public static func backupName(for raw: String, at date: Date = Date()) throws -> String {
+        var name = try displayName(raw)
+        let format = DateFormatter()
+        format.locale = Locale(identifier: "en_US_POSIX")
+        format.dateFormat = "yyyy-MM-dd HH-mm-ss"
+        let stamp = format.string(from: date)
+        let limit = 255 - suffix.utf8.count - stamp.utf8.count - 1
+        while name.utf8.count > limit { name.removeLast() }
+        return try displayName(name + " " + stamp)
+    }
+
     public static func displayName(_ raw: String) throws -> String {
         var name = raw.precomposedStringWithCanonicalMapping.trimmingCharacters(in: .whitespacesAndNewlines)
         if name.lowercased().hasSuffix(suffix) {

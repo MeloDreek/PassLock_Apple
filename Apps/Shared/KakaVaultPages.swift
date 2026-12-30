@@ -754,7 +754,7 @@ struct KakaExportVaultButton: View {
             do {
                 let document = try await KakaVaultCopy(named: name, in: nav)
                 guard !Task.isCancelled, name == (vault ?? nav.vaultName) else { return }
-                filename = name
+                filename = try KakaVaultStore.backupName(for: name)
                 copy = document
                 presenting = true
             } catch {
@@ -765,7 +765,7 @@ struct KakaExportVaultButton: View {
                       defaultFilename: filename) { result in
             switch result {
             case .success:
-                nav.reviewMilestone.send()
+                nav.reviewMilestone.send(.routine)
             case .failure(let error):
                 if (error as NSError).code != NSUserCancelledError { nav.toast(error.localizedDescription) }
             }

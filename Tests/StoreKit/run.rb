@@ -44,6 +44,7 @@ def make_host(mac)
       settings['PRODUCT_BUNDLE_IDENTIFIER'] = "org.example.PassLockStoreTests.#{target.name}"
       settings['PRODUCT_NAME'] = '$(TARGET_NAME)'
       settings['SWIFT_VERSION'] = '5.0'
+      settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) PASSLOCK_STOREKIT_TEST_HOST'
       settings['ENABLE_TESTABILITY'] = 'YES'
       if mac
         settings['CODE_SIGN_IDENTITY'] = '-'
@@ -97,6 +98,7 @@ Dir.mktmpdir('PassLockStoreTests') do |dir|
         selectors = ["-only-testing:StoreTests/KakaStoreTests/#{test}"]
         if test == 'testCatalogAndEntitlementLifecycle'
           selectors << '-only-testing:StoreTests/KakaStoreTests/testDelayedEntitlementDelivery'
+          selectors << '-only-testing:StoreTests/KakaStoreTests/testPremiumGrant'
         end
         system('xcodebuild', '-project', 'StoreTests.xcodeproj', '-scheme', 'StoreTests',
                '-configuration', 'Debug', '-destination', destination,

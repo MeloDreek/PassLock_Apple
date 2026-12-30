@@ -8,8 +8,10 @@ enum KakaBrand {
     static let supportURL = URL(string: "mailto:\(supportEmail)")
     static let subscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")!
     static let iOSStoreID = 1669178334
-    static let iOSStoreURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)")!
-    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id\(iOSStoreID)?action=write-review")!
+    // The regionless web link can land on Today in mainland China.
+    private static let storePath = Locale.current.regionCode == "CN" ? "cn/app" : "app"
+    static let iOSStoreURL = URL(string: "https://apps.apple.com/\(storePath)/id\(iOSStoreID)")!
+    static let writeReviewURL = URL(string: iOSStoreURL.absoluteString + "?action=write-review")!
 
     static let repository = "MeloDreek/PassLock_Apple"
     static let sourceURL = URL(string: "https://github.com/\(repository)")!

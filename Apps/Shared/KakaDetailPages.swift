@@ -11,6 +11,17 @@ import CoreTransferable
 #endif
 
 @MainActor enum KakaClipboard {
+    #if os(macOS)
+    private static var expiringChange: Int?
+
+    static func clearExpiringCopy() {
+        guard let change = expiringChange else { return }
+        expiringChange = nil
+        let board = NSPasteboard.general
+        if board.changeCount == change { board.clearContents() }
+    }
+    #endif
+
     @discardableResult static func copy(_ value: String, expiresIn: TimeInterval? = nil) -> Bool {
         guard !value.isEmpty else { return false }
         var delay: TimeInterval?
@@ -28,6 +39,7 @@ import CoreTransferable
         return true
         #else
         let board = NSPasteboard.general
+        expiringChange = nil
         board.clearContents()
         let item = NSPasteboardItem()
         item.setData(Data(), forType: .init("org.nspasteboard.ConcealedType"))
@@ -35,8 +47,9 @@ import CoreTransferable
         if let delay = delay {
             // Never clear a newer copy, even if its text happens to match.
             let change = board.changeCount
+            expiringChange = change
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                if NSPasteboard.general.changeCount == change { NSPasteboard.general.clearContents() }
+                if expiringChange == change { clearExpiringCopy() }
             }
         }
         return true

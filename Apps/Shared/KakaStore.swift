@@ -1,6 +1,9 @@
 import Combine
 import Foundation
 import StoreKit
+#if !PASSLOCK_STOREKIT_TEST_HOST
+import RevenueCat
+#endif
 
 enum KakaProPlan: String, CaseIterable, Identifiable, Sendable {
     case annual, lifetime, familyLifetime
@@ -30,8 +33,29 @@ enum KakaProPlan: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-/// One catalog and one transaction listener for every window. Only StoreKit's
-/// verified current entitlements can unlock Pro, including while offline.
+/// A signed RevenueCat response can arrive after a newer refresh or refund.
+/// Keep the date even for an empty entitlement so older results cannot undo it.
+struct KakaProGrant {
+    private var requestDate = Date.distantPast
+    private var active = false
+    private(set) var expiration: Date?
+    private(set) var subscription = false
+
+    mutating func update(date: Date, verified: Bool, active: Bool, expiration: Date?, subscription: Bool) {
+        guard verified, date >= requestDate else { return }
+        requestDate = date
+        self.active = active
+        self.expiration = expiration
+        self.subscription = subscription
+    }
+
+    func isActive(at now: Date) -> Bool {
+        active && (expiration.map { $0 > now } ?? true)
+    }
+}
+
+/// RevenueCat owns checkout and transaction finishing. StoreKit also provides
+/// local verification for existing purchases when the network is unavailable.
 @MainActor
 final class KakaStore: ObservableObject {
     static let shared = KakaStore()
@@ -51,6 +75,48 @@ final class KakaStore: ObservableObject {
     }
 
     private var started = false
+    private var grant = KakaProGrant()
+    #if !PASSLOCK_STOREKIT_TEST_HOST
+    private var purchases: Purchases?
+
+    private func configurePurchases() {
+        guard let key = Bundle.main.object(forInfoDictionaryKey: "KakaRevenueCatAPIKey") as? String,
+              key.hasPrefix("appl_"), key.count > 5 else { return }
+        let builder = RevenueCat.Configuration.builder(withAPIKey: key)
+            .with(purchasesAreCompletedBy: .revenueCat, storeKitVersion: .storeKit2)
+            .with(entitlementVerificationMode: .informational)
+            .with(automaticDeviceIdentifierCollectionEnabled: false)
+            .with(diagnosticsEnabled: false)
+        #if os(macOS)
+        // Scope the SDK cache to this app even in an unsandboxed test host.
+        _ = builder.with(userDefaults: .standard)
+        #endif
+        let client = Purchases.configure(with: builder.build())
+        purchases = client
+        client.attribution.enableAdServicesAttributionTokenCollection()
+        if let cached = client.cachedCustomerInfo { receive(cached) }
+        Task {
+            for await info in client.customerInfoStream {
+                receive(info)
+                await refreshAccess()
+            }
+        }
+        Task {
+            guard let info = try? await client.customerInfo() else { return }
+            receive(info)
+            await refreshAccess()
+        }
+    }
+
+    private func receive(_ info: CustomerInfo) {
+        let premium = info.entitlements["premium"]
+        grant.update(date: info.requestDate, verified: info.entitlements.verification.isVerified,
+                     active: premium?.isActiveInCurrentEnvironment == true, expiration: premium?.expirationDate,
+                     subscription: !info.activeSubscriptions.isDisjoint(with: [
+                        KakaProPlan.annual.productID, "com.SecretVault.www.monthly", "com.SecretVault.www.seasonly"
+                     ]))
+    }
+    #endif
     private var requestedCatalog = false
     private var loadTask: Task<Void, Never>?
     private var nextRefresh = Date.distantPast
@@ -62,8 +128,8 @@ final class KakaStore: ObservableObject {
     private var locale = ""
     @Published private var products: [KakaProPlan: Product] = [:]
 
-    /// Product is a StoreKit object. Only its localized, non-sensitive labels
-    /// survive a process restart. Never persist trial eligibility or ownership.
+    /// The app's catalog cache contains only localized product labels.
+    /// RevenueCat manages its own signed customer information cache.
     private struct Labels: Codable {
         let title: String
         let price: String
@@ -86,16 +152,26 @@ final class KakaStore: ObservableObject {
     func price(_ plan: KakaProPlan) -> String? { products[plan]?.displayPrice ?? cached[plan.productID]?.price }
 
     func canPurchase(_ plan: KakaProPlan) -> Bool {
-        entitlementsReady && !hasProAccess && !busy && !isLoading && products[plan] != nil && AppStore.canMakePayments
+        #if !PASSLOCK_STOREKIT_TEST_HOST
+        guard purchases != nil else { return false }
+        #endif
+        return entitlementsReady && !hasProAccess && !busy && !isLoading && products[plan] != nil && AppStore.canMakePayments
     }
 
     func start() {
         guard !started else { return }
         started = true
+        #if !PASSLOCK_STOREKIT_TEST_HOST
+        configurePurchases()
+        #endif
         Task {
-            for await update in Transaction.updates {
+            for await update in StoreKit.Transaction.updates {
                 guard case .verified(let transaction) = update, Self.recognizes(transaction) else { continue }
+                #if PASSLOCK_STOREKIT_TEST_HOST
                 await deliver(transaction)
+                #else
+                await refreshAccess()
+                #endif
             }
         }
         Task {
@@ -257,7 +333,7 @@ final class KakaStore: ObservableObject {
 
     // MARK: - Ownership
 
-    private static func recognizes(_ transaction: Transaction) -> Bool {
+    private static func recognizes(_ transaction: StoreKit.Transaction) -> Bool {
         // Honor existing purchases even when a product is no longer available for sale.
         switch transaction.productID {
         case KakaProPlan.annual.productID, "com.SecretVault.www.monthly", "com.SecretVault.www.seasonly":
@@ -281,7 +357,7 @@ final class KakaStore: ObservableObject {
             var subscribed = false
             var verificationFailed = false
             var expiration: Date?
-            for await result in Transaction.currentEntitlements {
+            for await result in StoreKit.Transaction.currentEntitlements {
                 switch result {
                 case .verified(let transaction):
                     guard Self.recognizes(transaction), transaction.revocationDate == nil, !transaction.isUpgraded else { continue }
@@ -291,6 +367,11 @@ final class KakaStore: ObservableObject {
                 case .unverified(let transaction, _):
                     if Self.recognizes(transaction) { verificationFailed = true }
                 }
+            }
+            if grant.isActive(at: Date()) {
+                entitled = true
+                subscribed = subscribed || grant.subscription
+                if let end = grant.expiration { expiration = min(expiration ?? end, end) }
             }
             let changed = hasProAccess != entitled
             if changed { hasProAccess = entitled }
@@ -323,7 +404,8 @@ final class KakaStore: ObservableObject {
         }
     }
 
-    @discardableResult private func deliver(_ transaction: Transaction) async -> Outcome {
+    #if PASSLOCK_STOREKIT_TEST_HOST
+    @discardableResult private func deliver(_ transaction: StoreKit.Transaction) async -> Outcome {
         let unverified = await refreshAccess()
         if hasProAccess {
             await transaction.finish()
@@ -337,6 +419,23 @@ final class KakaStore: ObservableObject {
         }
         return .failed
     }
+    #else
+    private func purchaseError(_ error: Error) async -> Outcome {
+        let nsError = error as NSError
+        let code = nsError.domain == RevenueCat.ErrorCode.errorDomain
+            ? RevenueCat.ErrorCode(rawValue: nsError.code) : nil
+        switch code {
+        case .purchaseCancelledError: return .cancelled
+        case .paymentPendingError: return .pending
+        case .signatureVerificationFailed: return .unverified
+        case .productNotAvailableForPurchaseError, .purchaseNotAllowedError: return .unavailable
+        default:
+            // Apple may have already charged the user before receipt upload failed.
+            await refreshAccess()
+            return hasProAccess ? .success : .failed
+        }
+    }
+    #endif
 
     // A verified checkout can arrive before currentEntitlements reflects it.
     // Retry only delivery. Never repeat checkout or finish an undelivered purchase.
@@ -369,6 +468,7 @@ final class KakaStore: ObservableObject {
               selected.displayName == current.displayName, plan != .annual || period == trialPeriod,
               storefrontID == id, locale == Self.currentLocale,
               !hasProAccess, !isLoading, !Task.isCancelled else { return .unavailable }
+        #if PASSLOCK_STOREKIT_TEST_HOST
         do {
             switch try await current.purchase(options: [.onStorefrontChange { _ in false }]) {
             case .success(let result):
@@ -384,22 +484,62 @@ final class KakaStore: ObservableObject {
         } catch {
             return .failed
         }
+        #else
+        guard let purchases else { return .unavailable }
+        let checkoutProduct: StoreProduct
+        if #available(iOS 16, macOS 13, *) {
+            checkoutProduct = StoreProduct(sk2Product: current)
+        } else {
+            // RevenueCat uses StoreKit 1 on iOS 15 and macOS 12.
+            guard let compatible = await purchases.products([current.id]).first,
+                  compatible.productIdentifier == current.id, compatible.price == current.price,
+                  compatible.currencyCode == current.priceFormatStyle.currencyCode,
+                  await Storefront.current?.id == id, !hasProAccess, !Task.isCancelled else { return .unavailable }
+            checkoutProduct = compatible
+        }
+        do {
+            let result = try await purchases.purchase(product: checkoutProduct)
+            guard !result.userCancelled else { return .cancelled }
+            receive(result.customerInfo)
+            return await Self.confirmPurchase {
+                let unverified = await refreshAccess()
+                if hasProAccess { return .success }
+                return unverified || !result.customerInfo.entitlements.verification.isVerified ? .unverified : .failed
+            }
+        } catch {
+            return await purchaseError(error)
+        }
+        #endif
     }
 
     func restore() async -> Outcome {
         guard !Task.isCancelled, !busy else { return .unavailable }
+        start()
         busy = true
         defer { busy = false }
+        #if PASSLOCK_STOREKIT_TEST_HOST
         do {
             try await AppStore.sync()
-            let unverified = await refreshAccess()
-            await refreshEligibility()
-            if hasProAccess { return .success }
-            return unverified ? .unverified : .nothingToRestore
         } catch StoreKitError.userCancelled {
             return .cancelled
         } catch {
             return .failed
         }
+        let verifiedResponse = true
+        #else
+        guard let purchases else { return .unavailable }
+        let verifiedResponse: Bool
+        do {
+            let info = try await purchases.restorePurchases()
+            receive(info)
+            verifiedResponse = info.entitlements.verification.isVerified
+        } catch {
+            return await purchaseError(error)
+        }
+        #endif
+        let unverified = await refreshAccess()
+        await refreshEligibility()
+        if hasProAccess { return .success }
+        return unverified || !verifiedResponse ? .unverified : .nothingToRestore
     }
 }

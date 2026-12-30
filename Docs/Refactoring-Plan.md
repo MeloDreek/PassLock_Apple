@@ -2,7 +2,7 @@
 
 **Current priorities are encrypted file round trips in Step 2 and item workflows in Step 5.** Keep the upgrade checks in Steps 0 and 1 active. After verifying local reads and writes, continue with legacy migration and system AutoFill. Record code integration, simulator results and physical device results separately as you complete each step.
 
-PassLock is an offline password manager with multiple photo attachments, AutoFill, no account requirement and backups users can keep themselves. Both apps use StoreKit 2 for optional Pro upgrades. The project plans to release its source code. A solo developer should be able to maintain the stable product with one or two routine updates per year. Address data loss, unauthorized access and critical compatibility issues promptly.
+PassLock is an offline password manager with multiple photo attachments, AutoFill, no account requirement and backups users can keep themselves. Both apps use RevenueCat and StoreKit for optional Pro upgrades. A solo developer should be able to maintain the stable product with one or two routine updates per year. Address data loss, unauthorized access and critical compatibility issues promptly.
 
 The [technical specification](Technical-Specification.md) defines constraints, the [architecture and product scope](Architecture.md) describes screens and modules, and the [migration guide](Data-Migration.md) covers data sources, decoding and tests. Follow the order below.
 
@@ -138,7 +138,7 @@ swift KakaVerify.swift
 ## Step 7. Purchases, offline access and returning users
 
 - [x] Keep the local storage, AutoFill and backup pages in the selected appearance. End with the annual offer. Show the free period only after checking both the offer and account eligibility. Allow closing to continue free or opening the full Pro sheet with lifetime selected. Include an appearance switch, expandable benefits and persistent checkout.
-- [x] Share [StoreKit 2](../Apps/Shared/KakaStore.swift) across windows on each platform. Use verified entitlements, transaction updates and user-initiated restoration. Reuse live products for one hour and localized display labels for up to 24 hours within the same storefront and locale.
+- [x] Share [RevenueCat and StoreKit](../Apps/Shared/KakaStore.swift) across windows on each platform. Use verified entitlements, transaction updates and user-initiated restoration. Reuse live products for one hour and localized display labels for up to 24 hours within the same storefront and locale.
 - [x] Apply the [free and Pro limits](Technical-Specification.md#storekit-and-entitlements) to new vaults, added photos and automatic history. Preserve existing data and drafts. Cover password changes, retained photos and history recovery in [package tests](../Packages/PassLockKit/Tests/PassLockKitTests/KakaVaultArchiveTests.swift).
 - [ ] Test upgrades, subscription expiry and refunds on both platforms with multiple vaults, photos and prior revisions. Confirm users can edit, change passwords, recover history and export offline.
 

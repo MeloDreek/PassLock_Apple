@@ -57,6 +57,10 @@ private final class KakaMacLifecycle: NSObject, NSApplicationDelegate {
         KakaLockSession.shared.leave()
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        KakaClipboard.clearExpiringCopy()
+    }
+
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows visible: Bool) -> Bool {
         if !visible { showWorkspaceIfNeeded() }
         return visible

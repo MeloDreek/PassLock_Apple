@@ -21,6 +21,13 @@ struct KakaTransparencyPage: View {
             source
             Divider()
             protection
+            Button { nav.go(.dataPrivacy) } label: {
+                Label(KakaPage.dataPrivacy.title, systemImage: "hand.raised")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundColor(KakaTheme.tint)
+            .accessibilityIdentifier("transparency.privacy")
             Divider()
             KakaComponents()
         }
@@ -290,23 +297,26 @@ private struct KakaComponents: View {
                 .font(.title2.bold()).multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
             KakaPanel {
-                component("SmartCodable", "7.0.1", "curlybraces", KakaTheme.tint,
+                component("SmartCodable", "7.0.1", "iAmMccc/SmartCodable", "curlybraces", KakaTheme.tint,
                           KakaL("旧版数据解析", "Legacy data parsing"), "Copyright (c) 2023 iAmMccc.")
                 KakaDivider()
-                component("RevenueCat", "5.91.0", "bag.fill", .pink,
+                component("RevenueCat", "5.91.0", "RevenueCat/purchases-ios", "bag.fill", .pink,
                           KakaL("购买与恢复", "Purchases and restores"), "Copyright (c) 2024 RevenueCat, Inc.")
+                #if os(macOS)
                 KakaDivider()
-                component("Kingfisher", "8.17.1", "photo.fill", .blue,
+                component("Kingfisher", "8.17.1", "onevcat/Kingfisher", "photo.fill", .blue,
                           KakaL("图片加载", "Image loading"), "Copyright (c) 2019 Wei Wang")
-                KakaDivider()
-                component("SwiftCSV", "0.10.0", "tablecells", .teal,
-                          KakaL("CSV 文件解析", "CSV parsing"),
-                          "Copyright (c) 2014 Naoto Kaneko.\nCopyright (c) 2019 SwiftCSV Contributors.")
+                #endif
                 #if os(iOS)
-                KakaDivider()
-                component("IQKeyboardManagerSwift", "8.0.3", "keyboard", .indigo,
-                          "IQKeyboardToolbarManager · IQKeyboardToolbar · IQKeyboardReturnManager · IQKeyboardCore · IQKeyboardNotification · IQTextInputViewNotification · IQTextView",
-                          "Copyright (c) 2013-2023 Iftekhar Qurashi\nCopyright (c) 2024 Mohd Iftekhar Qurashi\nCopyright (c) 2024 hackiftekhar <ideviftekhar@gmail.com>")
+                Group {
+                    KakaDivider()
+                    component("IQKeyboardManagerSwift", "8.0.3", "hackiftekhar/IQKeyboardManager", "keyboard", .indigo,
+                              nil, "Copyright (c) 2013-2023 Iftekhar Qurashi\nCopyright (c) 2024 Mohd Iftekhar Qurashi\nCopyright (c) 2024 hackiftekhar <ideviftekhar@gmail.com>")
+                    ForEach(Self.keyboardModules, id: \.name) { module in
+                        KakaDivider()
+                        component(module.name, module.version, "hackiftekhar/" + module.name)
+                    }
+                }
                 #endif
             }
             VStack(alignment: .leading, spacing: 8) {
@@ -320,27 +330,54 @@ private struct KakaComponents: View {
         }
     }
 
-    private func component(_ name: String, _ version: String, _ icon: String, _ color: Color,
-                           _ purpose: String, _ copyright: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            KakaGlyph(icon, color: color, size: 36)
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(verbatim: name).font(.headline)
-                    Spacer(minLength: 0)
-                    Text(verbatim: version).font(.footnote.monospacedDigit())
-                        .foregroundColor(KakaTheme.secondary)
+    #if os(iOS)
+    private static let keyboardModules: [(name: String, version: String)] = [
+        ("IQKeyboardToolbarManager", "1.1.6"),
+        ("IQKeyboardToolbar", "1.1.5"),
+        ("IQKeyboardReturnManager", "1.0.6"),
+        ("IQKeyboardCore", "1.0.9"),
+        ("IQKeyboardNotification", "1.0.7"),
+        ("IQTextInputViewNotification", "1.0.9"),
+        ("IQTextView", "1.0.5")
+    ]
+    #endif
+
+    private func component(_ name: String, _ version: String, _ repository: String,
+                           _ icon: String? = nil, _ color: Color = KakaTheme.tint,
+                           _ purpose: String? = nil, _ copyright: String? = nil) -> some View {
+        let url = URL(string: "https://github.com/" + repository)!
+        return Link(destination: url) {
+            HStack(alignment: .top, spacing: 12) {
+                if let icon { KakaGlyph(icon, color: color, size: 36) }
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(verbatim: name).font(icon == nil ? .subheadline : .headline)
+                        Spacer(minLength: 0)
+                        Text(verbatim: version).font(.footnote.monospacedDigit())
+                            .foregroundColor(KakaTheme.secondary)
+                        Image(systemName: "arrow.up.right").font(.footnote.bold())
+                            .foregroundColor(KakaTheme.tint).accessibilityHidden(true)
+                    }
+                    if let purpose { Text(purpose).font(.subheadline) }
+                    if let copyright {
+                        Text(verbatim: copyright).font(.caption).foregroundColor(KakaTheme.secondary)
+                    }
                 }
-                Text(purpose).font(.subheadline)
-                Text(verbatim: copyright).font(.caption).foregroundColor(KakaTheme.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
+            .foregroundColor(KakaTheme.primary)
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 16)
+            .padding(.vertical, icon == nil ? 8 : 16)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
-        .padding(16)
-        .accessibilityElement(children: .combine)
+        .buttonStyle(KakaPressStyle(pressedScale: 0.99))
+        .accessibilityIdentifier("transparency.component." + name)
+        .help(url.absoluteString)
     }
 
-    // All four pinned LICENSE files have identical terms, apart from line wrapping.
+    // The components above share the MIT license text.
     private static let license = """
     Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -377,7 +414,8 @@ struct KakaPrivacyNotice: View {
                     detail: KakaL("经你确认才读取旧版 iCloud 资料，不修改原件。", "Reading legacy iCloud data requires your confirmation. The originals stay intact."))
             KakaDivider()
             KakaRow(KakaL("购买与恢复", "Purchases and restores"), icon: "bag", color: accent,
-                    detail: KakaL("核对购买权益需要联网，无需提交保险库里的账号、密码或图片。", "Verifying purchases requires a connection. It doesn’t require usernames, passwords or photos from your vault."))
+                    detail: KakaL("RevenueCat 核对您的购买权益，并通过 Apple AdServices 统计广告带来的安装次数。我们不会共享您的保险库内容。",
+                                  "RevenueCat checks which features your purchases unlock and uses Apple AdServices to count installs from ads. We don’t share the contents of your vault."))
         }
         KakaHint(KakaL("卸载可能清除本机资料。请提前导出备份，确认能恢复后再卸载。删除应用不会清除已导出的副本。", "Uninstalling may remove local data. Export a backup and verify that it works first. Copies you’ve exported will remain."))
         KakaPanel {

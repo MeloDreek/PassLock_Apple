@@ -29,6 +29,7 @@ struct KakaAuthenticator: View {
     @State private var query = ""
     @State private var failed = false
     @State private var revision = 0
+    @State private var addedAccount = false
 
     private var matches: [KakaTOTP] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -69,6 +70,8 @@ struct KakaAuthenticator: View {
         .buttonStyle(.plain)
         .privacySensitive()
         .task(id: revision) {
+            let justAdded = addedAccount
+            addedAccount = false
             guard nav.section == .authenticator else { return }
             do {
                 let values = try await KakaAuthenticatorStore.shared.accounts()
@@ -76,6 +79,10 @@ struct KakaAuthenticator: View {
                 if values.isEmpty { query = "" }
                 accounts = values
                 failed = false
+                if justAdded, !values.isEmpty, phase == .active, nav.page == .authenticator,
+                   editor == nil, removal == nil, query.isEmpty {
+                    nav.reviewMilestone.send(.authenticatorAccount)
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 accounts = nil
@@ -90,9 +97,13 @@ struct KakaAuthenticator: View {
             if section == .authenticator { reload() } else { accounts = nil; query = "" }
         }
         .onReceive(NotificationCenter.default.publisher(for: KakaAuthenticatorStore.changed)) { _ in reload() }
+        .onChange(of: editor != nil || removal != nil || !query.isEmpty) { busy in
+            if busy { nav.reviewMilestone.send(nil) }
+        }
         .sheet(item: $editor) { draft in
             KakaAuthenticatorEditor(existing: draft.account, service: draft.service) {
                 query = ""
+                addedAccount = draft.account == nil
                 editor = nil
                 notifyChanges()
             }
@@ -241,6 +252,8 @@ private struct KakaCodeCard: View {
     }
 
     private func copy() {
+        // Never compete with a time-sensitive sign-in, even if the clipboard fails.
+        nav.reviewMilestone.send(nil)
         let now = Date()
         let expiry = Double(token.remaining(at: now)) - now.timeIntervalSince1970.truncatingRemainder(dividingBy: 1)
         let success = KakaClipboard.copy(token.code(at: now), expiresIn: expiry)

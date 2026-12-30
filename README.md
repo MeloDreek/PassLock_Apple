@@ -1,11 +1,13 @@
 # PassLock for iPhone, iPad and Mac
 
-PassLock is a password manager that works offline. Keep logins, notes, password history and photos together in a local `.passlock` file. You choose where to store each vault and when to move a copy to another device. No PassLock account is required.
+[Download on the App Store](https://apps.apple.com/us/app/password-manager-passlock/id1669178334) · [中国大陆 App Store](https://apps.apple.com/cn/app/id1669178334) · [Website](https://kakainc.com/en/passlock/) · [Support](mailto:support@kakainc.com)
 
-**Version 3.0.0 is in development.** The project license is still under consideration.
+PassLock keeps your passwords, secure notes and photos in local `.passlock` files. Fill a login in Safari, generate a password or copy a two-factor code without creating a PassLock account. You decide where to keep your files and when to back them up.
+
+This repository covers PassLock 3. If you’re moving from PassLock 2, [preview your old data](#moving-from-passlock-2) before making changes.
 
 > [!IMPORTANT]
-> Use fictional data while testing. Both apps bundle the same legacy encryption key. Anyone with a copy of your vault can open it in a compatible build on another device. App Lock protects the interface on your device. It does not add a password to the file. Keep vaults, exports and backups private.
+> **Keep your vault files and backups private.** PassLock uses AES-256-GCM with a shared key built into the app. Anyone with a copy of a file can open it in a compatible version of PassLock on another device. App Lock protects access on your device. It adds no separate password to the file.
 
 ## Screenshots
 
@@ -19,17 +21,18 @@ The Mac vault shows the sidebar and the item list. Select a login to open its de
   <img src="Design/PassLock-3/iOS-Authenticator.png" width="32%" alt="Authenticator setup on iPhone">
 </p>
 
-## What works today
+## Get started
 
-- Create and open local vaults, choose from [13 templates](Apps/Shared/KakaDetailPages.swift), edit older Standalone Password items, add photos, and restore previous passwords.
-- Search by title, type, list subtitle or any associated website domain. Filter by category, favorites and [password checks](#security-check). Sort by name, creation date or last change.
-- Export an entire vault and [preview an import](Apps/Shared/KakaImportPreview.swift) before opening it separately or merging selected records.
-- Generate passwords, set up App Lock and review how PassLock stores data. **Transparency** links to the source on GitHub and explains local storage, encryption and the shared key. The same page lists the third-party components and their license.
-- Generate [verification codes](#authenticator) offline on iPhone, iPad and Mac.
-- Use [Password AutoFill](#password-autofill) with a verified account from the most recently opened vault.
-- Buy an annual subscription or lifetime access through the App Store, or [restore a Pro purchase](#passlock-pro).
+1. Create a vault or open a `.passlock` file. On iPhone and iPad, find your vault in **Files → On My iPhone / iPad → PassLock**. On Mac, choose a folder in Finder.
+2. Choose **+ → Login**. Enter a username, password and website such as `example.com`, or [import passwords](#import-passwords-from-another-password-manager) from another app.
+3. Turn on [Password AutoFill](#password-autofill) in Settings. Check the [security summary](#security-check) for weak and reused passwords.
+4. [Save a backup](#export-import-and-merge) in a private location outside the app’s folder. PassLock 3 doesn’t automatically sync vaults. Check that you can open the backup before changing devices or deleting the app.
 
-**Upgrading from PassLock 2.** Choose **Import from PassLock 2** in Vault or Settings. On an upgrade with local traces and no current vaults, the first launch opens the source chooser. Preview local data offline, or confirm access to the current iCloud account. Select whole vaults or individual items. Each selection is saved in new local files. The originals stay in place. Rerun the import to recover more items. See the [migration guide](Docs/Data-Migration.md) for coverage and outstanding device checks.
+The free plan includes one vault with unlimited logins and secure notes. [PassLock Pro](#passlock-pro) adds more vaults, all 13 item types, photo attachments and automatic password history.
+
+## Moving from PassLock 2
+
+Choose **Import from PassLock 2** in Vault or Settings. Preview local records offline, or confirm access to your old iCloud data. Select whole vaults or individual items. PassLock saves the selection in new local files and leaves the originals in place. You can return later to import more. See the [migration guide](Docs/Data-Migration.md) for details.
 
 ### Import passwords from another password manager
 
@@ -70,43 +73,11 @@ The host gives the system domains, usernames and opaque record identifiers for s
 
 The [shared module](Packages/PassLockKit/Sources/KakaAutoFillKit) stores a minimal encrypted copy under `group.sharepassword.PassLock` using a separate device-only key in the data protection Keychain. The two host apps and both extensions need matching AutoFill, App Group and Keychain Sharing entitlements. The extensions do not bundle the vault key or read the UIKit cache. See [the specification](Docs/Technical-Specification.md#6-password-autofill) for limits and device testing.
 
-## Build and run
-
-Open [PassLock.xcworkspace](PassLock.xcworkspace/contents.xcworkspacedata) in Xcode. The workspace was tested with Xcode 27.3. Swift Package Manager resolves the [pinned dependencies](PassLock.xcworkspace/xcshareddata/swiftpm/Package.resolved).
-
-| Shared scheme | Minimum OS | Targets |
-| --- | --- | --- |
-| `PassLock-iOS` | iOS and iPadOS 15 | SwiftUI app, launch screen and credential provider |
-| `PassLock-macOS` | macOS 12 | Native SwiftUI and AppKit app with a split view and credential provider |
-
-Both host apps require a local **32-byte binary key** at `LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key` in Debug and Release. The file is intentionally excluded from Git. For an isolated development build, use a separate test key at that path. Keep it stable while testing. Never overwrite an existing key. A build with a different key cannot open the original app’s vaults. The extensions do not bundle this resource.
-
-Both build configurations use `com.SecretVault.www` and append `.PasswordAutoFillExtension` for the extension. Installing a debug build with those identifiers can replace the existing app. Use a dedicated simulator or override `PRODUCT_BASE_IDENTIFIER` and use separate App Group and Keychain identifiers for isolated UI tests. Earlier `.development` builds have separate containers. Distribution signing, access to legacy containers and upgrades with real accounts still require validation.
-
-### Run the tests
-
-The [Swift package](Packages/PassLockKit/Package.swift) tests run independently of the host apps. From the repository root, run
-
-```sh
-swift test --package-path Packages/PassLockKit
-```
-
-The self-contained tests use synthetic data and temporary keys. They cover [AutoFill matching and revocation](Packages/PassLockKit/Tests/PassLockKitTests/KakaAutoFillTests.swift), [password checks](Packages/PassLockKit/Tests/PassLockKitTests/KakaPasswordCheckTests.swift), [import decisions and rollback](Packages/PassLockKit/Tests/PassLockKitTests/KakaImportPlanTests.swift), file handling, history and App Lock. Tests requiring private migration fixtures skip automatically when the environment variable is absent. If you have those synthetic fixtures locally, run
-
-```sh
-PASSLOCK_FIXTURES="$PWD/LocalOnly/Legacy-2.7.0" swift test --package-path Packages/PassLockKit
-```
-
-The [StoreKit tests](Tests/StoreKit/KakaStoreTests.swift) use an isolated iPhone simulator and a local catalog. With Xcode, an iOS 17 or later simulator runtime and the Ruby `xcodeproj` gem installed, run `ruby Tests/StoreKit/run.rb`. Set `DEVICE_TYPE` to an installed simulator device type identifier if the default iPhone 17 Pro is unavailable. No App Store account is needed.
-
 ## Using PassLock
 
-### Create a vault
+### Manage your vaults
 
-After onboarding, name your first vault or open an existing one. The app adds the `.passlock` extension. You can rename the file from the vault manager.
-
-- **iPhone and iPad** reopen the most recent vault. New vaults live in the app’s Documents folder. Find them in Files under **Browse → On My iPhone / iPad → PassLock**. The app can move valid empty vaults from the earlier 3.0 prototype folder at `Library/Application Support/Vaults`. It preserves both copies if names collide. Save backups outside the app’s folder before uninstalling.
-- **Mac** opens the [Welcome window](Apps/Shared/KakaMacWelcome.swift) directly. Choose a location in Finder. The sandbox stores a security-scoped bookmark for subsequent access. Reconnect external drives or reopen a file if its authorization expires. Control-click a recent vault to reveal it in Finder, remove it from Recents or confirm moving it to the Trash. Removing a recent entry leaves the file in place. Vaults in the prototype sandbox remain accessible. On Mac, **Download for iOS** requests the current listing and screenshots from Apple. The request uses the public app ID and region. Vault access works offline.
+Select the vault filename or open **Settings → Manage Vaults**. Switch vaults, rename a file or choose **+** to create another vault. On Mac, click a path to reveal the file in Finder. Removing an entry from Recents leaves the file in place.
 
 ### Save and edit items
 
@@ -116,7 +87,7 @@ Select **Username** or **Email address** to see up to three [frequently used ent
 
 Choose **Add website** to keep several addresses with one item. Choose **Save** or press **⌘S** on Mac. In item details, select a website to open it or use the adjacent button to copy its address. Editing an address preserves its original creation date.
 
-**Compatibility.** Opening a vault from an earlier 3.0 test build leaves the file unchanged. The next successful save upgrades it to [schema 3](Docs/Technical-Specification.md). Update both devices before editing a shared file. Older builds cannot reopen upgraded files. Keep a copy if you need to return to an earlier build.
+**Compatibility.** Update both devices before editing a shared file. Older versions may not be able to open an updated file. Keep a backup if you need to go back.
 
 Open an item and select **Edit** to update its fields or add images. Tap a thumbnail to preview it. Press and hold, then drag it onto another thumbnail to change its position. Use the small × in the upper-right corner to remove an image from the draft. Save to keep the changes. Pro automatically records [password history](Apps/Shared/KakaDetailPages.swift) for logins, standalone passwords, Wi-Fi networks, email accounts and servers. Each password version records when it first became active and, once replaced or cleared, when it stopped being active. Older files may only have the replacement date. Editing metadata or photos leaves history untouched. Restoring a revision saves the current password if it differs and is nonempty. It changes the local record only. Change the password with the service separately.
 
@@ -143,7 +114,7 @@ The [local scanner](Packages/PassLockKit/Sources/PassLockKit/KakaPasswordCheck.s
 
 ### Export, import and merge
 
-1. Select the filename in the toolbar or open **Settings → Manage Vaults**. Select a row to switch vaults, the pencil to rename or pin one, or **+** to create a vault. To export without switching, choose the source under **Backups & New Devices**. Select **Back Up a Copy to iCloud** and choose a private folder in iCloud Drive in the system save panel. You can also choose another location. Check that the file appears on your other device before removing the original. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. Export again after changes.
+1. Select the filename in the toolbar or open **Settings → Manage Vaults**. Select a row to switch vaults, the pencil to rename or pin one, or **+** to create a vault. To export without switching, choose the source under **Backups & New Devices**. Select **Back Up a Copy to iCloud** and choose a private folder in iCloud Drive in the system save panel. You can also choose another location. Check that the file appears on your other device before removing the original. The Mac menu bar and the wide iPad sidebar also offer **Backup & Restore** for the current vault. The export contains all saved records, history and photos at that time. The suggested filename includes the date and time so you can open the backup alongside the original. Export again after changes.
 2. Open the file from Files, Finder or **Open Existing Vault**. To import into the current vault, choose **+** and select **Import from .passlock** under **Import Passwords**. Changing the destination recalculates matches and clears previous decisions.
 3. Review new items, conflicts and duplicates. New items start selected. Exact duplicates are skipped. Conflicts start skipped. Keep both copies or merge when one matching record of the same type exists.
 4. Confirm any merges. Nonempty incoming fields take precedence. Notes, photos and password histories from both records are preserved. A replaced local password goes into history. Only the destination changes.
@@ -164,7 +135,7 @@ Compact layouts have four tabs. The vault’s dice button opens the [password ge
 
 **Recently generated** lists only passwords you copied or used in the editor. PassLock masks them by default and keeps them in the device keychain for up to one month from their last use. You can clear the list at any time. Vault backups and AutoFill exclude this list.
 
-Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list. macOS handles navigation gestures.
+Wide iPads and Macs use [native split views](Apps/Shared/KakaWorkspace.swift). Select the vault filename to manage vaults. On Mac, use the system back button or **⌘[** to return to the list.
 
 On Mac, click a vault’s full path to select its file in Finder without switching vaults. The Mac menu bar acts on the current window. The File menu also offers Show in Finder and Backup & Restore.
 
@@ -182,17 +153,48 @@ On Mac, click a vault’s full path to select its file in Finder without switchi
 
 The free plan includes one vault with unlimited logins and secure notes. Pro unlocks all 13 templates, photo attachments, additional vaults and automatic password history. If Pro expires, you can still open and edit existing vaults, change passwords, restore saved revisions and export everything. Existing photos and history stay in place.
 
-The final onboarding page shows an annual offer. If StoreKit confirms an eligible free trial, the page shows how long it lasts and the renewal price. Otherwise it shows the annual rate and **Get started** to open the App Store purchase flow. Close the offer with **×** to continue for free in either case. **Get lifetime access** opens the [Pro sheet](Apps/Shared/KakaPaywall.swift) with the discounted individual lifetime plan selected. You can also open it from **Settings → Explore Pro**. When Family Sharing is available, use the link below the plans to switch between individual and family lifetime prices. All benefit descriptions start expanded.
+Choose **Settings → Explore Pro** to compare annual and lifetime access. Prices, trial eligibility and Family Sharing options come from the App Store. Use **Restore purchases** with the Apple Account you used to buy Pro. To recover vault contents, [open a backup](#export-import-and-merge).
 
-Both apps use [StoreKit](Apps/Shared/KakaStore.swift) for localized product names, prices, purchases and restoration. Use **Restore purchases** with the original Apple Account. To recover vault contents, [import a backup](Apps/Shared/KakaImportPreview.swift).
+[RevenueCat](https://github.com/RevenueCat/purchases-ios) handles checkout and restoration with the App Store. PassLock also checks purchases on your device so existing App Store access can work offline.
 
-## Project layout and compatibility
+## Privacy and source code
 
-- [Shared UI](Apps/Shared/KakaPassLockApp.swift) contains the app entry point. Project-owned Swift types and source files use the `Kaka` prefix. The Swift package manifest keeps its required name, `Package.swift`.
-- [PassLockKit](Packages/PassLockKit/Sources/PassLockKit) contains the [file store](Packages/PassLockKit/Sources/PassLockKit/KakaVaultStore.swift), [AES-256-GCM archive](Packages/PassLockKit/Sources/PassLockKit/KakaVaultArchive.swift), import logic and legacy reader. The filename, format version, vault identifier and length remain visible. Saving the first item upgrades an older 3.0 empty vault while preserving its UUID.
-- [KakaVaultKey](Apps/Shared/KakaVaultKey.swift) rejects a missing or invalid key. The [host adapters and preview](Apps/Shared/LegacyMigration) call the [isolated migration code](Packages/PassLockKit/Sources/PassLockKit/LegacyMigration). The credential provider has no cloud entitlement. Verify [legacy Documents paths](Docs/Data-Migration.md) before release because iOS file sharing exposes the entire Documents directory.
-- The main apps link RevenueCat 5.91.0, Kingfisher 8.17.1 and SwiftCSV 0.10.0. The iOS app also links IQKeyboardManagerSwift 8.0.3 and IQKeyboardToolbarManager 1.1.6. The shared package uses SmartCodable 7.0.1. Neither credential extension links these dependencies. Each host starts a StoreKit transaction listener at launch. RevenueCat remains uninitialized.
-- The apps and AutoFill extensions share a [string catalog](Apps/Shared/Localizable.xcstrings) covering 55 language and region variants. The [localized app name](Apps/Shared/InfoPlist.xcstrings) is 密码卫士 in Simplified Chinese and PassLock elsewhere. Store metadata is maintained separately.
+Open **Transparency** to see how vaults work and visit the GitHub repository of each included component. The [vault format](Packages/PassLockKit/Sources/PassLockKit/KakaVaultArchive.swift) leaves the filename, format version, vault identifier and length visible. [Authenticator](#authenticator) accounts and [recently generated passwords](#appearance-and-navigation) stay on the device and are excluded from vault exports.
+
+The iOS and Mac apps use RevenueCat for subscription and purchase information. They send Apple’s AdServices token to RevenueCat to measure installs from Apple Ads. RevenueCat can receive device and storefront information. These requests contain no vault contents. Neither AutoFill extension includes RevenueCat.
+
+[Privacy Policy](https://kakainc.com/en/passlock/legal/app-store/privacy/) · [Terms of Service](https://kakainc.com/en/passlock/legal/app-store/terms/)
+
+## Build and run
+
+Open [PassLock.xcworkspace](PassLock.xcworkspace/contents.xcworkspacedata) in Xcode. The workspace was tested with Xcode 27.3. Swift Package Manager resolves the [pinned dependencies](PassLock.xcworkspace/xcshareddata/swiftpm/Package.resolved).
+
+| Shared scheme | Minimum OS | Targets |
+| --- | --- | --- |
+| `PassLock-iOS` | iOS and iPadOS 15 | SwiftUI app, launch screen and credential provider |
+| `PassLock-macOS` | macOS 12 | Native SwiftUI and AppKit app with a split view and credential provider |
+
+Both host apps require a local **32-byte binary key** at `LocalOnly/Legacy-2.7.0/Key/legacy-aes256.key` in Debug and Release. The file is intentionally excluded from Git. For an isolated development build, use a separate test key at that path. Keep it stable while testing. Never overwrite an existing key. A build with a different key cannot open the original app’s vaults. The extensions do not bundle this resource.
+
+To enable checkout, set `PASSLOCK_REVENUECAT_API_KEY` to your project’s public Apple SDK key in `LocalOnly/RevenueCat.xcconfig`. Attach the products to the `premium` entitlement in RevenueCat. Leave the setting empty for a local build without checkout or attribution. Never put a server API secret or a signing key in the app.
+
+Both build configurations use `com.SecretVault.www` and append `.PasswordAutoFillExtension` for the extension. Installing a debug build with those identifiers can replace the existing app. Use a dedicated simulator or override `PRODUCT_BASE_IDENTIFIER` and use separate App Group and Keychain identifiers for isolated UI tests.
+
+### Run the tests
+
+The [Swift package](Packages/PassLockKit/Package.swift) tests run independently of the host apps. From the repository root, run
+
+```sh
+swift test --package-path Packages/PassLockKit
+```
+
+The self-contained tests use synthetic data and temporary keys. They cover [AutoFill matching and revocation](Packages/PassLockKit/Tests/PassLockKitTests/KakaAutoFillTests.swift), [password checks](Packages/PassLockKit/Tests/PassLockKitTests/KakaPasswordCheckTests.swift), [import decisions and rollback](Packages/PassLockKit/Tests/PassLockKitTests/KakaImportPlanTests.swift), file handling, history and App Lock. Tests requiring private migration fixtures skip automatically when the environment variable is absent. If you have those synthetic fixtures locally, run
+
+```sh
+PASSLOCK_FIXTURES="$PWD/LocalOnly/Legacy-2.7.0" swift test --package-path Packages/PassLockKit
+```
+
+The [StoreKit tests](Tests/StoreKit/KakaStoreTests.swift) run in a separate host with a local product catalog. With Xcode, an iOS 17 or later simulator runtime and the Ruby `xcodeproj` gem installed, run `ruby Tests/StoreKit/run.rb`. For the Mac tests, run `ruby Tests/StoreKit/run.rb --macos`. Set `DEVICE_TYPE` to an installed simulator device type identifier if the default iPhone 17 Pro is unavailable. No App Store account is needed.
 
 ## Documentation and support
 

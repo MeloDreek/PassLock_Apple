@@ -7,6 +7,25 @@ import XCTest
 /// Uses local StoreKit catalogs. No App Store account is required.
 @available(iOS 17, macOS 14, *)
 final class KakaStoreTests: XCTestCase {
+    func testPremiumGrant() {
+        var grant = KakaProGrant()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let expiry = start.addingTimeInterval(60)
+        grant.update(date: start, verified: false, active: true, expiration: nil, subscription: false)
+        XCTAssertFalse(grant.isActive(at: start))
+        grant.update(date: start, verified: true, active: true, expiration: expiry, subscription: true)
+        XCTAssertTrue(grant.isActive(at: start))
+        XCTAssertTrue(grant.subscription)
+        XCTAssertFalse(grant.isActive(at: expiry))
+        grant.update(date: expiry, verified: true, active: true, expiration: nil, subscription: false)
+        XCTAssertTrue(grant.isActive(at: .distantFuture))
+        XCTAssertFalse(grant.subscription)
+        grant.update(date: expiry.addingTimeInterval(2), verified: true, active: false,
+                     expiration: nil, subscription: false)
+        grant.update(date: expiry, verified: true, active: true, expiration: nil, subscription: false)
+        XCTAssertFalse(grant.isActive(at: .distantFuture))
+    }
+
     @MainActor
     func testDelayedEntitlementDelivery() async {
         var scans = 0
