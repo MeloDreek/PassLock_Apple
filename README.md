@@ -1,6 +1,6 @@
 # PassLock for iPhone, iPad and Mac
 
-[Download on the App Store](https://apps.apple.com/us/app/password-manager-passlock/id1669178334) · [中国大陆 App Store](https://apps.apple.com/cn/app/id1669178334) · [Website](https://kakainc.com/en/passlock/) · [Support](mailto:support@kakainc.com)
+[Download on the App Store](https://apps.apple.com/us/app/password-manager-passlock/id1669178334) · [Website](https://kakainc.com/en/passlock/) · [Support](mailto:support@kakainc.com)
 
 PassLock keeps your passwords, secure notes and photos in local `.passlock` files. Fill a login in Safari, generate a password or copy a two-factor code without creating a PassLock account. You decide where to keep your files and when to back them up.
 
